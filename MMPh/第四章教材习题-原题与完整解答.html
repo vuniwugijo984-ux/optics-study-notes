@@ -1,0 +1,415 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第四章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">题1：收敛与绝对收敛分开判</a><a href="#section-2">题2：先望远镜消项，再取无限极限</a><a href="#section-3">题3：绝对二重级数求和</a><a href="#section-4">题4：收敛区域与复合变量</a><a href="#section-5">题5：每项连续，和为什么会跳变</a><a href="#section-6">题6：由几何和积分，恢复对数及三角和</a><a href="#section-7">题7：收敛圆周上的三角和</a><a href="#section-8">题8：半径计算与缺幂</a><a href="#section-9">来源与核对</a></nav></details><h1>第四章教材习题：原题与完整解答</h1>
+<p>教材第三版书页62—63（PDF81—82），8题组；按编号及明确要求的两种三角和拆为29个核对项。教材随堂练习4.1—4.3另有10分问，附在相应正文后，不混入这29项。原题先列，方法和完整答案折叠；所有无限求和均按普通收敛理解，另标的Abel极限不能冒充普通和。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>课后原题</th>
+<th>正文位置</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>振荡因子、Dirichlet及绝对收敛</td>
+<td>1</td>
+<td>第15课§5</td>
+</tr>
+<tr>
+<td>部分分式与有限和后取极限</td>
+<td>2</td>
+<td>第15课§2</td>
+</tr>
+<tr>
+<td>绝对二重级数及求和次序</td>
+<td>3</td>
+<td>第15课§7</td>
+</tr>
+<tr>
+<td>收敛域、复合变量与缺幂</td>
+<td>4、8</td>
+<td>第16课§5—6</td>
+</tr>
+<tr>
+<td>非一致收敛与逐点和的跳变</td>
+<td>5</td>
+<td>第16课§2</td>
+</tr>
+<tr>
+<td>积分几何级数、对数分支</td>
+<td>6</td>
+<td>第16课§7</td>
+</tr>
+<tr>
+<td>边界收敛、Abel第二定理</td>
+<td>7</td>
+<td>第16课§8</td>
+</tr>
+</tbody></table></div>
+<details class="answer"><summary>教材完整原页：题号、条件和公式</summary>
+
+<img src="媒体库/第四章教材习题-原页62.png" alt="第四章教材习题-原页62" loading="lazy">
+<img src="媒体库/第四章教材习题-原页63.png" alt="第四章教材习题-原页63" loading="lazy">
+
+<p>第62页上方是渐近展开正文的收尾，题1起才是课后习题。第63页下方“复数级数的判别法（补充）”是理论补充，已解释在第15课，不另冒充习题。</p>
+</details>
+
+<p><a id="ch4-1"></a></p>
+<h2 id="section-1">题1：收敛与绝对收敛分开判</h2>
+<p><strong>原题。</strong> 判断下列级数的收敛性与绝对收敛性：</p>
+<p>$$
+(1)\ \sum_{n=2}^{\infty}\frac{i^n}{\ln n};
+\qquad (2)\ \sum_{n=1}^{\infty}\frac{i^n}{n}.
+$$</p>
+<p><strong>方法入口：</strong> $i^n$ 的部分和有界；正实幅度递减趋0，用Dirichlet证明收敛，再单独取模判断。</p>
+<details class="answer"><summary>完整答案</summary>
+
+<p>$\sum_{n=p}^q i^n=i^p(1-i^{q-p+1})/(1-i)$，模不超过 $\sqrt2$。两个幅度 $1/\ln n$、$1/n$ 均最终单调递减且趋0，故两级数都收敛。</p>
+<p>取模后分别为 $\sum_{n=2}^\infty1/\ln n$ 和 $\sum_{n=1}^\infty1/n$。前者因 $\ln n&lt;n$ 而逐项大于发散的调和级数尾部，后者本身就是调和级数，均发散。因此两题都<strong>条件收敛</strong>。比值模趋1不能直接判发散；不绝对收敛也不能直接判原级数发散。</p>
+</details>
+
+<p><a id="ch4-2"></a></p>
+<h2 id="section-2">题2：先望远镜消项，再取无限极限</h2>
+<p><strong>原题。</strong> 证明级数</p>
+<p>$$
+\sum_{n=1}^{\infty}
+\frac{z^{n-1}}{(1-z^n)(1-z^{n+1})},\qquad |z|\ne1
+$$</p>
+<p>收敛，并求其和。</p>
+<details class="answer"><summary>完整答案：圆内、圆外及零点</summary>
+
+<p>先取 $z\ne0$，题设还保证 $z\ne1$ 且所有分母非零。通项为
+$$
+\frac1{z(1-z)}
+\left(\frac1{1-z^n}-\frac1{1-z^{n+1}}\right).
+$$
+有限部分和才可直接消项：
+$$
+S_N(z)=\frac1{z(1-z)}
+\left(\frac1{1-z}-\frac1{1-z^{N+1}}\right).
+$$
+当 $0&lt;|z|&lt;1$，末项趋1；当 $|z|&gt;1$，末项趋0。故
+$$
+\boxed{S(z)=
+\begin{cases}
+(1-z)^{-2},&amp;|z|&lt;1,\\
+[z(1-z)^2]^{-1},&amp;|z|&gt;1.
+\end{cases}}
+$$
+$z=0$ 回原式：第一项为1，其后为0，所以和为1，与圆内表达式一致。</p>
+<p>还可检查绝对收敛：固定 $|z|&lt;1$ 时，两个分母最终有共同正下界，项模不超过常数乘 $|z|^{n-1}$；固定 $|z|&gt;1$ 时，分母模至少是常数乘 $|z|^{2n+1}$，项模不超过常数乘 $|z|^{-n-2}$。两侧都可比较几何级数。本题不包含单位圆，不能将所得分式在某个边界点有定义当成原级数在该点收敛。</p>
+</details>
+
+<p><a id="ch4-3"></a></p>
+<h2 id="section-3">题3：绝对二重级数求和</h2>
+<p><strong>原题。</strong> 求下列二重级数之和：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=2}^{\infty}\sum_{m=2}^{\infty}\frac1{(2m)^n};
+&amp; (2)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-1)^{2n+1}};\\
+(3)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-1)^{2n}};
+&amp; (4)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-2)^{2n}}.
+\end{aligned}
+$$</p>
+<p><strong>原提示。</strong> 上述级数均绝对收敛，因此它们的和与求和次序无关。不妨先对 $n$ 求和。</p>
+<details class="answer"><summary>完整答案：先求指数方向的几何和</summary>
+
+<p>各项均非负，先求 $n$ 的几何和后，得到关于 $m$ 的收敛正项级数，也就直接验证了原题提示的绝对收敛。</p>
+<p>所用常数不必另背：将 $1/(1+t)$ 的有限几何和在 $[0,1]$ 积分，积分余项模不超过 $1/(N+2)$，得到 $1-1/2+1/3-\cdots=\ln2$；将 $1/(1+t^2)$ 同样处理，得到 $1-1/3+1/5-\cdots=\arctan1=\pi/4$。有限式的余项负责允许取极限。</p>
+<p>(1) 固定 $m\ge2$，
+$$
+\sum_{n=2}^{\infty}(2m)^{-n}
+=\frac1{2m(2m-1)}=\frac1{2m-1}-\frac1{2m}.
+$$
+由 $\sum_{m=1}^\infty[1/(2m-1)-1/(2m)]=\ln2$，减去 $m=1$ 的 $1/2$，得 $\boxed{\ln2-1/2}$。</p>
+<p>(2) 令 $a=4m-1$，
+$$
+\sum_{n=1}^{\infty}a^{-(2n+1)}
+=\frac1{a(a^2-1)}
+=\frac12\left(\frac1{a-1}+\frac1{a+1}\right)-\frac1a.
+$$
+在同一有限范围 $m=1,\ldots,M$ 内，设
+$A_M=\sum(4m-3)^{-1}$、$B_M=\sum(4m-1)^{-1}$、
+$E_M=\sum[(4m-2)^{-1}+(4m)^{-1}]$，则原和的截断式为
+$$
+\frac12E_M-B_M
+=\frac12(E_M-A_M-B_M)+\frac12(A_M-B_M).
+$$
+两括号的极限分别是 $-\ln2$ 和 $\pi/4$，所以 $\boxed{\pi/8-(\ln2)/2}$。这里用了两种收敛的交错和，没有把三个发散正项和分别当成有限数相减。$\pi/4=1-1/3+1/5-\cdots$ 可由 $\int_0^1dt/(1+t^2)$ 的有限几何和及余项估计得到。</p>
+<p>(3)
+$$
+\sum_{n=1}^{\infty}(4m-1)^{-2n}
+=\frac1{(4m-1)^2-1}
+=\frac12\left(\frac1{4m-2}-\frac1{4m}\right).
+$$
+再对 $m$ 求和，得 $\boxed{(\ln2)/4}$。</p>
+<p>(4)
+$$
+\sum_{n=1}^{\infty}(4m-2)^{-2n}
+=\frac12\left(\frac1{4m-3}-\frac1{4m-1}\right).
+$$
+再求和，得 $\boxed{\pi/8}$。四个结果都为正，与原通项非负一致。</p>
+</details>
+
+<p><a id="ch4-4"></a></p>
+<h2 id="section-4">题4：收敛区域与复合变量</h2>
+<p><strong>原题。</strong> 试确定下列级数的收敛区域：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=1}^{\infty}z^{n!};
+&amp; (2)&amp;\ \sum_{n=1}^{\infty}\left(\frac z{1+z}\right)^n;\\
+(3)&amp;\ \sum_{n=1}^{\infty}(-1)^n(z^2+2z+2)^n;
+&amp; (4)&amp;\ \sum_{n=1}^{\infty}2^n\sin\frac z{3^n}.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>完整答案与区域图</summary>
+
+<p>(1) 当 $|z|&lt;1$，因 $n!\ge n$，项模不超过 $|z|^n$，绝对收敛。$|z|\ge1$ 时通项模不趋0，发散。收敛域为 $\boxed{|z|&lt;1}$。</p>
+<p>(2) 为公比 $q=z/(1+z)$ 的几何级数，原式要求 $z\ne-1$。收敛条件
+$|z|&lt;|1+z|$ 等价于 $\boxed{\operatorname{Re}z&gt;-1/2}$；边界上公比模为1，通项不趋0，不取边界。</p>
+<p>(3) 公比为 $q=-(z^2+2z+2)$，故收敛域为
+$$
+\boxed{|z^2+2z+2|&lt;1
+\quad\Longleftrightarrow\quad
+|z+1-i|\,|z+1+i|&lt;1.}
+$$
+这是两个开叶瓣；$z=-1$ 恰在边界，两个零点 $-1\pm i$ 各在一个叶瓣内。不能把它画成以 $-1$ 为心的圆。边界同样因 $|q|=1$ 发散。</p>
+<img src="媒体库/第四章习题4-复合收敛区域.png" alt="第四章习题4-复合收敛区域" loading="lazy">
+
+<p>图中蓝色半平面对应用(2)，绿色双叶区域对应(3)；边界均不取。用两个零点代入，可检查双叶位置。</p>
+<p>(4) 由 $\sin w=\int_0^1w\cos(tw)dt$ 与 $|\cos(tw)|\le e^{|\operatorname{Im}w|}$，
+$$
+\left|2^n\sin\frac z{3^n}\right|
+\le |z|\left(\frac23\right)^n e^{|\operatorname{Im}z|/3^n}.
+$$
+对任意固定 $z$，右边可比较几何级数，故<strong>全复平面绝对收敛</strong>。在任意紧集 $|z|\le M$ 上还统一不超过 $Me^M(2/3)^n$，所以内闭一致收敛，和函数是整函数。结论不能仅凭“$\sin$ 内部趋0”得到，还必须比较增长因子 $2^n$ 与衰减尺度 $3^{-n}$。</p>
+</details>
+
+<p><a id="ch4-5"></a></p>
+<h2 id="section-5">题5：每项连续，和为什么会跳变</h2>
+<p><strong>原题。</strong> 证明级数
+$$
+\sum_{n=0}^{\infty}
+\left(\frac{z^{n+1}}{n+1}-\frac{2z^{2n+3}}{2n+3}\right)
+$$
+的和函数在 $z=1$ 点不连续。</p>
+<details class="answer"><summary>完整答案：内部先求和，端点回原分组</summary>
+
+<p>在 $|z|&lt;1$ 绝对收敛，可将两部分分开。在任意小闭盘 $|z|\le r&lt;1$ 上，几何尾项有共同上界；沿固定线段的积分误差不超过“线段长乘尾项上界”，所以可逐项积分（系统定理见第16课§4、7）。由此得到
+$$
+\sum_{k=1}^{\infty}\frac{z^k}k=-\operatorname{Log}(1-z),\qquad
+\sum_{k=0}^{\infty}\frac{z^{2k+1}}{2k+1}
+=\frac12\operatorname{Log}\frac{1+z}{1-z}.
+$$
+第二部分从三次项开始，所以
+$$
+S(z)=-\operatorname{Log}(1-z)
+-2\left[\frac12\operatorname{Log}\frac{1+z}{1-z}-z\right]
+=2z-\operatorname{Log}(1+z).
+$$
+这里各对数取由 $z=0$ 连续确定的支，圆盘内 $\operatorname{Re}(1\pm z)&gt;0$，没有跨割线。沿实轴 $x\uparrow1$，
+$$
+\lim_{x\uparrow1}S(x)=2-\ln2.
+$$
+但在 $z=1$ 必须保持原题分组，不能拆成两个发散级数。令 $H_M=\sum_{k=1}^M1/k$，有限和为
+$$
+S_N(1)=\sum_{n=0}^N\left(\frac1{n+1}-\frac2{2n+3}\right)
+=2H_{N+1}-2H_{2N+3}+2.
+$$
+因 $H_{2N+3}-H_{N+1}\to\ln2$，得到
+$$
+\boxed{S(1)=2-2\ln2\ne2-\ln2.}
+$$
+<img src="媒体库/第四章习题5-两种极限与跳变.png" alt="第四章习题5-两种极限与跳变" loading="lazy"></p>
+<p>每一项是连续多项式，若在包含1及左邻域的集合上一致收敛，和必连续，矛盾。因此那里不一致收敛。</p>
+<p><strong>为什么不违反幂级数的Abel第二定理？</strong> 原式是按每个括号求和的函数级数。内部绝对收敛后重排为 $2z-\operatorname{Log}(1+z)$ 的幂级数；该重排在端点不再自动合法。原括号序列在1的和，与重排后的幂级数在1的和，是不同的极限过程。</p>
+</details>
+
+<p><a id="ch4-6"></a></p>
+<h2 id="section-6">题6：由几何和积分，恢复对数及三角和</h2>
+<p><strong>原题。</strong> 证明：
+$$
+\ln(1-z)=-z-\frac{z^2}2-\frac{z^3}3-\frac{z^4}4-\cdots,\qquad |z|&lt;1,
+$$
+并由此导出
+$$
+r\cos\theta-r^2\frac{\cos2\theta}2+r^3\frac{\cos3\theta}3-\cdots
+=\frac12\ln(1+2r\cos\theta+r^2),
+$$
+$$
+r\sin\theta-r^2\frac{\sin2\theta}2+r^3\frac{\sin3\theta}3-\cdots
+=\arctan\frac{r\sin\theta}{1+r\cos\theta},
+$$
+其中 $-1&lt;r&lt;1$。</p>
+<details class="answer"><summary>完整答案：先写收敛域，再选对数支</summary>
+
+<p>几何级数 $\sum_{n=0}^\infty z^n=1/(1-z)$ 在 $|z|\le r_0&lt;1$ 上一致收敛，因此沿0到 $z$ 的线段可逐项积分：
+$$
+\sum_{n=0}^\infty\frac{z^{n+1}}{n+1}
+=\int_0^z\frac{d\zeta}{1-\zeta}
+=-\operatorname{Log}(1-z).
+$$
+此支由 $\operatorname{Log}1=0$ 固定，且 $1-z$ 位于右半平面。把 $z$ 换成 $-re^{i\theta}$，得
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}r^ne^{in\theta}}n
+=\operatorname{Log}(1+re^{i\theta}).
+$$
+右边实部是 $\ln|1+re^{i\theta}|=\frac12\ln(1+2r\cos\theta+r^2)$。又因 $1+r\cos\theta\ge1-|r|&gt;0$，其辐角在 $(-\pi/2,\pi/2)$，恰等于题中的实反正切。因此取实部、虚部分别得到两式，不需另加 $\pi$。$r$ 可为负；$r=0$ 时两边都为0。原题只给 $|r|&lt;1$，边界取极限须另用下一题的方法。</p>
+</details>
+
+<p><a id="ch4-7"></a></p>
+<h2 id="section-7">题7：收敛圆周上的三角和</h2>
+<p><strong>原题。</strong> 求下列级数之和：</p>
+<p>(1)
+$$
+\cos\theta+\frac{\cos2\theta}2+\frac{\cos3\theta}3+\frac{\cos4\theta}4+\cdots,
+\quad0&lt;\theta&lt;2\pi,
+$$
+$$
+\sin\theta+\frac{\sin2\theta}2+\frac{\sin3\theta}3+\frac{\sin4\theta}4+\cdots,
+\quad0&lt;\theta&lt;2\pi;
+$$
+(2)
+$$
+\cos\theta+\frac{\cos3\theta}3+\frac{\cos5\theta}5+\frac{\cos7\theta}7+\cdots,
+\quad0&lt;\theta&lt;\pi,
+$$
+$$
+\sin\theta+\frac{\sin3\theta}3+\frac{\sin5\theta}5+\frac{\sin7\theta}7+\cdots,
+\quad0\le\theta\le\pi;
+$$
+(3)
+$$
+\sin\theta-\frac{\sin3\theta}{3^2}+\frac{\sin5\theta}{5^2}-\frac{\sin7\theta}{7^2}+\cdots,
+\quad-\frac\pi2\le\theta\le\frac\pi2;
+$$
+(4)
+$$
+\cos\theta-\frac{\cos5\theta}5+\frac{\cos7\theta}7-\frac{\cos11\theta}{11}+\cdots,
+\quad-\frac\pi3&lt;\theta&lt;\frac\pi3.
+$$</p>
+<p><strong>原提示。</strong> 利用上题结果以及Abel第二定理。</p>
+<details class="answer"><summary>完整答案：普通收敛证明与Abel取边界缺一不可</summary>
+
+<p>(1) 当 $0&lt;\theta&lt;2\pi$，$e^{in\theta}$ 部分和有界，$1/n\downarrow0$，故复级数普通收敛。对 $0\le r&lt;1$，第6题给
+$\sum r^ne^{in\theta}/n=-\operatorname{Log}(1-re^{i\theta})$。由Abel第二定理令 $r\uparrow1$。因为
+$$
+1-e^{i\theta}=2\sin(\theta/2)e^{i(\theta/2-\pi/2)},
+$$
+且该范围内 $\sin(\theta/2)&gt;0$，取实虚部得到
+$$
+\boxed{\sum_{n=1}^\infty\frac{\cos n\theta}n=-\ln[2\sin(\theta/2)],\quad
+\sum_{n=1}^\infty\frac{\sin n\theta}n=\frac{\pi-\theta}2.}
+$$</p>
+<p>(2) 在单位圆内部，减去(1)的偶数项：
+$$
+\sum_{k=0}^\infty\frac{z^{2k+1}}{2k+1}
+=\frac12[\operatorname{Log}(1+z)-\operatorname{Log}(1-z)].
+$$
+$0&lt;\theta&lt;\pi$ 时奇指数部分和有界，边界普通收敛；按径向取极限。因
+$(1+e^{i\theta})/(1-e^{i\theta})=i\cot(\theta/2)$，其模为正的 $\cot(\theta/2)$、角为 $\pi/2$，得
+$$
+\boxed{\sum_{k=0}^\infty\frac{\cos(2k+1)\theta}{2k+1}
+=\frac12\ln\cot\frac\theta2,\quad
+\sum_{k=0}^\infty\frac{\sin(2k+1)\theta}{2k+1}=\frac\pi4.}
+$$
+第二个原题还包含端点：$\theta=0,\pi$ 时每一正弦项都是0，和为 $\boxed0$；不能把内部恒值 $\pi/4$ 硬延伸到端点。</p>
+<p>(3) 令
+$C(\theta)=\sum_{k=0}^\infty(-1)^k\sin((2k+1)\theta)/(2k+1)^2$。
+该级数由平方倒数作优级数，在整个实轴绝对一致收敛，所以端点可按连续性处理。先求形式导数的普通和。由(2)记
+$T(x)=\sum_{k\ge0}\sin((2k+1)x)/(2k+1)$，则
+$$
+\sum_{k=0}^\infty\frac{(-1)^k\cos((2k+1)t)}{2k+1}
+=\frac12[T(\pi/2+t)+T(\pi/2-t)]=\frac\pi4,
+\qquad |t|&lt;\pi/2.
+$$
+这里两角都在 $(0,\pi)$，可直接调用(2)已证的边界和。
+对内部任意紧区间，Dirichlet给一致收敛，故从0到 $\theta$ 积分合法，得到 $C(\theta)=\pi\theta/4$。再由原平方倒数级数的连续性补端点：
+$$
+\boxed{C(\theta)=\frac{\pi\theta}4,\qquad -\pi/2\le\theta\le\pi/2.}
+$$
+在正端点得到 $\sum_{k\ge0}(2k+1)^{-2}=\pi^2/8$，负端点取负，符号一致。</p>
+<p>(4) 记 $T(x)=\sum_{k=0}^\infty\sin((2k+1)x)/(2k+1)$。按每个奇数 $n$ 排列，
+$$
+\text{原和}=\frac2{\sqrt3}\sum_{\substack{n\ge1\\n\text{奇}}}
+\frac{\sin(n\pi/3)\cos(n\theta)}n
+=\frac1{\sqrt3}[T(\pi/3+\theta)+T(\pi/3-\theta)].
+$$
+两种角都在 $(0,2\pi/3)$，由(2)各为 $\pi/4$，因此
+$$
+\boxed{\text{原和}=\frac{\pi}{2\sqrt3}.}
+$$
+系数按 $6k+1$ 为正、$6k+5$ 为负，3的奇数倍系数为0，正好恢复原题省略号的规律。上述平移级数均由Dirichlet收敛，逐项有限线性组合保持原次序，没有擅自重排条件收敛级数。</p>
+</details>
+
+<p><a id="ch4-8"></a></p>
+<h2 id="section-8">题8：半径计算与缺幂</h2>
+<p><strong>原题。</strong> 试求下列幂级数的收敛半径：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=1}^\infty\frac{z^n}{n^n};
+&amp; (2)&amp;\ \sum_{n=1}^\infty\frac{z^n}{2^nn^n};\\
+(3)&amp;\ \sum_{n=1}^\infty\frac{n!}{n^n}z^n;
+&amp; (4)&amp;\ \sum_{n=1}^\infty\frac{(-1)^n}{2^{2n}(n!)^2}z^n;\\
+(5)&amp;\ \sum_{n=1}^\infty n^{\ln n}z^n;
+&amp; (6)&amp;\ \sum_{n=1}^\infty\frac1{2^{2n}}z^{2n};\\
+(7)&amp;\ \sum_{n=1}^\infty\frac{\ln n^n}{n!}z^n;
+&amp; (8)&amp;\ \sum_{n=1}^\infty\left(1-\frac1n\right)^nz^n.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>全部答案及计算依据</summary>
+
+<p>设标准形式为 $\sum c_kz^k$，通式 $R=1/\limsup|c_k|^{1/k}$。若相邻非零系数比的极限存在，也可用 $R=\lim|c_n/c_{n+1}|$。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>分问</th>
+<th>关键一步</th>
+<th>半径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(1)</td>
+<td>$\vert c_n\vert ^{1/n}=1/n\to0$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(2)</td>
+<td>$\vert c_n\vert ^{1/n}=1/(2n)\to0$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(3)</td>
+<td>$c_n/c_{n+1}=(1+1/n)^n\to e$</td>
+<td>$e$</td>
+</tr>
+<tr>
+<td>(4)</td>
+<td>$\vert c_n/c_{n+1}\vert =4(n+1)^2\to\infty$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(5)</td>
+<td>$\vert c_n\vert ^{1/n}=\exp[(\ln n)^2/n]\to1$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>(6)</td>
+<td>令 $w=z^2$，几何公比 $w/4$；或补奇数系数为0后取上极限</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>(7)</td>
+<td>$\ln n^n=\ln(n^n)=n\ln n$，最终非零；$c_n/c_{n+1}=n\ln n/\ln(n+1)\to\infty$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(8)</td>
+<td>根值为 $1-1/n\to1$，$n=1$ 的零项不影响半径</td>
+<td>$1$</td>
+</tr>
+</tbody></table></div>
+<p>(6)的下标 $n$ 不是实际幂次 $2n$，不能把 $1/4$ 直接当作标准系数根值而答 $R=4$。(7)按原排版保留 $\ln n^n$，解释为 $\ln(n^n)$，不是擅自换成 $(\ln n)^n$。本题只问半径；若问整个收敛集合，还要另外逐点检查有限半径的圆周。</p>
+</details>
+
+<h2 id="section-9">来源与核对</h2>
+<p>原题逐项对照PDF81—82，特别保留第2题的 $|z|\ne1$、第5题的原括号及 $n=0$ 起点、第7题三种不同端点范围、第8题缺幂与对数排版。答案、教学图和方法解释由本课程补编；解析依赖的全部工具见第15—16课，不要求先学Fourier级数或留数。29个核对项均有答案，独立复做仍待读者作答证据。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>第7题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第7题：作答与不确定处" aria-label="第7题：作答与不确定处的回答与不确定处"></textarea></label><label>第8题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第8题：作答与不确定处" aria-label="第8题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-ch4problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch4problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch4problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

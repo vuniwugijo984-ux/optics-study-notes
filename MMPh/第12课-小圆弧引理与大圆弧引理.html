@@ -1,0 +1,355 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第12课-小圆弧引理与大圆弧引理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 为什么“弧缩短了”或“函数变小了”都不够</a><a href="#section-3">2. 圆弧的全部符号先说清</a><a href="#section-4">3. 一致极限到底要求什么</a><a href="#section-5">4. 小圆弧引理：有限点附近</a><a href="#section-6">5. 大圆弧引理：无穷远附近</a><a href="#section-7">6. 两条引理放在同一张解题表里</a><a href="#section-8">7. 凹口围道：方向必须直接从图读</a><a href="#section-9">最小记忆包</a><a href="#section-10">练习回查与反馈</a><a href="#section-11">快速检查与反馈</a><a href="#section-12">来源依据</a></nav></details><h1>第12课：小圆弧引理与大圆弧引理</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第10课ML估计、第11课围道变形、圆弧参数化</p>
+<h2 id="section-1">本课目标与知识点</h2>
+<p>把一个围道拆成直线和辅助圆弧后，判断圆弧究竟消失、留下非零常数，还是不能用现有条件判断。核心是 <a href="知识点/圆弧积分的极限与估计.html">圆弧积分的极限与估计</a>；辅助是角度方向、一致极限、幂次尺度与分支。两条引理都只需要相应弧上的连续性与一致极限，不要求函数在整个扇形内解析；若随后使用柯西定理，解析性要另外检查。</p>
+<h2 id="section-2">1. 为什么“弧缩短了”或“函数变小了”都不够</h2>
+<p>沿圆弧累计时，有两个因素同时变化：被积函数的大小，以及弧长。小圆弧半径 $\varepsilon$ 趋0，长度虽为 $O(\varepsilon)$，函数却可能像 $1/\varepsilon$ 变大；大圆弧长度为 $O(R)$，函数虽趋0，仍可能只按 $1/R$ 衰减。</p>
+<p>$O(\varepsilon)$ 表示大小被某个与 $\varepsilon$ 无关的常数乘 $\varepsilon$ 控制；此处只是给出量级，不表示两者精确相等。</p>
+<p>最简单的对照为</p>
+<p>$$
+\int_{\text{圆弧}}\frac{dz}{z-a}
+=\int_{\theta_0}^{\theta_1}\frac{i\varepsilon e^{i\theta}}{\varepsilon e^{i\theta}}d\theta
+=i(\theta_1-\theta_0).
+$$</p>
+<p>结果与半径无关；小弧不自动趋0，大弧也不自动趋0。引理要找的正是这个 $1/(z-a)$ 型主导项留下的贡献。</p>
+<h2 id="section-3">2. 圆弧的全部符号先说清</h2>
+<p>小弧写为</p>
+<p>$$
+C_\varepsilon:\ z=a+\varepsilon e^{i\theta},\qquad \theta:\theta_0\to\theta_1,\quad \varepsilon&gt;0.
+$$</p>
+<p>$a$ 是固定圆心，$\varepsilon$ 是改变的半径；$\theta$ 从过 $a$ 的正实方向连续量起，角差 $\Delta\theta=\theta_1-\theta_0$ 有正负，角度用弧度。两端角固定，不能在取极限时让张角无控制地增长。</p>
+<img src="媒体库/第12课-小圆弧角度.png" alt="第12课-小圆弧角度" loading="lazy">
+
+<p>先看过 $a$ 的水平正向射线，再看两根固定半径射线，分别对应起角 $\theta_0$、终角 $\theta_1$。三条彩弧共用起终方向，只改变半径；箭头均逆时针。图示角较小的为起角，较大的为终角，不是从倾斜半径另起一个新角。</p>
+<p>通常一个弧的张角不超过 $2\pi$；走多圈时分段相加。顺时针行进用递减的连续角，不能只把角差换成无符号的几何夹角。</p>
+<h2 id="section-4">3. 一致极限到底要求什么</h2>
+<p>设 $g(\rho,\theta)$ 定义在固定角区间 $J$ 上。说它在 $\rho\to0$ 时<strong>关于角度一致趋于 $k$</strong>，指</p>
+<p>$$
+\sup_{\theta\in J}|g(\rho,\theta)-k|\longrightarrow0.
+$$</p>
+<p>即对任意误差 $\eta&gt;0$，存在<strong>同一个、与角度无关的</strong> $\rho_0&gt;0$，使所有 $0&lt;\rho&lt;\rho_0$、所有 $\theta\in J$ 都有误差小于 $\eta$。不是给每条射线各找一个阈值后，就自动得到整条弧的控制。</p>
+<p>若已知真正的复极限 $\lim_{z\to a}(z-a)f(z)=k$，它本来就同时控制所有足够近的方向，当然足以控制任意固定扇形；若只验了每条固定射线，则还不够。第05课“逐条路径”与“整个邻域”的区别在这里再次出现。</p>
+<h3>对应练习（自编）</h3>
+<details class="background"><summary>提高辨析C1：移动尖峰反例（可展开）</summary>
+
+<p><strong>C1.</strong> 为什么“每个固定方向上 $zf(z)\to0$”还不足以令大弧积分趋0？验证下面连续的移动尖峰反例。取上半平面极坐标 $z=re^{i\theta}$，$r&gt;2,0\le\theta\le\pi$，定义</p>
+<p>$$
+\psi(s)=\max(1-|s|,0),\qquad
+zf(z)=r^2\psi\!\left(r^2(\theta-1/r)\right).
+$$</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>$\psi$ 为底在 $[-1,1]$、高为1的三角形函数，积分面积为1。对固定 $\theta&gt;0$，宗量 $r^2\theta-r\to+\infty$；对 $\theta=0$，宗量为 $-r\to-\infty$。所以各固定方向上终将取0。</p>
+<p>但峰中心位于 $\theta=1/r$，随半径移动；峰高 $r^2$、角宽 $2/r^2$，整弧上最大值不趋0。设 $s=r^2(\theta-1/r)$，当 $r&gt;2$ 时整个尖峰落在角区间内，于是</p>
+<p>$$
+\int_{C_r}f dz=i\int_0^\pi r^2\psi(r^2(\theta-1/r))d\theta
+=i\int_{-1}^{1}\psi(s)ds=i.
+$$</p>
+<p>反例只要求连续，不要求解析，正好检验引理条件；不能从各射线的极限推整弧上确界极限。</p>
+</details>
+
+</details>
+
+
+<h2 id="section-5">4. 小圆弧引理：有限点附近</h2>
+<p><strong>引理3.4。</strong> 若 $f$ 在所考察去心扇形及弧端方向连续，且在固定角区间 $J$ 上</p>
+<p>$$
+(z-a)f(z)\longrightarrow k\qquad(|z-a|\to0)
+$$</p>
+<p>关于角度一致成立，则沿有向弧 $C_\varepsilon$，</p>
+<p>$$
+\boxed{\lim_{\varepsilon\to0}\int_{C_\varepsilon}f(z)dz=i\,k\,\Delta\theta.}
+$$</p>
+<p>$k$ 可以为复数。它是乘掉 $1/(z-a)$ 后剩下的主导系数；本课不需要预先把它命名为留数。</p>
+<h3>推导：先减掉会留下贡献的那一项</h3>
+<p>因为 $\int_{C_\varepsilon}k\,dz/(z-a)=ik\Delta\theta$，</p>
+<p>$$
+\begin{aligned}
+\left|\int_{C_\varepsilon}f dz-ik\Delta\theta\right|
+&amp;=\left|\int_{C_\varepsilon}\left(f-\frac{k}{z-a}\right)dz\right|\\
+&amp;\le \sup_{z\in C_\varepsilon}|(z-a)f(z)-k|
+       \int_{C_\varepsilon}\frac{|dz|}{|z-a|}\\
+&amp;=|\Delta\theta|\sup_{z\in C_\varepsilon}|(z-a)f(z)-k|\to0.
+\end{aligned}
+$$</p>
+<p>弧长中的 $\varepsilon$ 与分母的 $\varepsilon$ 抵消，只剩固定张角；一致极限确保最后的上确界趋0。这同时给出了误差界，不只是极限答案。</p>
+<details class="answer"><summary>教师原页：10月9日第6—7页，小圆弧引理与证明</summary>
+
+<img src="媒体库/第12课-教师10月09日原页06.png" alt="第12课-教师10月09日原页06" loading="lazy">
+<img src="媒体库/第12课-教师10月09日原页07.png" alt="第12课-教师10月09日原页07" loading="lazy">
+
+<p>第6页画圆心、两条半径与逆时针弧，写出目标常数；第7页参数化并用最大误差估计。原图的 $\delta$ 是弧半径，本课用 $\varepsilon$；原图 $\theta_1,\theta_2$ 是本课 $\theta_0,\theta_1$。原页一处阈值带角度的写法，正式使用时须落实为同一个与角度无关的阈值，否则不足以推出后面的最大值趋0。原图不改，规范条件以本课表述为准。</p>
+</details>
+
+<h3>例1：正半圆与负半圆不是同一个号</h3>
+<p><strong>自编题：</strong> $a$ 固定，$C_\varepsilon$ 为以 $a$ 为心、半径 $\varepsilon$ 的上半圆，分别按右端到左端、左端到右端行进，求 $\int_{C_\varepsilon}e^z/(z-a)\,dz$ 的极限。</p>
+<p>通式为 $ik\Delta\theta$。因 $(z-a)f(z)=e^z\to e^a$，故 $k=e^a$。</p>
+<ul>
+<li>右到左：角 $0\to\pi$，逆时针，极限 $i\pi e^a$。</li>
+<li>左到右：角 $\pi\to0$，顺时针，极限 $-i\pi e^a$。</li>
+</ul>
+<p>函数因子相同，差别只来自方向。若改为完整逆时针小圆，则为 $2\pi i e^a$。</p>
+<p><strong>紧跟变式：</strong> 换成 $(e^z-e^a)/(z-a)$，乘掉分母后趋0，故任意固定张角的弧积分均趋0。分母出现 $(z-a)$ 不意味着必有非零弧贡献，必须先看分子是否同时消失。</p>
+<h3>常用消失判据与不能反推的情形</h3>
+<p>若小弧上 $|f|\le C\varepsilon^{-p}$，常数 $C$ 与角度、半径无关，则</p>
+<p>$$
+\left|\int_{C_\varepsilon}f dz\right|\le C|\Delta\theta|\varepsilon^{1-p}.
+$$</p>
+<p>因此 $p&lt;1$ 时一定趋0；$p=1$ 是临界尺度，可能留下常数；$p&gt;1$ 时这个估计不能保证趋0，<strong>并非必定发散</strong>，因为仍可能有抵消。</p>
+<p>例如选择连续根式分支后，$1/\sqrt{z-a}$ 的模为 $\varepsilon^{-1/2}$，小弧积分趋0。对 $1/(z-a)^2$，上半圆积分为 $2/\varepsilon$，但完整一圈积分恒为0；较强奇性与积分抵消可以同时存在。</p>
+<h3>对应练习（自编）</h3>
+<p><strong>A1.</strong> $c_\varepsilon$ 是原点上方的小半圆，从 $-\varepsilon$ 走到 $\varepsilon$。求 $\lim\int_{c_\varepsilon}e^z\,dz/z$。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>通式为 $ik\Delta\theta$。这里 $k=\lim e^z=1$，实际方向为 $\pi\to0$，所以极限 $-i\pi$。不能因为“上半圆”就机械取正号。</p>
+</details>
+
+<p><strong>A2.</strong> $C_\varepsilon:z=a+\varepsilon e^{i\theta}$，$0\le\theta\le\pi/2$。证明 $\int_{C_\varepsilon}e^z dz\to0$，给出ML上界。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>当 $0&lt;\varepsilon\le1$，$\operatorname{Re}z\le\operatorname{Re}a+1$，所以统一取 $M=e^{\operatorname{Re}a+1}$；弧长 $\pi\varepsilon/2$。积分模不超过 $e^{\operatorname{Re}a+1}\pi\varepsilon/2\to0$。这里有界函数乘缩短的弧长，确实可以消失。</p>
+</details>
+
+<p><strong>B2.</strong> 对 $f(z)=1/z^2$，计算逆时针上半小圆弧和完整逆时针小圆上的积分，判断“若 $zf$ 不趋有限常数，则弧积分必发散”是否正确。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>原函数为 $-1/z$。上半弧从 $\varepsilon$ 到 $-\varepsilon$，积分 $2/\varepsilon$ 发散；完整一圈端点相同，积分为0。乘积极限条件失效，只表示不能调用这条引理，不等于每种围道积分都发散。</p>
+</details>
+
+
+<h2 id="section-6">5. 大圆弧引理：无穷远附近</h2>
+<p>记</p>
+<p>$$
+C_R:\ z=Re^{i\theta},\qquad \theta:\theta_0\to\theta_1,\quad R\to\infty.
+$$</p>
+<img src="媒体库/第12课-大圆弧角度.png" alt="第12课-大圆弧角度" loading="lazy">
+
+<p>圆心固定为0，两根射线不动，三条弧半径逐渐变大。起终角仍为 $\theta_0,\theta_1$。沿弧的函数虽可能变小，弧长同时按 $R$ 增长，必须控制其乘积。</p>
+<p><strong>引理3.5。</strong> 若 $f$ 在相应充分大半径的弧上连续，且</p>
+<p>$$
+zf(z)\longrightarrow K\qquad(|z|\to\infty)
+$$</p>
+<p>在固定角区间上关于角度一致成立，则</p>
+<p>$$
+\boxed{\lim_{R\to\infty}\int_{C_R}f(z)dz=iK\Delta\theta.}
+$$</p>
+<p>证明与小弧相同：减去 $K/z$，得到</p>
+<p>$$
+\left|\int_{C_R}f dz-iK\Delta\theta\right|
+\le|\Delta\theta|\sup_{z\in C_R}|zf(z)-K|\to0.
+$$</p>
+<p>不能把条件缩成 $f(z)\to0$。例如 $f=1/z$ 的确趋0，但逆时针上半圆积分恒为 $i\pi$，不是0。一般圆心固定为 $a$ 时也可用 $(z-a)f(z)$；因 $z/(z-a)\to1$ 一致，和以 $z$ 表述的充分大半径判据相容。</p>
+<h3>例2：同一个分母，两种答案</h3>
+<p><strong>自编题：</strong> 逆时针上半圆 $C_R$，比较</p>
+<p>$$
+I_R=\int_{C_R}\frac{dz}{z^2+1},\qquad
+J_R=\int_{C_R}\frac{z\,dz}{z^2+1}.
+$$</p>
+<p>先保证 $R&gt;2$，弧上没有 $z=\pm i$。对第一项，</p>
+<p>$$
+\sup_{C_R}\left|\frac z{z^2+1}\right|
+\le\frac R{R^2-1}\to0,
+$$</p>
+<p>故 $K=0$，$I_R\to0$。也可直接ML估计 $|I_R|\le\pi R/(R^2-1)$。</p>
+<p>对第二项，</p>
+<p>$$
+zf(z)=\frac{z^2}{z^2+1},\qquad
+\sup_{C_R}|zf(z)-1|\le\frac1{R^2-1}\to0.
+$$</p>
+<p>故 $K=1$，$J_R\to i\pi$。两函数都趋0，但衰减阶不同，不能因此得到相同的积分极限。</p>
+<p><strong>紧跟变式：</strong> 在同一上半平面分支取 $\operatorname{Log}z=\ln|z|+i\arg z$，$0\le\arg z\le\pi$。对 $f(z)=\operatorname{Log}z/z^2$，大弧上</p>
+<p>$$
+|f(z)|\le\frac{\ln R+\pi}{R^2},\qquad
+\left|\int_{C_R}f dz\right|\le\frac{\pi(\ln R+\pi)}R\to0.
+$$</p>
+<p>角度已被限定，所以对数的模有统一控制；不能在多值对数所有分支上同时声称这个上界。</p>
+<h3>有理函数的快判</h3>
+<p>对约分后有理函数 $P(z)/Q(z)$，设分子次数 $m$、分母次数 $n$，最高系数分别为 $p_m,q_n$：</p>
+<ul>
+<li>$n-m\ge2$：沿大弧 $f=O(R^{-2})$ 或更快，积分趋0。</li>
+<li>$n-m=1$：$zf\to p_m/q_n$，通常留下一项 $i(p_m/q_n)\Delta\theta$。</li>
+<li>$n-m\le0$：不能用“趋0”的大弧结论，须另作计算或检查抵消。</li>
+</ul>
+<p>这些有理式的主项估计关于角度一致，因为低阶项除以最高幂后被各自的系数模和 $1/R$ 幂统一控制。指数与三角函数则不能只按实轴大小猜测：$|e^{iz}|=e^{-\operatorname{Im}z}$，上半平面衰减、下半平面增长；$e^{-iz}$ 相反。更精细的Jordan引理留到第22课，本课不把它与大圆弧引理混为同一定理。</p>
+<h3>对应练习（自编）</h3>
+<p><strong>A3.</strong> 在逆时针上半圆 $C_R$ 上，求 $\lim\int_{C_R} z/(z^2+1)\,dz$，以及同弧反向结果。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>$zf=z^2/(z^2+1)\to1$ 一致，角差 $\pi$，得 $i\pi$。反向角差 $-\pi$，得 $-i\pi$。写出 $|zf-1|\le1/(R^2-1)$ 可核实一致性。</p>
+</details>
+
+<p><strong>B1.</strong> 在逆时针上半圆 $|z|=R&gt;2$ 上，证明 $\int dz/(z^2+1)\to0$。若要求积分模不超过 $\eta&gt;0$，给出一个足够大的 $R$ 条件。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>由ML，模不超过 $\pi R/(R^2-1)$。对 $R\ge\sqrt2$，$R^2-1\ge R^2/2$，上界不超过 $2\pi/R$。取 $R&gt;\max(2,2\pi/\eta)$ 足够。这是充分选择，不是最小所需半径。</p>
+</details>
+
+<p><strong>B3.</strong> 上半大圆弧上令 $f(z)=e^{iz}/z$。$zf=e^{iz}$ 是否一致趋0？证明弧积分仍趋0。提示：将角区间分为两端各宽 $\delta$ 的小段与中段。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>$|e^{iRe^{i\theta}}|=e^{-R\sin\theta}$，在 $\theta=0,\pi$ 仍为1，故不一致趋0。参数化后积分为 $i\int_0^\pi e^{iRe^{i\theta}}d\theta$。固定 $0&lt;\delta&lt;\pi/2$，两端贡献模之和不超过 $2\delta$；中段模不超过 $\pi e^{-R\sin\delta}$。先选小 $\delta$，再令 $R$ 足够大，总误差可任意小。故积分趋0，说明本课乘积一致趋0是充分但非必要条件，也为以后Jordan引理准备思路。</p>
+</details>
+
+
+<h2 id="section-7">6. 两条引理放在同一张解题表里</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>项目</th>
+<th>小圆弧</th>
+<th>大圆弧</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>变化量</td>
+<td>$\varepsilon\to0$</td>
+<td>$R\to\infty$</td>
+</tr>
+<tr>
+<td>先检查的乘积</td>
+<td>$(z-a)f(z)$</td>
+<td>$zf(z)$</td>
+</tr>
+<tr>
+<td>整弧一致极限</td>
+<td>$k$</td>
+<td>$K$</td>
+</tr>
+<tr>
+<td>有向极限</td>
+<td>$ik\Delta\theta$</td>
+<td>$iK\Delta\theta$</td>
+</tr>
+<tr>
+<td>常见消失条件</td>
+<td>$\varepsilon\sup_{C_\varepsilon}\vert f\vert \to0$</td>
+<td>$R\sup_{C_R}\vert f\vert \to0$</td>
+</tr>
+<tr>
+<td>临界反例</td>
+<td>$1/(z-a)$</td>
+<td>$1/z$</td>
+</tr>
+</tbody></table></div>
+<p>表中消失条件是充分条件，不能反推必要性。若想让误差不超过 $E&gt;0$，按证明中的误差界选择半径，使整弧乘积误差不超过 $E/|\Delta\theta|$；选更小或更大的半径是可调手段，代价是可能更难保持数值稳定或避开其他未定义点。不能只追求半径变化，不检查弧是否碰到别的点。</p>
+<h2 id="section-8">7. 凹口围道：方向必须直接从图读</h2>
+<img src="媒体库/第12课-凹口围道方向.png" alt="第12课-凹口围道方向" loading="lazy">
+
+<p>阴影是上半圆内部去掉原点小半圆后的区域。正向沿实轴由 $-R$ 到 $-\varepsilon$，再绕小弧从角 $\pi$ 到0，然后由 $\varepsilon$ 到 $R$，最后沿大弧从0到 $\pi$ 回去。</p>
+<p>若 $f$ 在这片区域和边界附近解析，则</p>
+<p>$$
+\int_{-R}^{-\varepsilon}f(x)dx
++\int_{c_\varepsilon}f(z)dz
++\int_\varepsilon^R f(x)dx
++\int_{C_R}f(z)dz=0.
+$$</p>
+<p>小弧是顺时针，极限为 $-i\pi k$；大弧是逆时针，极限为 $i\pi K$。只有证明 $K=0$，才能删掉大弧；只有证明 $k=0$，才能删掉小弧。</p>
+<p><strong>自编检查例：</strong> $f(z)=1/z$ 时，实轴两段的对称和为0，小弧为 $-i\pi$，大弧为 $i\pi$，三者相加确为0。若把两个弧都误写成“极限0”，虽偶然仍得实轴对称和0，却失去了正确的等式依据，也无法迁移到别的函数。</p>
+<h3>对应练习（自编）</h3>
+<p><strong>C2.</strong> 用凹口围道与两条圆弧引理，求</p>
+<p>$$
+\lim_{\substack{R\to\infty\\\varepsilon\to0^+}}
+\left(\int_{-R}^{-\varepsilon}+\int_\varepsilon^R\right)
+\frac{dx}{x(x+i)}.
+$$</p>
+<p>说明为什么它不是直接跨过0的普通反常积分。</p>
+<details class="answer"><summary>解析与检查</summary>
+
+<p>先取 $0&lt;\varepsilon&lt;1/2,\ R&gt;2$。$f(z)=1/[z(z+i)]$ 的未定义点为0与 $-i$：0被凹口排除，$-i$ 在下半平面，故图中闭域附近解析，完整边界积分为0。</p>
+<p>小弧上 $zf=1/(z+i)\to1/i=-i$ 一致，顺时针角差 $-\pi$，极限 $i(-i)(-\pi)=-\pi$。大弧模可估为 $\pi R/[R(R-1)]=\pi/(R-1)\to0$。</p>
+<p>因此两段实轴积分之和趋于 $-(-\pi)-0=\pi$。该对称挖去0的极限称柯西主值，此处还对无穷远取对称截断；两种半径可独立趋于各自极限。</p>
+<p>分解
+$$
+\frac1{x(x+i)}=\frac1{x^2+1}-\frac{i}{x(x^2+1)}.
+$$
+第二项在0附近含 $-i/x$，两侧分别积会对数发散；对称主值使奇函数部分抵消。故主值存在不等于普通反常积分存在。完整的主值理论留在第22—23课，本题所用定义及推导已给出。</p>
+</details>
+
+
+<h3>教材原题·6(2)：割线上下岸</h3>
+<p>计算 $\oint_{|z|=1}\ln\frac{2z+1}{2z-1}\frac{dz}{z+2}$，在实轴上沿 $-1/2$ 到 $1/2$ 作割线，规定割线上岸 $\arg\frac{2z+1}{2z-1}=\pi$。</p>
+<img src="媒体库/第三章习题6-割线上下岸.png" alt="第三章习题6-割线上下岸" loading="lazy">
+
+<p>教学图只表示缩到割线附近的同向逆时针小围道。上岸从 $1/2$ 向 $-1/2$ 走，下岸从 $-1/2$ 向 $1/2$ 走。被积函数的另一未定义点 $-2$ 位于单位圆外，不在此变形区域内。</p>
+<details class="answer"><summary>完整答案：(2)先求两岸之差，不能把两岸对数相消</summary>
+
+<p>记 $L(z)=\ln[(2z+1)/(2z-1)]$，割线端点为 $\pm1/2$。对 $-1/2&lt;x&lt;1/2$，比值为负；从上半平面逼近时，这个比值落在负实轴下方。题设把上岸连续辐角选为 $\pi$，则在同一个外域解析对数分支中，下岸辐角为 $3\pi$，因而
+$$
+L_-(x)-L_+(x)=2\pi i.
+$$
+另一种整体平移 $2\pi i$ 的分支也不改变这个差。不能在同一个连通外域中把上岸选为 $\pi$、下岸随意选成 $-\pi$，而又忽略外侧连续性。</p>
+<p>将单位圆逆时针缩成割线外的小围道。端点附近对数只按 $\ln\rho$ 增长，端帽贡献被 $C\rho(1+|\ln\rho|)$ 控制，趋0；$1/(z+2)$ 在整片区域解析。按图中上左下右的行进方向，
+$$
+\begin{aligned}
+I&amp;=\int_{1/2}^{-1/2}\frac{L_+(x)}{x+2}dx
++\int_{-1/2}^{1/2}\frac{L_-(x)}{x+2}dx\\
+&amp;=2\pi i\int_{-1/2}^{1/2}\frac{dx}{x+2}
+=\boxed{2\pi i\ln\frac53}.
+\end{aligned}
+$$
+检查：若将整个 $L$ 加 $2\pi ik$，原积分增加 $2\pi ik\oint dz/(z+2)=0$，结果不变，符合分支整体平移的检验。</p>
+</details>
+
+
+<p><a href="%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch3-6">原页与第6题其余分问</a>。</p>
+<h2 id="section-9">最小记忆包</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文学术名称 / 英文术语</th>
+<th>解题抓手</th>
+<th>条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>小圆弧引理 / small-arc lemma</td>
+<td>乘 $(z-a)$，极限乘 $i\Delta\theta$</td>
+<td>全弧一致，半径趋0</td>
+</tr>
+<tr>
+<td>大圆弧引理 / large-arc lemma</td>
+<td>乘 $z$，极限乘 $i\Delta\theta$</td>
+<td>全弧一致，半径趋无穷</td>
+</tr>
+<tr>
+<td>一致极限 / uniform limit</td>
+<td>上确界误差趋0</td>
+<td>阈值与角度无关</td>
+</tr>
+<tr>
+<td>有向张角</td>
+<td>终角减起角</td>
+<td>顺时针为负，固定角范围</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-10">练习回查与反馈</h2>
+<p>本课8道自编题已放到对应考点后：A组练基础，B组练方法，C组练综合；答案可折叠。教材原题另标题号，不能用自编题完成情况替代教材覆盖。</p>
+<h2 id="section-11">快速检查与反馈</h2>
+<blockquote>
+<p>[!question] 自检1：小弧和大弧各应先乘掉什么因子，为什么不是只看 $f$ 本身？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检2：画出上半平面凹口，标出小弧和大弧的实际角范围。</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检3：一致极限中的阈值能否依赖角度？条件失败能否反推积分发散？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!todo] 反馈入口
+记录主导系数、统一估计或方向的具体错误；优先反馈一题独立作答及不确定的一步。</p>
+</blockquote>
+<h2 id="section-12">来源依据</h2>
+<p>教材第三版§3.3，书页38—39（PDF57—58），引理3.4、3.5及证明已逐页核对。教师10月9日第6—7页为小圆弧引理与证明，第8页仅出现大半径连续性开头，随后转入§3.4；大圆弧完整定理与证明以教材补齐。全部教学图、带练例题、紧跟变式、8道分层题为教学补充；C2提前连接主值但未采用留数公式。Jordan引理未在本课作为已完成专题。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-12-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 12 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-12-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,0 +1,469 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第15课-复数项级数与二重级数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课问题与推理主线</a><a href="#section-2">1. 级数不是“把无穷多个数一次相加”</a><a href="#section-3">2. 先写有限恒等式：望远镜和与几何和</a><a href="#section-4">3. 绝对收敛提供了什么</a><a href="#section-5">4. 比值等于1以后：Gauss判别</a><a href="#section-6">5. 利用抵消：Dirichlet与分部求和</a><a href="#section-7">6. 分组、拆组、重排：各自改变了什么</a><a href="#section-8">7. 二重级数：两个截止下标必须各自趋大</a><a href="#section-9">8. 柯西乘积：有限卷积何时能传到无限</a><a href="#section-10">选法回路与最小记忆包</a><a href="#section-11">快速检查与反馈</a><a href="#section-12">来源依据</a></nav></details><h1>第15课：复数项级数与二重级数</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第02课序列极限、复数的模与有限等比和</p>
+<h2 id="section-1">本课问题与推理主线</h2>
+<p>一个无限表达式有三个依次要回答的问题：<strong>它按原次序有没有和？取模后还能不能求和？改变次序或分组后，是否仍是同一个和？</strong> 不先回答这些问题，写出一个漂亮的分式也不能说明原级数等于它。</p>
+<p>核心知识：<a href="知识点/复级数收敛判别.html">复级数收敛判别</a>、<a href="知识点/绝对收敛.html">绝对收敛</a>、<a href="知识点/二重级数与乘积.html">二重级数与乘积</a>。先用部分和把新问题还原成已定义的序列，再从尾部控制推出判别和运算法则；每种方法后接原题与变式。</p>
+<img src="媒体库/第15课-级数逻辑与选法.png" alt="第15课-级数逻辑与选法" loading="lazy">
+
+<p>图从上到下读：部分和是定义入口；通项趋0只作否定筛查；绝对收敛是获得稳定运算的充分条件，条件收敛仍须保持次序。箭头不能倒读。</p>
+<h2 id="section-2">1. 级数不是“把无穷多个数一次相加”</h2>
+<p>给定复数列 $u_0,u_1,\ldots$，定义有限的部分和
+$$
+S_N=\sum_{n=0}^Nu_n.
+$$
+若序列 $S_N$ 有有限复数极限 $S$，才说级数 $\sum u_n$ 收敛，并记其和为 $S$。否则发散。<strong>$u_n$ 是每一步加上的增量，$S_N$ 是累计位置，两者不是同一序列。</strong></p>
+<p>设 $u_n=a_n+ib_n$。由复序列分量收敛判据，
+$$
+\sum u_n\text{收敛}\quad\Longleftrightarrow\quad
+\sum a_n,\ \sum b_n\text{都收敛}.
+$$
+这是充要条件；只知道一个分量收敛不够。后面常借助模来同时控制两个分量，避免分别做两遍。</p>
+<p><strong>级数的柯西准则：</strong>
+$$
+\forall\varepsilon&gt;0,\ \exists N,\quad
+\forall n\ge N,\ \forall p\ge1,\quad
+\left|\sum_{k=n+1}^{n+p}u_k\right|&lt;\varepsilon.
+$$
+它来自 $S_{n+p}-S_n$，要求所有足够靠后的<strong>任意长尾块</strong>都小。阈值不能偷偷依赖尾块长度 $p$。</p>
+<p>令 $p=1$，得到必要条件 $u_n\to0$。反向不成立，例如 $\sum1/n$ 发散。可按 $n=2^j,\ldots,2^{j+1}-1$ 分块，每块至少有 $2^j/2^{j+1}=1/2$，尾部任意累积若干块都不会小。</p>
+<p><strong>自编A1：</strong> 判断 $\sum_{n\ge1}i^n$ 与 $\sum_{n\ge1}i^n/n^2$，第一步分别检查什么？</p>
+<details class="answer"><summary>A1答案</summary>
+
+<p>第一题通项模恒为1，不趋0，立刻发散；不能先赋予几何和。第二题通项趋0只完成初筛，继续取模得 $\sum1/n^2$ 收敛，从而原级数绝对收敛。后一句的理由见第3节。</p>
+</details>
+
+<details class="answer"><summary>教师原页：10月14日第4—5页，部分和与量词</summary>
+
+<img src="媒体库/第15课-教师10月14日原页04.png" alt="第15课-教师10月14日原页04" loading="lazy">
+<img src="媒体库/第15课-教师10月14日原页05.png" alt="第15课-教师10月14日原页05" loading="lazy">
+
+<p>第4页上方是前课有限含参量积分的结尾，下方才进入复数列、形式和与部分和。第5页的Cauchy是“柯西”，test意为“判别法”。原页把 $S_{n+p}-S_n$ 写成从 $k=n$ 起的和，按 $S_n=\sum_{k=0}^nu_k$ 应从 $n+1$ 起；若改用尾块起点的其他编号，量词必须同步平移，不能把两种起点混写。正文采用统一的 $n+1$ 起点。</p>
+</details>
+
+<h2 id="section-3">2. 先写有限恒等式：望远镜和与几何和</h2>
+<p>若能写成 $u_n=A_n-A_{n+1}$，先得到
+$S_N=A_1-A_{N+1}$，再研究 $A_{N+1}$ 的极限。这样既找到和，也证明收敛。</p>
+<p>几何级数同理。$q\ne1$ 时，
+$$
+\sum_{n=0}^Nq^n=\frac{1-q^{N+1}}{1-q}.
+$$
+$|q|&lt;1$ 才能令余项趋0，得到 $1/(1-q)$；$|q|\ge1$ 时通项不趋0，发散。分式在 $q=2$ 有定义，不表示 $\sum2^n$ 有普通和。</p>
+<h3>教材原题·第四章题2</h3>
+<p><strong>原题。</strong> 证明级数</p>
+<p>$$
+\sum_{n=1}^{\infty}
+\frac{z^{n-1}}{(1-z^n)(1-z^{n+1})},\qquad |z|\ne1
+$$</p>
+<p>收敛，并求其和。</p>
+<details class="answer"><summary>完整答案：圆内、圆外及零点</summary>
+
+<p>先取 $z\ne0$，题设还保证 $z\ne1$ 且所有分母非零。通项为
+$$
+\frac1{z(1-z)}
+\left(\frac1{1-z^n}-\frac1{1-z^{n+1}}\right).
+$$
+有限部分和才可直接消项：
+$$
+S_N(z)=\frac1{z(1-z)}
+\left(\frac1{1-z}-\frac1{1-z^{N+1}}\right).
+$$
+当 $0&lt;|z|&lt;1$，末项趋1；当 $|z|&gt;1$，末项趋0。故
+$$
+\boxed{S(z)=
+\begin{cases}
+(1-z)^{-2},&amp;|z|&lt;1,\\
+[z(1-z)^2]^{-1},&amp;|z|&gt;1.
+\end{cases}}
+$$
+$z=0$ 回原式：第一项为1，其后为0，所以和为1，与圆内表达式一致。</p>
+<p>还可检查绝对收敛：固定 $|z|&lt;1$ 时，两个分母最终有共同正下界，项模不超过常数乘 $|z|^{n-1}$；固定 $|z|&gt;1$ 时，分母模至少是常数乘 $|z|^{2n+1}$，项模不超过常数乘 $|z|^{-n-2}$。两侧都可比较几何级数。本题不包含单位圆，不能将所得分式在某个边界点有定义当成原级数在该点收敛。</p>
+</details>
+
+<p><strong>自编A2：</strong> 求 $\sum_{n=1}^\infty[1/(n+i)-1/(n+1+i)]$ 的和，并估计取前 $N$ 项的误差。</p>
+<details class="answer"><summary>A2答案</summary>
+
+<p>$S_N=1/(1+i)-1/(N+1+i)$，故和为 $1/(1+i)=(1-i)/2$，误差的模为 $1/|N+1+i|\le1/(N+1)$。每个通项也为 $1/[(n+i)(n+1+i)]$，可比较 $1/n^2$ 验证绝对收敛。</p>
+</details>
+
+<h2 id="section-4">3. 绝对收敛提供了什么</h2>
+<p>若正项实级数 $\sum|u_n|$ 收敛，称 $\sum u_n$ <strong>绝对收敛</strong>。由三角不等式，
+$$
+\left|\sum_{k=n+1}^{n+p}u_k\right|
+\le\sum_{k=n+1}^{n+p}|u_k|,
+$$
+右边满足柯西准则，所以绝对收敛必收敛。原级数收敛而 $\sum|u_n|$ 发散，称条件收敛，例如 $\sum(-1)^{n-1}/n$。</p>
+<p>取模后证明发散，只能排除绝对收敛，<strong>不能直接否定原级数的收敛</strong>。这就是振荡抵消需要另设判别法的原因。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干结构</th>
+<th>先尝试</th>
+<th>可得到什么；何时停下</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>明显像 $1/n^p$、几何项</td>
+<td>比较或极限比较</td>
+<td>上界正项和收敛可证绝对；下界发散仅排除绝对</td>
+</tr>
+<tr>
+<td>阶乘、连乘、指数乘幂</td>
+<td>邻项比值</td>
+<td>小于1证绝对；大于1使通项不趋0；等于1需换法</td>
+</tr>
+<tr>
+<td>整项有 $n$ 次幂、缺幂、比值振荡</td>
+<td>根值及上极限</td>
+<td>与1比较；等于1不能定论</td>
+</tr>
+<tr>
+<td>单位复指数乘递减幅度</td>
+<td>Dirichlet</td>
+<td>利用振荡证明普通收敛，再另判绝对</td>
+</tr>
+</tbody></table></div>
+<h3>比较、比值与根值的准确条件</h3>
+<p><strong>比较法。</strong> 最终 $|u_n|\le v_n$ 且 $\sum v_n&lt;\infty$，则绝对收敛。若最终 $|u_n|\ge v_n\ge0$、$\sum v_n$ 发散，则不绝对收敛。有限个首项不影响结论。</p>
+<p><strong>比值法。</strong> 假设分母最终非零。若最终 $|u_{n+1}/u_n|\le\rho&lt;1$，向后反复比较得到几何上界，故绝对收敛；若最终比值至少 $\rho&gt;1$，通项无法趋0，故发散。若极限 $L=\lim|u_{n+1}/u_n|$ 存在，$L&lt;1$、$L&gt;1$ 分别落入两种情况，$L=1$ 无结论。更一般可用 $\limsup&lt;1$ 证绝对收敛、$\liminf&gt;1$ 判发散；单有比值上极限大于1不足以判发散。</p>
+<p><strong>根值法。</strong> 令 $L=\limsup|u_n|^{1/n}$。上极限表示“所有足够靠后尾部的上界趋向哪里”，允许某些项为0或值跳动。若 $L&lt;1$，可选 $L&lt;\rho&lt;1$，最终 $|u_n|\le\rho^n$；若 $L&gt;1$，有无穷多个 $n$ 使 $|u_n|^{1/n}&gt;\rho&gt;1$，故通项不趋0。$L=1$ 无结论。若普通根值极限存在，可直接用它。</p>
+<p><strong>自编B1：</strong> 对 $\sum n!/3^n$ 和 $\sum n^2/3^n$ 选择最省力的判别法。</p>
+<details class="answer"><summary>B1答案</summary>
+
+<p>两题都适合比值。第一题 $|u_{n+1}/u_n|=(n+1)/3&gt;1$ 最终使通项增长，发散。第二题比值 $(n+1)^2/(3n^2)\to1/3$，绝对收敛。不能只看到分母指数就断言一定压过阶乘。</p>
+</details>
+
+<h2 id="section-5">4. 比值等于1以后：Gauss判别</h2>
+<p>若最终 $u_n\ne0$，且
+$$
+\frac{u_n}{u_{n+1}}=1+\frac{\mu}{n}+O(n^{-\lambda}),
+\quad\mu=a+ib,\quad\lambda&gt;1,
+$$
+则 $\sum u_n$ 在 $a&gt;1$ 时绝对收敛；在 $a\le1$ 时不绝对收敛。这叫高斯（Gauss）判别。它检查的是<strong>反向比值</strong>的一阶修正，别把 $u_n/u_{n+1}$ 与 $u_{n+1}/u_n$ 混用。</p>
+<p>$O(n^{-\lambda})$ 的意思是：存在固定常数 $C,N$，当 $n\ge N$ 时误差模不超过 $Cn^{-\lambda}$。因为 $\lambda&gt;1$，这些误差的总和有限。取模并取实对数，
+$$
+\ln\left|\frac{u_n}{u_{n+1}}\right|
+=\frac an+O(n^{-\min(\lambda,2)}).
+$$
+相加后得到 $|u_n|\sim C_0n^{-a}$、$C_0&gt;0$，所以与正项 $p$ 级数同判。这里 $\sim$ 表示两者之比趋1；不是只说“长得差不多”。一阶实部 $a$ 控制幅度，虚部 $b$ 主要控制相位。</p>
+<p><strong>为什么不能去掉 $\lambda&gt;1$？</strong> 在临界 $a=1$，$1/[n(\ln n)^2]$ 的反向比值还含 $2/(n\ln n)$，该修正不是任何 $\lambda&gt;1$ 的 $O(n^{-\lambda})$，它足以把调和型发散改成收敛。</p>
+<details class="background"><summary>教材书页63补充：同一渐近比值下的普通收敛分类</summary>
+
+<p>在上述相同条件下，复杂相位也可跟踪：
+$u_n=Cn^{-\mu}(1+O(n^{-\delta}))$，其中某个 $\delta&gt;0$，$C\ne0$，并以 $n^{-\mu}=e^{-\mu\ln n}$ 定义。由求和与积分比较，可得到教材补充的结论：</p>
+<ul>
+<li>$a&gt;1$：绝对收敛。</li>
+<li>$a=1,b\ne0$：部分和含不趋定值的 $N^{-ib}$，有界振荡而不收敛。</li>
+<li>$a=1,b=0$：调和型发散；这是原补充列表没有单列的临界分支。</li>
+<li>$0&lt;a&lt;1$：通项趋0，但部分和的主项为常数乘 $N^{1-\mu}$，发散。</li>
+<li>$a\le0$：通项模不趋0，发散。</li>
+</ul>
+<p>其依据是对反向比值取连续的小对数、将可求和余项吸收入常数，再对 $n^{-\mu}$ 作部分求和。这个条件下不存在因“相位慢慢转”就自动获得条件收敛的分支。它不同于下一节 $i^n$ 的快速周期振荡。</p>
+</details>
+
+<p><strong>自编B2：</strong> 对 $u_n=1/(n+i)^p$，其中实数 $p&gt;0$、采用沿右半平面的连续幂支，判绝对收敛，并解释为什么普通比值法停在1。</p>
+<details class="answer"><summary>B2答案</summary>
+
+<p>模为 $(n^2+1)^{-p/2}$，与 $1/n^p$ 极限比较，故当且仅当 $p&gt;1$ 绝对收敛。反向比值 $[(n+1+i)/(n+i)]^p=1+p/n+O(n^{-2})$，Gauss给相同结论；普通相邻比值模的极限都是1，丢掉了区分 $p$ 的一阶信息。此处也可从上面的渐近普通收敛分类得到 $0&lt;p\le1$ 发散。</p>
+</details>
+
+<details class="answer"><summary>教师原页：10月14日第6页，判别法与符号</summary>
+
+<img src="媒体库/第15课-教师10月14日原页06.png" alt="第15课-教师10月14日原页06" loading="lazy">
+
+<p>d&#39;Alembert译为达朗贝尔，Gauss译为高斯，$\mu\in\mathbb C$ 表示修正参数可以是复数。原页该处只写比值假设，没有列完结论；本课按教材书页49及63补齐实部阈值与临界分支。底部是有限多项式相乘，后文再说明无限相乘需要的条件。</p>
+</details>
+
+<h2 id="section-6">5. 利用抵消：Dirichlet与分部求和</h2>
+<p>设 $A_N=\sum_{n=1}^Na_n$ 有共同上界 $|A_N|\le M$，$v_n\to0$，并且
+$\sum|v_n-v_{n+1}|&lt;\infty$，则 $\sum a_nv_n$ 收敛。这是教材补充中的Dirichlet（狄利克雷）判别；“部分和有界”不等于“$\sum a_n$ 收敛”。</p>
+<p><strong>推理从哪里来：</strong> 有限分部求和把振荡集中进 $A_n$：
+$$
+\sum_{n=m}^Na_nv_n
+=A_Nv_N-A_{m-1}v_m+
+\sum_{n=m}^{N-1}A_n(v_n-v_{n+1}).
+$$
+前两项随尾部起点增大而小，最后一项由可求和差分的尾和控制，于是满足柯西准则。对正实、单调递减趋0的 $v_n$，差分和望远镜消项为 $v_m$，自动满足条件。</p>
+<p>对 $a_n=e^{in\theta}$、$\theta\notin2\pi\mathbb Z$，
+$$
+\left|\sum_{n=m}^Ne^{in\theta}\right|
+\le\frac2{|1-e^{i\theta}|}.
+$$
+离 $\theta=0\bmod2\pi$ 越近，上界越大；以后判断整个角区间是否一致收敛时，正要检查这个分母能不能统一远离0。</p>
+<h3>教材原题·第四章题1</h3>
+<p><strong>原题。</strong> 判断下列级数的收敛性与绝对收敛性：</p>
+<p>$$
+(1)\ \sum_{n=2}^{\infty}\frac{i^n}{\ln n};
+\qquad (2)\ \sum_{n=1}^{\infty}\frac{i^n}{n}.
+$$</p>
+<p><strong>方法入口：</strong> $i^n$ 的部分和有界；正实幅度递减趋0，用Dirichlet证明收敛，再单独取模判断。</p>
+<details class="answer"><summary>完整答案</summary>
+
+<p>$\sum_{n=p}^q i^n=i^p(1-i^{q-p+1})/(1-i)$，模不超过 $\sqrt2$。两个幅度 $1/\ln n$、$1/n$ 均最终单调递减且趋0，故两级数都收敛。</p>
+<p>取模后分别为 $\sum_{n=2}^\infty1/\ln n$ 和 $\sum_{n=1}^\infty1/n$。前者因 $\ln n&lt;n$ 而逐项大于发散的调和级数尾部，后者本身就是调和级数，均发散。因此两题都<strong>条件收敛</strong>。比值模趋1不能直接判发散；不绝对收敛也不能直接判原级数发散。</p>
+</details>
+
+<p><strong>自编B3：</strong> $\sum e^{in\theta}/n^p$，$p&gt;0$。分别讨论 $\theta\in2\pi\mathbb Z$ 与其余角。</p>
+<details class="answer"><summary>B3答案</summary>
+
+<p>当 $\theta$ 是整圈，变成正项 $p$ 级数，$p&gt;1$ 收敛，$0&lt;p\le1$ 发散。当 $\theta$ 不是整圈，Dirichlet使所有 $p&gt;0$ 都收敛；取模后仍为 $\sum1/n^p$，因此 $p&gt;1$ 绝对收敛、$0&lt;p\le1$ 条件收敛。角改变的是抵消结构，幅度指数决定绝对收敛。</p>
+</details>
+
+<h3>教材随堂练习4.1：四种“直觉判别”的反例</h3>
+<p><strong>原题。</strong> 设 $\sum_{n=1}^\infty a_n$ 与 $\sum_{n=1}^\infty b_n$ 皆为正项级数，试举反例，说明下列各种说法不正确：</p>
+<p>(1) 若 $\lim_{n\to\infty}na_n=0$，则 $\sum a_n$ 收敛；
+(2) 若 $a_{2n}&lt;a_{2n+1}$，则 $\sum a_n$ 发散；
+(3) 若 $\lim a_{2n+1}/a_{2n}=\infty$，则 $\sum a_n$ 发散；
+(4) 若 $\sum a_n$ 与 $\sum b_n$ 发散，则 $\sum\sqrt{a_nb_n}$ 发散。</p>
+<details class="answer"><summary>教材随堂练习4.1原页</summary>
+
+<img src="媒体库/第四章随堂练习4-1-教材原页.png" alt="第四章随堂练习4-1-教材原页" loading="lazy">
+
+<p>原题和上下文保留；本节只处理标明的练习，页内其他正文见对应考点。</p>
+</details>
+
+<details class="answer"><summary>四个完整反例</summary>
+
+<p>(1) 对 $n\ge2$ 取 $a_n=1/(n\ln n)$，$a_1$ 任取正数。$na_n\to0$，但积分 $\int_2^Rdx/(x\ln x)=\ln\ln R-\ln\ln2\to\infty$，故级数发散。</p>
+<p>(2) 对 $n\ge1$ 取 $a_{2n}=4^{-n}$、$a_{2n+1}=2\cdot4^{-n}$，$a_1&gt;0$。每对满足不等式，但总和由几何级数控制而收敛。</p>
+<p>(3) 取 $a_{2n}=4^{-n}$、$a_{2n+1}=2^{-n}$，则指定比值为 $2^n\to\infty$，而两个子级数都收敛。这只抽查一半相邻比值；不能冒充“所有足够大下标比值都大于 $\rho&gt;1$”。</p>
+<p>(4) 令 $a_{2n}=b_{2n+1}=1/n$、$a_{2n+1}=b_{2n}=1/n^3$，首项任取正数。$\sum a_n,\sum b_n$ 各有调和子级数而发散，但两种奇偶位置均有 $\sqrt{a_nb_n}=1/n^2$，故乘积平方根级数收敛。发散发生在哪些下标位置，也属于条件的一部分。</p>
+</details>
+
+<h2 id="section-7">6. 分组、拆组、重排：各自改变了什么</h2>
+<p>保持次序，把若干连续项括起来，所得部分和只是原部分和的子列。因此原级数收敛时，任意有限块分组仍收敛到同一和。反向不成立：$(1-1)+(1-1)+\cdots=0$，拆括号后的 $1-1+1-1+\cdots$ 不收敛。</p>
+<p>有限个收敛级数可以按相同截断下标相加减；从绝对收敛级数中取任意子级数，仍绝对收敛。条件收敛级数的某个子级数却可能发散。</p>
+<p>重排是让每一项恰出现一次、但次序改变。若 $\sum|u_n|&lt;\infty$，先固定足够大的有限首项集合，让剩余项绝对值总和小于 $\varepsilon$；任何重排最终都包含该集合，剩余误差就小。因此任意重排仍取原和。没有绝对收敛保证时，不能以此换序。</p>
+<p><strong>自编C1：</strong> 已知交错调和级数和为 $\ln2$，按“两正一负”重排，说明它与原次序为何可能不同，并求和。</p>
+<details class="answer"><summary>C1答案</summary>
+
+<p>重排为 $1+1/3-1/2+1/5+1/7-1/4+\cdots$。完成 $N$ 组时
+$$
+T_N=\sum_{k=1}^{2N}\frac1{2k-1}-\frac12H_N
+=H_{4N}-\frac12H_{2N}-\frac12H_N\to\frac32\ln2.
+$$
+每组内部最多三项，遗漏至多两项且其值趋0，故全体部分和也取此极限。原级数条件收敛，不能引用重排不变性；所得结果确与 $\ln2$ 不同。</p>
+</details>
+
+<h2 id="section-8">7. 二重级数：两个截止下标必须各自趋大</h2>
+<p>给出数组 $a_{kl}$，以第一下标表示行、第二下标表示列。矩形部分和
+$$
+S_{mn}=\sum_{k=1}^m\sum_{l=1}^na_{kl}.
+$$
+称二重级数收敛到 $S$，是指
+$$
+\forall\varepsilon&gt;0,\ \exists N,\quad
+m,n\ge N\Longrightarrow|S_{mn}-S|&lt;\varepsilon.
+$$
+要求所有充分大的矩形都接近 $S$，不是只沿正方形 $m=n$。先固定一个下标让另一个趋无穷，再让前者趋无穷，是<strong>累次极限</strong>，与共同极限不是同一个定义。</p>
+<img src="媒体库/第15课-矩形行列与对角.png" alt="第15课-矩形行列与对角" loading="lazy">
+
+<p>左图一次取有限矩形，横竖两边各自增大；右图按 $k+l$ 分组，一次取三角区域。取样集合不同，需先证明无论取法如何尾部都可忽略，才能说得到相同的和。</p>
+<h3>教材例4.1：矩形和为2，按次对角线却为4</h3>
+<p>原数组为
+$$
+\begin{pmatrix}
+1&amp;1&amp;1&amp;1&amp;\cdots\\
+1&amp;-1&amp;-1&amp;-1&amp;\cdots\\
+1&amp;-1&amp;0&amp;0&amp;\cdots\\
+1&amp;-1&amp;0&amp;0&amp;\cdots\\
+\vdots&amp;\vdots&amp;\vdots&amp;\vdots
+\end{pmatrix}.
+$$
+当 $m,n\ge2$，前两行在矩形中的和为 $n+(2-n)=2$，后面各行的 $1-1=0$，故 $S_{mn}=2$。但前两行、前两列各自的无限和都不存在，不能逐行或逐列累次求和。按次对角线 $k+l=2,3,4,\ldots$，各组和为 $1,2,1,0,0,\ldots$，得到4。这些差别没有违背任何收敛定理，因为原数组不绝对可求和。</p>
+<h3>两个累次和都存在，也未必相等</h3>
+<p>教材数组为
+$$
+a_{kl}=\frac1{k+1}\left(\frac k{k+1}\right)^l
+-\frac1{k+2}\left(\frac{k+1}{k+2}\right)^l,\qquad k,l\ge1.
+$$
+先在有限矩形中望远镜相加，再做几何和，得到
+$$
+S_{mn}=\frac12(1-2^{-n})
+-\frac{m+1}{m+2}\left[1-\left(\frac{m+1}{m+2}\right)^n\right].
+$$
+先 $n\to\infty$ 后 $m\to\infty$ 得 $-1/2$，反过来得 $1/2$。共同极限若存在，两种累次极限在都存在时必须相同，故这里二重级数不收敛。</p>
+<details class="background"><summary>教材Kelvin例：累次和相同仍不够</summary>
+
+<p>Kelvin译为开尔文。教材给
+$a_{kl}=(-1)^{k+l}kl/(k+l)^2$，两种累次和都为
+$L=(\ln2-1/4)/6$，但矩形部分和不趋同一个数。可用
+$$
+a_{kl}=(-1)^{k+l}kl\int_0^1t^{k+l-1}(-\ln t)\,dt
+$$
+把任意有限矩形和写成有限多项式的积分，有限等比和求导给
+$\sum_{k=1}^Nk(-t)^k=[-t-(N+1)(-t)^{N+1}+N(-t)^{N+2}]/(1+t)^2$。
+代入后可分别取极限：正方形截断 $S_{NN}$ 趋
+$(\ln2+1/8)/6$，而强烈不等边的矩形截断可趋
+$(\ln2-1/4)/6$。相邻边长截断 $S_{N,N+1}$ 则趋 $(\ln2-5/8)/6$；这些值不同足以否定共同极限。</p>
+<p>结论只用于辨清逻辑：检查两种累次极限相同，仍少了对所有大矩形的共同控制。无需把物理背景当成新前置。</p>
+</details>
+
+<h3>绝对收敛怎样统一这些求和方式</h3>
+<p>若 $\sum_{k,l}|a_{kl}|&lt;\infty$，即非负矩形和有有限上界，则任意遗漏大有限矩形之外的项，其绝对和都可以统一做小。所以矩形、逐行、逐列以及枚举所有项的次对角线求和都给同一个结果。</p>
+<p>对于非负数组，可先做其中一个累次和：若结果有限，就同时证明绝对收敛，换序合法。这正是下面原题提示的实际用法。</p>
+<h3>教材原题·第四章题3</h3>
+<p><strong>原题。</strong> 求下列二重级数之和：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=2}^{\infty}\sum_{m=2}^{\infty}\frac1{(2m)^n};
+&amp; (2)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-1)^{2n+1}};\\
+(3)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-1)^{2n}};
+&amp; (4)&amp;\ \sum_{n=1}^{\infty}\sum_{m=1}^{\infty}\frac1{(4m-2)^{2n}}.
+\end{aligned}
+$$</p>
+<p><strong>原提示。</strong> 上述级数均绝对收敛，因此它们的和与求和次序无关。不妨先对 $n$ 求和。</p>
+<details class="answer"><summary>完整答案：先求指数方向的几何和</summary>
+
+<p>各项均非负，先求 $n$ 的几何和后，得到关于 $m$ 的收敛正项级数，也就直接验证了原题提示的绝对收敛。</p>
+<p>所用常数不必另背：将 $1/(1+t)$ 的有限几何和在 $[0,1]$ 积分，积分余项模不超过 $1/(N+2)$，得到 $1-1/2+1/3-\cdots=\ln2$；将 $1/(1+t^2)$ 同样处理，得到 $1-1/3+1/5-\cdots=\arctan1=\pi/4$。有限式的余项负责允许取极限。</p>
+<p>(1) 固定 $m\ge2$，
+$$
+\sum_{n=2}^{\infty}(2m)^{-n}
+=\frac1{2m(2m-1)}=\frac1{2m-1}-\frac1{2m}.
+$$
+由 $\sum_{m=1}^\infty[1/(2m-1)-1/(2m)]=\ln2$，减去 $m=1$ 的 $1/2$，得 $\boxed{\ln2-1/2}$。</p>
+<p>(2) 令 $a=4m-1$，
+$$
+\sum_{n=1}^{\infty}a^{-(2n+1)}
+=\frac1{a(a^2-1)}
+=\frac12\left(\frac1{a-1}+\frac1{a+1}\right)-\frac1a.
+$$
+在同一有限范围 $m=1,\ldots,M$ 内，设
+$A_M=\sum(4m-3)^{-1}$、$B_M=\sum(4m-1)^{-1}$、
+$E_M=\sum[(4m-2)^{-1}+(4m)^{-1}]$，则原和的截断式为
+$$
+\frac12E_M-B_M
+=\frac12(E_M-A_M-B_M)+\frac12(A_M-B_M).
+$$
+两括号的极限分别是 $-\ln2$ 和 $\pi/4$，所以 $\boxed{\pi/8-(\ln2)/2}$。这里用了两种收敛的交错和，没有把三个发散正项和分别当成有限数相减。$\pi/4=1-1/3+1/5-\cdots$ 可由 $\int_0^1dt/(1+t^2)$ 的有限几何和及余项估计得到。</p>
+<p>(3)
+$$
+\sum_{n=1}^{\infty}(4m-1)^{-2n}
+=\frac1{(4m-1)^2-1}
+=\frac12\left(\frac1{4m-2}-\frac1{4m}\right).
+$$
+再对 $m$ 求和，得 $\boxed{(\ln2)/4}$。</p>
+<p>(4)
+$$
+\sum_{n=1}^{\infty}(4m-2)^{-2n}
+=\frac12\left(\frac1{4m-3}-\frac1{4m-1}\right).
+$$
+再求和，得 $\boxed{\pi/8}$。四个结果都为正，与原通项非负一致。</p>
+</details>
+
+<p><strong>自编C2：</strong> 求 $\sum_{m,n\ge0}a^mb^n$，并给一个保证任意换序的条件。若 $a=b=-1$，能否仅凭 $(1-a)^{-1}(1-b)^{-1}$ 得到普通和？</p>
+<details class="answer"><summary>C2答案</summary>
+
+<p>当 $|a|&lt;1,|b|&lt;1$，绝对和为 $1/[(1-|a|)(1-|b|)]&lt;\infty$，所以任意枚举均取 $1/[(1-a)(1-b)]$。若 $a=b=-1$，矩形和随边长奇偶变化，无共同极限；分式 $1/4$ 只是另种延伸表达的值，不能称原二重级数的普通和。</p>
+</details>
+
+<h2 id="section-9">8. 柯西乘积：有限卷积何时能传到无限</h2>
+<p>有限多项式相乘时，相同幂次 $n$ 的系数来自所有 $k+l=n$，所以定义
+$$
+w_n=\sum_{k=0}^nu_kv_{n-k}.
+$$
+$\sum w_n$ 称两级数的柯西乘积。每个 $w_n$ 都是有限和；问题在于整个 $\sum w_n$ 是否收敛。</p>
+<p>若 $\sum u_n=U,\sum v_n=V$ 都绝对收敛，则
+$\sum_{k,l}|u_kv_l|=(\sum|u_k|)(\sum|v_l|)&lt;\infty$，从矩形改成次对角线合法，$\sum w_n=UV$，且乘积绝对收敛。</p>
+<p>条件可放宽：<strong>两级数均收敛，其中至少一个绝对收敛，则柯西乘积收敛到 $UV$</strong>（Mertens定理，梅尔滕斯定理）。若 $\sum|u_k|&lt;\infty$，乘积部分和可写成
+$W_N=\sum_{k=0}^Nu_kV_{N-k}$，其中 $V_j=\sum_{l=0}^jv_l$。先截定有限个 $u_k$，这些项因 $V_{N-k}\to V$ 而趋向所需值；剩余尾部用 $V_j$ 有界及 $\sum|u_k|$ 的小尾和统一控制，即得结论。</p>
+<p>教材还给出：若两原级数与其柯西乘积<strong>三者都收敛</strong>，则乘积和仍等于 $UV$。这不承诺两个条件收敛级数相乘后一定收敛。</p>
+<details class="answer"><summary>三者都收敛时，为何乘积和一定正确</summary>
+
+<p>令 $U_j,V_j$ 为原部分和，$W_j$ 为乘积的部分和。有限恒等式为
+$$
+\frac1{N+1}\sum_{j=0}^NW_j
+=\frac1{N+1}\sum_{j=0}^NU_jV_{N-j}.
+$$
+左边因 $W_j\to W$ 而趋 $W$。右边除两端固定有限项外，$U_j$、$V_{N-j}$ 都分别接近 $U,V$；两端所占比例趋0，故右边趋 $UV$。因此 $W=UV$。</p>
+</details>
+
+<p><strong>自编C3：</strong> 两个相同的条件收敛级数 $\sum_{n=0}^\infty(-1)^n/\sqrt{n+1}$ 的柯西乘积是否收敛？</p>
+<details class="answer"><summary>C3答案</summary>
+
+<p>原级数由交错判别收敛，取模后 $p=1/2$ 的正项级数发散，故条件收敛。乘积项为
+$$
+w_n=(-1)^n\sum_{k=0}^n\frac1{\sqrt{(k+1)(n-k+1)}}.
+$$
+由 $(k+1)(n-k+1)\le[(n+2)/2]^2$，
+$|w_n|\ge2(n+1)/(n+2)\to2$，所以乘积通项不趋0，级数发散。Mertens的“至少一个绝对收敛”是一条足够保护乘法的条件，不能从“原来两个都收敛”直接删掉它。</p>
+</details>
+
+<details class="answer"><summary>教师原页：10月14日第7页，三种求和记号</summary>
+
+<img src="媒体库/第15课-教师10月14日原页07.png" alt="第15课-教师10月14日原页07" loading="lazy">
+
+<p>顶端 $w_k=\sum u_lv_{k-l}$ 是有限卷积；中间两种写法是累次和，下方双下标记号是共同矩形极限。原页直接并列各式，没有在每一行重写假设；正文必须先检查绝对收敛或具体的放宽条件，才能建立等号。下半页已进入函数级数，归下一课。</p>
+</details>
+
+<h2 id="section-10">选法回路与最小记忆包</h2>
+<p>先问“求普通和还是判收敛”→检查原定义域与通项→有有限消项先算有限和→否则取模判断绝对→振荡另用Dirichlet→遇到换序、分组、乘法再检查相应条件。算出和后，反查首项、符号、参数范围和剩余误差。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文名称 / 英文术语</th>
+<th>核心逻辑</th>
+<th>题目中的动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>级数收敛 / series convergence</td>
+<td>部分和序列有极限</td>
+<td>写出 $S_N$ 或控制任意尾块</td>
+</tr>
+<tr>
+<td>绝对收敛 / absolute convergence</td>
+<td>取模后的正项和收敛</td>
+<td>获得子级数与任意重排不变性</td>
+</tr>
+<tr>
+<td>比值、根值 / ratio, root tests</td>
+<td>用几何尺度控制尾部</td>
+<td>极限等于1则换法，不硬判</td>
+</tr>
+<tr>
+<td>高斯判别 / Gauss test</td>
+<td>反向比值的一阶实部决定模幂次</td>
+<td>检查 $O$ 余项及 $\lambda&gt;1$</td>
+</tr>
+<tr>
+<td>狄利克雷判别 / Dirichlet test</td>
+<td>有界振荡部分和乘缓慢归零幅度</td>
+<td>原和与绝对和分开</td>
+</tr>
+<tr>
+<td>二重级数 / double series</td>
+<td>两个下标独立增大</td>
+<td>共同极限和累次极限不混用</td>
+</tr>
+<tr>
+<td>柯西乘积 / Cauchy product</td>
+<td>次对角线的有限卷积再求无限和</td>
+<td>至少一绝对且另一收敛足以合法</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-11">快速检查与反馈</h2>
+<blockquote>
+<p>[!question] 自检1：$u_n\to0$、$\sum|u_n|$ 发散，分别还能推出什么，不能推出什么？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检2：某个矩形、正方形或累次极限算出来，为什么仍可能没有二重级数的和？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检3：看见“换序”时，用什么条件为这一步负责？两种同式变形是否算两条不同条件？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<h2 id="section-12">来源依据</h2>
+<p>教材第三版§4.1—4.2，书页48—52（PDF67—71上），以及书页63的复数级数判别补充（PDF82下）；教师10月14日第4页下至第7页上。定义、各判别法、并项/拆项/重排、三种乘积条件、二重级数三个反例均有正文解释。课后题1—3全部原文与答案、随堂4.1四问随考点排列。八道A/B/C题及推理图为自编补充；教材Kelvin细算作为折叠逻辑反例，不把背景人物史列为必背。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-15-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 15 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-15-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

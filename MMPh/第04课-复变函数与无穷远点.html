@@ -1,0 +1,278 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04课-复变函数与无穷远点 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 底层引线：平面上的每个点，都能有一个输出位置</a><a href="#section-3">2. 正式定义：对应关系和定义域缺一不可</a><a href="#section-4">3. 把复函数拆成两个实函数</a><a href="#section-5">4. 平方映射：半径平方、方向加倍</a><a href="#section-6">5. 无穷远点：方向可以不同，离原点都越来越远</a><a href="#section-7">6. 黎曼球面：为什么各个方向会到同一个点</a><a href="#section-8">7. 倒数变换：把远处搬到原点附近</a><a href="#section-9">8. 考点总结：选择适合对象的表示</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第04课：复变函数与无穷远点</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第01—03课</p>
+<h2 id="section-1">本课目标与知识点</h2>
+<p>核心：<a href="知识点/复变函数的实虚部.html">复变函数的实虚部</a>、<a href="知识点/扩充复平面与黎曼球面.html">扩充复平面与黎曼球面</a>。辅助：区域、序列极限、极坐标与共轭。</p>
+<p>本课有两个相接的问题：复函数怎样把整个平面上的图形变成另一幅图？当点离原点越来越远时，又怎样把这种行为当作一个“点附近”的问题？学完应能拆实虚部、确定定义域、求简单图形的像，并用 $\zeta=1/z$ 把无穷远问题转成原点问题。</p>
+<h2 id="section-2">1. 底层引线：平面上的每个点，都能有一个输出位置</h2>
+<p>实函数 $y=f(x)$ 常画成一条曲线；复函数 $w=f(z)$ 则输入一个平面点，输出另一个平面点。例如 $w=(1+i)z$ 把整张坐标纸统一旋转 $45^\circ$、放大 $\sqrt2$ 倍；$w=\bar z$ 把坐标纸上下翻折。</p>
+<p>输入用 $z$ 平面，输出用 $w$ 平面，避免将原来的点与变换后的点混在一张坐标系里。一般复函数的图像涉及输入两个实坐标和输出两个实坐标，不能完整挤进普通二维函数曲线；最实用的画法是比较“输入的一组网格或曲线”与“输出的像”。</p>
+<h2 id="section-3">2. 正式定义：对应关系和定义域缺一不可</h2>
+<p>设 $G\subset\mathbb C$。若对每个 $z\in G$，规则 $f$ 都给出唯一的复数 $w$，则称 $f:G\to\mathbb C$ 为复变函数，记 $w=f(z)$。本课程通常重点研究区域上定义的函数；一般意义的复函数也可定义在其他点集上。</p>
+<ul>
+<li><strong>定义域</strong>是允许输入的集合 $G$。</li>
+<li><strong>陪域</strong>是声明的输出所在集合，这里为 $\mathbb C$。</li>
+<li><strong>像/值域</strong>是实际能得到的输出集合 $f(G)=\{f(z):z\in G\}$。</li>
+<li>给定输出 $w$，满足 $f(z)=w$ 的输入叫它的<strong>原像</strong>；可能没有、一个或多个。</li>
+</ul>
+<p>“一个输入只对应一个输出”叫单值；不同输入可以对应同一个输出。不要把单值性误当成一一对应。例如 $f(z)=z^2$ 对每个 $z$ 都有唯一平方，但 $z$ 和 $-z$ 的输出相同，因此在全平面上不是一一映射。</p>
+<p>老师还讲多值函数，即一个输入可能对应多个值的传统说法；严格处理时要看成多值对应或选取单值分支，第09课详讲。本课先坚持普通函数的唯一输出规则。</p>
+<h3>例1：先写定义域，再谈值域</h3>
+<ol>
+<li>$f(z)=1/z$：有限平面上的自然定义域为 $\mathbb C\setminus\{0\}$，像同样为 $\mathbb C\setminus\{0\}$。输出不可能为0，每个非零输出 $w$ 都有唯一原像 $z=1/w$。</li>
+<li>$f(z)=\bar z$：定义域与像都是全平面，且一一对应。</li>
+<li>$f(z)=\operatorname{Re}z$，把输出视作虚部为零的复数：定义域为全平面，像只有实轴。它是复变量的复值函数，但不因此具有复可导性；这属于后续问题。</li>
+</ol>
+<p><strong>跟练：</strong> $f(z)=z^2$ 在全平面上单值吗？输出1有几个原像？若限定输入为正实数呢？</p>
+<details class="answer"><summary>跟练答案</summary>
+
+<p>全平面上单值，1的原像为 $1,-1$。限定输入为正实数时，输出像为正实数，1只剩原像1；改变定义域会改变一一对应性质与像。</p>
+</details>
+
+<h2 id="section-4">3. 把复函数拆成两个实函数</h2>
+<p>写 $z=x+iy$、$w=u+iv$，则</p>
+<p>$$
+f(z)=f(x+iy)=u(x,y)+iv(x,y).
+$$</p>
+<p>$u=\operatorname{Re}f$、$v=\operatorname{Im}f$ 都是实值的二元实函数。<strong>输入的实虚部是 $x,y$，输出的实虚部是 $u,v$。</strong> 后面柯西–黎曼条件就是检查 $u,v$ 的偏导数之间是否相容。</p>
+<p>由共轭公式可得</p>
+<p>$$
+u=\frac{f(z)+\overline{f(z)}}2,\qquad
+v=\frac{f(z)-\overline{f(z)}}{2i}.
+$$</p>
+<p>注意 $\overline{f(z)}$ 是“先算输出，再取共轭”，一般不等于 $f(\bar z)$。例如 $f(z)=iz$，前者为 $-i\bar z$，后者为 $i\bar z$。</p>
+<h3>例2：把三个基本映射拆开</h3>
+<p>$$
+\begin{array}{c|c|c}
+f(z)&amp;u(x,y)&amp;v(x,y)\\\hline
+z^2&amp;x^2-y^2&amp;2xy\\
+\bar z&amp;x&amp;-y\\
+1/z&amp;x/(x^2+y^2)&amp;-y/(x^2+y^2)
+\end{array}
+$$</p>
+<p>平方由分配律得到；倒数须乘共轭，且要求 $(x,y)\ne(0,0)$。这里没有引入新的求导规则，全部来自第一课代数运算。</p>
+<p><strong>跟练：</strong> 求 $f(z)=z+\bar z$、$g(z)=z\bar z$ 的实虚部与像。</p>
+<details class="answer"><summary>跟练答案</summary>
+
+<p>$f=2x$，$u=2x,v=0$，像为实轴。$g=x^2+y^2$，$u=x^2+y^2,v=0$，像为非负实轴；两个函数的输出都可视为复数，但始终虚部为零。</p>
+</details>
+
+<h2 id="section-5">4. 平方映射：半径平方、方向加倍</h2>
+<p>若 $z=re^{i\theta}$，则 $w=z^2=r^2e^{2i\theta}$。因此模变成 $r^2$，辐角加倍。用极坐标求圆、射线、扇形的像，比消元更直接。</p>
+<img src="媒体库/第04课-平方映射.png" alt="第04课-平方映射" loading="lazy">
+
+<p>教学补充图。左边 $z$ 平面画第一象限里的三条圆弧和三条射线；右边 $w$ 平面用同色表示相应的像。半径 $1/2,1,3/2$ 变为 $1/4,1,9/4$；角度 $\pi/12,\pi/4,5\pi/12$ 变为 $\pi/6,\pi/2,5\pi/6$。右图是上半平面，未越过实轴。颜色只用于追踪对应曲线，圆弧与射线之外也存在其他输入点。</p>
+<h3>例3：求第一象限的像，并检查是否覆盖</h3>
+<p>设 $G=\{x&gt;0,y&gt;0\}$，求 $f(z)=z^2$ 的像。</p>
+<p><strong>识别：</strong> 第一象限可写成 $r&gt;0,0&lt;\theta&lt;\pi/2$，于是 $|w|=r^2&gt;0$、$0&lt;\arg w&lt;\pi$，所以输出必在上半平面。</p>
+<p><strong>还要反查覆盖：</strong> 任给上半平面的 $w=\rho e^{i\phi}$，取 $z=\sqrt\rho e^{i\phi/2}$，就有 $0&lt;\phi/2&lt;\pi/2$ 且 $z^2=w$。因此像恰好是整个上半平面，而非其中一部分。</p>
+<p><strong>一一性：</strong> 在此象限里 $z_1^2=z_2^2$ 推出 $z_1=\pm z_2$，但两个相反数不可能都在第一象限，所以只能相等。因此限制到该域后平方映射一一对应。开边界不包含，原点也不属于像。</p>
+<h3>同一个平方函数，直线的像也能弯曲</h3>
+<p>若输入沿竖直直线 $x=c\ne0$，则</p>
+<p>$$
+u=c^2-y^2,\quad v=2cy
+\quad\Longrightarrow\quad
+u=c^2-\frac{v^2}{4c^2}.
+$$</p>
+<p>输出是一条开口朝负实方向的抛物线。若 $c=0$，不能除以 $c$；需单独算得 $w=-y^2$，像为非正实轴。选用消元法时，首先检查被除数是否可能为零。</p>
+<h2 id="section-6">5. 无穷远点：方向可以不同，离原点都越来越远</h2>
+<p>在实轴上常区分 $+\infty,-\infty$；扩充复平面只添加<strong>一个</strong>无穷远点 $\infty$。定义</p>
+<p>$$
+z_n\to\infty\iff |z_n|\to+\infty.
+$$</p>
+<p>它只要求模最终超过任意正数，不要求辐角稳定。因此 $n,-n,in,n(-1)^n$ 都趋于同一个复无穷远点。实数 $+\infty$ 与 $-\infty$ 是不同的实有序极限概念，放到扩充复平面后却是走向同一个新增点的两条路径。</p>
+<p>记扩充复平面为</p>
+<p>$$
+\widehat{\mathbb C}=\mathbb C\cup\{\infty\}.
+$$</p>
+<p>其无穷远邻域可取 $\{|z|&gt;R\}\cup\{\infty\}$。$R$ 越大，这个邻域越小：平面上越远离原点的部分，越靠近新增的无穷远点。</p>
+<h3>再区分一次：无界不等于整列趋于无穷</h3>
+<p>$z_{2k-1}=i,z_{2k}=2k$ 无界，在扩充平面里有两个聚点：$i$ 与 $\infty$。只有偶数子列趋于无穷，奇数子列一直留在 $i$，所以整列不趋于无穷。</p>
+<p>任何无界序列都能抽出模逐渐超过 $1,2,3,\ldots$ 的子列，因此 $\infty$ 至少是其一个扩充聚点。若一列无界且在有限平面没有任何聚点，那么它必趋于无穷：否则某个固定闭圆盘内会留有无穷多项，由有界子列定理产生有限聚点，矛盾。</p>
+<p>不能把 $\infty$ 当作普通数随意运算。$\infty-\infty$、$0\cdot\infty$、$\infty/\infty$ 等没有统一定义；具体极限须回到变化过程，而不是代入这些符号。</p>
+<h2 id="section-7">6. 黎曼球面：为什么各个方向会到同一个点</h2>
+<img src="媒体库/第04课-黎曼球面-讲义09页.png" alt="第04课-黎曼球面-讲义09页" loading="lazy">
+
+<p>来源：9月11日讲义第9页。上图中平面是复平面，竖直方向的球顶 $N$ 是北极；从 $N$ 向平面点 $z$ 连直线，与球面另一个交点 $\vec r$ 对应。下图是包含原点、北极与输入点的截面，球与平面接触处是南极 $S$。$x,y$ 是输入的两个实分量，$\vec e_1,\vec e_2,\vec e_3$ 是三个坐标方向的单位向量，$\lambda$ 是同一直线上的比例系数；$\theta,\phi$ 标记球面方向，$\phi=\arg z$，$h$ 为高度。</p>
+<p>无论平面点沿哪个方向走远，连接线都越来越接近北极处的切向位置，对应球面交点都靠近同一个 $N$。这就是复数球面，也叫<strong>黎曼（Riemann）球面</strong>：普通复数对应球面除北极以外的点，无穷远对应北极。</p>
+<h3>用坐标把这张图算出来</h3>
+<p>采用教师的切平面画法：复平面为 $Z=0$；半径1的球面中心为 $(0,0,1)$，北极 $N=(0,0,2)$、南极 $S=(0,0,0)$。平面点为 $P=(x,y,0)$，记 $r^2=x^2+y^2$。</p>
+<p>过 $N$ 与 $P$ 的直线上点可写为</p>
+<p>$$
+Q=N+t(P-N)=(tx,ty,2-2t).
+$$</p>
+<p>要求 $Q$ 在球面上，即 $X^2+Y^2+(Z-1)^2=1$，代入得</p>
+<p>$$
+t^2r^2+(1-2t)^2=1
+\iff t[(r^2+4)t-4]=0.
+$$</p>
+<p>$t=0$ 是北极本身，另一个交点取 $t=4/(r^2+4)$，于是</p>
+<p>$$
+Q=\left(\frac{4x}{r^2+4},\frac{4y}{r^2+4},
+\frac{2r^2}{r^2+4}\right).
+$$</p>
+<p>当 $r\to\infty$ 时，前两坐标模不超过 $4r/(r^2+4)\to0$，第三坐标趋于2，所以 $Q\to N$，与输入方向无关。这补全了图像背后的推导。</p>
+<p>教材图1.6使用直径1的球，球的比例与此不同；“原点对应南极、无穷远对应北极”的结构相同，不能把两幅图的坐标比例直接混用。在本课半径1的模型中，赤道投影对应 $|z|=2$；在教材直径1的模型中对应 $|z|=1$。</p>
+<p>这还是一种一一对应。若球面点 $Q=(X,Y,Z)\ne N$，由共线关系可反求 $x=2X/(2-Z),y=2Y/(2-Z)$，从而恢复唯一有限复数。北极无法用该分母恢复，正好留给 $\infty$。</p>
+<h2 id="section-8">7. 倒数变换：把远处搬到原点附近</h2>
+<p>令 $\zeta=1/z$，则 $|\zeta|=1/|z|$。因此</p>
+<p>$$
+z\to\infty\iff\zeta\to0,
+\qquad
+0&lt;|\zeta|&lt;1/R\iff |z|&gt;R.
+$$</p>
+<p>倒数把原点的去心小邻域与无穷远的大圆外部对应。在扩充平面上可连续补写 $1/0=\infty$、$1/\infty=0$；这是扩充映射的约定，不代表普通复数域里零有了乘法逆元。</p>
+<p>在极坐标中 $z=re^{i\theta}\mapsto\zeta=r^{-1}e^{-i\theta}$，既反转半径也反转角度。不要只当作“长度取倒数”而遗漏共轭方向。</p>
+<h3>例4：计算无穷远极限</h3>
+<p>求 $f(z)=(2z^2+3z+1)/(z^2+1)$ 在 $z\to\infty$ 时的极限。</p>
+<p><strong>方法一，最高次项：</strong> 对 $z\ne0$ 分子分母同除以 $z^2$，得</p>
+<p>$$
+f(z)=\frac{2+3/z+1/z^2}{1+1/z^2}\to2.
+$$</p>
+<p><strong>方法二，转移到原点：</strong> 写 $F(\zeta)=f(1/\zeta)=(2+3\zeta+\zeta^2)/(1+\zeta^2)$，考察 $\zeta\to0$，极限仍为2。</p>
+<p><strong>检查域：</strong> 原函数在 $z=\pm i$ 不定义，但这些是有限点，不影响足够大的圆外行为；变换后分母在原点等于1，极限合法。</p>
+<h3>例5：有理函数的无穷远行为</h3>
+<p>设非零多项式 $P_m,Q_n$ 次数分别为 $m,n$，最高次系数 $a_m,b_n\ne0$。则</p>
+<p>$$
+\frac{P_m(z)}{Q_n(z)}
+=z^{m-n}\frac{a_m+O(1/z)}{b_n+O(1/z)}.
+$$</p>
+<p>这里 $O(1/z)$ 表示其模被常数倍 $1/|z|$ 控制。于是：$m&lt;n$ 时趋于0；$m=n$ 时趋于 $a_m/b_n$；$m&gt;n$ 时模趋于无穷，故在扩充复平面中趋于 $\infty$。最后一项不要求函数值方向固定。</p>
+<p>例如 $z^2/z=z$（$z\ne0$）趋于无穷，即使沿正实轴、负实轴、虚轴方向不同，扩充复极限仍相同。</p>
+<h2 id="section-9">8. 考点总结：选择适合对象的表示</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>任务</th>
+<th>方法入口</th>
+<th>规范步骤</th>
+<th>必查条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>求实虚部</td>
+<td>代 $z=x+iy$</td>
+<td>展开/乘共轭→收集实虚部</td>
+<td>分母非零；虚部为实数</td>
+</tr>
+<tr>
+<td>求像</td>
+<td>极坐标或参数化</td>
+<td>找输出满足条件→反查每个输出可否达到</td>
+<td>边界、零点、一一性</td>
+</tr>
+<tr>
+<td>判断无穷远极限</td>
+<td>看模或用倒数坐标</td>
+<td>设 $\zeta=1/z$→求原点极限</td>
+<td>无界不等于趋于无穷</td>
+</tr>
+<tr>
+<td>有理函数无穷远</td>
+<td>次数与最高次项</td>
+<td>同除最高次幂或倒数代换</td>
+<td>不直接代 $\infty/\infty$</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-10">9. 分层练习</h2>
+<h3>A组：定义与分量</h3>
+<ol>
+<li>对 $f(z)=z^2+iz$ 求实虚部。</li>
+<li>对 $f(z)=1/(z-1)$ 写自然定义域、实虚部与像。</li>
+<li>判断 $f(z)=z^2$ 是否单值、是否在全平面上一一；说明这两个词的区别。</li>
+</ol>
+<h3>B组：映射与变换</h3>
+<ol start="4">
+<li>求右上四分之一开圆盘 $0&lt;|z|&lt;2,\ 0&lt;\arg z&lt;\pi/2$ 在 $w=z^2$ 下的像，说明覆盖性。</li>
+<li>求 $1&lt;|z|&lt;3$ 在 $\zeta=1/z$ 下的像；说明原外圆与内圆分别变到哪里。</li>
+<li>求 $z_n=n(-i)^n$ 与 $w_{2k}=k,w_{2k-1}=1$ 在扩充平面中的极限或全部聚点。</li>
+</ol>
+<h3>C组：综合与证明</h3>
+<ol start="7">
+<li>求 $(3z^3-z)/(2z^3+z+1)$、$(z+1)/(z^2+1)$、$(z^3+1)/(z-2)$ 在无穷远的极限，并用倒数变量核对其中一题。</li>
+<li>在半径1、中心 $(0,0,1)$ 的黎曼球面模型中，求 $z=0$、$z=2$、$z=2i$ 的球面点，检查其是否在球面上。为什么同样的赤道不能直接照搬教材直径1模型的数值？</li>
+</ol>
+<details class="answer"><summary>A组答案</summary>
+
+<ol>
+<li>$z^2+iz=(x^2-y^2-y)+i(2xy+x)$，所以 $u=x^2-y^2-y,v=2xy+x$。</li>
+<li>定义域 $\mathbb C\setminus\{1\}$，$u=(x-1)/[(x-1)^2+y^2]$、$v=-y/[(x-1)^2+y^2]$，像为非零复数。反查给定非零 $w$ 的原像为 $1+1/w$。</li>
+<li>每个输入有唯一输出，所以单值；$z$ 与 $-z$ 平方相同，所以全平面上不一一。</li>
+</ol>
+</details>
+
+<details class="answer"><summary>B组规范解答</summary>
+
+<ol start="4">
+<li>$0&lt;|w|&lt;4,\operatorname{Im}w&gt;0$，即半径4的上半开圆盘。任给该像内 $w=\rho e^{i\phi}$，取 $z=\sqrt\rho e^{i\phi/2}$，可落回原域并满足平方关系，故覆盖全部。</li>
+<li>$1/3&lt;|\zeta|&lt;1$。原外圆半径3变为内圆半径 $1/3$，原内圆半径1变为外圆半径1；角度同时反号。</li>
+<li>第一列模为 $n$，故整列趋于 $\infty$，方向循环不妨碍。第二列奇数子列恒为1、偶数子列趋于无穷，全部扩充聚点为 $1,\infty$，整列无极限。</li>
+</ol>
+</details>
+
+<details class="answer"><summary>C组答案与核对</summary>
+
+<ol start="7">
+<li>三个极限依次为 $3/2,0,\infty$。例如第一题代 $\zeta=1/z$，变成 $(3-\zeta^2)/(2+\zeta^2+\zeta^3)\to3/2$。第三题次数差为2，模最终与 $|z|^2$ 同阶，故趋于无穷，而不是要求实部趋于正无穷。</li>
+<li>$z=0$ 对应 $(0,0,0)$；$z=2$ 对应 $(1,0,1)$；$z=2i$ 对应 $(0,1,1)$。逐个代入 $X^2+Y^2+(Z-1)^2=1$ 可验。赤道在 $Z=1$；本模型半径1、北极高度2，投影尺度决定赤道对应 $|z|=2$。教材球的尺寸不同，数值比例改变，但对应结构不变。</li>
+</ol>
+</details>
+
+<h2 id="section-11">最小记忆包</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文学术名称</th>
+<th>核心记法</th>
+<th>边界条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>复变函数与像</td>
+<td>输入两分量，输出也两分量</td>
+<td>函数定义包含定义域；单值不等于一一</td>
+</tr>
+<tr>
+<td>实部与虚部</td>
+<td>$f=u(x,y)+iv(x,y)$</td>
+<td>$u,v$ 都是实值函数</td>
+</tr>
+<tr>
+<td>无穷远点</td>
+<td>$z\to\infty\iff\vert z\vert\to\infty$</td>
+<td>无界只保证有无穷远子列</td>
+</tr>
+<tr>
+<td>黎曼球面</td>
+<td>无穷远对应一个北极</td>
+<td>不同模型尺度不同，勿混公式</td>
+</tr>
+<tr>
+<td>倒数坐标</td>
+<td>$\zeta=1/z$，远处变原点</td>
+<td>零与无穷的补值是扩充映射约定</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>[!question] 自检1：为什么 $z^2$ 可以单值，却把两个输入映到同一点？
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!question] 自检2：$z_n=(-1)^nn$ 在实数意义下没有正、负无穷极限，为什么在扩充复平面中却有极限？
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!note] 学习反馈
+能独立求像的题号：
+反查覆盖性时卡住的步骤：
+我能解释的无穷远含义：</p>
+</blockquote>
+<h2 id="section-12">来源依据</h2>
+<ul>
+<li>教师讲义：9月11日PDF第4—11页，函数/像/陪域、实虚部、无穷远点、黎曼球面及射影平面比较。球面坐标推导按第9页半径1切平面模型展开。</li>
+<li>教材：第三版§1.3—1.4，书页8—10、PDF第27—29页；函数定义、扩充复平面与倒数变换。</li>
+<li>平方映射网格、例题推导、分层练习为教学补充。教师第10—11页还对比射影平面：其中相反方向共享同一无穷远方向，而不同方向可对应不同无穷远点；它与本课只添一个点的黎曼球面是不同构造，不能替换定义。</li>
+<li>术语：mapping映射，image像，preimage原像，domain定义域，codomain陪域，Riemann sphere黎曼球面，stereographic projection球极投影。球极投影通过北极连线建立球面与平面的对应，白话理解为把平面卷入一个带北极的球面表示；推导及一一性以本课坐标公式为准。</li>
+</ul>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-04-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 04 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-04-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

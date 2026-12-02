@@ -1,0 +1,257 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第05课-复变函数的极限与连续 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 底层引线：路很多，输出要落到同一个地方</a><a href="#section-3">2. 正式定义：一个半径，要控制所有足够近的输入</a><a href="#section-4">3. 先用路径找反例：两条不同，就足够否定</a><a href="#section-5">4. 证明存在：从误差倒推输入半径</a><a href="#section-6">5. 连续：把附近的极限与该点函数值接起来</a><a href="#section-7">6. 一致连续：一把尺子适用于整个定义集</a><a href="#section-8">7. 紧集上的连续函数：教材两个重要结论</a><a href="#section-9">8. 考点总结与错解回查</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第05课：复变函数的极限与连续</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：复数的模、邻域、序列与复函数实虚部</p>
+<h2 id="section-1">本课目标与知识点</h2>
+<p>核心：<a href="知识点/复极限的路径无关性.html">复极限的路径无关性</a>、<a href="知识点/连续与一致连续.html">连续与一致连续</a>。本课要练成三种动作：用不同路径<strong>否定</strong>极限，用统一距离估计<strong>证明</strong>极限，用定义域条件判断连续性和一致连续性。</p>
+<p>本篇的 $x,y,z$ 等是纯数学变量，不带预设物理单位；模表示所选坐标尺度下的距离。若将其用于物理坐标，输入半径与输入同单位，输出误差与函数值同单位，不能把两种精度直接相加。</p>
+<h2 id="section-2">1. 底层引线：路很多，输出要落到同一个地方</h2>
+<p>设地图上有一个目的地 $a$。沿公路、绕小路、沿弯道，都可以不断接近它。复函数的极限要求：只要输入点离 $a$ 足够近，输出就离同一个数 $A$ 足够近，不能依赖于从哪个方向、沿哪条路线到达。</p>
+<p>实轴上常比较左右两侧；复平面有无数个方向，还允许拐弯。因而“沿实轴和虚轴相同”只能通过两次抽查，不能保证所有输入都合格。</p>
+<img src="媒体库/第05课-路径与统一控制.png" alt="第05课-路径与统一控制" loading="lazy">
+
+<p>教学补充图。左图不同颜色的直线、曲线都向原点走；右图强调要控制的是整个去心小圆盘，任何细缝、弯路都不能漏掉。$\delta$ 管输入距离，$\varepsilon$ 管输出误差。图中的着色圆盘不表示映射后的形状仍是圆；要求只是其全部输出能装入目标圆盘。</p>
+<h2 id="section-3">2. 正式定义：一个半径，要控制所有足够近的输入</h2>
+<p>设 $f$ 在 $a$ 的某个去心邻域有定义。如果存在有限复数 $A$，使</p>
+<p>$$
+\forall\varepsilon&gt;0,\ \exists\delta&gt;0,\quad
+0&lt;|z-a|&lt;\delta\ \Longrightarrow\ |f(z)-A|&lt;\varepsilon,
+$$</p>
+<p>则称 $z\to a$ 时 $f(z)$ 的极限为 $A$，记为 $\lim_{z\to a}f(z)=A$。$\delta$ 可依赖 $\varepsilon$ 和固定点 $a$，但选好以后必须同时控制所有合格的 $z$。</p>
+<p>不要求 $f(a)$ 已定义，也不要求其值等于极限；极限检查的是附近。若函数只定义在点集 $G$ 上，则把条件理解为对 $z\in G$ 成立，且 $a$ 是 $G$ 的聚点，这是相对于 $G$ 的极限。</p>
+<p>写 $f(z)=u(x,y)+iv(x,y)$、$a=x_0+iy_0$、$A=\alpha+i\beta$，则</p>
+<p>$$
+f(z)\to A\iff
+u(x,y)\to\alpha\ \text{且}\ v(x,y)\to\beta
+\quad((x,y)\to(x_0,y_0)).
+$$</p>
+<p>证明与序列分量判据一样：每个分量误差不超过复误差；反向将两分量各控制在 $\varepsilon/2$ 内。这里两个实函数的极限也是<strong>二元极限</strong>，不能只沿坐标轴求。</p>
+<h3>序列判据：把所有路线变成可检验的量词</h3>
+<p>极限为 $A$，当且仅当对每个满足 $z_n\ne a$、$z_n\to a$ 的允许输入序列，都有 $f(z_n)\to A$。</p>
+<p>正向由定义直接得到。反向若定义不成立，就有某个 $\varepsilon_0&gt;0$，对每个 $n$ 都可选 $0&lt;|z_n-a|&lt;1/n$，却使 $|f(z_n)-A|\ge\varepsilon_0$；这与序列判据矛盾。它明确了“所有方式”的含义。</p>
+<h2 id="section-4">3. 先用路径找反例：两条不同，就足够否定</h2>
+<h3>例1：沿实轴与虚轴得到不同结果</h3>
+<p>求 $f(z)=\bar z/z$ 在 $z\to0$ 时的极限，定义域为 $z\ne0$。</p>
+<p>沿实轴 $z=t\in\mathbb R\setminus\{0\}$，$f(t)=1$；沿虚轴 $z=it$，$f(it)=(-it)/(it)=-1$。两条允许路径趋向同一点，却给出不同极限，因此复极限不存在。</p>
+<p><strong>关键一步：</strong> 把输入路径先代入原函数，再求一元极限；不能把 $\bar z$ 与 $z$ 当独立变量。</p>
+<p><strong>跟练：</strong> 对 $g(z)=\operatorname{Re}z/|z|$，仍取两坐标轴能否否定极限？</p>
+<details class="answer"><summary>跟练答案</summary>
+
+<p>沿正实轴得1，沿虚轴得0，故不存在。沿整个实轴 $t\to0$ 本身左右值就不同，也能否定；选正实轴只为表达更清楚。</p>
+</details>
+
+<h3>例2：所有直线都通过，仍可能沿弯路失败</h3>
+<p>设</p>
+<p>$$
+h(x+iy)=\frac{x^2y}{x^4+y^2},\qquad (x,y)\ne(0,0).
+$$</p>
+<p>沿任意非竖直直线 $y=kx$：当 $k\ne0$ 时，</p>
+<p>$$
+h(x+ikx)=\frac{kx^3}{x^4+k^2x^2}
+=\frac{kx}{x^2+k^2}\to0.
+$$</p>
+<p>$k=0$ 时函数恒为0；竖直线 $x=0$ 上也恒为0。可是沿抛物线 $y=x^2$，</p>
+<p>$$
+h(x+ix^2)=\frac{x^4}{2x^4}=\frac12\quad(x\ne0).
+$$</p>
+<p>所以极限不存在。两条路径不同足以否定；即使检查了全部直线，仍不足以证明存在。证明存在通常要改用能覆盖整片邻域的估计。</p>
+<h2 id="section-5">4. 证明存在：从误差倒推输入半径</h2>
+<h3>例3：为平方函数写出一份完整证明</h3>
+<p>证明 $z\to a$ 时 $z^2\to a^2$。</p>
+<p>先拆差：</p>
+<p>$$
+|z^2-a^2|=|z-a|\,|z+a|.
+$$</p>
+<p>第二因子暂时含 $z$，不能直接把它当常数。先限制 $|z-a|&lt;1$，则</p>
+<p>$$
+|z+a|=|(z-a)+2a|\le|z-a|+2|a|&lt;1+2|a|.
+$$</p>
+<p>任给 $\varepsilon&gt;0$，选</p>
+<p>$$
+\delta=\min\left\{1,\frac{\varepsilon}{1+2|a|}\right\}.
+$$</p>
+<p>当 $0&lt;|z-a|&lt;\delta$ 时，$|z^2-a^2|&lt;(1+2|a|)\delta\le\varepsilon$，所以极限成立。</p>
+<p><strong>模板：</strong> 差式因式分解 → 先把额外因子限在固定界内 → 再按精度选 $\delta$。$\min$ 取较小值，是为了同时满足两个限制。</p>
+<p><strong>跟练：</strong> 若 $f(z)=|z|^2$，怎样估计其在 $a$ 附近的误差？</p>
+<details class="answer"><summary>跟练答案</summary>
+
+<p>$\bigl||z|^2-|a|^2\bigr|=\bigl||z|-|a|\bigr|(|z|+|a|)\le|z-a|(|z|+|a|)$。先令 $|z-a|&lt;1$，得 $|z|+|a|&lt;1+2|a|$，其余相同。它处处连续，不代表处处复可导。</p>
+</details>
+
+<h3>运算法则与分母条件</h3>
+<p>若 $f(z)\to A,g(z)\to B$，则和、差、积趋向对应和、差、积；若 $B\ne0$，商趋于 $A/B$。最后一条不能只检查“附近每点分母非零”，还要看分母极限是否非零。例如 $1/z$ 在去心邻域分母都非零，却不能套法则得到有限极限。</p>
+<p>多项式的有限点极限可直接代入；有理式在分母代入非零时同样如此。遇到分母趋零先考虑约去公因子、统一估计或路径反例。</p>
+<h2 id="section-6">5. 连续：把附近的极限与该点函数值接起来</h2>
+<p>函数 $f$ 在 $a$ 连续，指 $f(a)$ 有定义且</p>
+<p>$$
+\lim_{z\to a}f(z)=f(a).
+$$</p>
+<p>用三步查：该点有值？附近极限存在？极限等于该点值？连续的距离定义允许 $z=a$，此时误差自动为零。</p>
+<img src="媒体库/第05课-连续定义-讲义03页.png" alt="第05课-连续定义-讲义03页" loading="lazy">
+
+<p>来源：9月16日讲义第3页。上半页写去心邻域中的极限；中部把极限与 $f(z_0)$ 接起来；下图左边输入小邻域经 $f$ 映到右边目标点附近。$z_0$ 是固定输入点，$\delta$ 是可选择的输入半径，$\varepsilon$ 是预先指定的输出精度；箭头表示整个对应关系，不能只控制箭头所指的一条路径。</p>
+<h3>例4：补一点让函数连续</h3>
+<p>设 $f(z)=(z^2-1)/(z-1)$（$z\ne1$），并补 $f(1)=c$。去心邻域中可约为 $z+1$，故极限为2；连续当且仅当 $c=2$。</p>
+<p>约分只在 $z\ne1$ 时等价，但求极限恰好考察去心邻域，所以合法。补值完成以后才得到处处等于 $z+1$ 的新函数。</p>
+<p>连续函数的和差积、非零分母处的商和复合仍连续。共轭、模、实部、虚部均连续；这不保证它们复可导，下一课会用定义检验。</p>
+<h2 id="section-7">6. 一致连续：一把尺子适用于整个定义集</h2>
+<p>在集合 $E$ 上一致连续，是指</p>
+<p>$$
+\forall\varepsilon&gt;0,\ \exists\delta=\delta(\varepsilon)&gt;0,
+\quad\forall z,w\in E,
+\ |z-w|&lt;\delta\Longrightarrow|f(z)-f(w)|&lt;\varepsilon.
+$$</p>
+<p>普通连续先固定一个 $a$，允许 $\delta$ 随位置改变；一致连续要同一 $\delta$ 控制整个 $E$ 的每对点。它是“函数加定义集”的性质，不能脱离定义集单独判断。</p>
+<p><strong>好用的充分条件：</strong> 若存在常数 $L$，对所有 $z,w\in E$ 都有 $|f(z)-f(w)|\le L|z-w|$，则可选 $\delta=\varepsilon/L$（$L&gt;0$），函数一致连续。这叫利普希茨估计；常数函数单独显然成立。</p>
+<h3>例5：同一函数换个范围，性质就变了</h3>
+<p>对 $f(z)=1/z$：</p>
+<p>$$
+\left|\frac1z-\frac1w\right|=\frac{|z-w|}{|z||w|}.
+$$</p>
+<p>在 $E=\{|z|\ge r\}$、$r&gt;0$ 上，右边不超过 $|z-w|/r^2$，故一致连续。这个集合虽无界，结论仍成立。</p>
+<p>在 $\mathbb C\setminus\{0\}$ 上则失败：取 $z_n=1/n,w_n=1/(n+1)$，输入距离为 $1/[n(n+1)]\to0$，输出距离恒为1。任何针对 $\varepsilon=1/2$ 的统一 $\delta$ 最后都会失效。</p>
+<h3>例6：平方函数在有界圆盘上与全平面上的差别</h3>
+<p>若 $|z|,|w|\le R$，则 $|z^2-w^2|\le2R|z-w|$，故平方在该圆盘上一致连续；圆盘是否含圆周不影响这条估计。</p>
+<p>全平面上取 $z_n=n,w_n=n+1/n$，有 $|w_n-z_n|=1/n\to0$，但 $|w_n^2-z_n^2|=2+1/n^2$ 不趋零，故不一致连续。失败来自远处变换越来越敏感，不是来自不连续点。</p>
+<h2 id="section-8">7. 紧集上的连续函数：教材两个重要结论</h2>
+<p>复平面中闭且有界的集合叫紧集。本课使用的紧性等价刻画是：其中任意序列都能抽出极限仍在集合中的收敛子列。</p>
+<p>若 $f$ 在非空紧集 $K$ 上连续，则：</p>
+<ol>
+<li>实数函数 $|f|$ 有界，并取得最大值、最小值。</li>
+<li>$f$ 在 $K$ 上一致连续。</li>
+</ol>
+<p>说“最大最小”时对象是 $|f|$ 这个实数量，不能直接对一般复数值 $f$ 比大小。</p>
+<p><strong>第一条的理由：</strong> 若模无界，可取 $z_n\in K$ 使 $|f(z_n)|&gt;n$。抽出 $z_{n_k}\to a\in K$ 后，连续性却给 $f(z_{n_k})\to f(a)$，矛盾。有界后，取函数模趋近其上确界的一列点，再抽子列并用连续性，就在极限点取到上界；下界同理。</p>
+<p><strong>第二条的理由：</strong> 若不一致连续，就存在 $\varepsilon_0&gt;0$ 及成对点 $z_n,w_n\in K$，输入距离小于 $1/n$，输出距离却至少 $\varepsilon_0$。从 $z_n$ 抽收敛子列到 $a$，同序号 $w_n$ 也趋于 $a$，连续性迫使输出距离趋零，矛盾。</p>
+<p>这些是充分条件。非紧集上的连续函数也可能一致连续，例如 $f(z)=z$；不能因“不是闭有界”就断言失败。</p>
+<h2 id="section-9">8. 考点总结与错解回查</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题目特征</th>
+<th>方法入口</th>
+<th>必须回答的关键一步</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>怀疑复极限不存在</td>
+<td>试坐标轴、斜线、曲线或序列</td>
+<td>找到两种趋近给不同结果</td>
+</tr>
+<tr>
+<td>需要证明存在</td>
+<td>因式分解、三角不等式、模估计</td>
+<td>同一个 $\delta$ 控制全部允许输入</td>
+</tr>
+<tr>
+<td>分段函数补值</td>
+<td>先求去心极限</td>
+<td>再令该点值等于极限</td>
+</tr>
+<tr>
+<td>一致连续</td>
+<td>全集上的统一估计，或成对反例</td>
+<td>$\delta$ 能否不依赖位置</td>
+</tr>
+<tr>
+<td>紧集与连续</td>
+<td>模的极值、一致连续定理</td>
+<td>闭、有界、函数在全体点连续</td>
+</tr>
+</tbody></table></div>
+<p>错解：“检查所有直线都为0，因此极限为0。”回到例2；“函数连续所以一致连续。”回到例5、6；“不紧所以不一致连续。”用恒等函数反驳。</p>
+<h2 id="section-10">9. 分层练习</h2>
+<h3>A组：定义与基本计算</h3>
+<ol>
+<li>求 $\lim_{z\to1-i}(z^2+i)$，说明为何可直接代入。</li>
+<li>求 $\bar z/z$ 在0的极限；写出两条允许输入路径。</li>
+<li>$f(z)=(z^2+1)/(z-i)$（$z\ne i$），补 $f(i)=c$。使它在 $i$ 连续的 $c$ 是多少？</li>
+</ol>
+<h3>B组：方法巩固</h3>
+<ol start="4">
+<li>对 $z\to1+i$，证明 $z^2\to2i$，给一个显式 $\delta(\varepsilon)$。</li>
+<li>设 $h(x+iy)=xy^2/(x^2+y^4)$，在原点之外定义。证明所有过原点直线上的极限都为0，却不存在复极限。</li>
+<li>证明 $1/z$ 在 $|z|\ge2$ 上一致连续，给出统一精度估计。</li>
+</ol>
+<h3>C组：综合与条件</h3>
+<ol start="7">
+<li>证明 $z^2$ 在 $|z|&lt;3$ 上一致连续，却在全平面上不一致连续；说明为什么开圆盘并不妨碍前一个结论。</li>
+<li>在 $K=\{1\le|z|\le2\}$ 上，讨论 $f(z)=z-1$ 的连续性、一致连续性，求 $|f|$ 的最大、最小值及达到点。</li>
+</ol>
+<details class="answer"><summary>A组答案与理由</summary>
+
+<ol>
+<li>多项式连续，代入得 $(1-i)^2+i=-i$。</li>
+<li>沿实轴为1，沿虚轴为 $-1$，所以极限不存在。</li>
+<li>去心域中约成 $z+i$，极限为 $2i$，故 $c=2i$。</li>
+</ol>
+</details>
+
+<details class="answer"><summary>B组规范解答</summary>
+
+<ol start="4">
+<li>令 $a=1+i$。先限制 $|z-a|&lt;1$，则 $|z+a|&lt;1+2\sqrt2$；取 $\delta=\min\{1,\varepsilon/(1+2\sqrt2)\}$，使 $|z^2-2i|=|z-a||z+a|&lt;\varepsilon$。</li>
+<li>沿 $y=kx$，$k\ne0$ 时为 $k^2x/(1+k^4x^2)\to0$，坐标轴上恒为0；沿 $x=y^2$ 则为 $1/2$。因此没有统一极限。</li>
+<li>任意 $z,w$ 的模均至少2，输出距离至多 $|z-w|/4$，取 $\delta=4\varepsilon$。输入来自同一指定集合即可，不要求线段全在集合中。</li>
+</ol>
+</details>
+
+<details class="answer"><summary>C组解答与条件检查</summary>
+
+<ol start="7">
+<li>圆盘内 $|z+w|&lt;6$，输出距离小于 $6|z-w|$，取 $\delta=\varepsilon/6$。不需要调用紧集定理，因为已有直接统一估计。全平面反例取 $z_n=n,w_n=n+1/n$，输入距离趋零、输出距离大于2。</li>
+<li>$f$ 处处连续；$K$ 闭有界，故一致连续，也可直接用输出距离等于输入距离证明。$|z-1|\le|z|+1\le3$，在 $z=-2$ 取最大值3；在 $z=1$ 取最小值0，两点都在 $K$ 内。</li>
+</ol>
+</details>
+
+<h2 id="section-11">最小记忆包</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文学术名称</th>
+<th>核心含义</th>
+<th>方法边界</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>复极限</td>
+<td>所有足够近输入都产生同一精度内输出</td>
+<td>两路径不同可否定；有限条甚至全部直线相同未必可证明</td>
+</tr>
+<tr>
+<td>连续</td>
+<td>附近极限等于该点值</td>
+<td>包括该点有定义</td>
+</tr>
+<tr>
+<td>一致连续</td>
+<td>整个定义集共用一个输入精度</td>
+<td>检查全集估计，不依赖固定点</td>
+</tr>
+<tr>
+<td>紧集上的连续函数</td>
+<td>模取得极值且一致连续</td>
+<td>条件是充分条件，不是必要条件</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>[!question] 自检1：证明不存在极限与证明存在极限，为什么需要的路径数量不同？
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!question] 自检2：$1/z$ 为什么在远离0的无界集合上仍可一致连续？
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!note] 学习反馈
+独立完成的题号：
+我漏掉的量词或定义域条件：
+需要重做的关键一步：</p>
+</blockquote>
+<h2 id="section-12">来源依据</h2>
+<ul>
+<li>教师讲义：9月16日PDF第2—5页，极限、连续、邻域映射与一致连续；第3页原图用于对应输入/输出邻域。</li>
+<li>教材：第三版§2.1，书页13、PDF第32页，复极限、连续、闭有界集合上的连续函数性质。</li>
+<li>路径反例、统一估计的证明展开、图解、紧集性质证明及分层练习为教学补充。术语：limit极限，continuity连续性，uniform continuity一致连续性，compact set紧集，Lipschitz estimate利普希茨估计。它们依次表达统一趋近、点上无跳变、全集精度统一、序列可抽出留在集内的极限，以及按距离成比例控制误差。</li>
+</ul>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-05-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 05 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-05-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

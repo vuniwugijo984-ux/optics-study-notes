@@ -1,0 +1,259 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第三章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">考点与题目入口</a><a href="#section-2">解后续题所需的工具</a><a href="#section-3">题1：按给定路径积分</a><a href="#section-4">题2：微元和模的位置</a><a href="#section-5">题3：同一函数，不同围道</a><a href="#section-6">题4：积分公式与高阶导数</a><a href="#section-7">题5：计算与全域单值</a><a href="#section-8">题6：共轭与分支须先按路径处理</a><a href="#section-9">作答验收</a><a href="#section-10">来源与覆盖边界</a></nav></details><h1>第三章教材习题：原题与完整解答</h1>
+<p>对应吴崇试、高春援《数学物理方法》第三版第三章习题，书页46—47（PDF65—66），共6题组、28分问。原题、原图与解析分开；下列未另规定方向的围道按逆时针计算，反向取负。数值答案不替代选法与条件检查。</p>
+<h2 id="section-1">考点与题目入口</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>考点</th>
+<th>原题</th>
+<th>正文位置与当前覆盖</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>参数化、折线与分支连续跟踪</td>
+<td>1(1)(i—ii)、1(2)(i—ii)</td>
+<td>第10课相关考点后附原题与答案</td>
+</tr>
+<tr>
+<td>$dz$、$\vert dz\vert$ 和模</td>
+<td>2(1—4)</td>
+<td>第10课圆周微元后附原题与答案</td>
+</tr>
+<tr>
+<td>解析域、奇点内外、围道变形</td>
+<td>3(1)(i)</td>
+<td>第11课可直接完成</td>
+</tr>
+<tr>
+<td>柯西积分公式、多个简单因子与绕行次数</td>
+<td>3的其余7问、4(1—4)</td>
+<td>第13课相应考点后附原题与答案</td>
+</tr>
+<tr>
+<td>高阶导数与路径上的代换</td>
+<td>4(5—8)、5(1—2)</td>
+<td>第13课高阶导数与原函数考点后附原题与答案</td>
+</tr>
+<tr>
+<td>柯西型积分，区分路径变量与外参数</td>
+<td>6(1)</td>
+<td>第14课柯西型积分考点后附原题与答案</td>
+</tr>
+<tr>
+<td>割线上下岸、方向及小弧消失</td>
+<td>6(2)</td>
+<td>第09、11、12课结合完成，附在第12课凹口考点后</td>
+</tr>
+</tbody></table></div>
+<p>28分问均已与第09—14课正文对应；第一、二章原题另有独立题册，亦已回填第01—09课相应考点后。覆盖表示材料已齐，不代替独立作答证据。</p>
+<details class="answer"><summary>教材原页：完整保留题号、分问与条件</summary>
+
+<img src="媒体库/第三章教材习题-原页46.png" alt="第三章教材习题-原页46" loading="lazy">
+<img src="媒体库/第三章教材习题-原页47.png" alt="第三章教材习题-原页47" loading="lazy">
+
+<p>第一页上半部属于前文Poisson公式，习题从“1.试按给定的路径……”开始。第二页下半部是无界区域高阶导数的正文补充，不是习题第7题。两页原图均未改写。</p>
+</details>
+
+<h2 id="section-2">解后续题所需的工具</h2>
+<p>第10—12课已有参数化、变形与小圆弧引理。下面一组工具便于做题时回查；系统推导见<a href="第13课-柯西积分公式与高阶导数.html">第13课-柯西积分公式与高阶导数</a>与<a href="第14课-柯西型积分与含参量积分.html">第14课-柯西型积分与含参量积分</a>。</p>
+<p><strong>柯西积分公式：</strong> $g$ 在逆时针简单闭围道 $C$ 及内部的邻域解析，$a$ 在内部，则</p>
+<p>$$
+\oint_C\frac{g(z)}{z-a}dz=2\pi i\,g(a).
+$$</p>
+<p>若 $a$ 在外部，被积函数在内部解析，积分为0。证明先挖去 $a$ 附近小圆，变形到逆时针小圆；小弧引理的系数为 $g(a)$，整圈张角 $2\pi$，得到公式。若 $a$ 在路径上，不能套用。</p>
+<p><strong>高阶导数公式：</strong> 同样条件下，$m$ 为正整数，</p>
+<p>$$
+\boxed{\oint_C\frac{g(z)}{(z-a)^m}dz
+=\frac{2\pi i}{(m-1)!}\,g^{(m-1)}(a).}
+$$</p>
+<p>分母 $m$ 次方对应 $m-1$ 次导数，阶乘为 $(m-1)!$。其依据是对第一公式的内部参数 $a$ 求导；围道与 $a$ 有正距离，分母统一远离0，使差商可在积分号下取极限，再归纳。它也证明解析函数有所有阶导数。这里只给本册所需工具，完整误差估计与含参量定理见第13—14课。</p>
+<p><strong>多个简单分母因子：</strong> 对 $N(z)/[(z-a)(z-b)]$，$a\ne b$，可以分别挖小圆。在 $a$ 附近把 $g_a=N(z)/(z-b)$ 当作解析分子，贡献 $2\pi i\,N(a)/(a-b)$；在 $b$ 附近贡献 $2\pi i\,N(b)/(b-a)$。只加围道内的点。一般 $g/h$ 在 $a$ 处若 $h(a)=0,h'(a)\ne0$，相同局部系数为 $g(a)/h'(a)$，由 $h(z)/(z-a)\to h'(a)$ 与小圆弧引理得到。本册不依赖尚未系统讲的留数定理。</p>
+<p><strong>绕行次数：</strong> 对不经过点 $a$ 的闭路，沿路连续跟踪 $z-a$ 的辐角，总变化为 $2\pi w$，整数 $w$ 称绕数。相应小圆贡献要乘 $w$。简单逆时针闭路的内点 $w=1$，两周可为2；自交闭路不能只凭“画成一条线”就当一周。</p>
+<p><a id="ch3-1"></a></p>
+<h2 id="section-3">题1：按给定路径积分</h2>
+<p><strong>原题。</strong> 试按给定的路径计算下列积分：</p>
+<p>(1) $\int_0^{2+i}\operatorname{Re}z\,dz$，积分路径为：(i) 线段 $[0,2]$ 和 $[2,2+i]$ 组成的折线；(ii) 线段 $z=(2+i)t,\ 0\le t\le1$。</p>
+<p>(2) $\int_C dz/\sqrt z$，规定 $\sqrt z|_{z=1}=1$，积分路径为由 $z=1$ 出发的：(i) 单位圆的上半周；(ii) 单位圆的下半周。</p>
+<details class="answer"><summary>完整答案：先代路径与微元，再积分</summary>
+
+<p>(1)(i) 实轴段设 $z=x,\ x:0\to2$；竖段设 $z=2+iy,\ y:0\to1$：
+$$
+I=\int_0^2x\,dx+\int_0^1 2i\,dy=2+2i.
+$$
+(1)(ii) 先写 $dz=(2+i)dt$、$\operatorname{Re}z=2t$，故 $I=\int_0^1 2t(2+i)dt=2+i$。同端点不同路径，结果确实不同。</p>
+<p>(2) 设 $z=e^{it}$，由起值连续跟踪 $\sqrt z=e^{it/2}$，不要在终点强制重置辐角。通式为
+$$
+\int_C\frac{dz}{\sqrt z}=\int i e^{it/2}dt=2e^{it/2}\Big|_{\rm 起}^{\rm 终}.
+$$
+上弧 $t:0\to\pi$，得 $2i-2$；下弧 $t:0\to-\pi$，得 $-2i-2$。两路在终点分别到达根式的 $i,-i$，不是同一个连续分支值。两答案互为共轭，与上下路径镜面对称相符。</p>
+</details>
+
+<p><a id="ch3-2"></a></p>
+<h2 id="section-4">题2：微元和模的位置</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>$$
+\text{(1)}\ \oint_{|z|=1}\frac{dz}{z};\qquad
+\text{(2)}\ \oint_{|z|=1}\frac{|dz|}{z};\qquad
+\text{(3)}\ \oint_{|z|=1}\frac{dz}{|z|};\qquad
+\text{(4)}\ \oint_{|z|=1}\left|\frac{dz}{z}\right|.
+$$</p>
+<details class="answer"><summary>完整答案：四题不能使用同一个微元</summary>
+
+<p>统一令 $z=e^{it},0\le t\le2\pi$，则 $dz=ie^{it}dt$、$|dz|=dt$、$|z|=1$。四题依次变为
+$$
+i\int_0^{2\pi}dt=2\pi i,\quad
+\int_0^{2\pi}e^{-it}dt=0,\quad
+i\int_0^{2\pi}e^{it}dt=0,\quad
+\int_0^{2\pi}dt=2\pi.
+$$
+第(4)题将整个位移比值取模，结果为非负实数；不能把最后一题当成第(1)题的绝对值计算，尽管本题两者大小偶然相同。</p>
+</details>
+
+<p><a id="ch3-3"></a></p>
+<h2 id="section-5">题3：同一函数，不同围道</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\oint_C\frac1{z^2-1}\sin\frac{\pi z}{4}\,dz$，$C$ 分别为：(i) $|z|=1/2$；(ii) $|z-1|=1$；(iii) $|z|=3$；(iv) $|z|=R,\ R\to\infty$。</p>
+<p>(2) $\oint_C\frac1{z^2+1}e^{iz}dz$，$C$ 分别为：(i) $|z-i|=1$；(ii) $|z|=2$；(iii) $|z+i|+|z-i|=2\sqrt2$；(iv) 闭合曲线 $r=3-\sin^2(\theta/4)$。</p>
+<details class="answer"><summary>完整答案：(1)先判断±1的位置，不凭大半径猜测消失</summary>
+
+<p>未定义点为 $\pm1$，局部解析分子的取值系数为
+$$
+A_+=\frac{\sin(\pi/4)}2=\frac{\sqrt2}{4},\qquad
+A_-=\frac{\sin(-\pi/4)}{-2}=\frac{\sqrt2}{4}.
+$$
+(i) 两点都在外，内部解析，得0；(ii) 只含1，得 $2\pi iA_+=\pi i/\sqrt2$；(iii) 两点均在内，得 $2\pi i(A_++A_-)=\sqrt2\pi i$；(iv) 每个 $R&gt;1$ 都围住两点，结果恒为 $\sqrt2\pi i$，故极限同值。</p>
+<p>第(iv)题不能按“分母二次，所以大圆积分为0”处理，分子不是有理式的固定次数多项式。$\sin(\pi z/4)$ 在虚轴方向指数增长，不满足整圆上相应乘积一致趋0的条件。</p>
+</details>
+
+<img src="媒体库/第三章习题3-双周极坐标.png" alt="第三章习题3-双周极坐标" loading="lazy">
+
+<p>教学图对应题3(2)(iv)原式：蓝线为 $0\to2\pi$，从正实轴3到2；红线为 $2\pi\to4\pi$，再回到3。只画前一段不是闭路。两段在负实轴 $-5/2$ 相交；两点 $\pm i$ 始终位于半径至少2的内侧。</p>
+<details class="answer"><summary>完整答案：(2)含椭圆与极坐标参数范围辨析</summary>
+
+<p>在 $i,-i$ 附近的局部系数为
+$$
+B_+=\frac{e^{-1}}{2i},\qquad B_-=-\frac e{2i}.
+$$
+(i) 只含 $i$，得 $\pi e^{-1}$；(ii) 两点各绕一周，得 $\pi(e^{-1}-e)=-2\pi\sinh1$。</p>
+<p>(iii) 是以 $\pm i$ 为焦点的椭圆。半长轴为 $\sqrt2$、半焦距为1，所以半短轴为1；$\pm i$ 均在内部，正向一周与(ii)相同。</p>
+<p>(iv) 原题只给极坐标方程、未另列参数范围。按保持 $r\ge0$ 的最小完整参数周期 $0\le\theta\le4\pi$ 解释，$r$ 从3降到2再回3，总辐角增加 $4\pi$。因 $r\ge2&gt;|\pm i|$，围道可在不碰 $\pm i$ 的条件下径向变到半径3的两周圆，两个点的绕数均为2。因此
+$$
+I=2\pi(e^{-1}-e)=-4\pi\sinh1.
+$$
+若只取 $0\to2\pi$，起终位置分别为3和2，不构成题目所称闭合曲线；若另加一段使其闭合，已改变路径，通常只绕一周。若课堂明确另有围道定义，应按该定义重算；不能无说明地把原式改成 $\sin^2\theta$，或把两周答案除以2。</p>
+</details>
+
+<p><a id="ch3-4"></a></p>
+<h2 id="section-6">题4：积分公式与高阶导数</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \oint_{|z|=2}\frac{\cos z}{z}dz;&amp;
+(2)&amp;\ \oint_{|z|=2}\frac{z^2-1}{z^2+1}dz;\\
+(3)&amp;\ \oint_{|z|=2}\frac{\sin(e^z)}z dz;&amp;
+(4)&amp;\ \oint_{|z|=2}\frac{e^z}{\cosh z}dz;\\
+(5)&amp;\ \oint_{|z|=2}\frac{\sin z}{z^2}dz;&amp;
+(6)&amp;\ \oint_{|z|=2}\frac{|z|e^z}{z^2}dz;\\
+(7)&amp;\ \oint_{|z|=2}\frac{\sin z}{z^4}dz;&amp;
+(8)&amp;\ \oint_{|z|=2}\frac{dz}{z^2(z^2+16)}.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>完整答案：(1)—(4)普通积分公式与简单零点</summary>
+
+<p>(1) 分子 $\cos z$ 全平面解析，公式给 $2\pi i\cos0=2\pi i$。</p>
+<p>(2) 先分解 $(z^2-1)/(z^2+1)=1-2/(z^2+1)$；常数积分0，剩下两个点的局部系数分别为 $-1/i$ 和 $1/i$，相加为0，故积分为0。</p>
+<p>(3) $g(z)=\sin(e^z)$ 是两个全平面解析函数的复合，得 $2\pi i\,g(0)=2\pi i\sin1$。注意先代 $z=0$ 到指数中，$e^0=1$。</p>
+<p>(4) $\cosh z=0$ 等价于 $e^{2z}=-1$，零点 $z=i\pi(k+1/2)$，圆内只有 $\pm i\pi/2$。因 $\cosh' z=\sinh z$，两处局部系数都是 $e^a/\sinh a=1$。两点各贡献 $2\pi i$，合计 $4\pi i$。不要漏掉下半平面的零点。</p>
+</details>
+
+<details class="answer"><summary>完整答案：(5)—(8)先写分母阶数，再确定导数</summary>
+
+<p>(5) $m=2$，取分子一阶导数，结果 $2\pi i(\sin z)'_{z=0}=2\pi i$。</p>
+<p>(6) 先利用<strong>仅在路径上成立</strong>的 $|z|=2$，把原积分改成 $2\oint e^z/z^2 dz=4\pi i$。不是声称 $|z|e^z$ 在内部解析。</p>
+<p>(7) $m=4$，需分子三阶导数 $(\sin z)'''=-\cos z$，故
+$$
+I=\frac{2\pi i}{3!}(-1)=-\frac{\pi i}{3}.
+$$
+(8) $g(z)=1/(z^2+16)$ 的未定义点 $\pm4i$ 在圆外，所以在闭圆盘邻域解析。原积分为 $\oint g(z)/z^2 dz=2\pi i g'(0)=0$，因为 $g'(z)=-2z/(z^2+16)^2$。分母有二阶因子不意味着积分一定非零。</p>
+</details>
+
+<p><a id="ch3-5"></a></p>
+<h2 id="section-7">题5：计算与全域单值</h2>
+<p><strong>原题。</strong> (1) 计算积分 $\oint_{|z|=1}e^z\,dz/z^3$；</p>
+<p>(2) $a$ 取何值时，函数 $F(z)=\int_{z_0}^z e^z(1/z+a/z^3)dz$ 是单值的？</p>
+<p>原题的积分变量与上限使用同一个字母。本解析改用 $\zeta$ 作运行变量，保留原题函数与条件。第(2)问按自然域 $\mathbb C\setminus\{0\}$ 上任意允许路径的全域单值理解；若只限制在已割开的单连通域，任意 $a$ 都有单值原函数，不能混淆这两个问题。</p>
+<details class="answer"><summary>完整答案：必要条件还要检查充分性</summary>
+
+<p>(1) $m=3$，$g=e^z$，二阶导数在0取1，结果 $2\pi i/2!=\pi i$。</p>
+<p>(2) 若全域单值，则绕原点一圈的积分应为0，故
+$$
+0=\oint e^\zeta\left(\frac1\zeta+\frac a{\zeta^3}\right)d\zeta
+=2\pi i+a\pi i.
+$$
+得必要条件 $a=-2$。为证充分性，直接构造单值原函数
+$$
+H(z)=e^z\left(\frac1z+\frac1{z^2}\right),\qquad
+H'(z)=e^z\left(\frac1z-\frac2{z^3}\right).
+$$
+因此 $F(z)=H(z)-H(z_0)$ 在去心平面单值，$a=-2$ 确实充分。此处 $z_0\ne0$；不能只写一个闭路积分为0就跳过充分性说明。</p>
+</details>
+
+<p><a id="ch3-6"></a></p>
+<h2 id="section-8">题6：共轭与分支须先按路径处理</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $f(z)=\oint_{|\zeta|=2}\frac{(\zeta^*)^2e^\zeta}{\zeta-z}d\zeta$（其中 $\zeta^*$ 是复数 $\zeta$ 的复共轭，$z$ 是复数，且 $|z|\ne2$）；</p>
+<p>(2) $\oint_{|z|=1}\ln\frac{2z+1}{2z-1}\frac{dz}{z+2}$，在实轴上沿 $-1/2$ 到 $1/2$ 作割线，规定割线上岸 $\arg\frac{2z+1}{2z-1}=\pi$。</p>
+<details class="answer"><summary>完整答案：(1)区分ζ的圈内奇点和参数z的圈内外</summary>
+
+<p>在积分路径上，$\zeta\zeta^*=4$，所以 $(\zeta^*)^2=16/\zeta^2$，得到
+$$
+f(z)=16\oint_{|\zeta|=2}\frac{e^\zeta}{\zeta^2(\zeta-z)}d\zeta.
+$$
+这只是路径上的恒等替换，不宣称共轭函数在圆盘内解析。</p>
+<p>当 $|z|&gt;2$，只有 $\zeta=0$ 在内，为二阶分母。将 $g(\zeta)=e^\zeta/(\zeta-z)$ 代入公式：
+$$
+f(z)=32\pi i\,g'(0)=-32\pi i\left(\frac1z+\frac1{z^2}\right).
+$$
+当 $0&lt;|z|&lt;2$，还要加 $\zeta=z$ 的贡献 $32\pi i e^z/z^2$，故
+$$
+f(z)=32\pi i\,\frac{e^z-1-z}{z^2}.
+$$
+当 $z=0$，不要往这条带 $z^{-2}$ 的表达式机械代0；回原积分 $16\oint e^\zeta/\zeta^3 d\zeta$ 得 $16\pi i$。综合为
+$$
+\boxed{f(z)=
+\begin{cases}
+32\pi i(e^z-1-z)/z^2,&amp;0&lt;|z|&lt;2,\\
+16\pi i,&amp;z=0,\\
+-32\pi i(1/z+1/z^2),&amp;|z|&gt;2.
+\end{cases}}
+$$
+题目排除 $|z|=2$，因为运行点可能与外参数重合；该圈上的情况不混入任何一个分支。</p>
+</details>
+
+<img src="媒体库/第三章习题6-割线上下岸.png" alt="第三章习题6-割线上下岸" loading="lazy">
+
+<p>教学图只表示缩到割线附近的同向逆时针小围道。上岸从 $1/2$ 向 $-1/2$ 走，下岸从 $-1/2$ 向 $1/2$ 走。被积函数的另一未定义点 $-2$ 位于单位圆外，不在此变形区域内。</p>
+<details class="answer"><summary>完整答案：(2)先求两岸之差，不能把两岸对数相消</summary>
+
+<p>记 $L(z)=\ln[(2z+1)/(2z-1)]$，割线端点为 $\pm1/2$。对 $-1/2&lt;x&lt;1/2$，比值为负；从上半平面逼近时，这个比值落在负实轴下方。题设把上岸连续辐角选为 $\pi$，则在同一个外域解析对数分支中，下岸辐角为 $3\pi$，因而
+$$
+L_-(x)-L_+(x)=2\pi i.
+$$
+另一种整体平移 $2\pi i$ 的分支也不改变这个差。不能在同一个连通外域中把上岸选为 $\pi$、下岸随意选成 $-\pi$，而又忽略外侧连续性。</p>
+<p>将单位圆逆时针缩成割线外的小围道。端点附近对数只按 $\ln\rho$ 增长，端帽贡献被 $C\rho(1+|\ln\rho|)$ 控制，趋0；$1/(z+2)$ 在整片区域解析。按图中上左下右的行进方向，
+$$
+\begin{aligned}
+I&amp;=\int_{1/2}^{-1/2}\frac{L_+(x)}{x+2}dx
++\int_{-1/2}^{1/2}\frac{L_-(x)}{x+2}dx\\
+&amp;=2\pi i\int_{-1/2}^{1/2}\frac{dx}{x+2}
+=\boxed{2\pi i\ln\frac53}.
+\end{aligned}
+$$
+检查：若将整个 $L$ 加 $2\pi ik$，原积分增加 $2\pi ik\oint dz/(z+2)=0$，结果不变，符合分支整体平移的检验。</p>
+</details>
+
+<h2 id="section-9">作答验收</h2>
+<p>每一分问先遮住答案，独立写出“路径与方向—函数未定义点—适用通式—代入—结果检查”。能看懂解析还不计为会做；能在变换半径、反向或改变分支后重新完成，才有方法迁移的证据。未能独立完成的分问返回对应考点，不以是否看完一整章作为唯一标准。</p>
+<h2 id="section-10">来源与覆盖边界</h2>
+<p>原题按教材书页46—47（PDF65—66）逐分问对照图面转写；两张原页保留。答案与两幅教学图为独立编写，原题3(2)(iv)参数范围、5(2)自然域解释均在对应题明示。工具依据教材§3.4—3.6，书页40—43（PDF59—62）及本课程第09—12课；相关原页已核对。本册提供第三章全部习题的答案，不等于已完成第三章全部理论正文，亦不等于读者已掌握28分问。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-ch3problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch3problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch3problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

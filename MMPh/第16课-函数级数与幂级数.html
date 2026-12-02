@@ -1,0 +1,771 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第16课-函数级数与幂级数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课问题与推理主线</a><a href="#section-2">1. 同一个形式和，在不同点可以有不同命运</a><a href="#section-3">2. 一致收敛：把“选同一个项数”放进量词</a><a href="#section-4">3. 优级数判别：把整片误差压到一个数项尾和</a><a href="#section-5">4. 一致控制究竟允许交换哪些运算</a><a href="#section-6">5. 幂级数为什么自然划出一个圆</a><a href="#section-7">6. 从半径到整个收敛集合：圆周必须补最后一步</a><a href="#section-8">7. 幂级数是解析函数：逐项运算与一个生成公式</a><a href="#section-9">8. Abel第二定理：合法地从圆内走到边界</a><a href="#section-10">9. 从统一尾部回到含参量积分：教材高斯积分例</a><a href="#section-11">10. 带星拓展：发散级数与渐近展开</a><a href="#section-12">选法回路与最小记忆包</a><a href="#section-13">快速检查与反馈</a><a href="#section-14">来源依据</a></nav></details><h1>第16课：函数级数与幂级数</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第13—15课，极限、连续、柯西公式与级数</p>
+<h2 id="section-1">本课问题与推理主线</h2>
+<p>“每个点最后都算对”不保证“同一批项数能让所有点都算准”。这一差别决定无限求和后能不能保留连续、积分和解析性，也决定幂级数为什么有收敛圆。</p>
+<p>本课沿一条链展开：<strong>逐点求和→统一控制余项→合法交换运算→幂级数的圆形收敛域→边界另判→从内部恢复边界值</strong>。核心：<a href="知识点/逐点与一致收敛.html">逐点与一致收敛</a>、<a href="知识点/幂级数与收敛半径.html">幂级数与收敛半径</a>；辅助：局部一致、Abel两定理、原函数与复对数的支。题目既用于调用结论，也用于发现结论为什么需要那些条件。</p>
+<img src="媒体库/第16课-一致控制与合法运算.png" alt="第16课-一致控制与合法运算" loading="lazy">
+
+<p>读图时沿实线走：有限和先存在；统一尾部控制使极限保留性质；幂级数自动提供内部紧集控制。虚线提醒圆周必须重新审题，不能把内部结论越界使用。</p>
+<h2 id="section-2">1. 同一个形式和，在不同点可以有不同命运</h2>
+<p>设每个 $u_n(z)$ 在集合 $E$ 上有定义。对固定点 $z$，$\sum u_n(z)$ 就是第15课的数项级数；在每一点分别收敛，称<strong>逐点收敛</strong>，其和记 $S(z)$。收敛域是使级数收敛的点的集合，先不假定它一定开、连通或是圆。</p>
+<p>教材例4.2的 $\sum_{n=0}^\infty z^n$，有限部分和为
+$$
+S_N(z)=\frac{1-z^{N+1}}{1-z}.
+$$
+故在 $|z|&lt;1$ 收敛到 $S(z)=1/(1-z)$，在 $|z|\ge1$ 通项不趋0而发散。这时余项
+$$
+R_N(z)=S(z)-S_N(z)=\frac{z^{N+1}}{1-z}.
+$$
+固定某个 $z$，它会趋0；但 $z$ 越靠近1，要达到同一误差所需的 $N$ 就越大。</p>
+<details class="answer"><summary>教师原页：10月14日第7页下部至第8页</summary>
+
+<img src="媒体库/第16课-教师10月14日原页08.png" alt="第16课-教师10月14日原页08" loading="lazy">
+
+<p>原页从 $\forall z_0\in G,\sum u_n(z_0)=f(z_0)$ 进入“每点各自成立”的收敛；例4.2是几何级数。第7页下半部的函数级数定义见前课保留原页。这里的 $f:G\to\mathbb C$ 只是和函数，尚未据此证明它连续或解析。</p>
+</details>
+
+<h2 id="section-3">2. 一致收敛：把“选同一个项数”放进量词</h2>
+<p>逐点收敛是
+$$
+\forall z\in E,\ \forall\varepsilon&gt;0,\quad
+\exists N=N(z,\varepsilon),\quad
+n\ge N\Longrightarrow|S(z)-S_n(z)|&lt;\varepsilon.
+$$
+一致收敛要求
+$$
+\boxed{\forall\varepsilon&gt;0,\ \exists N=N(\varepsilon),\
+\forall z\in E,\ \forall n\ge N,\quad
+|S(z)-S_n(z)|&lt;\varepsilon.}
+$$
+区别不在于每个点的最终误差，而在于阈值 $N$ 能否在整片集合通用。知道 $S$ 时，等价地检查 $\sup_{z\in E}|R_N(z)|\to0$；上确界是所有点误差的最小共同上界，不要求在某点实际取到。</p>
+<p>不知道 $S$ 时，可用<strong>一致柯西准则</strong>：
+$$
+\forall\varepsilon&gt;0,\ \exists N,\quad
+\forall z\in E,\ \forall n\ge N,\ \forall p\ge1,\quad
+\left|\sum_{k=n+1}^{n+p}u_k(z)\right|&lt;\varepsilon.
+$$
+仍需同时控制所有尾块，而不只控制单项。</p>
+<p><strong>几何级数的两种区域。</strong> 在 $|z|\le r&lt;1$，
+$|R_N(z)|\le r^{N+1}/(1-r)\to0$，故一致收敛。在整个 $|z|&lt;1$ 上，
+$\sup|u_n(z)|=\sup|z^n|=1$，连一致趋0的必要条件都不满足，所以不一致收敛。单位圆盘内<strong>每个紧子集</strong>都能落入某个较小闭圆盘，因此称其<strong>内闭一致收敛</strong>，也称局部一致收敛（uniform convergence on compact subsets）。</p>
+<img src="媒体库/第16课-几何级数的误差.png" alt="第16课-几何级数的误差" loading="lazy">
+
+<p>横坐标是在实轴上逼近1的 $x$，纵坐标是原和与有限和；增加项数改善每个固定点，却不能用有限多项统一追上1附近无界增长的和。图只取实轴已足以否定整个复圆盘的一致性；证明一致则需控制全部点。</p>
+<p><strong>自编A1：</strong> $\sum z^n$ 在 $|z|\le1/2$ 与 $|z|&lt;1$ 上各是什么收敛？“每个小闭盘都一致”能否省掉“小”字？</p>
+<details class="answer"><summary>A1答案</summary>
+
+<p>前者绝对且一致，后者逐点绝对、内闭一致，但不在整个开单位圆盘上一致。小盘所需阈值依赖其半径 $r$；$r\uparrow1$ 时不能继续当成同一个阈值。</p>
+</details>
+
+<h3>教材随堂练习4.2：绝对与一致是两条不同的轴</h3>
+<p><strong>原题。</strong> 设 $x$ 为实数，证明级数 $\sum_{n=1}^\infty x^2/(1+x^2)^n$ 绝对收敛，但不一致收敛；而级数 $\sum_{n=1}^\infty(-1)^n/(n+x^2)$ 一致收敛，但不绝对收敛。</p>
+<details class="answer"><summary>教材随堂练习4.2原页</summary>
+
+<img src="媒体库/第四章随堂练习4-2-教材原页.png" alt="第四章随堂练习4-2-教材原页" loading="lazy">
+
+<p>原题和上下文保留；本节只处理标明的练习，页内其他正文见对应考点。</p>
+</details>
+
+<details class="answer"><summary>完整答案：定义集均取全体实数</summary>
+
+<p>第一题在 $x=0$ 时每项都为0，和为0；固定 $x\ne0$ 是正项几何级数，和为1，故每点绝对收敛。然而其和在0跳变，每个有限和都连续，因此不可能在 $\mathbb R$ 一致收敛。也可直接算余项：$x\ne0$ 时为 $(1+x^2)^{-N}$，其上确界为1，不能趋0。</p>
+<p>第二题对每个 $x$ 振幅 $1/(n+x^2)$ 单调趋0，由交错余项估计
+$$
+|R_N(x)|\le\frac1{N+1+x^2}\le\frac1{N+1}.
+$$
+同一上界与 $x$ 无关，故在全实轴一致收敛。但固定 $x$ 时，
+$[1/(n+x^2)]/(1/n)\to1$，绝对值级数与调和级数同样发散。逐点绝对不推出一致；一致也不推出逐点绝对。</p>
+</details>
+
+<h3>教材原题·第四章题5：连续多项式的和出现跳变</h3>
+<p><strong>原题。</strong> 证明级数
+$$
+\sum_{n=0}^{\infty}
+\left(\frac{z^{n+1}}{n+1}-\frac{2z^{2n+3}}{2n+3}\right)
+$$
+的和函数在 $z=1$ 点不连续。</p>
+<details class="answer"><summary>完整答案：内部先求和，端点回原分组</summary>
+
+<p>在 $|z|&lt;1$ 绝对收敛，可将两部分分开。在任意小闭盘 $|z|\le r&lt;1$ 上，几何尾项有共同上界；沿固定线段的积分误差不超过“线段长乘尾项上界”，所以可逐项积分（系统定理见第16课§4、7）。由此得到
+$$
+\sum_{k=1}^{\infty}\frac{z^k}k=-\operatorname{Log}(1-z),\qquad
+\sum_{k=0}^{\infty}\frac{z^{2k+1}}{2k+1}
+=\frac12\operatorname{Log}\frac{1+z}{1-z}.
+$$
+第二部分从三次项开始，所以
+$$
+S(z)=-\operatorname{Log}(1-z)
+-2\left[\frac12\operatorname{Log}\frac{1+z}{1-z}-z\right]
+=2z-\operatorname{Log}(1+z).
+$$
+这里各对数取由 $z=0$ 连续确定的支，圆盘内 $\operatorname{Re}(1\pm z)&gt;0$，没有跨割线。沿实轴 $x\uparrow1$，
+$$
+\lim_{x\uparrow1}S(x)=2-\ln2.
+$$
+但在 $z=1$ 必须保持原题分组，不能拆成两个发散级数。令 $H_M=\sum_{k=1}^M1/k$，有限和为
+$$
+S_N(1)=\sum_{n=0}^N\left(\frac1{n+1}-\frac2{2n+3}\right)
+=2H_{N+1}-2H_{2N+3}+2.
+$$
+因 $H_{2N+3}-H_{N+1}\to\ln2$，得到
+$$
+\boxed{S(1)=2-2\ln2\ne2-\ln2.}
+$$
+<img src="媒体库/第四章习题5-两种极限与跳变.png" alt="第四章习题5-两种极限与跳变" loading="lazy"></p>
+<p>每一项是连续多项式，若在包含1及左邻域的集合上一致收敛，和必连续，矛盾。因此那里不一致收敛。</p>
+<p><strong>为什么不违反幂级数的Abel第二定理？</strong> 原式是按每个括号求和的函数级数。内部绝对收敛后重排为 $2z-\operatorname{Log}(1+z)$ 的幂级数；该重排在端点不再自动合法。原括号序列在1的和，与重排后的幂级数在1的和，是不同的极限过程。</p>
+</details>
+
+<p>读完本题再回头看量词：不能统一选项数，允许“靠近端点”与“增加项数”两种操作得到不同极限。发现这类差异时，应查换序条件，而不是把连续性定理本身改掉。</p>
+<h2 id="section-4">3. 优级数判别：把整片误差压到一个数项尾和</h2>
+<p><strong>Weierstrass的M判别法</strong>（魏尔斯特拉斯优级数判别）：若存在与 $z$ 无关的非负常数 $M_n$，使最终所有 $z\in E$ 都有
+$|u_n(z)|\le M_n$，且 $\sum M_n&lt;\infty$，则 $\sum u_n$ 在 $E$ 绝对而且一致收敛。</p>
+<p>理由是尾块满足
+$$
+\sup_{z\in E}\left|\sum_{k=n+1}^{n+p}u_k(z)\right|
+\le\sum_{k=n+1}^{n+p}M_k.
+$$
+右边是同一个收敛数项级数的尾块。有限个初项可以忽略；$M_n$ 若仍随 $z$ 变化，就没有完成证明。</p>
+<p>这是充分条件，找不到收敛优级数不等于不一致。上节交错级数恰好说明：利用抵消也可能一致收敛，而 $\sum\sup|u_n|$ 仍发散。</p>
+<p><strong>自编A2：</strong> $\sum_{n\ge1}z^n/n^2$ 在闭单位圆盘上是否绝对一致？能否据此说求导后的级数也在闭盘上一致？</p>
+<details class="answer"><summary>A2答案</summary>
+
+<p>$|z^n/n^2|\le1/n^2$，故原级数在闭盘绝对一致。求导后为 $\sum z^{n-1}/n$，在 $z=1$ 发散，所以不能说闭盘上一致。解析求导结论适用于开圆盘内部，并在其中的紧集一致，不自动延伸到边界。</p>
+</details>
+
+<details class="answer"><summary>教师原页：10月16日第1页，统一阈值与优级数</summary>
+
+<img src="媒体库/第16课-教师10月16日原页01.png" alt="第16课-教师10月16日原页01" loading="lazy">
+
+<p>上半页特意划出“N与 $z$ 无关”，这是本课核心。常数项级数指每项不依赖 $z$ 的数项级数，不是“每项都等于同一个常数”。本页下部进入幂级数及Thm.4.1；Thm.是定理的缩写，Abel译为阿贝尔。</p>
+</details>
+
+<h2 id="section-5">4. 一致控制究竟允许交换哪些运算</h2>
+<h3>连续与逐项取极限</h3>
+<p>若每个 $u_n$ 在 $z_0$ 连续，且级数在 $z_0$ 邻近的相应集合上一致收敛，则 $S$ 在 $z_0$ 连续，并且
+$$
+\lim_{z\to z_0}\sum_nu_n(z)=\sum_n\lim_{z\to z_0}u_n(z).
+$$
+证明把误差分成“$S-S_N$、有限和 $S_N(z)-S_N(z_0)$、$S_N-S$”三段。先统一选 $N$ 压住两侧，再用有限和的连续性选邻域。若阈值依赖 $z$，选定 $N$ 后就无法控制附近全部点。</p>
+<h3>沿有限曲线逐项积分</h3>
+<p>若 $C$ 为有限分段光滑曲线，每项在 $C$ 上连续，且级数在 $C$ 上一致收敛，则
+$$
+\int_C\sum_nu_n(z)dz=\sum_n\int_Cu_n(z)dz.
+$$
+因为积分误差模不超过
+$L(C)\sup_C|S-S_N|\to0$。这里曲线固定且长度有限；无限曲线需另控制远处的尾部。</p>
+<h3>解析函数的内闭一致极限：为什么复求导更稳定</h3>
+<p><strong>Weierstrass定理：</strong> 若 $u_n$ 在开域 $G$ 解析，$\sum u_n$ 在 $G$ 的每个紧子集上一致收敛，则和 $S$ 在 $G$ 解析，且对任意非负整数 $p$，
+$$
+S^{(p)}(z)=\sum_nu_n^{(p)}(z),
+$$
+右边也在每个紧子集上一致收敛。教材采用更强的“在 $G$ 上一致”的假设；本课用够用而更自然的内闭一致版本，并说明依据。</p>
+<p>取 $z_0$ 周围闭小圆盘连边界均在 $G$。对有限和 $S_N$ 用柯西公式，再在圆周上用一致极限交换积分，得到
+$$
+S(z)=\frac1{2\pi i}\oint_C\frac{S(\zeta)}{\zeta-z}d\zeta.
+$$
+右边是连续权重的柯西型积分，第14课已证明其解析。高阶导数同理，对与圆周相距至少 $\delta&gt;0$ 的内点，
+$$
+|S_N^{(p)}(z)-S^{(p)}(z)|
+\le\frac{p!\,L(C)}{2\pi\delta^{p+1}}
+\sup_C|S_N-S|.
+$$
+这使导数也被同一个圆周误差控制。一般紧集可用有限个这样的小圆盘覆盖。<strong>第13—14课的积分工具，在这里把“极限可否求导”变成了边界误差估计。</strong></p>
+<p><strong>自编B1：</strong> 实变量 $f_N(x)=\sin(Nx)/N$ 一致趋0，其导数是否一致趋0？这为什么不反驳刚才的复解析定理？</p>
+<details class="answer"><summary>B1答案</summary>
+
+<p>在实轴上 $|f_N|\le1/N$，一致趋0；但 $f_N'(0)=1$，导数甚至不在0趋于极限函数的导数0。复变量延伸 $\sin(Nz)/N$ 在任何包含非实点的开邻域上都不局部一致趋0：例如 $z=iy$、$y\ne0$ 时模为 $|\sinh(Ny)|/N$，反而增长。缺少的是复开邻域的统一控制，不是定理失效。</p>
+</details>
+
+<p>即使原解析级数在整个开域上一致，导数也只保证内闭一致。例如 $\sum z^n/n^2$ 在开单位圆盘一致，而导数和为 $-\operatorname{Log}(1-z)/z$（0点按连续补值），在靠近1时无界；每个导数有限和却有界，因而不可能在全开盘一致收敛。</p>
+<h2 id="section-6">5. 幂级数为什么自然划出一个圆</h2>
+<p>幂级数为
+$$
+\sum_{n=0}^\infty c_n(z-a)^n.
+$$
+$a$ 是展开中心，$c_n$ 是固定复系数，变化量是 $z-a$。若坐标有单位，则 $c_n$ 的单位须使每项与和相同；本课计算按无量纲复数处理。</p>
+<p><strong>Abel第一定理：</strong> 若它在 $z_0\ne a$ 收敛，则在
+$|z-a|&lt;|z_0-a|$ 内绝对收敛，并在每个
+$|z-a|\le r&lt;|z_0-a|$ 上一致收敛。</p>
+<p>从收敛得到项 $c_n(z_0-a)^n$ 有界，设模不超过 $M$。于是
+$$
+|c_n(z-a)^n|\le M\left(\frac{|z-a|}{|z_0-a|}\right)^n
+\le M\left(\frac r{|z_0-a|}\right)^n.
+$$
+右边是收敛几何优级数。真正起作用的是两种半径的比值小于1，而不是 $z$ 与 $z_0$ 必须在同一射线上。</p>
+<p><strong>推论：</strong> 若在 $z_1$ 发散，则所有 $|z-a|&gt;|z_1-a|$ 的点都发散；否则在更远的收敛点用第一定理，会推出 $z_1$ 收敛而矛盾。</p>
+<p>所以有一个收敛半径 $R\in[0,\infty]$：圆内绝对且内闭一致，圆外发散；圆周另判。$R=0$ 时只在中心取 $c_0$；$R=\infty$ 时对所有有限复数收敛，但不包含无穷远点这一额外位置。</p>
+<img src="媒体库/第16课-收敛圆与边界.png" alt="第16课-收敛圆与边界" loading="lazy">
+
+<p>图中 $a$ 是圆心，$r&lt;R$ 的小闭圆用于统一控制，外圈仅表示分界，不能用统一实线暗示边界全部收敛。同一半径上的点，边界行为也可能因角度不同而不同。</p>
+<h3>由系数计算半径</h3>
+<p><strong>Cauchy–Hadamard公式</strong>（柯西—阿达马公式）：
+$$
+\boxed{R=\frac1L,\qquad L=\limsup_{n\to\infty}|c_n|^{1/n}.}
+$$
+约定 $1/0=\infty,\ 1/\infty=0$。因为项的根值上极限为 $|z-a|L$，第15课根值法立刻给圆内、圆外；等于1时仍无结论。</p>
+<p>若相邻系数最终非零且极限存在，可简化成
+$$
+R=\lim_{n\to\infty}\left|\frac{c_n}{c_{n+1}}\right|.
+$$
+有缺项、零系数、比值振荡时用上极限，或先按实际幂次代换。对
+$\sum a_n(z-a)^{qn}$，若 $\lim|a_n/a_{n+1}|=A$，则
+$R=A^{1/q}$，不是 $A$；先设 $w=(z-a)^q$ 即可看清。</p>
+<p><strong>自编B2：</strong> 求 $\sum_{n\ge0}(z-1)^{2n}/9^n$ 与
+$\sum_{n\ge1}c_nz^n$ 的半径，后一题 $c_{2k}=1,\ c_{2k-1}=2^{2k-1}$。</p>
+<details class="answer"><summary>B2答案</summary>
+
+<p>第一题是公比 $(z-1)^2/9$ 的几何级数，$R=3$。第二题根值在偶下标为1、奇下标为2，上极限为2，$R=1/2$；相邻比值并无统一极限，不能平均两种根值而答 $2/3$。</p>
+</details>
+
+<h3>教材原题·第四章题8</h3>
+<p><strong>原题。</strong> 试求下列幂级数的收敛半径：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=1}^\infty\frac{z^n}{n^n};
+&amp; (2)&amp;\ \sum_{n=1}^\infty\frac{z^n}{2^nn^n};\\
+(3)&amp;\ \sum_{n=1}^\infty\frac{n!}{n^n}z^n;
+&amp; (4)&amp;\ \sum_{n=1}^\infty\frac{(-1)^n}{2^{2n}(n!)^2}z^n;\\
+(5)&amp;\ \sum_{n=1}^\infty n^{\ln n}z^n;
+&amp; (6)&amp;\ \sum_{n=1}^\infty\frac1{2^{2n}}z^{2n};\\
+(7)&amp;\ \sum_{n=1}^\infty\frac{\ln n^n}{n!}z^n;
+&amp; (8)&amp;\ \sum_{n=1}^\infty\left(1-\frac1n\right)^nz^n.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>全部答案及计算依据</summary>
+
+<p>设标准形式为 $\sum c_kz^k$，通式 $R=1/\limsup|c_k|^{1/k}$。若相邻非零系数比的极限存在，也可用 $R=\lim|c_n/c_{n+1}|$。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>分问</th>
+<th>关键一步</th>
+<th>半径</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>(1)</td>
+<td>$\vert c_n\vert ^{1/n}=1/n\to0$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(2)</td>
+<td>$\vert c_n\vert ^{1/n}=1/(2n)\to0$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(3)</td>
+<td>$c_n/c_{n+1}=(1+1/n)^n\to e$</td>
+<td>$e$</td>
+</tr>
+<tr>
+<td>(4)</td>
+<td>$\vert c_n/c_{n+1}\vert =4(n+1)^2\to\infty$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(5)</td>
+<td>$\vert c_n\vert ^{1/n}=\exp[(\ln n)^2/n]\to1$</td>
+<td>$1$</td>
+</tr>
+<tr>
+<td>(6)</td>
+<td>令 $w=z^2$，几何公比 $w/4$；或补奇数系数为0后取上极限</td>
+<td>$2$</td>
+</tr>
+<tr>
+<td>(7)</td>
+<td>$\ln n^n=\ln(n^n)=n\ln n$，最终非零；$c_n/c_{n+1}=n\ln n/\ln(n+1)\to\infty$</td>
+<td>$\infty$</td>
+</tr>
+<tr>
+<td>(8)</td>
+<td>根值为 $1-1/n\to1$，$n=1$ 的零项不影响半径</td>
+<td>$1$</td>
+</tr>
+</tbody></table></div>
+<p>(6)的下标 $n$ 不是实际幂次 $2n$，不能把 $1/4$ 直接当作标准系数根值而答 $R=4$。(7)按原排版保留 $\ln n^n$，解释为 $\ln(n^n)$，不是擅自换成 $(\ln n)^n$。本题只问半径；若问整个收敛集合，还要另外逐点检查有限半径的圆周。</p>
+</details>
+
+<details class="answer"><summary>教师原页：10月16日第2页与第3页上部</summary>
+
+<img src="媒体库/第16课-教师10月16日原页02.png" alt="第16课-教师10月16日原页02" loading="lazy">
+<img src="媒体库/第16课-教师10月16日原页03.png" alt="第16课-教师10月16日原页03" loading="lazy">
+
+<p>第2页先画中心 $a$、内外点，再写根值上极限及偶次幂的 $R^2$ 条件；第3页顶端才取平方根得到 $R$。正文把“求和下标”和“实际幂次”分开。第3页后面§4.5只有含参量反常积分标题，其下已经进入Taylor展开，不把这些后续定理算成本课教师原页已完整讲解。</p>
+</details>
+
+<h2 id="section-7">6. 从半径到整个收敛集合：圆周必须补最后一步</h2>
+<p>算出 $R$ 仅解决严格圆内外。到圆周后，可能转成正项、交错或一般复指数级数，需调用第15课。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>示例，中心0、半径1</th>
+<th>单位圆上的结论</th>
+<th>为什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$\sum z^n$</td>
+<td>所有点发散</td>
+<td>通项模不趋0</td>
+</tr>
+<tr>
+<td>$\sum_{n\ge1}z^n/n$</td>
+<td>除1外收敛，1处发散</td>
+<td>非整圈用Dirichlet，1处为调和级数</td>
+</tr>
+<tr>
+<td>$\sum_{n\ge2}z^n/[n(n-1)]$</td>
+<td>所有点绝对一致收敛</td>
+<td>用 $\sum1/[n(n-1)]$ 控制</td>
+</tr>
+</tbody></table></div>
+<p><strong>自编B3：</strong> 求 $\sum_{n\ge1}(z-2)^n/(n\,3^n)$ 的完整收敛集合，不只写半径。</p>
+<details class="answer"><summary>B3答案</summary>
+
+<p>$R=3$。圆周设 $(z-2)/3=e^{i\theta}$。$\theta=0$ 即 $z=5$ 时为调和级数，发散；其余角由Dirichlet收敛，且取模均为调和级数，所以条件收敛。集合是 $\{|z-2|\le3\}\setminus\{5\}$；内部绝对收敛。中心按原式为0。</p>
+</details>
+
+<h3>教材原题·第四章题4</h3>
+<p><strong>原题。</strong> 试确定下列级数的收敛区域：</p>
+<p>$$
+\begin{aligned}
+(1)&amp;\ \sum_{n=1}^{\infty}z^{n!};
+&amp; (2)&amp;\ \sum_{n=1}^{\infty}\left(\frac z{1+z}\right)^n;\\
+(3)&amp;\ \sum_{n=1}^{\infty}(-1)^n(z^2+2z+2)^n;
+&amp; (4)&amp;\ \sum_{n=1}^{\infty}2^n\sin\frac z{3^n}.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>完整答案与区域图</summary>
+
+<p>(1) 当 $|z|&lt;1$，因 $n!\ge n$，项模不超过 $|z|^n$，绝对收敛。$|z|\ge1$ 时通项模不趋0，发散。收敛域为 $\boxed{|z|&lt;1}$。</p>
+<p>(2) 为公比 $q=z/(1+z)$ 的几何级数，原式要求 $z\ne-1$。收敛条件
+$|z|&lt;|1+z|$ 等价于 $\boxed{\operatorname{Re}z&gt;-1/2}$；边界上公比模为1，通项不趋0，不取边界。</p>
+<p>(3) 公比为 $q=-(z^2+2z+2)$，故收敛域为
+$$
+\boxed{|z^2+2z+2|&lt;1
+\quad\Longleftrightarrow\quad
+|z+1-i|\,|z+1+i|&lt;1.}
+$$
+这是两个开叶瓣；$z=-1$ 恰在边界，两个零点 $-1\pm i$ 各在一个叶瓣内。不能把它画成以 $-1$ 为心的圆。边界同样因 $|q|=1$ 发散。</p>
+<img src="媒体库/第四章习题4-复合收敛区域.png" alt="第四章习题4-复合收敛区域" loading="lazy">
+
+<p>图中蓝色半平面对应用(2)，绿色双叶区域对应(3)；边界均不取。用两个零点代入，可检查双叶位置。</p>
+<p>(4) 由 $\sin w=\int_0^1w\cos(tw)dt$ 与 $|\cos(tw)|\le e^{|\operatorname{Im}w|}$，
+$$
+\left|2^n\sin\frac z{3^n}\right|
+\le |z|\left(\frac23\right)^n e^{|\operatorname{Im}z|/3^n}.
+$$
+对任意固定 $z$，右边可比较几何级数，故<strong>全复平面绝对收敛</strong>。在任意紧集 $|z|\le M$ 上还统一不超过 $Me^M(2/3)^n$，所以内闭一致收敛，和函数是整函数。结论不能仅凭“$\sin$ 内部趋0”得到，还必须比较增长因子 $2^n$ 与衰减尺度 $3^{-n}$。</p>
+</details>
+
+<h3>教材随堂练习4.3：仅知两个半径，哪些结果能唯一确定</h3>
+<p><strong>原题。</strong> 已知 $\sum_{n=1}^\infty a_nz^n$ 和 $\sum_{n=1}^\infty b_nz^n$ 的收敛半径分别为 $R_1$ 和 $R_2$，求下列幂级数的收敛半径：</p>
+<p>(1) $\sum(a_n-b_n)z^n$；(2) $\sum a_nb_nz^n$；
+(3) $\sum z^n/a_n,\ a_n\ne0$；
+(4) $\sum(b_n/a_n)z^n,\ a_n\ne0$。</p>
+<details class="answer"><summary>教材随堂练习4.3原页</summary>
+
+<img src="媒体库/第四章随堂练习4-3-教材原页.png" alt="第四章随堂练习4-3-教材原页" loading="lazy">
+
+<p>原题和上下文保留；本节只处理标明的练习，页内其他正文见对应考点。</p>
+</details>
+
+<details class="answer"><summary>完整答案：一般只能给界，不能凭空补成等号</summary>
+
+<p>设 $A=\limsup|a_n|^{1/n}=1/R_1$、$B=\limsup|b_n|^{1/n}=1/R_2$，并记
+$a_*=\liminf|a_n|^{1/n}$。先讨论 $0&lt;R_1,R_2&lt;\infty$：</p>
+<p>(1) $R_-\ge\min(R_1,R_2)$。若 $R_1\ne R_2$，必等于较小者：否则把差级数与半径较大的原级数相加，将推出较小半径的原级数也有更大半径，矛盾。若两半径相等，抵消可使半径变大，甚至变成零级数的 $\infty$，不能唯一确定。</p>
+<p>(2)
+$$
+R_\times=\frac1{\limsup(|a_nb_n|^{1/n})}\ge R_1R_2.
+$$
+两个系数较大的下标未必同步，故可严格大于该下界。</p>
+<p>(3)
+$$
+\boxed{R_{\rm inv}=\liminf|a_n|^{1/n}=a_*\le1/R_1.}
+$$
+上极限 $A$ 并不能确定下极限 $a_*$，所以不能一般写成 $1/R_1$。</p>
+<p>(4)
+$$
+\boxed{R_{\rm quot}=\frac1{\limsup|b_n/a_n|^{1/n}}.}
+$$
+在有限正半径情形还有
+$R_2a_*\le R_{\rm quot}\le R_2/R_1$；当 $a_*=0$ 时下界只给0。上界来自：若比值根值最终不超过 $Q+\varepsilon$，则
+$B\le Q A$，故 $Q\ge B/A$。若 $a_*&gt;0$，下界由分母根值最终至少 $a_*-\varepsilon$ 得到。</p>
+<p><strong>同一对已知半径而答案不同的证据。</strong> 取 $R_1=R_2=1$：</p>
+<ul>
+<li>(1) $a_n=b_n=1$ 时差为0、半径 $\infty$；$a_n=1,b_n=-1$ 时半径1。</li>
+<li>(2) $a_{2k}=1,a_{2k-1}=e^{-(2k-1)^2}$，$b_n$ 奇偶互换。两原级数半径均1，乘积根值却趋0，半径 $\infty$；若两者均为1，乘积半径1。</li>
+<li>(3) 上一个 $a_n$ 的下根值极限为0，倒数级数半径0；若 $a_n=1$ 则为1。</li>
+<li>(4) 取上述 $a_n$、$b_n=1$，商级数半径0；若两者均为1则为1。</li>
+</ul>
+<p>如果额外知道两组系数根值都有正有限普通极限，则(2)(3)(4)分别成为 $R_1R_2,1/R_1,R_2/R_1$。这是<strong>补了条件后</strong>的结果。$R_i=0$ 或 $\infty$ 的退化情形直接回根值公式，不机械写 $0\cdot\infty$ 之类未定表达式。</p>
+</details>
+
+<h2 id="section-8">7. 幂级数是解析函数：逐项运算与一个生成公式</h2>
+<p>Abel第一定理给内闭一致，Weierstrass定理便给收敛圆内解析；不需要再单独逐点做C-R计算。圆内有
+$$
+\frac d{dz}\sum_{n=0}^\infty c_n(z-a)^n
+=\sum_{n=0}^\infty(n+1)c_{n+1}(z-a)^n,
+$$
+$$
+\int_{z_0}^z\sum_{n=0}^\infty c_n(\zeta-a)^n\,d\zeta
+=\sum_{n=0}^\infty\frac{c_n}{n+1}
+\big[(z-a)^{n+1}-(z_0-a)^{n+1}\big].
+$$
+路径须全在收敛圆内；圆盘单连通，所以结果与允许路径无关。求导、积分后的收敛半径仍为 $R$，因为乘除 $n$ 的根值影响趋1；更严格地，导数半径至少 $R$，若更大，其积分恢复原函数便会让原半径也更大，矛盾。积分同理。</p>
+<p>这允许从一个熟悉的几何和生成新公式，而不是分别死记许多展开。</p>
+<h3>教材原题·第四章题6</h3>
+<p><strong>原题。</strong> 证明：
+$$
+\ln(1-z)=-z-\frac{z^2}2-\frac{z^3}3-\frac{z^4}4-\cdots,\qquad |z|&lt;1,
+$$
+并由此导出
+$$
+r\cos\theta-r^2\frac{\cos2\theta}2+r^3\frac{\cos3\theta}3-\cdots
+=\frac12\ln(1+2r\cos\theta+r^2),
+$$
+$$
+r\sin\theta-r^2\frac{\sin2\theta}2+r^3\frac{\sin3\theta}3-\cdots
+=\arctan\frac{r\sin\theta}{1+r\cos\theta},
+$$
+其中 $-1&lt;r&lt;1$。</p>
+<details class="answer"><summary>完整答案：先写收敛域，再选对数支</summary>
+
+<p>几何级数 $\sum_{n=0}^\infty z^n=1/(1-z)$ 在 $|z|\le r_0&lt;1$ 上一致收敛，因此沿0到 $z$ 的线段可逐项积分：
+$$
+\sum_{n=0}^\infty\frac{z^{n+1}}{n+1}
+=\int_0^z\frac{d\zeta}{1-\zeta}
+=-\operatorname{Log}(1-z).
+$$
+此支由 $\operatorname{Log}1=0$ 固定，且 $1-z$ 位于右半平面。把 $z$ 换成 $-re^{i\theta}$，得
+$$
+\sum_{n=1}^{\infty}\frac{(-1)^{n+1}r^ne^{in\theta}}n
+=\operatorname{Log}(1+re^{i\theta}).
+$$
+右边实部是 $\ln|1+re^{i\theta}|=\frac12\ln(1+2r\cos\theta+r^2)$。又因 $1+r\cos\theta\ge1-|r|&gt;0$，其辐角在 $(-\pi/2,\pi/2)$，恰等于题中的实反正切。因此取实部、虚部分别得到两式，不需另加 $\pi$。$r$ 可为负；$r=0$ 时两边都为0。原题只给 $|r|&lt;1$，边界取极限须另用下一题的方法。</p>
+</details>
+
+<p><strong>自编B4：</strong> 从几何级数恢复 $\sum_{n=1}^\infty nz^{n-1}$ 与 $\sum_{n=1}^\infty z^n/n$。两式的定义域和对数支是什么？</p>
+<details class="answer"><summary>B4答案</summary>
+
+<p>在 $|z|&lt;1$ 逐项求导或从0逐项积分，分别得到
+$$
+\sum_{n=1}^\infty nz^{n-1}=\frac1{(1-z)^2},\qquad
+\sum_{n=1}^\infty\frac{z^n}n=-\operatorname{Log}(1-z).
+$$
+对数由0处取值0固定，$1-z$ 在右半平面。和分式或对数本身可在更大区域选支定义，但这两条级数恒等式的起始适用范围都是 $|z|&lt;1$。第二条在部分圆周点还可另作普通收敛解释，不能靠内部求导规则直接越界。</p>
+</details>
+
+<h3>收敛圆周上一定有奇点，但“数值收敛”不等于“那里解析”</h3>
+<p>对 $0&lt;R&lt;\infty$ 的幂级数和，圆周上至少有一个点，不能在该点邻域延伸成与内部一致的解析函数；这样的点称这里所说的<strong>奇点</strong>。若所有圆周点都可解析延伸，用紧性取有限个邻域就能延到稍大的圆盘；在更大圆周用柯西公式估计系数，会推出更大收敛半径，矛盾。</p>
+<p>奇点处可以仍有有限的级数和。前节第三个例子在圆内可求为
+$$
+\sum_{n=2}^\infty\frac{z^n}{n(n-1)}
+=z+(1-z)\operatorname{Log}(1-z).
+$$
+它在 $z=1$ 的级数和为1，但导数 $-\operatorname{Log}(1-z)$ 沿实轴趋无穷，所以不能在1附近解析。几何和则相反：其级数在圆周所有点发散，而分式在除1外的圆周点都解析。<strong>级数在一点是否收敛、和函数在那一点是否可解析延伸，是两种问题。</strong></p>
+<h2 id="section-9">8. Abel第二定理：合法地从圆内走到边界</h2>
+<p>设幂级数在圆内表示 $f$，在边界点 $z_0$ 按原次序普通收敛到 $S_0$。若 $z$ 在圆内以非切向方式趋 $z_0$，即始终处于以 $z_0$ 为顶点、围绕向内半径的一个固定角域，半张角 $\phi&lt;\pi/2$，则
+$$
+f(z)\longrightarrow S_0.
+$$
+这就是Abel第二定理。沿半径趋近一定满足条件；教材保留的更一般内向角域也不能删成“随便从圆内走”。</p>
+<img src="媒体库/第四章-Abel第二定理原图.png" alt="第四章-Abel第二定理原图" loading="lazy">
+<img src="媒体库/第16课-Abel非切向取边界.png" alt="第16课-Abel非切向取边界" loading="lazy">
+
+<p>第一幅是教材图4.1原图，第二幅为带读图。$\phi$ 从顶点 $z_0$ 指向圆心的内向半径起量，两侧各一个 $\phi$，总张角 $2\phi&lt;\pi$；箭头终点是 $z_0$。不能把这个顶点角与以 $a$ 为起点的极坐标角混同。</p>
+<p><strong>关键估计。</strong> 将 $w=(z-a)/(z_0-a)$ 归一化，使目标边界点变为1，令 $d_n=c_n(z_0-a)^n$、$s_n=\sum_{k=0}^nd_k\to S_0$。圆内有限分部求和后取极限：
+$$
+f(z)-S_0=(1-w)\sum_{n=0}^\infty(s_n-S_0)w^n.
+$$
+有限首段乘 $1-w$ 后趋0；尾段若 $|s_n-S_0|&lt;\varepsilon$，模不超过
+$$
+\varepsilon\,\frac{|1-w|}{1-|w|}.
+$$
+固定内向角域使该比值有共同上界，所以尾段也可统一压小。沿半径 $w=r\uparrow1$ 时该比值恰为1。这同时解释了角域条件与边界普通收敛条件各控制哪一步。</p>
+<p><strong>自编C1：</strong> $\sum(-1)^n$ 不普通收敛，但
+$\lim_{r\uparrow1}\sum(-1)^nr^n=1/2$。能否援引Abel第二定理，反推它的普通和为 $1/2$？</p>
+<details class="answer"><summary>C1答案</summary>
+
+<p>不能。定理先要求边界普通收敛，才把普通和与径向极限相连；它不是反向判别法。此例部分和在0、1间跳动，普通和不存在。$1/2$ 可称Abel求和值，属于另定义的求和方式，不能省去限定词。</p>
+</details>
+
+<h3>教材原题·第四章题7</h3>
+<p><strong>原题。</strong> 求下列级数之和：</p>
+<p>(1)
+$$
+\cos\theta+\frac{\cos2\theta}2+\frac{\cos3\theta}3+\frac{\cos4\theta}4+\cdots,
+\quad0&lt;\theta&lt;2\pi,
+$$
+$$
+\sin\theta+\frac{\sin2\theta}2+\frac{\sin3\theta}3+\frac{\sin4\theta}4+\cdots,
+\quad0&lt;\theta&lt;2\pi;
+$$
+(2)
+$$
+\cos\theta+\frac{\cos3\theta}3+\frac{\cos5\theta}5+\frac{\cos7\theta}7+\cdots,
+\quad0&lt;\theta&lt;\pi,
+$$
+$$
+\sin\theta+\frac{\sin3\theta}3+\frac{\sin5\theta}5+\frac{\sin7\theta}7+\cdots,
+\quad0\le\theta\le\pi;
+$$
+(3)
+$$
+\sin\theta-\frac{\sin3\theta}{3^2}+\frac{\sin5\theta}{5^2}-\frac{\sin7\theta}{7^2}+\cdots,
+\quad-\frac\pi2\le\theta\le\frac\pi2;
+$$
+(4)
+$$
+\cos\theta-\frac{\cos5\theta}5+\frac{\cos7\theta}7-\frac{\cos11\theta}{11}+\cdots,
+\quad-\frac\pi3&lt;\theta&lt;\frac\pi3.
+$$</p>
+<p><strong>原提示。</strong> 利用上题结果以及Abel第二定理。</p>
+<details class="answer"><summary>完整答案：普通收敛证明与Abel取边界缺一不可</summary>
+
+<p>(1) 当 $0&lt;\theta&lt;2\pi$，$e^{in\theta}$ 部分和有界，$1/n\downarrow0$，故复级数普通收敛。对 $0\le r&lt;1$，第6题给
+$\sum r^ne^{in\theta}/n=-\operatorname{Log}(1-re^{i\theta})$。由Abel第二定理令 $r\uparrow1$。因为
+$$
+1-e^{i\theta}=2\sin(\theta/2)e^{i(\theta/2-\pi/2)},
+$$
+且该范围内 $\sin(\theta/2)&gt;0$，取实虚部得到
+$$
+\boxed{\sum_{n=1}^\infty\frac{\cos n\theta}n=-\ln[2\sin(\theta/2)],\quad
+\sum_{n=1}^\infty\frac{\sin n\theta}n=\frac{\pi-\theta}2.}
+$$</p>
+<p>(2) 在单位圆内部，减去(1)的偶数项：
+$$
+\sum_{k=0}^\infty\frac{z^{2k+1}}{2k+1}
+=\frac12[\operatorname{Log}(1+z)-\operatorname{Log}(1-z)].
+$$
+$0&lt;\theta&lt;\pi$ 时奇指数部分和有界，边界普通收敛；按径向取极限。因
+$(1+e^{i\theta})/(1-e^{i\theta})=i\cot(\theta/2)$，其模为正的 $\cot(\theta/2)$、角为 $\pi/2$，得
+$$
+\boxed{\sum_{k=0}^\infty\frac{\cos(2k+1)\theta}{2k+1}
+=\frac12\ln\cot\frac\theta2,\quad
+\sum_{k=0}^\infty\frac{\sin(2k+1)\theta}{2k+1}=\frac\pi4.}
+$$
+第二个原题还包含端点：$\theta=0,\pi$ 时每一正弦项都是0，和为 $\boxed0$；不能把内部恒值 $\pi/4$ 硬延伸到端点。</p>
+<p>(3) 令
+$C(\theta)=\sum_{k=0}^\infty(-1)^k\sin((2k+1)\theta)/(2k+1)^2$。
+该级数由平方倒数作优级数，在整个实轴绝对一致收敛，所以端点可按连续性处理。先求形式导数的普通和。由(2)记
+$T(x)=\sum_{k\ge0}\sin((2k+1)x)/(2k+1)$，则
+$$
+\sum_{k=0}^\infty\frac{(-1)^k\cos((2k+1)t)}{2k+1}
+=\frac12[T(\pi/2+t)+T(\pi/2-t)]=\frac\pi4,
+\qquad |t|&lt;\pi/2.
+$$
+这里两角都在 $(0,\pi)$，可直接调用(2)已证的边界和。
+对内部任意紧区间，Dirichlet给一致收敛，故从0到 $\theta$ 积分合法，得到 $C(\theta)=\pi\theta/4$。再由原平方倒数级数的连续性补端点：
+$$
+\boxed{C(\theta)=\frac{\pi\theta}4,\qquad -\pi/2\le\theta\le\pi/2.}
+$$
+在正端点得到 $\sum_{k\ge0}(2k+1)^{-2}=\pi^2/8$，负端点取负，符号一致。</p>
+<p>(4) 记 $T(x)=\sum_{k=0}^\infty\sin((2k+1)x)/(2k+1)$。按每个奇数 $n$ 排列，
+$$
+\text{原和}=\frac2{\sqrt3}\sum_{\substack{n\ge1\\n\text{奇}}}
+\frac{\sin(n\pi/3)\cos(n\theta)}n
+=\frac1{\sqrt3}[T(\pi/3+\theta)+T(\pi/3-\theta)].
+$$
+两种角都在 $(0,2\pi/3)$，由(2)各为 $\pi/4$，因此
+$$
+\boxed{\text{原和}=\frac{\pi}{2\sqrt3}.}
+$$
+系数按 $6k+1$ 为正、$6k+5$ 为负，3的奇数倍系数为0，正好恢复原题省略号的规律。上述平移级数均由Dirichlet收敛，逐项有限线性组合保持原次序，没有擅自重排条件收敛级数。</p>
+</details>
+
+<h2 id="section-10">9. 从统一尾部回到含参量积分：教材高斯积分例</h2>
+<p>第14课反常积分条件现在可用函数级数统一理解。把
+$\int_a^\infty f(t,z)dt$ 分成 $\int_{a_n}^{a_{n+1}}fdt$ 的级数；若紧参数集上所有积分尾块共同趋0，则该级数内闭一致，每个有限段解析，故和解析，各阶导数也可由小圆估计控制。这里不能只验证某一种分段后的尾和，而忘记任意截断时的控制。</p>
+<p>教材定理4.3在固定区域上用更强的一致收敛假设，结论是
+$F'=\int_a^\infty f_zdt$；第14课已经给充分条件及证明。本节补教材的具体积分：
+$$
+F(z)=\int_0^\infty e^{-t^2}\cos(2zt)\,dt.
+$$
+对任意紧集 $|\operatorname{Im}z|\le M$，
+$|\cos(2zt)|\le e^{2Mt}$，一阶导数还多一个 $2t$ 因子。$e^{-t^2+2Mt}$ 和 $2t e^{-t^2+2Mt}$ 均可积，故原积分与导数都受可积函数统一支配，$F$ 在全复平面解析。求导并分部积分：
+$$
+\begin{aligned}
+F'(z)&amp;=-\int_0^\infty2t e^{-t^2}\sin(2zt)dt\\
+&amp;=\big[e^{-t^2}\sin(2zt)\big]_0^\infty
+-2z\int_0^\infty e^{-t^2}\cos(2zt)dt=-2zF(z).
+\end{aligned}
+$$
+边界项为0，因为高斯衰减压过固定 $z$ 的指数增长。于是 $(e^{z^2}F(z))'=0$，由连通性为常数。用 $F(0)=\sqrt\pi/2$ 得
+$$
+\boxed{\int_0^\infty e^{-t^2}\cos(2zt)dt
+=\frac{\sqrt\pi}{2}e^{-z^2},\qquad z\in\mathbb C.}
+$$
+其中高斯常数可独立恢复：$\left(\int_{\mathbb R}e^{-x^2}dx\right)^2
+=\int_{\mathbb R^2}e^{-(x^2+y^2)}dxdy
+=2\pi\int_0^\infty re^{-r^2}dr=\pi$，积分正，故半轴取 $\sqrt\pi/2$。二维换序由非负性保证，极坐标面积元为 $r,dr,d\theta$。</p>
+<p>教材书页57中复余弦模的中间根式应为
+$|\cos(2zt)|^2=\cos^2(2xt)+\sinh^2(2yt)
+=\cosh^2(2yt)-\sin^2(2xt)$；若原排版读成减 $\cos^2$，属于恒等式笔误。最终上界 $\cosh(2|y|t)\le e^{2|y|t}$ 仍成立。</p>
+<p><strong>自编C2：</strong> 用 $F$ 求 $\int_0^\infty t^2e^{-t^2}\cos(2zt)dt$，先解释再求两次导数。</p>
+<details class="answer"><summary>C2答案</summary>
+
+<p>在紧参数集上，二阶导数的模由 $4t^2e^{-t^2+2Mt}$ 可积控制，故可求二次导数：
+$F''=-4\int t^2e^{-t^2}\cos(2zt)dt$。又
+$F''=(4z^2-2)(\sqrt\pi/2)e^{-z^2}$，所以
+$$
+\boxed{\int_0^\infty t^2e^{-t^2}\cos(2zt)dt
+=\frac{\sqrt\pi}{4}(1-2z^2)e^{-z^2}.}
+$$
+$z=0$ 得 $\sqrt\pi/4&gt;0$，可检查符号和因子。</p>
+</details>
+
+<h2 id="section-11">10. 带星拓展：发散级数与渐近展开</h2>
+<details class="background"><summary>教材§4.6：普通和、广义求和值与渐近误差；考查未确认，按需展开</summary>
+
+<h3>先分清“求和值”采用的定义</h3>
+<p>普通和由部分和极限定义，不能给不收敛的序列强塞一个数。若先给级数加阻尼 $r^n$，在 $r&lt;1$ 内求和再令 $r\uparrow1$，得到的是Abel求和值。例如
+$$
+1-1+1-\cdots\rightsquigarrow\frac12,\qquad
+1-2+3-4+\cdots\rightsquigarrow\frac14.
+$$
+插入0后的 $1+0-1+1+0-1+\cdots$ 的生成函数为
+$(1-r^2)/(1-r^3)$，径向极限为 $2/3$。广义求和下也要保持所用规则的条件，不能随意插零或改次序。</p>
+<p>教材还列 $1-2+4-8+\cdots$ 的“和” $1/3$。其生成幂级数半径只有 $1/2$，所以不能把 $r\uparrow1$ 当成收敛圆内的Abel极限；$1/3$ 是分式 $1/(1+2r)$ 解析延伸到1后的赋值，要另外说明规则。</p>
+<p>阶乘例 $1-2!+3!-4!+\cdots$ 的生成幂级数半径为0，连一个非零收敛圆都没有，不能声称直接由该幂级数的普通和解析延拓。可用明确的Borel（博雷尔）规则说明教材的约 $0.4036$：
+$$
+B(t)=\sum_{n=0}^\infty\frac{(-1)^n(n+1)!}{n!}t^n
+=\frac1{(1+t)^2}\quad(|t|&lt;1),
+$$
+将右边延伸到 $t\ge0$ 后定义
+$\int_0^\infty e^{-t}B(t)dt
+=1-e\int_1^\infty e^{-u}du/u\approx0.4036526$。
+先除以 $n!$ 改善增长，再积分恢复权重，这是新定义，不是证明原级数普通收敛。正文课后题仍只用普通收敛，历史例子不混入答案。</p>
+<h3>大O、小o与渐近序列</h3>
+<p>给定趋近过程 $z\to z_0$ 及相应区域，$\phi(z)\ne0$：
+$f=O(\phi)$ 表示 $|f/\phi|$ 最终有共同上界，
+$f=o(\phi)$ 表示 $f/\phi\to0$。前者说“不超过某个固定倍数”，后者说“相对它可忽略”。若区域为扇形，还要说明估计对该角域是逐点还是一致。</p>
+<p>渐近序列 $\phi_0,\phi_1,\ldots$ 满足
+$\phi_{n+1}=o(\phi_n)$。若对每个<strong>固定</strong> $m$，
+$$
+f(z)-\sum_{n=0}^ma_n\phi_n(z)=o(\phi_m(z)),
+$$
+则记 $f(z)\sim\sum a_n\phi_n(z)$。这是先固定截断阶数再移动 $z$；普通级数则固定 $z$ 再增加项数。两种极限不可交换。</p>
+<h3>教材指数积分：发散展开仍能给受控近似</h3>
+<p>定义 $E_1(x)=\int_x^\infty e^{-t}dt/t=-\operatorname{Ei}(-x)$，$x&gt;0$。反复分部积分得到精确有限式
+$$
+E_1(x)=\frac{e^{-x}}x
+\sum_{k=1}^m(-1)^k\frac{k!\,e^{-x}}{x^{k+1}}
++(-1)^{m+1}(m+1)!\int_x^\infty\frac{e^{-t}}{t^{m+2}}dt.
+$$
+末项模不超过 $(m+1)!e^{-x}/x^{m+2}$。固定 $m$ 时，这是比最后保留项更小一阶的余项，故
+$E_1(x)\sim(e^{-x}/x)\sum_{k\ge0}(-1)^kk!/x^k$，$x\to+\infty$。
+但固定 $x$ 时，项比模 $(k+1)/x$ 最终大于1，故形式级数发散；在 $k$ 约为 $x$ 之前截断，才有最小项附近的较好近似，不能无限多取项。</p>
+<img src="媒体库/第16课-渐近截断与误差界.png" alt="第16课-渐近截断与误差界" loading="lazy">
+
+<p>Stirling（斯特林）公式是另一例：
+$$
+\ln m!\sim(m+\tfrac12)\ln m-m+\tfrac12\ln(2\pi)
++\frac1{12m}-\frac1{360m^3}+\cdots.
+$$
+教材用 $m+1/2$ 的移位形式以及Bernoulli（伯努利）多项式写系数。其定义是生成关系
+$ze^{tz}/(e^z-1)=\sum_{n\ge0}B_n(t)z^n/n!$（0点按连续补值）；教材的非首部系数为
+$B_{2n}(1/2)/[(2n-1)(2n)]$ 乘 $(m+1/2)^{-(2n-1)}$。无穷符号应按渐近意义读，不把发散的修正项之和写成普通等号。</p>
+<h3>唯一的是系数，不是函数</h3>
+<p>同一渐近序列下，系数逐次由
+$$
+a_m=\lim_{z\to z_0}
+\frac{f(z)-\sum_{n=0}^{m-1}a_n\phi_n(z)}{\phi_m(z)}
+$$
+确定，所以若展开存在，系数唯一。对逆幂序列 $1,z^{-1},z^{-2},\ldots$，在闭子扇形
+$|\arg z|\le\alpha&lt;\pi/2$ 内，$e^{-z}$ 比任意逆幂都小，因而 $f$ 与 $f+e^{-z}$ 可以有同一个逆幂渐近展开；它不能唯一恢复函数。离开该角域，指数可能不再衰减，所以角域条件不可删。</p>
+<h3>运算规则也需要误差负责</h3>
+<p>在同一角域中，若 $f\sim\sum a_nz^{-n}$、$g\sim\sum b_nz^{-n}$，则固定常数倍、相加和相乘可按有限截断余项证明，乘积系数为 $\sum_{k=0}^na_kb_{n-k}$。若 $a_0\ne0$，倒数展开的前项是
+$$
+\frac1f\sim\frac1{a_0}
+-\frac{a_1}{a_0^2}z^{-1}
++\frac{a_1^2-a_0a_2}{a_0^3}z^{-2}+\cdots.
+$$
+后续系数由让两有限展开的乘积逐阶等于1确定，不需假定无穷形式级数收敛。</p>
+<p>沿允许射线，若 $f(t)=a_0+a_1/t+O(t^{-2})$，则
+$F(z)=\int_z^\infty[f(t)-a_0-a_1/t]dt$ 存在；有完整一致逆幂渐近展开时可逐阶积分，
+$F(z)\sim\sum_{n\ge2}a_nz^{1-n}/(n-1)$。
+若还要求 $f$ 在开扇形中解析，且渐近误差在每个闭子扇形一致，才能借助小圆柯西估计逐项求导：
+$f'(z)\sim-\sum_{n\ge1}na_nz^{-n-1}$。只有连续或逐点渐近，不能省去这些条件就求导。</p>
+<p>这部分的计算核心始终是有限截断加余项界；历史背景与大段证明可按需展开。</p>
+</details>
+
+<h2 id="section-12">选法回路与最小记忆包</h2>
+<p>先判断对象：数项级数、一般函数级数还是幂级数。问收敛域就先固定点判；问连续/积分/导数就查统一控制；问半径就看实际幂次和根值；问圆周和就先证普通收敛，再从内部取允许极限。每次交换操作，都说清是哪条条件在控制误差。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文名称 / 英文术语</th>
+<th>逻辑位置</th>
+<th>题目中要写出的依据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>逐点/一致收敛 / pointwise, uniform convergence</td>
+<td>每点阈值与共同阈值的区别</td>
+<td>余项上确界或一致尾块</td>
+</tr>
+<tr>
+<td>优级数判别 / Weierstrass M-test</td>
+<td>用数项和统一控制</td>
+<td>$M_n$ 不依赖自变量且可求和</td>
+</tr>
+<tr>
+<td>内闭一致 / locally uniform convergence</td>
+<td>开域中每个紧集可统一控制</td>
+<td>小闭圆、正距离、紧集上界</td>
+</tr>
+<tr>
+<td>解析极限定理 / Weierstrass theorem</td>
+<td>合法逐项求导</td>
+<td>开域解析加内闭一致</td>
+</tr>
+<tr>
+<td>阿贝尔第一定理 / Abel&#39;s first theorem</td>
+<td>一点收敛推动严格圆内</td>
+<td>几何比小于1</td>
+</tr>
+<tr>
+<td>收敛半径 / radius of convergence</td>
+<td>严格圆内外的分界</td>
+<td>根值上极限；缺幂按真实次数</td>
+</tr>
+<tr>
+<td>阿贝尔第二定理 / Abel&#39;s second theorem</td>
+<td>边界普通和等于内向极限</td>
+<td>边界先收敛，趋近非切向</td>
+</tr>
+<tr>
+<td>渐近展开 / asymptotic expansion</td>
+<td>固定阶数时控制趋近误差</td>
+<td>区域、角度、余项与极限次序</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-13">快速检查与反馈</h2>
+<blockquote>
+<p>[!question] 自检1：怎样用一句量词差别区分逐点与一致？如何在题里找出依赖于位置的阈值？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检2：由“幂级数圆内内闭一致”到“和解析、可以求导”，中间接哪一定理，为什么需要小圆？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<blockquote>
+<p>[!question] 自检3：边界级数、内部和函数的边界极限、解析延伸，在什么条件下相同，什么时候必须分开？</p>
+<ul>
+<li>我的回答：</li>
+<li>我不确定的地方：</li>
+</ul>
+</blockquote>
+<h2 id="section-14">来源依据</h2>
+<p>教材第三版§4.3—4.4，书页52—56（PDF71下—75），含例4.2、M判别、三种逐项运算、Abel两定理、半径、圆周奇点和随堂4.2—4.3；§4.5书页57—58（PDF76—77上）补定理4.3与高斯积分例，联接第14课；§4.6书页58—62（PDF77下—81上）以带星折叠拓展保留主要定义、例子、误差与运算条件，并指出零半径级数不能直接当普通解析延拓起点。教师10月14日7页下—8页、10月16日1—3页上对应。课后题4—8全部原题和答案随考点；八道变式与教学图为自编。局部一致版本、临界条件和勘误在正文明确补齐，不把收到标题记为教师原论证已完整。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-16-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 16 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-16-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

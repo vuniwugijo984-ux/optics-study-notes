@@ -1,0 +1,615 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第01课-复数的代数与几何 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与学习入口</a><a href="#section-2">本课知识点</a><a href="#section-3">1. 底层引线：从向东和向北走，进入复数</a><a href="#section-4">2. 正式定义：复数是带有特定运算的有序实数对</a><a href="#section-5">3. 四则运算：保留实数法则，始终记住平方等于负一</a><a href="#section-6">4. 共轭与模：把对称和距离带进计算</a><a href="#section-7">5. 边界辨析：复数不能像实数那样比较大小</a><a href="#section-8">6. 极坐标与欧拉公式：同一个复数的另一种写法</a><a href="#section-9">7. 为什么乘法就是旋转与伸缩</a><a href="#section-10">8. 综合例题：先选表示法，再计算并检查</a><a href="#section-11">9. 考点总结：题型识别 → 方法 → 快速检查</a><a href="#section-12">10. 独立练习与折叠答案</a><a href="#section-13">错题复盘：把错误定位到一步</a><a href="#section-14">最小记忆包</a><a href="#section-15">快速检查与反馈</a><a href="#section-16">来源依据</a></nav></details><h1>第01课：复数的代数与几何</h1>
+<p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 后续：<a href="第02课-复数序列与收敛.html">第02课-复数序列与收敛</a></p>
+<h2 id="section-1">本课目标与学习入口</h2>
+<p>本课解决一个问题：<strong>为什么复数既能像数一样算，又能表示平面的旋转与伸缩？</strong> 学完应能独立进行四则运算，解释共轭与模，把同一个复数在直角形式和指数形式间转换，并根据题目选用形式。</p>
+<p>前置只需要实数四则运算、平面坐标、勾股定理，以及正弦余弦的基本含义。推导中会用三角函数加法公式；正文会明确用在哪里。无穷级数证明作为补充，不要求现在先掌握整章级数。</p>
+<p>建议分成三段完成：第1—3节建立数的结构；第4—5节处理几何与距离；第6—9节完成极坐标与综合计算。每段结束都有可核验的成果，不用一次读完。</p>
+<h2 id="section-2">本课知识点</h2>
+<ul>
+<li>本课核心知识点：<a href="知识点/复数域与代数运算.html">复数域与代数运算</a>、<a href="知识点/共轭与模.html">共轭与模</a>、<a href="知识点/复数的极坐标与旋转伸缩.html">复数的极坐标与旋转伸缩</a>。</li>
+<li>前置/辅助知识：实数运算、二维坐标、三角函数；数域的公理与不等式证明随用随解释。</li>
+<li>后续关联：复数序列用模描述“接近”；复导数用复数乘法描述局部旋转伸缩；多值函数来自辐角的多值性。</li>
+</ul>
+<h2 id="section-3">1. 底层引线：从向东和向北走，进入复数</h2>
+<p>在平面上向东走2步、向北走1步，可记成坐标 $(2,1)$。再向西走1步、向北走2步，即加上 $(-1,2)$，终点是 $(1,3)$。二维位移的相加只需分别加两个方向的分量。</p>
+<p>现在增加一个要求：用一种“乘法”表达<strong>转过一个角度，并把长度放大某个倍数</strong>。例如，将向东的单位箭头逆时针转 $90^\circ$，得到向北的单位箭头；再转 $90^\circ$，就指向西。</p>
+<p>把第一次转动对应的数叫作 $i$，两次转动就对应乘 $i^2$，结果与乘 $-1$ 相同，于是要求 $i^2=-1$。这条引线解释它的几何动机；下面用正式定义建立运算，不能只靠图像当证明。</p>
+<p>真实物理位移有单位，复数本身并不自动附带长度单位；复数乘法也不同于向量的点积。</p>
+<h2 id="section-4">2. 正式定义：复数是带有特定运算的有序实数对</h2>
+<p>取实数 $x,y$，对有序对规定</p>
+<p>$$
+(x_1,y_1)+(x_2,y_2)=(x_1+x_2,y_1+y_2),
+$$</p>
+<p>$$
+(x_1,y_1)(x_2,y_2)=(x_1x_2-y_1y_2,\ x_1y_2+y_1x_2).
+$$</p>
+<p>满足这些规则的对象构成复数集 $\mathbb C$。加法是分量相加，<strong>乘法不是分量相乘</strong>。运算规则是结构的一部分，同样的二维坐标配上不同乘法，不一定还是复数。</p>
+<p>定义 $1=(1,0)$、$i=(0,1)$、$0=(0,0)$，则</p>
+<p>$$
+i^2=(0,1)(0,1)=(-1,0)=-1,
+\qquad (x,y)=x(1,0)+y(0,1)=x+iy.
+$$</p>
+<p>因此 $x+iy$ 是有序对的简便写法。$\operatorname{Re}z=x$ 叫实部，$\operatorname{Im}z=y$ 叫虚部；<strong>虚部是实数 $y$，不是 $iy$</strong>。例如 $z=2-3i$ 的虚部是 $-3$。实数就是虚部为零的复数，所以 $\mathbb R$ 自然包含在 $\mathbb C$ 中。</p>
+<p>复数相等的充要条件是两个分量分别相等：</p>
+<p>$$
+x_1+iy_1=x_2+iy_2\iff x_1=x_2\ \text{且}\ y_1=y_2.
+$$</p>
+<p>若 $x+iy=0$，必须同时有 $x=0,y=0$。这条规则是以后“比较实虚部”“解复数方程”“推导柯西–黎曼条件”的起点。</p>
+<h3>老师为什么先讲“域”</h3>
+<p>老师9月9日第1—4页先列出代数规则。所谓<strong>域</strong>（field），是一个含不同元素 $0,1$、配有加法和乘法的集合，满足以下规则：</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>结构</th>
+<th>正式要求</th>
+<th>做题时允许的动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加法</td>
+<td>封闭、交换、结合；有零元；每个元素有相反数</td>
+<td>移项、合并、改变相加顺序</td>
+</tr>
+<tr>
+<td>乘法</td>
+<td>封闭、交换、结合；有单位元</td>
+<td>交换因子、重新分组</td>
+</tr>
+<tr>
+<td>逆元</td>
+<td>每个非零元素都有乘法逆元</td>
+<td>除以非零数、约去非零因子</td>
+</tr>
+<tr>
+<td>分配律</td>
+<td>$a(b+c)=ab+ac$，$(a+b)c=ac+bc$</td>
+<td>展开与因式分解</td>
+</tr>
+</tbody></table></div>
+<p>“封闭”表示算完仍在集合里。相反数 $-a$ 满足 $a+(-a)=0$；逆元 $a^{-1}$ 满足 $aa^{-1}=1$，必须要求 $a\ne0$。相反数与逆元都唯一：若 $ab=ac=1$，则 $b=b(ac)=(ba)c=c$。零没有逆元，否则 $0b=1$ 与 $0b=0$ 矛盾。</p>
+<p>有理数、实数、复数配通常运算都构成域。整数集不是域，因为整数2的逆元 $1/2$ 不在整数集中。复数没有破坏熟悉的四则运算规则，而是扩大了允许参与运算的对象。复数非零逆元的存在将在下一节直接构造。</p>
+<h3>图解与媒体：老师怎样从坐标连接到几何</h3>
+<img src="媒体库/第01课-复平面-讲义07页.png" alt="第01课-复平面-讲义07页" loading="lazy">
+
+<p>来源：9月9日讲义PDF第7页。先看最上方 $a+bi=(a,b)=a(1,0)+b(0,1)$，再看上半页平行四边形：从原点出发的两个箭头对应两复数，对角线对应它们的和。下半页 $z=x+iy=(x,y)$、$-z=(-x,-y)$ 说明相反数对应反向箭头。中间的多项式系数列是老师给“抽象对象也可用一列数表示”的旁例，后续讲多项式时再用，不要求现在展开新知识。</p>
+<p>本图的字母 $a,b,x,y$ 表示实分量，$i$ 是虚单位，$f(x)$ 是多项式，$a_0,\ldots,a_n$ 是系数；没有需要翻译的英文段落。</p>
+<h2 id="section-5">3. 四则运算：保留实数法则，始终记住平方等于负一</h2>
+<h3>先填后算：把运算规则变成动作</h3>
+<p>先遮住下面的公式，独立填写，再用正文核对。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>要做的动作</th>
+<th>需要填出的关键结果</th>
+<th>检查问题</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>计算 $i^2$</td>
+<td>______</td>
+<td>负号是否保留</td>
+</tr>
+<tr>
+<td>比较 $x+iy=2-3i$</td>
+<td>$x=$______，$y=$______</td>
+<td>虚部本身是否还带 $i$</td>
+</tr>
+<tr>
+<td>展开 $(a+bi)(c+di)$</td>
+<td>实部______，虚部______</td>
+<td>$bd i^2$ 变成什么</td>
+</tr>
+<tr>
+<td>将 $1/(c+di)$ 分母实数化</td>
+<td>同乘______</td>
+<td>分母能否为零</td>
+</tr>
+</tbody></table></div>
+<details class="answer"><summary>填空核对</summary>
+
+<p>依次为 $-1$；$x=2,y=-3$；实部 $ac-bd$、虚部 $ad+bc$；同乘 $c-di$，要求 $c+di\ne0$。</p>
+</details>
+
+<p>设 $z_1=a+bi,z_2=c+di$，其中 $a,b,c,d$ 都是实数。加减按分量进行：</p>
+<p>$$
+z_1\pm z_2=(a\pm c)+i(b\pm d).
+$$</p>
+<p>乘法可由分配律推得</p>
+<p>$$
+(a+bi)(c+di)=ac+adi+bci+bd i^2
+=(ac-bd)+i(ad+bc).
+$$</p>
+<p><strong>贯穿例：</strong> 固定 $z=1+i$，$w=2-i$。先不追求技巧，直接展开：</p>
+<p>$$
+z+w=3,\quad z-w=-1+2i,\quad zw=2-i+2i-i^2=3+i.
+$$</p>
+<p>后面用这两个数检验模与辐角公式。</p>
+<h3>共轭帮助构造逆元与除法</h3>
+<p>定义 $z=x+iy$ 的共轭为 $\bar z=x-iy$。老师和教材也用 $z^*$，本课程二者指同一对象，不是倒数。</p>
+<p>$$
+z\bar z=(x+iy)(x-iy)=x^2+y^2.
+$$</p>
+<p>若 $z\ne0$，则 $x,y$ 不同时为零，所以 $x^2+y^2&gt;0$。由此得到非零复数的逆元</p>
+<p>$$
+\frac1z=\frac{\bar z}{x^2+y^2}
+=\frac{x-iy}{x^2+y^2}.
+$$</p>
+<p>这也说明任意非零复数都有逆元，是复数构成域的关键一环。商为</p>
+<p>$$
+\frac{a+bi}{c+di}
+=\frac{(a+bi)(c-di)}{(c+di)(c-di)}
+=\frac{ac+bd}{c^2+d^2}+i\frac{bc-ad}{c^2+d^2},\qquad c+di\ne0.
+$$</p>
+<p>这里不是把分子分母“随便变形”，而是同乘非零复数 $c-di$，其合法性来自域的运算规则。</p>
+<p>贯穿例继续：</p>
+<p>$$
+\frac zw=\frac{1+i}{2-i}
+=\frac{(1+i)(2+i)}5=\frac{1+3i}{5}.
+$$</p>
+<p>快速验算应把结果乘回分母：</p>
+<p>$$
+\frac{1+3i}{5}(2-i)=\frac{5+5i}{5}=1+i.
+$$</p>
+<p>易错点：分母乘共轭后是 $c^2+d^2$，不是 $c^2-d^2$；分子也必须乘同一个共轭。</p>
+<p><strong>跟练：</strong> 将上例分母从 $2-i$ 改成 $2+i$，计算 $(1+i)/(2+i)$。先写同乘的共轭，再展开，最后乘回去。</p>
+<details class="answer"><summary>跟练答案</summary>
+
+<p>同乘 $2-i$，得到 $(3+i)/5$；与 $2+i$ 相乘应恢复 $1+i$。只改分母符号，分子展开也会随之变化，不能直接套上题答案。</p>
+</details>
+
+<h2 id="section-6">4. 共轭与模：把对称和距离带进计算</h2>
+<h3>共轭是关于实轴的镜像</h3>
+<p>$z=(x,y)$，$\bar z=(x,-y)$，所以共轭改变上下方向，保持左右方向。</p>
+<p>$$
+\overline{\bar z}=z,\quad
+\overline{z_1+z_2}=\bar z_1+\bar z_2,\quad
+\overline{z_1z_2}=\bar z_1\bar z_2.
+$$</p>
+<p>这些等式可用分量展开验证；商的共轭同样可分别取，但分母必须非零。由加减共轭可提取实虚部：</p>
+<p>$$
+\operatorname{Re}z=\frac{z+\bar z}{2},\qquad
+\operatorname{Im}z=\frac{z-\bar z}{2i}.
+$$</p>
+<p>$z=\bar z$ 当且仅当 $z$ 为实数；$z=-\bar z$ 当且仅当实部为零。后一条件包括零；若题目把“纯虚数”限定为非零，需要另写 $z\ne0$。</p>
+<h3>模是非负实数，差的模是距离</h3>
+<p>定义</p>
+<p>$$
+|z|=\sqrt{x^2+y^2}=\sqrt{z\bar z}\ge0.
+$$</p>
+<p>根号取非负算术平方根。$|z|=0\iff z=0$；$|\bar z|=|z|$。复数 $z_1-z_2$ 对应从 $z_2$ 指向 $z_1$ 的箭头，所以</p>
+<p>$$
+|z_1-z_2|=\sqrt{(x_1-x_2)^2+(y_1-y_2)^2}
+$$</p>
+<p>就是两点间距离。后面定义极限时，$|z-z_0|&lt;\delta$ 表示落在以 $z_0$ 为中心、半径 $\delta$ 的圆盘中。</p>
+<p>模的乘除规律来自共轭，不需要先背结论：</p>
+<p>$$
+|z_1z_2|^2=(z_1z_2)\overline{z_1z_2}
+=(z_1\bar z_1)(z_2\bar z_2)=|z_1|^2|z_2|^2.
+$$</p>
+<p>两边非负，开算术平方根便得</p>
+<p>$$
+|z_1z_2|=|z_1||z_2|,\qquad
+\left|\frac{z_1}{z_2}\right|=\frac{|z_1|}{|z_2|}\quad(z_2\ne0).
+$$</p>
+<p>贯穿例中 $|z|=\sqrt2$、$|w|=\sqrt5$，乘积 $3+i$ 的模为 $\sqrt{10}$，商 $(1+3i)/5$ 的模为 $\sqrt{10}/5=\sqrt{2/5}$，与模的乘除法完全一致。</p>
+<h3>三角不等式与反三角不等式</h3>
+<p>由 $\operatorname{Re}\zeta\le|\zeta|$，得到</p>
+<p>$$
+\begin{aligned}
+|z_1+z_2|^2
+&amp;=|z_1|^2+|z_2|^2+2\operatorname{Re}(z_1\bar z_2)\\
+&amp;\le |z_1|^2+|z_2|^2+2|z_1||z_2|
+=(|z_1|+|z_2|)^2.
+\end{aligned}
+$$</p>
+<p>因此</p>
+<p>$$
+|z_1+z_2|\le|z_1|+|z_2|.
+$$</p>
+<p>几何意义是折线路程不小于直线距离。两数均非零时，等号要求两个箭头同向；有一个为零也取等号。不能把任意模的和直接合并为和的模。</p>
+<p>再把 $z_1=(z_1-z_2)+z_2$ 代入三角不等式，得 $|z_1|-|z_2|\le|z_1-z_2|$。交换两数再做一次，即得</p>
+<p>$$
+\bigl||z_1|-|z_2|\bigr|\le|z_1-z_2|.
+$$</p>
+<p>左边是两个长度之差的绝对值，右边是两个点的距离；它们不是同一量。</p>
+<h2 id="section-7">5. 边界辨析：复数不能像实数那样比较大小</h2>
+<p>老师强调 $\mathbb C$ 无序，准确含义是：<strong>不能给复数建立与通常域运算相容的全序关系</strong>。不是说复数对象完全不能人为排列；人为排序无法同时保持实数大小的运算性质。</p>
+<p>若能像实数一样排序，那么非零数的平方应为正。但 $i^2=-1$ 会推出 $-1&gt;0$，与 $1&gt;0$ 矛盾。这个冲突说明实数的有序域结构无法保留到整个复数域。</p>
+<p>因此不能直接写 $1+i&gt;0$；可以写 $|1+i|&gt;0$，因为模是实数。做区域或估计题时，比较的是模、实部、虚部等实数量。</p>
+<p><strong>例：把距离条件翻译成图形。</strong></p>
+<p>$$
+|z-(1+i)|&lt;2\iff (x-1)^2+(y-1)^2&lt;4.
+$$</p>
+<p>这是中心 $(1,1)$、半径2的开圆盘，圆周不包含在内。等号对应圆周，改成小于等于则包含圆周。</p>
+<p>再如 $|z-1|=|z+1|$，平方并展开可得 $(x-1)^2+y^2=(x+1)^2+y^2$，所以 $x=0$，即虚轴。识别入口是“到两定点等距”，对应线段的垂直平分线。</p>
+<h2 id="section-8">6. 极坐标与欧拉公式：同一个复数的另一种写法</h2>
+<p>对非零 $z=x+iy$，令 $r=|z|&gt;0$，用从正实轴到该箭头的有向角 $\theta$ 描述方向，则</p>
+<p>$$
+x=r\cos\theta,\quad y=r\sin\theta,\quad
+z=r(\cos\theta+i\sin\theta)=re^{i\theta}.
+$$</p>
+<p>欧拉（Euler）公式是</p>
+<p>$$
+e^{i\theta}=\cos\theta+i\sin\theta,\qquad \theta\in\mathbb R.
+$$</p>
+<p>教材在此可将它作为纯虚指数的定义，再由三角加法公式验证指数相乘的规则；老师9月9日第11—12页还给出幂级数解释。二者一致，不要把“把实指数里的变量换成虚数”当成无条件证明。</p>
+<h3>老师的幂级数推导（补齐使用条件）</h3>
+<p>采用对所有复数 $\zeta$ 都绝对收敛的定义 $e^\zeta=\sum_{n=0}^{\infty}\zeta^n/n!$，当 $\zeta=i\theta$ 时，可按奇偶项分组：</p>
+<p>$$
+\begin{aligned}
+e^{i\theta}
+&amp;=\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k}}{(2k)!}
++i\sum_{k=0}^{\infty}\frac{(-1)^k\theta^{2k+1}}{(2k+1)!}\\
+&amp;=\cos\theta+i\sin\theta.
+\end{aligned}
+$$</p>
+<p>第一组利用 $i^{2k}=(-1)^k$，第二组利用 $i^{2k+1}=i(-1)^k$。两组分别就是实余弦与实正弦的级数。绝对收敛保证分组合法；其判别与一般交换运算条件在第四章系统证明，本课先明确依赖关系。</p>
+<h3>辐角不是唯一的，主值需要约定</h3>
+<p>转一整圈不改变箭头，所以同一非零复数的全部辐角为</p>
+<p>$$
+\arg z=\{\operatorname{Arg}z+2k\pi:k\in\mathbb Z\}.
+$$</p>
+<p>本讲义用 $\arg z$ 表示全体辐角，用 $\operatorname{Arg}z\in(-\pi,\pi]$ 表示主值，遵循教材书页5的区间约定。老师后来也会按割线选择别的区间，届时以题设分支为准。区间左开右闭使负实轴的主值取 $\pi$，避免同时取 $\pi$ 和 $-\pi$。</p>
+<p>求角度时，先看象限，再用 $\tan\theta=y/x$ 辅助；不能只取反正切。例如 $-1+i$ 在第二象限，主值是 $3\pi/4$，不是 $-\pi/4$。$x=0$ 时直接看正负虚轴，不做除以 $x$ 的运算。</p>
+<p>$z=0$ 的模是零，但没有确定方向，辐角无定义。虽然 $0=0e^{i\theta}$ 对任意角都成立，也不能据此给 $\operatorname{Arg}0$ 指定唯一值。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>复数</th>
+<th>模</th>
+<th>主辐角</th>
+<th>指数形式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$1+i$</td>
+<td>$\sqrt2$</td>
+<td>$\pi/4$</td>
+<td>$\sqrt2e^{i\pi/4}$</td>
+</tr>
+<tr>
+<td>$-1+i$</td>
+<td>$\sqrt2$</td>
+<td>$3\pi/4$</td>
+<td>$\sqrt2e^{3i\pi/4}$</td>
+</tr>
+<tr>
+<td>$-1$</td>
+<td>$1$</td>
+<td>$\pi$</td>
+<td>$e^{i\pi}$</td>
+</tr>
+<tr>
+<td>$-i$</td>
+<td>$1$</td>
+<td>$-\pi/2$</td>
+<td>$e^{-i\pi/2}$</td>
+</tr>
+</tbody></table></div>
+<img src="媒体库/第01课-极坐标与欧拉公式-讲义11页.png" alt="第01课-极坐标与欧拉公式-讲义11页" loading="lazy">
+
+<p>来源：9月9日讲义PDF第11页。按从上到下的顺序看：先将坐标投影写成 $x=\rho\cos\theta,y=\rho\sin\theta$，中部把三角形式与指数形式对应，红色“Euler公式”即“欧拉公式”。底部给实指数的极限和幂级数作为推导入口。$\rho$ 就是正文的 $r$，$\theta$ 是实角，$n$ 是正整数指标，$x$ 在底部指数公式中是实自变量。图中的英文仅有姓名 Euler，译为欧拉；不要把这页中的 $x$ 一直当成同一个固定数，需看各式语境。</p>
+<h2 id="section-9">7. 为什么乘法就是旋转与伸缩</h2>
+<p>设 $z_1=r_1e^{i\theta_1}$、$z_2=r_2e^{i\theta_2}$，均非零。由分配律展开三角形式：</p>
+<p>$$
+\begin{aligned}
+z_1z_2
+&amp;=r_1r_2\bigl[(\cos\theta_1\cos\theta_2-\sin\theta_1\sin\theta_2)\\
+&amp;\qquad+i(\sin\theta_1\cos\theta_2+\cos\theta_1\sin\theta_2)\bigr]\\
+&amp;=r_1r_2[\cos(\theta_1+\theta_2)+i\sin(\theta_1+\theta_2)]\\
+&amp;=r_1r_2e^{i(\theta_1+\theta_2)}.
+\end{aligned}
+$$</p>
+<p>第二步使用余弦、正弦的和角公式。因此模相乘、辐角相加。固定乘数 $a=Re^{i\alpha}\ne0$ 后，映射 $z\mapsto az$ 把每个非零箭头转过 $\alpha$，长度乘 $R$，原点保持不动。</p>
+<p>例如乘 $i$ 将 $(x,y)$ 变成 $(-y,x)$，逆时针转 $\pi/2$，长度不变。乘 $1+i=\sqrt2e^{i\pi/4}$ 将箭头逆时针转 $\pi/4$，长度乘 $\sqrt2$。贯穿例的 $w=2-i$ 乘 $z=1+i$ 后变为 $3+i$，正是同一规则。</p>
+<p>若固定乘数为零，所有点都映到原点，这是退化情形，不能再谈确定的转角或逆变换。</p>
+<p>除法是逆变换：</p>
+<p>$$
+\frac{z_1}{z_2}=\frac{r_1}{r_2}e^{i(\theta_1-\theta_2)},\qquad z_2\ne0.
+$$</p>
+<p>若分子为零，商为零，此时不需也不能使用分子的辐角。对非零数，商的辐角相减，但<strong>主辐角相减后仍可能要加减整圈才能回到主值区间</strong>。</p>
+<p>例如两个数的主辐角都为 $3\pi/4$，乘积的一个辐角为 $3\pi/2$，其主辐角为 $-\pi/2$，不是 $3\pi/2$。</p>
+<h3>整数幂：避免无效展开</h3>
+<p>反复使用乘法得到棣莫弗（de Moivre）公式：</p>
+<p>$$
+z^n=r^ne^{in\theta}=r^n[\cos(n\theta)+i\sin(n\theta)].
+$$</p>
+<p>对正整数 $n$ 成立；$z\ne0$ 时也可取 $n=0$ 和负整数。这个公式现在只处理整数幂，不能直接推广成任意实幂并忽略分支。</p>
+<p><strong>例：计算 $(1+i)^8$。</strong></p>
+<p>$$
+(1+i)^8=(\sqrt2)^8e^{i8\pi/4}=16e^{2\pi i}=16.
+$$</p>
+<p>检查：模应为 $(\sqrt2)^8=16$，方向应回到正实轴。若直接八次展开容易引入符号错误。</p>
+<h3>教材原题·第一章题1：计算表达式</h3>
+<p><strong>原题。</strong> 计算下列表达式的值：</p>
+<p>(1) $\left(\frac{1+i}{2-i}\right)^2$；</p>
+<p>(2) $(1+i)^n+(1-i)^n$，其中 $n$ 为整数。</p>
+<details class="answer"><summary>完整答案：四则运算与共轭幂</summary>
+
+<p>(1) 先乘共轭有理化：
+$$
+\frac{1+i}{2-i}=\frac{(1+i)(2+i)}{5}=\frac{1+3i}{5},
+\qquad \left(\frac{1+3i}{5}\right)^2=\frac{-8+6i}{25}.
+$$
+(2) $1\pm i=\sqrt2\,e^{\pm i\pi/4}$，整数幂无需另选分支，因此
+$$
+(1+i)^n+(1-i)^n=2^{n/2}\left(e^{in\pi/4}+e^{-in\pi/4}\right)
+=\boxed{2^{n/2+1}\cos\frac{n\pi}{4}}.
+$$
+对负整数也成立，因为两个底数都不为0；$n=0$ 得2，可直接检查。两项互为共轭，结果必为实数。</p>
+</details>
+
+
+<h3>教材原题·第一章题4：三角和的有限形式</h3>
+<p><strong>原题。</strong> 将下列和式表示成有限形式：</p>
+<p>(1) $\cos\phi+\cos2\phi+\cdots+\cos n\phi$；</p>
+<p>(2) $\sin\phi+\sin2\phi+\cdots+\sin n\phi$。</p>
+<details class="answer"><summary>完整答案：先用一个复等比和，再取实虚部</summary>
+
+<p>按 $n$ 为正整数。设 $S=\sum_{k=1}^ne^{ik\phi}$。当 $\phi\notin2\pi\mathbb Z$ 时，有限等比求和得到
+$$
+S=\frac{e^{i\phi}(1-e^{in\phi})}{1-e^{i\phi}}
+=e^{i(n+1)\phi/2}\frac{\sin(n\phi/2)}{\sin(\phi/2)}.
+$$
+分别取实部、虚部：
+$$
+\boxed{\sum_{k=1}^n\cos k\phi
+=\frac{\sin(n\phi/2)\cos((n+1)\phi/2)}{\sin(\phi/2)},}
+$$
+$$
+\boxed{\sum_{k=1}^n\sin k\phi
+=\frac{\sin(n\phi/2)\sin((n+1)\phi/2)}{\sin(\phi/2)}.}
+$$
+当 $\phi=2m\pi$ 时不可除以0，回到原和得(1)为 $n$、(2)为0。检查 $n=1$ 能分别恢复 $\cos\phi,\sin\phi$。</p>
+</details>
+
+<h2 id="section-10">8. 综合例题：先选表示法，再计算并检查</h2>
+<h3>例1：复数与共轭同时出现</h3>
+<p>求满足 $z+(1+i)\bar z=3+i$ 的复数。</p>
+<p><strong>识别：</strong> 同时出现 $z,\bar z$，不能把它们当成两个独立未知数随便解；令 $z=x+iy$，把问题变为两个实方程。</p>
+<p>$$
+\begin{aligned}
+z+(1+i)\bar z
+&amp;=(x+iy)+(1+i)(x-iy)\\
+&amp;=(2x+y)+ix.
+\end{aligned}
+$$</p>
+<p>比较实虚部：$2x+y=3,x=1$，故 $y=1$，$z=1+i$。代回：$(1+i)+(1+i)(1-i)=1+i+2=3+i$，成立。</p>
+<h3>例2：模与商构成的几何条件</h3>
+<p>求满足 $\left|(z-1)/(z+1)\right|=2$ 的点集。</p>
+<p><strong>识别：</strong> 先登记 $z\ne-1$，再用商的模化成距离比：$|z-1|=2|z+1|$。两边均非负，可等价平方。</p>
+<p>$$
+(x-1)^2+y^2=4[(x+1)^2+y^2],
+$$</p>
+<p>$$
+3x^2+10x+3+3y^2=0
+\iff \left(x+\frac53\right)^2+y^2=\frac{16}{9}.
+$$</p>
+<p>所以是中心 $(-5/3,0)$、半径 $4/3$ 的圆。检查 $z=-1$ 不在圆上，因此无需再从圆上挖掉一个点。检查实轴交点 $x=-3,-1/3$，两点代回原距离比均为2。</p>
+<h3>例3：幂与商混合，先化简结构</h3>
+<p>计算 $Q=(1+i)^6/(1-i)^2$。</p>
+<p>两个数的模都是 $\sqrt2$，辐角可取 $\pi/4,-\pi/4$。因此</p>
+<p>$$
+Q=\frac{(\sqrt2)^6}{(\sqrt2)^2}
+e^{i[6\pi/4-2(-\pi/4)]}=4e^{2\pi i}=4.
+$$</p>
+<p>第二种检查：$(1+i)^2=2i$，所以分子 $(2i)^3=-8i$，分母 $(1-i)^2=-2i$，相除得4。两种方法一致，说明长度和角度都没有漏算。</p>
+<h2 id="section-11">9. 考点总结：题型识别 → 方法 → 快速检查</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题目特征</th>
+<th>识别入口</th>
+<th>首选方法</th>
+<th>快速检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>加减、普通乘除</td>
+<td>实部虚部分量</td>
+<td>直角形式；除法乘分母共轭</td>
+<td>分母非零；商乘回去</td>
+</tr>
+<tr>
+<td>方程含共轭</td>
+<td>$z$ 与 $\bar z$ 受同一实虚部约束</td>
+<td>令 $z=x+iy$，比较分量</td>
+<td>代回原式；解是否唯一</td>
+</tr>
+<tr>
+<td>距离、圆、模的不等式</td>
+<td>$\vert z-a\vert$ 是距离</td>
+<td>先几何识别，再代坐标</td>
+<td>中心、半径、边界与定义域</td>
+</tr>
+<tr>
+<td>高次整数幂或连乘连除</td>
+<td>长度和方向更简单</td>
+<td>指数形式，模与角分别处理</td>
+<td>模的幂；主角回到规定区间</td>
+</tr>
+<tr>
+<td>模的估计</td>
+<td>三角不等式</td>
+<td>拆成可估计的项</td>
+<td>等号何时成立</td>
+</tr>
+</tbody></table></div>
+<p>“做题方法”不等于死记一套公式；先判断题目保留了哪种结构。加法保持分量结构，乘法保持长度与方向结构，含共轭的方程适合拆实虚部。</p>
+<h2 id="section-12">10. 独立练习与折叠答案</h2>
+<p>基础过关：练习1、2；方法巩固：练习3、4；综合提升：练习5—8。先独立完成，再按“定义不清、方法入口错误、条件遗漏、计算出错”定位需要重做的步骤。以下题目为教学补充。</p>
+<h3>练习1：结构与记号</h3>
+<p>对 $z=2-3i$，求实部、虚部、共轭、模与逆元。解释整数为什么不构成域。</p>
+<details class="answer"><summary>参考答案与检查</summary>
+
+<p>$\operatorname{Re}z=2$，$\operatorname{Im}z=-3$，$\bar z=2+3i$，$|z|=\sqrt{13}$，$z^{-1}=(2+3i)/13$。逆元乘回原数得1。整数2在整数集中没有逆元，所以整数集配通常运算不构成域；不能说它没有乘法单位元。</p>
+</details>
+
+<h3>练习2：复除法</h3>
+<p>将 $(3+2i)/(1-i)$ 化为直角形式，并用模的商规律检查。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>同乘 $1+i$，分子 $(3+2i)(1+i)=1+5i$，分母为2，答案为 $(1+5i)/2$。其模为 $\sqrt{26}/2=\sqrt{13/2}$，等于 $\sqrt{13}/\sqrt2$。</p>
+</details>
+
+<h3>练习3：辐角与整数幂</h3>
+<p>写出 $-\sqrt3+i$ 的全部辐角及主值，计算 $(-\sqrt3+i)^6$。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>模为2，位于第二象限，主值 $5\pi/6$；全部辐角为 $5\pi/6+2k\pi$，$k\in\mathbb Z$。六次幂为 $2^6e^{5\pi i}=-64$。错误入口是仅用反正切得到第四象限的角，漏掉象限判断。</p>
+</details>
+
+<h3>练习4：含共轭的方程</h3>
+<p>求 $z+2\bar z=3+4i$。说明为什么它可以化成两个实方程。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>令 $z=x+iy$，则左边为 $3x-iy$，比较分量得 $3x=3,-y=4$，所以 $z=1-4i$。之所以能比较分量，是复数相等当且仅当实部、虚部分别相等。</p>
+</details>
+
+<h3>练习5：综合与条件</h3>
+<p>求 $|z-2|=2|z+1|$ 对应的点集；再证明 $\bigl||z|-2\bigr|\le|z-2|$，写出不等式中被当成复数的那个实数。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>令 $z=x+iy$，平方得 $(x-2)^2+y^2=4[(x+1)^2+y^2]$，整理为 $(x+2)^2+y^2=4$，是中心 $(-2,0)$、半径2的圆。第二问使用反三角不等式，取 $z_1=z,z_2=2+0i$，其模为2，立即得到结论。这里实数2被嵌入复平面的点 $(2,0)$。不能把距离差与复数差本身混为一谈。</p>
+</details>
+
+<h3>练习6：错解辨析</h3>
+<p>某同学计算 $z=-1-i$ 的辐角时写：$\tan\theta=1$，因此主辐角为 $\pi/4$。指出错误并更正；再求 $z^4$，用直角形式验算。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>只知道正切不能确定象限。$z$ 在第三象限，本课主值区间 $(-\pi,\pi]$ 下主辐角为 $-3\pi/4$，模为 $\sqrt2$；故 $z^4=4e^{-3\pi i}=-4$。验算：$(-1-i)^2=2i$，再平方得 $-4$。</p>
+</details>
+
+<h3>练习7：方法迁移</h3>
+<p>计算 $S=1+q+q^2+\cdots+q^{11}$，其中 $q=e^{i\pi/6}$。先解释为什么 $q\ne1$，再用等比和公式；若 $q=1$，公式与答案如何处理？</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>$q$ 的一个辐角为 $\pi/6$，不是整圈，故 $q\ne1$。由 $(1-q)S=1-q^{12}$，而 $q^{12}=e^{2\pi i}=1$，得 $S=0$。若 $q=1$，不能除以 $1-q$，应回原式相加12个1，得到12。单位圆上均匀分布的12个箭头首尾合成后抵消，也可直观检查。</p>
+</details>
+
+<h3>练习8：条件与证明</h3>
+<p>证明当 $|z|=1$ 时，$1/z=\bar z$；反过来，若 $z\ne0$ 且 $1/z=\bar z$，能否推出 $|z|=1$？说明单位圆上的除法怎样与共轭联系起来。</p>
+<details class="answer"><summary>参考答案与解析</summary>
+
+<p>由 $1/z=\bar z/|z|^2$，当模为1时得结论。反向将等式乘以 $z$，得 $z\bar z=1$，所以 $|z|^2=1$；模非负，故 $|z|=1$。因此除以单位模复数等同于乘它的共轭，几何上为反向旋转，不改变长度。一般复数需保留模平方分母。</p>
+</details>
+
+<h2 id="section-13">错题复盘：把错误定位到一步</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>错误表现</th>
+<th>应回看的地方</th>
+<th>重做动作</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>商的符号或分母错误</td>
+<td>第3节共轭除法</td>
+<td>把所得商乘回原分母</td>
+</tr>
+<tr>
+<td>辐角差半圈</td>
+<td>第6节主辐角与象限</td>
+<td>先画点，再确定角所在区间</td>
+</tr>
+<tr>
+<td>幂的模或方向错</td>
+<td>第7节整数幂</td>
+<td>模与角分别算，最后回到直角式</td>
+</tr>
+<tr>
+<td>图形漏点或多点</td>
+<td>第8节例2</td>
+<td>先登记定义域，再反代边界点</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-14">最小记忆包</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>核心知识点</th>
+<th>学术翻译 / 中文学术名称</th>
+<th>一句话记忆</th>
+<th>英文术语对齐</th>
+</tr>
+</thead>
+<tbody><tr>
+<td><a href="知识点/复数域与代数运算.html">复数域与代数运算</a></td>
+<td>复数域；实部；虚部</td>
+<td>分量相加，乘法用分配律和 $i^2=-1$，非零数才有逆元</td>
+<td>field；real part；imaginary part</td>
+</tr>
+<tr>
+<td><a href="知识点/共轭与模.html">共轭与模</a></td>
+<td>复共轭；模</td>
+<td>共轭关于实轴对称，差的模表示距离</td>
+<td>complex conjugate；modulus</td>
+</tr>
+<tr>
+<td><a href="知识点/复数的极坐标与旋转伸缩.html">复数的极坐标与旋转伸缩</a></td>
+<td>极坐标表示；辐角；主辐角；欧拉公式</td>
+<td>乘法乘模加角，主角需回到区间</td>
+<td>polar form；argument；principal argument；Euler formula</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-15">快速检查与反馈</h2>
+<blockquote>
+<p>[!question] 检查1：不展开计算，解释为什么乘 $i$ 后长度不变，连续乘两次得到什么。
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!question] 检查2：两个复数主辐角都为 $3\pi/4$，它们乘积的主辐角是多少？说明调整步骤。
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!question] 检查3：为什么 $|z-1|&lt;2$ 合法，而一般不能写 $z-1&lt;2$？
+我的回答：
+我不确定的地方：</p>
+</blockquote>
+<blockquote>
+<p>[!note] 反馈入口
+本次读到：
+我能独立完成的练习：
+卡住的原句或步骤：
+可以直接在聊天中发“练习2：……；检查1：……”，不必填完整问卷。正文、练习完成与掌握分别记录。</p>
+</blockquote>
+<h2 id="section-16">来源依据</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>内容</th>
+<th>来源文件</th>
+<th>来源位置</th>
+<th>使用方式</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>数域规则、复数运算、复平面、共轭、模、极坐标、欧拉公式、乘除几何</td>
+<td>原始资料/2026-09-09_123801(1).pdf</td>
+<td>PDF第1—13页及第15页上半部分</td>
+<td>逐页图像核对；重组正式讲解与推导</td>
+</tr>
+<tr>
+<td>复数的有序对定义、除法、辐角主值约定、指数表示</td>
+<td>原始资料内《数学物理方法》第三版</td>
+<td>§1.1，书页3—6，对应PDF第22—25页</td>
+<td>文本提取与页面图像对照；统一条件与记号</td>
+</tr>
+<tr>
+<td>原始截图</td>
+<td>媒体库内两张讲义图</td>
+<td>9月9日PDF第7、11页</td>
+<td>校验向量相加、坐标与极坐标形式</td>
+</tr>
+<tr>
+<td>位移引线、贯穿例、三角不等式展开、综合例与独立练习</td>
+<td>AI补充</td>
+<td>本课相应段落</td>
+<td>教学解释与训练；不冒充教师原题</td>
+</tr>
+</tbody></table></div>
+<p>7份手写PDF均无可提取文字层，本课直接依据页面图像辨读，不声称已有可靠OCR。来源不清的教师指定作业不猜测题号；后续收到要求后登记原题、考点、方法入口与检查点，完整答案按需在聊天讨论。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>练习1 · 我的回答与不确定处<textarea data-note="练习1" aria-label="练习1的回答与不确定处"></textarea></label><label>练习2 · 我的回答与不确定处<textarea data-note="练习2" aria-label="练习2的回答与不确定处"></textarea></label><label>练习3 · 我的回答与不确定处<textarea data-note="练习3" aria-label="练习3的回答与不确定处"></textarea></label><label>练习4 · 我的回答与不确定处<textarea data-note="练习4" aria-label="练习4的回答与不确定处"></textarea></label><label>练习5 · 我的回答与不确定处<textarea data-note="练习5" aria-label="练习5的回答与不确定处"></textarea></label><label>练习6 · 我的回答与不确定处<textarea data-note="练习6" aria-label="练习6的回答与不确定处"></textarea></label><label>练习7 · 我的回答与不确定处<textarea data-note="练习7" aria-label="练习7的回答与不确定处"></textarea></label><label>练习8 · 我的回答与不确定处<textarea data-note="练习8" aria-label="练习8的回答与不确定处"></textarea></label><label>检查1 · 我的回答与不确定处<textarea data-note="检查1" aria-label="检查1的回答与不确定处"></textarea></label><label>检查2 · 我的回答与不确定处<textarea data-note="检查2" aria-label="检查2的回答与不确定处"></textarea></label><label>检查3 · 我的回答与不确定处<textarea data-note="检查3" aria-label="检查3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-lesson01-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 01 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-01-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

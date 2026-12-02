@@ -1,0 +1,59 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第21课-有理三角积分与单位圆 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-21">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 看见整周期和有理三角式，先试单位圆</a><a href="#section-2">2. 教师例6.4：参数决定哪些极点在内</a><a href="#section-3">3. 常用推广与退化</a><a href="#section-4">4. 练习与答案</a><a href="#section-5">最小记忆包与反馈</a><a href="#section-6">来源依据</a></nav></details><h1>第21课：有理三角积分与单位圆</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第20课。核心：<a href="知识点/单位圆代换.html">单位圆代换</a>。</p>
+<p><a id="route-21"></a></p>
+<h2 id="section-1">1. 看见整周期和有理三角式，先试单位圆</h2>
+<p>令 $z=e^{i\theta}$，$0\le\theta\le2\pi$ 对应单位圆逆时针一周：
+$$
+\cos\theta=\frac{z+z^{-1}}2,\quad
+\sin\theta=\frac{z-z^{-1}}{2i},\quad d\theta=\frac{dz}{iz}.
+$$
+原三角有理式化为有理函数，积分变成圈内有限个留数。必须连微元一起代换，再统一分母；原区间若不是完整周期，不能直接当整单位圆。</p>
+<h2 id="section-2">2. 教师例6.4：参数决定哪些极点在内</h2>
+<p><strong>原例。</strong> $I=\int_0^{2\pi}d\theta/(1+\varepsilon\cos\theta)$，$|\varepsilon|&lt;1$，这里取实参数 $\varepsilon$。</p>
+<p>当 $\varepsilon=0$，直接 $I=2\pi$。当 $\varepsilon\ne0$，代换得
+$$
+I=\oint_{|z|=1}\frac{2\,dz}{i(\varepsilon z^2+2z+\varepsilon)}.
+$$
+设 $s=\sqrt{1-\varepsilon^2}&gt;0$，两根为 $z_\pm=(-1\pm s)/\varepsilon$，乘积为1。内根 $z_+=-\varepsilon/(1+s)$，其模小于1；另一根在外。内根处留数为 $1/(is)$，所以
+$$
+\boxed{I=\frac{2\pi}{\sqrt{1-\varepsilon^2}}.}
+$$
+检查：$\varepsilon\to0$ 时趋 $2\pi$；$|\varepsilon|\to1$ 时分母可在积分区间变0，发散与公式趋无穷一致。</p>
+<img src="媒体库/课堂主线21-单位圆极点.png" alt="课堂主线21-单位圆极点" loading="lazy">
+
+<p>图取 $\varepsilon=1/2$，两根为 $-2\pm\sqrt3$；内根靠近0，外根在单位圆左侧外部。图中的根位置只用于本参数例，通解仍按上述不等式判断。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第21课-教师2026-10-28原页09.png" alt="第21课-教师2026-10-28原页09" loading="lazy">
+
+<p>原页上半部列三种代换，下半部开始处理例6.4。$R$ 表示关于两三角量的有理表达式；圈内根 $b_j$ 是需要相加留数的位置。</p>
+</details>
+
+<h2 id="section-3">3. 常用推广与退化</h2>
+<p>对于实数 $a&gt;|b|$，
+$$
+\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}
+=\frac{2\pi}{\sqrt{a^2-b^2}}.
+$$
+由上一例提出 $a$ 即得；条件保证分母恒正。若 $a&lt;-|b|$，结果取负，即一般为 $2\pi\operatorname{sgn}(a)/\sqrt{a^2-b^2}$。若 $|a|\le|b|$，先判断路径上的零点，原普通积分不再自动适用此式。</p>
+<p>分母含 $b\cos\theta+c\sin\theta$，可先移角合并成 $\sqrt{b^2+c^2}\cos(\theta-\phi)$，整周期积分不受平移影响；这能减少代数运算。含高次三角项仍按单位圆代换后逐点判阶。</p>
+<h2 id="section-4">4. 练习与答案</h2>
+<ol>
+<li>算 $\int_0^{2\pi}d\theta/(2+\cos\theta)$。</li>
+<li>算 $\int_0^{2\pi}d\theta/(3+\sin\theta)$。</li>
+<li>算 $\int_0^{2\pi}\cos\theta/(a+b\cos\theta)\,d\theta$，$a&gt;|b|,b\ne0$。</li>
+</ol>
+<details class="answer"><summary>完整解答</summary>
+
+<ol>
+<li>$2\pi/\sqrt3$。</li>
+<li>移角后为 $2\pi/\sqrt8=\pi/\sqrt2$。</li>
+<li>先拆 $\cos\theta/(a+b\cos\theta)=b^{-1}[1-a/(a+b\cos\theta)]$，得 $\frac{2\pi}{b}(1-a/\sqrt{a^2-b^2})$；$b=0$ 必须单独算为0，不能除以0。</li>
+</ol>
+</details>
+
+<h2 id="section-5">最小记忆包与反馈</h2>
+<p>整周期→三代换→化有理式→圈内极点→留数；最后检查参数退化和实数正负。我的选法：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-6">来源依据</h2>
+<p>教师10月28日27页版8—11页；教材§6.2。例6.4原式按实参数讨论；推广与训练为补充。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-21-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 21 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-21-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

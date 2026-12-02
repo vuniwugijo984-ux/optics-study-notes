@@ -1,0 +1,82 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第28课-delta分布与Fourier联系 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-28">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 点源怎样有有限总量</a><a href="#section-2">2. 抽样、缩放、复合：先找根再算权重</a><a href="#section-3">3. 分布导数：把导数转交给测试函数</a><a href="#section-4">4. Fourier约定与三维点源</a><a href="#section-5">5. 训练与答案</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第28课：delta分布与Fourier联系</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：积分与分部积分，本课先解释分布记号。核心：<a href="知识点/delta分布及其运算.html">delta分布及其运算</a>。</p>
+<p><a id="route-28"></a></p>
+<h2 id="section-1">1. 点源怎样有有限总量</h2>
+<p>矩形脉冲宽度趋0、高度反比增长，总面积仍可为1。极限不能作为某个处处有限的普通函数理解，应该看它对积分的作用。取光滑、在有界区间外为0的测试函数 $\varphi$，定义
+$$
+\langle\delta,\varphi\rangle=\varphi(0),\qquad
+\int\delta(x-a)\varphi(x)dx=\varphi(a).
+$$
+Dirac delta译狄拉克δ分布。测试函数像一个平滑探测窗口，分布给出对每个窗口的读数；$\delta$ 的总权为1，不能把“除0外为0”误读成积分为0。若 $x$ 有长度单位，$\delta(x)$ 的单位是长度的倒数。</p>
+<h2 id="section-2">2. 抽样、缩放、复合：先找根再算权重</h2>
+<p>$$
+g(x)\delta(x-a)=g(a)\delta(x-a),\qquad
+\delta(bx-c)=\frac1{|b|}\delta(x-c/b),\quad b\ne0.
+$$
+更一般，若实光滑 $h$ 的实零点 $x_j$ 均为简单零点，
+$$
+\delta(h(x))=\sum_j\frac{\delta(x-x_j)}{|h'(x_j)|}.
+$$
+权重的绝对值来自积分换元；重零点时不能使用此式。积分区间只取实际包含的根，落在端点时须说明采用的端点/逼近约定。</p>
+<p><strong>带练（自编）。</strong> 对 $a&gt;0$，
+$$
+\int_{-\infty}^{\infty}x^2\delta(x^2-a^2)dx
+=\frac{a^2}{2a}+\frac{a^2}{2a}=a.
+$$
+不能只保留正根，也不能把分母写成带正负号的 $2x_j$ 令两项抵消。</p>
+<h2 id="section-3">3. 分布导数：把导数转交给测试函数</h2>
+<p>定义 $\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$，来自没有边界项的分部积分。因此
+$$
+\int\delta'(x-a)\varphi(x)dx=-\varphi'(a),\qquad
+g(x)\delta'(x-a)=g(a)\delta'(x-a)-g'(a)\delta(x-a).
+$$
+第二式对任意测试函数作用，右边得到 $-g(a)\varphi'(a)-g'(a)\varphi(a)=-(g\varphi)'(a)$，与左边一致。</p>
+<p>阶跃 $H$ 的分布导数为 $H'=\delta$。若分段光滑函数 $f$ 在 $a$ 有跳跃 $[f]_a=f(a+)-f(a-)$，则
+$$
+D f=f'_{\mathrm{分段}}+[f]_a\delta(x-a).
+$$
+因此点力问题往往表现为位移连续、斜率跳跃；若函数本身还跳跃，二阶导数会额外出现 $\delta'$。不要把 $\delta'$ 当成普通函数导数在某一点的数值。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第28课-教师2026-11-20原页06.png" alt="第28课-教师2026-11-20原页06" loading="lazy">
+
+<p>上部通过乘积求导得到 $g\delta'$，下部是Heaviside阶跃。Heaviside译亥维赛，generalized function即广义函数，此处按测试函数作用理解；“支集在0”不表示它是通常的点值函数。</p>
+</details>
+
+<h2 id="section-4">4. Fourier约定与三维点源</h2>
+<p>本讲义固定
+$$
+\widehat f(k)=\int_{-\infty}^{\infty}f(x)e^{-ikx}dx,
+\qquad f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\widehat f(k)e^{ikx}dk.
+$$
+Fourier译傅里叶；$k$ 是与 $x$ 共轭的波数，单位为长度倒数。在对应普通积分条件下，或在分布意义下，$\widehat\delta=1$、$\widehat{f'}=ik\widehat f$，以及
+$$
+\delta(x)=\frac1{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk
+$$
+只能作为分布恒等式使用，右边不是通常收敛的反常积分。</p>
+<p>对三维 $r=|\mathbf r|$，外部 $r&gt;0$ 有 $\nabla^2(1/r)=0$，但包住原点的球面通量为
+$$
+\oint\nabla(1/r)\cdot\mathbf n\,dS=-4\pi,
+\quad\boxed{\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf r)}.
+$$
+$\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少。教师11月20日第11页红框漏负号，原图保留；不能把球外为0推广到含点源的整个空间。</p>
+<h2 id="section-5">5. 训练与答案</h2>
+<ol>
+<li>算 $\int_{\mathbb R}e^x\delta(2x-4)dx$。</li>
+<li>化简 $x\delta'(x)$。</li>
+<li>若连续 $u$ 的斜率在 $a$ 跳跃 $J$，$u''$ 含哪项点源？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>$e^2/2$，根2、权重 $1/2$。</li>
+<li>$-\delta(x)$，由乘积公式 $g(0)=0,g'(0)=1$。</li>
+<li>含 $J\delta(x-a)$，此外为分段普通二阶导数；连续性排除了 $\delta'$ 项。</li>
+</ol>
+</details>
+
+<h2 id="section-6">最小记忆包与反馈</h2>
+<p>δ先抽样与缩放，δ导数先转交测试函数；复合先查简单根；Fourier先写正反变换约定；点源检查包围面通量。我的作用式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-7">来源依据</h2>
+<p>教师11月20日1—11页；教材§10.1及与积分有关的必要补充。完整Green函数专题和第十章全部原题后置；本课不冒充完整Fourier变换专题。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-28-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 28 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-28-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,0 +1,385 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-方程建模与定解篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第29课：波动方程——弦与杆的建模</a><a href="#section-2">第30课：热传导与扩散方程</a><a href="#section-3">第31课：稳定方程与二阶方程分类</a><a href="#section-4">第33课：初始条件、边界条件与行波解</a></nav></details><h1>数学物理方法 I · 方程建模与定解篇讲练讲义</h1>
+<p>第十一章课堂主线与二阶方程分类；指定作业1、3原题及完整答案随考点附入。</p>
+<p>先认题目对象与已知条件，再沿公式的来源和方法完成带练；末尾训练均有折叠答案。以教师实际讲授、指定作业和做题所需推理为主，完整教材扩展后置。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>29</td>
+<td><a href="第29课-波动方程：弦与杆的建模.html">第29课-波动方程：弦与杆的建模</a></td>
+</tr>
+<tr>
+<td>30</td>
+<td><a href="第30课-热传导与扩散方程.html">第30课-热传导与扩散方程</a></td>
+</tr>
+<tr>
+<td>31</td>
+<td><a href="第31课-稳定方程与二阶方程分类.html">第31课-稳定方程与二阶方程分类</a></td>
+</tr>
+<tr>
+<td>33</td>
+<td><a href="第33课-初始条件、边界条件与行波解.html">第33课-初始条件、边界条件与行波解</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="section-1">第29课：波动方程——弦与杆的建模</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；本课可独立从受力与偏导入门。核心：<a href="知识点/弦与杆的波动建模.html">弦与杆的波动建模</a>。</p>
+<p><a id="route-29"></a></p>
+<h3>1. 建模题第一笔：未知量与微元</h3>
+<p>弦横振动用 $u(x,t)$ 表示弦在平衡位置 $x$ 处、时刻 $t$ 的横向位移；$u_t$ 是横向速度，$u_{tt}$ 是加速度，$u_x$ 描述局部斜率。先取长度 $\Delta x$ 的微元，写“质量×加速度＝右端力－左端力＋分布外力”。不要先背一个方程，再凭题目填系数。</p>
+<img src="媒体库/课堂主线29-弦微元受力.png" alt="课堂主线29-弦微元受力" loading="lazy">
+
+<p>图中左张力沿弦切线向左，右张力沿切线向右；两个横向分量之差决定微元加速度。两处斜率分别是 $u_x(x,t)$、$u_x(x+\Delta x,t)$，不是同一个角。</p>
+<h3>2. 弦的小横振动</h3>
+<p>假设弦柔软、无弯曲刚度，横向小振动满足 $|u_x|\ll1$；线密度为 $\mu(x)$，横向单位长度外力为 $q(x,t)$。近似 $\sin\theta\simeq\tan\theta=u_x$，有
+$$
+\mu(x)u_{tt}=\partial_x[T(x)u_x]+q.
+$$
+无切向分布力且忽略高阶小量时，水平方向平衡给 $T_x=0$。若进一步均匀 $\mu$、恒张力 $T$，
+$$
+u_{tt}-a^2u_{xx}=\frac q\mu,\qquad a=\sqrt{T/\mu}.
+$$
+$a$ 是波速，单位m/s；右端是加速度，不再是力密度。速度由介质与张力决定，不是振幅本身。将 $u_t$、$u$ 引入外力，就得到阻尼与回复力模型。</p>
+<details class="background"><summary>教师原页与线性化</summary>
+
+<img src="媒体库/第29课-教师2026-11-25原页05.png" alt="第29课-教师2026-11-25原页05" loading="lazy">
+
+<p>上部 $T_x=0$ 配合横向受力，下部计算弧长 $\int\sqrt{1+u_x^2}\,dx$，显示长度变化是斜率的二阶小量。这里解释为何在线性模型中可把平衡坐标、长度与恒张力近似配套使用。</p>
+</details>
+
+<h3>3. 指定作业：第十一章习题1</h3>
+<p><a id="hw11-1"></a>
+<strong>原题。</strong> 在弦的横振动问题中，若弦受到一与速度成正比（比例系数为 $-\alpha$）的阻尼，试导出弦的有阻尼振动方程。又若除了阻尼力之外，弦还受到与弦的位移成正比（比例系数为 $-k$）的回复力，则此时弦的振动满足的方程是什么？</p>
+<p><strong>落笔入口：</strong> 先画弦的微元，把原有张力差、阻尼和回复力都写成单位长度的力；先力平衡，再除质量系数。</p>
+<details class="answer"><summary>完整答案：两种情形分别列式</summary>
+
+<p>令 $u(x,t)$ 为横向位移，$x$ 是平衡弦上的坐标，$T&gt;0$ 为恒张力，$\mu&gt;0$ 为线密度；按连续介质常规，将题设阻尼、回复力的比例系数理解为<strong>单位长度力</strong>的系数。假设横向小振动，$|u_x|\ll1$，忽略二阶小量。</p>
+<p>长为 $\Delta x$ 的微元质量是 $\mu\Delta x$。右端向上的张力分量减去左端分量，近似为
+$$
+T u_x(x+\Delta x,t)-T u_x(x,t)
+=T u_{xx}\Delta x+o(\Delta x).
+$$
+仅有阻尼时，微元阻尼力为 $-\alpha u_t\Delta x$。牛顿第二定律给
+$$
+\mu\Delta x\,u_{tt}=T u_{xx}\Delta x-\alpha u_t\Delta x+o(\Delta x).
+$$
+除以 $\Delta x$ 并取极限，得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t-\frac T\mu u_{xx}=0.}
+$$
+再加入单位长度回复力 $-ku$，同理得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t-ku},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t+\frac k\mu u-\frac T\mu u_{xx}=0.}
+$$
+若使用波速 $a^2=T/\mu$、阻尼参数 $2\beta=\alpha/\mu$、固有频率平方 $\omega_0^2=k/\mu$，可写 $u_{tt}+2\beta u_t+\omega_0^2u-a^2u_{xx}=0$；必须先定义参数，不能把原力密度系数直接当成已除以质量的系数。</p>
+<p><strong>量纲与物理检查。</strong> $\mu u_{tt},Tu_{xx},\alpha u_t,ku$ 都是力/长度。取 $\alpha=k=0$ 退化回波动方程。对固定端或无能流入的端点、$\alpha,k\ge0$，总能量
+$$
+E(t)=\frac12\int\left(\mu u_t^2+T u_x^2+k u^2\right)dx
+$$
+满足 $E'=-\alpha\int u_t^2dx\le0$，检查阻尼号确实对应耗散；回复项的正势能也检查了 $ku$ 移到左侧后的正号。</p>
+</details>
+
+<h3>4. 弹性杆纵振动：受力形式相似，系数来源不同</h3>
+<p>对横截面积 $S$、材料密度 $\rho$ 的杆，$u(x,t)$ 改为沿杆轴方向位移。相邻截面的伸长比给应变 $u_x$（无量纲）；Hooke胡克定律给应力 $\sigma=Eu_x$，其中 $E$ 为杨氏模量，单位Pa。截面拉力 $N=ESu_x$。</p>
+<p>微元受力为 $N(x+\Delta x)-N(x)$，质量为 $\rho S\Delta x$，所以
+$$
+\rho S u_{tt}=\partial_x(ESu_x)+q_l.
+$$
+$q_l$ 为单位长度轴向外力。均匀杆无外力时
+$$
+\boxed{u_{tt}=a_r^2u_{xx},\qquad a_r=\sqrt{E/\rho}.}
+$$
+不能把弦的 $T/\mu$ 直接替换为杆的恒定端拉力除线密度；杆的增量恢复力由弹性模量决定。固定端给 $u=0$，自由端给 $ESu_x=0$；有指定端力或弹簧则见第33课。</p>
+<h3>5. 训练</h3>
+<ol>
+<li>张力变为原来的4倍、线密度不变，弦波速怎样变？</li>
+<li>均匀弦受外力密度 $q=q_0\cos\Omega t$，写方程。</li>
+<li>均匀杆密度为原来4倍、$E$ 不变，波速怎样变？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>变为2倍。2. $u_{tt}-(T/\mu)u_{xx}=(q_0/\mu)\cos\Omega t$。3. 变为原来 $1/2$。三问均先写波速或力平衡通式再代入，不能把平方关系当线性关系。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>弦：张力差；杆：应力差；源项先按力密度写，最后除质量密度；小振动假设必须和线性方程一起出现。我的微元平衡式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师11月25日18页版1—7页；教材§11.1。杆纵振动原教师页未收束的部分按教材补齐。习题1原题和答案独立核对；其他训练自编。</p>
+<h2 id="section-2">第30课：热传导与扩散方程</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；无需先学完复变函数即可从守恒入门。核心：<a href="知识点/热传导与扩散建模.html">热传导与扩散建模</a>。</p>
+<p><a id="route-30"></a></p>
+<h3>1. 区分温度、能量、通量与源项</h3>
+<p>$u(\mathbf r,t)$ 为温度；$\rho$ 为质量密度，$c$ 为比热容，因此 $\rho c u_t$ 是单位体积的内能变化率。热流密度 $\mathbf q$ 的单位是W/m²，其方向表示能量传输方向；热源密度 $Q$ 单位W/m³，是介质内部每单位体积的产热率。</p>
+<p>温度梯度 $\nabla u=(u_x,u_y,u_z)$ 指向升温最快方向。Fourier傅里叶导热定律为 $\mathbf q=-K\nabla u$；$K$ 是热导张量，在各向同性介质中化为正数 $\lambda$ 乘单位矩阵。负号说明热从高温流向低温。</p>
+<h3>2. 守恒的负号来自“流出就减少”</h3>
+<p>对任意小体积 $V$，
+$$
+\int_V\rho c u_t\,dV=-\oint_{\partial V}\mathbf q\cdot\mathbf n\,dS+\int_VQ\,dV.
+$$
+$\mathbf n$ 是外法向；散度 $\nabla\cdot\mathbf q$ 是单位体积净流出率。Gauss高斯公式将边界通量变成体积分。因任意小体积均守恒，得
+$$
+\boxed{\rho c u_t=\nabla\cdot(K\nabla u)+Q.}
+$$
+均匀、各向同性时才可进一步写成
+$$
+u_t=\kappa\nabla^2u+\frac{Q}{\rho c},\quad
+\kappa=\frac\lambda{\rho c},\quad
+\nabla^2u=u_{xx}+u_{yy}+u_{zz}.
+$$
+$\kappa$ 是热扩散率，单位m²/s。若 $\lambda$ 随位置变化，$\nabla\cdot(\lambda\nabla u)$ 包含 $\nabla\lambda\cdot\nabla u$，不能直接写成 $\lambda\nabla^2u$。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第30课-教师2026-11-25原页11.png" alt="第30课-教师2026-11-25原页11" loading="lazy">
+
+<p>从总内能变化、体热源和边界流入，依次转为局部方程。图中的 $K$ 为热导张量，$f$ 为体热源，本讲义分别统一为 $K,Q$，避免与一维加速度源混用。</p>
+</details>
+
+<h3>3. 一维杆：先算单位长度源，最不容易漏横截面积</h3>
+<p>侧面绝热、截面温度近似均匀的杆，设截面积 $S$，单位长度产热率 $p_l$，则
+$$
+\rho cS u_t=\partial_x(\lambda S u_x)+p_l.
+$$
+全杆焦耳功率 $I^2R$ 若均匀分布，$p_l=I^2R/l$。一维指温度只随轴向坐标变化，不表示质量、截面和总功率可以省掉。</p>
+<img src="媒体库/课堂主线30-通电杆与边界.png" alt="课堂主线30-通电杆与边界" loading="lazy">
+
+<p>上图两端箭头只标<strong>外法向</strong>，不是预设热流真实方向。下图是作业的初始温度：两端 $u_0$、中心0；与恒定电流的焦耳热源是不同的已知条件。</p>
+<h3>4. 指定作业：第十一章习题3</h3>
+<p><a id="hw11-3"></a>
+<strong>原题。</strong> 一长为 $l$ 的金属细杆（可近似地看成是一维的），通有稳定电流 $I$。如果杆的两端（$x=0$ 和 $x=l$）均按Newton冷却定律与外界交换热量。外界温度为 $u_0$。初始时杆的温度分布为 $u_0(1-2x/l)^2$。试写出杆上温度场所满足的方程、边界条件和初始条件，设金属杆的电阻为 $R$。</p>
+<p><strong>落笔入口：</strong> 稳定电流不表示温度已稳定；先把全杆的 $I^2R$ 分成单位长度热源，再用两端各自的外法向写散热。</p>
+<details class="answer"><summary>完整答案：方程、两端边界、初值</summary>
+
+<p>令温度为 $u(x,t)$。取均匀细杆模型，$S$ 为横截面积，$\rho$ 为质量密度，$c$ 为比热容，$\lambda&gt;0$ 为热导率；$H_0,H_l&gt;0$ 为两端按单位面积定义的Newton换热系数。题未指定这些常数的数值，保留符号；若两端换热相同则令 $H_0=H_l=H$。题只说明两端换热，按侧面绝热的一维模型列式。</p>
+<p>全杆电阻 $R$，焦耳功率为 $I^2R$。均匀分布的单位长度热源为 $I^2R/l$，故长 $\Delta x$ 的微元能量平衡为
+$$
+\rho cS\Delta x\,u_t
+=\lambda S\,[u_x(x+\Delta x)-u_x(x)]
++\frac{I^2R}{l}\Delta x.
+$$
+取极限得
+$$
+\boxed{\rho cS u_t=\lambda S u_{xx}+\frac{I^2R}{l}},\quad0&lt;x&lt;l,\ t&gt;0,
+$$
+或 $\boxed{u_t=\kappa u_{xx}+I^2R/(\rho cSl)}$，其中 $\kappa=\lambda/(\rho c)$。不能把全杆热功率 $I^2R$ 当成每单位体积的源项。</p>
+<p>统一的边界通量式是
+$$
+-\lambda\frac{\partial u}{\partial n}=H(u-u_0).
+$$
+左端外法向为 $-\mathbf e_x$，右端为 $+\mathbf e_x$，所以
+$$
+\boxed{\lambda u_x(0,t)=H_0[u(0,t)-u_0]},\qquad
+\boxed{-\lambda u_x(l,t)=H_l[u(l,t)-u_0]}.
+$$
+等价地左端 $\lambda u_x-H_0u=-H_0u_0$，右端 $\lambda u_x+H_lu=H_lu_0$。两端符号不同来自外法向不同，不是换热规律不同。</p>
+<p>初始条件为
+$$
+\boxed{u(x,0)=u_0\left(1-\frac{2x}{l}\right)^2},\quad0\le x\le l.
+$$
+<strong>检查。</strong> 各项单位均为功率/长度；若 $I=0$ 则无焦耳热源；$H_0=H_l=0$ 退为绝热两端。初值关于 $x=l/2$ 对称，若两端换热参数相同，方程与边界也保持该对称。</p>
+<p><strong>初边角点的相容性。</strong> 初值两端均为 $u_0$，但初始导数为 $-4u_0/l$、$4u_0/l$。若 $u_0\ne0$，它们与把Robin条件也强加在 $t=0$ 且要求导数连续到角点的做法不相容。题目的通常模型是对 $t&gt;0$ 施加换热边界，允许初始端点附近出现快速调整；不能据此擅改原初值，也不能称其为在所有初边角点都光滑的经典解。这里只要求列定解问题，不要求求出温度场。</p>
+</details>
+
+<h3>5. 扩散方程：守恒结构可迁移，物理量要换</h3>
+<p>令 $n$ 为粒子数浓度，Fick菲克定律为 $\mathbf j=-D\nabla n$，$D$ 为扩散系数，单位m²/s。粒子守恒给
+$$
+n_t=\nabla\cdot(D\nabla n)+s.
+$$
+常数 $D$ 时为 $n_t=D\nabla^2n+s$。若单位体积净增殖率为 $\alpha n$，则源项为 $s=\alpha n$，方程 $n_t=D\nabla^2n+\alpha n$；$\alpha$ 的单位是s⁻¹。热方程中的 $\rho c$ 来自热容量，粒子数守恒不能无理由再加同一因子。</p>
+<h3>6. 训练与答案</h3>
+<ol>
+<li>常温边界能否推出杆内温度不随时间变？</li>
+<li>若一维热导率 $\lambda=\lambda(x)$，无源方程怎样写？</li>
+<li>常数浓度 $n=N(t)$、净增殖系数 $\alpha$ 时，扩散方程给什么？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>不能，边界固定而内部仍可调整，是否稳定须由整个问题判断。</li>
+<li>$\rho c u_t=(\lambda u_x)_x=\lambda u_{xx}+\lambda'u_x$。</li>
+<li>空间导数为0，$N'=\alpha N$，故 $N(t)=N(0)e^{\alpha t}$；扩散项并非在所有情况下都有贡献。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>单位体积/单位长度先分清→守恒→流出负号→导热/扩散规律→均匀化简→边界外法向。我的源项单位：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师11月25日8—13页；教材§11.2。第11章题3为指定原题，其他短题自编；未将稳定电流误当成稳定温度。</p>
+<h2 id="section-3">第31课：稳定方程与二阶方程分类</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第29—30课，二元偏导；核心：<a href="知识点/稳定方程与主部分类.html">稳定方程与主部分类</a>。</p>
+<p><a id="route-31"></a></p>
+<h3>1. 稳态由去掉时间变化得到，不是另造方程</h3>
+<p>均匀热传导稳态满足 $u_t=0$，故 $\lambda\nabla^2u+Q=0$。写成
+$$
+\nabla^2u=-f
+$$
+称Poisson泊松方程，$f$ 为已约定符号的源；无源时 $\nabla^2u=0$ 称Laplace拉普拉斯方程。不同书可能把源定义为右端正号，必须先写物理守恒式再对应，不能只背一个源项符号。</p>
+<p>波动场若取时间谐振 $u=\operatorname{Re}[U(\mathbf r)e^{-i\omega t}]$，代入 $u_{tt}=a^2\nabla^2u$，得到Helmholtz亥姆霍兹方程
+$$
+\nabla^2U+k^2U=0,\quad k=\omega/a.
+$$
+这里 $U$ 是复振幅，物理场取实部；$k$ 为波数，单位长度倒数。空间方程“没有时间变量”不等于物理场不振动，可能已把时间依赖分离出去。</p>
+<h3>2. 二元二阶方程：先认交叉项的系数2</h3>
+<p>把主部（最高阶导数部分）写成
+$$
+A u_{xx}+2B u_{xy}+C u_{yy},\qquad
+M=\begin{pmatrix}A&amp;B\\B&amp;C\end{pmatrix}.
+$$
+若 $M\ne0$，按 $\Delta=B^2-AC$：小于0为椭圆型，大于0为双曲型，等于0为退化的抛物型主部；若 $A=B=C=0$ 已不是二阶主部。系数随位置变时须逐点判断；抛物型作为完整演化问题还需核对低阶项与非退化条件。</p>
+<p><strong>带练（自编）。</strong> $u_{xx}+2u_{xy}+u_{yy}+u=0$：$A=B=C=1$，$\Delta=0$。令 $\xi=x+y,\eta=x-y$，有 $\partial_x=\partial_\xi+\partial_\eta$、$\partial_y=\partial_\xi-\partial_\eta$，主部变成 $4u_{\xi\xi}$。附加的 $u$ 不改变二阶主部类型。</p>
+<p>再如 $u_{xx}+2u_{xy}-3u_{yy}=0$，$\Delta=1-(-3)=4&gt;0$，为双曲型。交叉项原系数是2才给 $B=1$；若误取 $B=2$，后续坐标变换也会错。</p>
+<h3>3. 多变量：看对称矩阵的正负与零方向</h3>
+<p>对 $\sum A_{ij}u_{x_ix_j}$，先把系数矩阵对称化；适当无量纲化后可用实对称矩阵对角化理解。在线性坐标变换 $\vec{\xi}=S\mathbf x$ 下，主部矩阵变为 $SMS^T$。可逆变换保留正、负、零方向数，即惯性。</p>
+<ul>
+<li>无零方向且全同号：椭圆型，例如空间Laplace、Helmholtz。</li>
+<li>无零方向且一个方向与其余相反：通常的双曲型，例如一个时间方向的波动方程。</li>
+<li>常见热方程在时空主部中有一个零方向，其余同号；时间的一阶导数使它构成抛物演化模型。</li>
+<li>若有更多零方向、或两类符号都不止一个，须说明更高退化或超双曲结构，不能生塞进三种典型方程。</li>
+</ul>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第31课-教师2026-11-25原页17.png" alt="第31课-教师2026-11-25原页17" loading="lazy">
+
+<p>上部按正负方向数分类，下部给坐标矩阵及链式法则。$C^{-1}$ 是逆变换，合同变换处理二次型；本讲义用 $S$ 表示新坐标对旧坐标的矩阵，避免把矩阵、转置和逆混用。</p>
+</details>
+
+<h3>4. 训练</h3>
+<ol>
+<li>$u_{xx}+4u_{xy}+u_{yy}=0$ 是什么类型？</li>
+<li>$u_{xx}+x u_{yy}=0$ 在哪里是什么类型？</li>
+<li>给空间Helmholtz方程加 $k^2U$，会改变主部分类吗？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>$B=2$，$\Delta=4-1=3&gt;0$，双曲型。</li>
+<li>$\Delta=-x$，$x&gt;0$ 椭圆，$x&lt;0$ 双曲，$x=0$ 退化抛物主部；整域是混合类型，不能全域只报一种。</li>
+<li>不会，$k^2U$ 为零阶项；但它会影响解与边值问题，不能据主部相同就断言解也相同。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>先区分稳态与时间谐振→写源项符号；分类只看主部，先取 $2B$ 再判别式；多变量看惯性，退化要单列。我的系数矩阵：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师11月25日13—18页；教材§11.3及§21.1。分类虽在教材第21章，却是教师已讲内容，保留于课堂主线，不据暂估“13章”删除。</p>
+<h2 id="section-4">第33课：初始条件、边界条件与行波解</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第29—31课；第32课Green专题后置，不构成本课前置。核心：<a href="知识点/初边值条件与外法向.html">初边值条件与外法向</a>。</p>
+<p><a id="route-33"></a></p>
+<h3>1. 方程给规律，定解条件确定哪一个过程</h3>
+<p>在整条无限弦上，$u_{tt}-a^2u_{xx}=0$ 的局部通解含任意函数。令 $\xi=x-at,\eta=x+at$，$a&gt;0$，反变换为 $x=(\xi+\eta)/2$、$t=(\eta-\xi)/(2a)$。链式法则给
+$$
+\partial_x=\partial_\xi+\partial_\eta,\quad
+\partial_t=-a\partial_\xi+a\partial_\eta,
+\quad\partial_t^2-a^2\partial_x^2=-4a^2\partial_{\xi\eta}.
+$$
+故 $u_{\xi\eta}=0$，先对一变量积分再对另一变量积分，得
+$$
+u(x,t)=F(x-at)+G(x+at).
+$$
+$F$ 的固定形状向右传播，$G$ 向左传播，因为令各自自变量恒定分别有 $x=at+\mathrm{常数}$、$x=-at+\mathrm{常数}$。不能从加号直觉猜传播方向。</p>
+<p>给初位移 $u(x,0)=\varphi(x)$、初速度 $u_t(x,0)=\psi(x)$，解两式可得整线d’Alembert达朗贝尔公式
+$$
+u(x,t)=\frac{\varphi(x-at)+\varphi(x+at)}2
++\frac1{2a}\int_{x-at}^{x+at}\psi(s)ds.
+$$
+它适用于整线初值问题及相应光滑条件；有限弦还须满足端点边界，不能直接拿整线公式覆盖所有时刻。</p>
+<h3>2. 初始条件给几项，先看时间阶数</h3>
+<p>可解成最高时间导数的常见演化模型中：波动方程时间二阶，通常给初位移与初速度；热方程时间一阶，只给初温度。一般 $k$ 阶演化模型常给至 $k-1$ 阶初始时间导数，仍须满足独立性、相容性和相应正则条件，不能仅按总微分阶数乱配。</p>
+<p>例如 $u_{tt}=a^2u_{xx}$ 的初加速度由方程与初位移决定，通常不是第三个可任意指定的数据。热方程的 $u_t(x,0)$ 也不能和初温度、源项完全独立。</p>
+<details class="background"><summary>教师原页：行波与初值</summary>
+
+<img src="媒体库/第33课-教师2026-12-02原页01.png" alt="第33课-教师2026-12-02原页01" loading="lazy">
+<img src="媒体库/第33课-教师2026-12-02原页02.png" alt="第33课-教师2026-12-02原页02" loading="lazy">
+<img src="媒体库/第33课-教师2026-12-02原页03.png" alt="第33课-教师2026-12-02原页03" loading="lazy">
+
+<p>依次为变量代换、二阶算子展开、混合导数为0后的通解；最后一页红字标出左右行波，并开始初位移条件。两阶时间导数在新坐标下交叉项的系数为 $-4a^2$，不能漏掉2。</p>
+</details>
+
+<h3>3. 三类边界条件，统一用外法向</h3>
+<p>对边界的外单位法向 $\mathbf n$，定义 $\partial_nu=\nabla u\cdot\mathbf n$。一维区间 $0&lt;x&lt;l$，左端 $\partial_n=-\partial_x$，右端 $\partial_n=+\partial_x$。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>名称</th>
+<th>给定形式</th>
+<th>常见物理情形</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>第一类 Dirichlet 狄利克雷</td>
+<td>$u=g$</td>
+<td>固定端位移、给定表面温度</td>
+</tr>
+<tr>
+<td>第二类 Neumann 诺伊曼</td>
+<td>$\partial_nu=g$</td>
+<td>给定通量或端力；绝热/自由端常为0</td>
+</tr>
+<tr>
+<td>第三类 Robin 罗宾</td>
+<td>$A u+B\partial_nu=g$</td>
+<td>弹簧端、Newton牛顿冷却</td>
+</tr>
+</tbody></table></div>
+<p>第三类的真正混合情况要求函数值项与导数项均参与；若其中一个系数为0，退化到对应一、二类。同一物体不同边界可属于不同类型。无界域还可能给无穷远衰减/有界条件，不能用“无几何边界”理解成完全不需要附加条件。</p>
+<h3>4. 力学边界从端力推出，热边界从向外热流推出</h3>
+<p><strong>杆端。</strong> 取轴向位移向右为正，截面拉力 $N=ESu_x$。左端固定给 $u(0,t)=0$；右端自由给 $ESu_x(l,t)=0$；右端给向右拉力 $F(t)$ 时 $ESu_x(l,t)=F(t)$。</p>
+<p>若右侧弹簧向右位移后进一步压缩，预压缩量为 $\Delta x$，弹簧对杆的力为 $-k[\Delta x+u(l,t)]$，则
+$$
+\boxed{ESu_x(l,t)+ku(l,t)=-k\Delta x.}
+$$
+<img src="媒体库/课堂主线33-弹簧边界.png" alt="课堂主线33-弹簧边界" loading="lazy"></p>
+<p>图中 $u$ 向右为正，弹簧力指向左，$\Delta x$ 是预压缩量；不同预载定义会改变右端常数的号，位移恢复力的方向仍须与图一致。</p>
+<details class="background"><summary>新讲义第7—8页及代数核对</summary>
+
+<img src="媒体库/第33课-教师2026-12-02原页07.png" alt="第33课-教师2026-12-02原页07" loading="lazy">
+<img src="媒体库/第33课-教师2026-12-02原页08.png" alt="第33课-教师2026-12-02原页08" loading="lazy">
+
+<p>第7页原写 $-ESu_x=k(\Delta x+u)$，按这一行的符号原样移项应得 $ESu_x+ku=-k\Delta x$；第8页写成 $(ku-ESu_x)=k\Delta x$，与前式不等价。本讲义按明确的正方向从端力重新推导，原图不改。Hooke译胡克，对应应力与应变成正比。</p>
+</details>
+
+<p><strong>热边界。</strong> 向外热流密度为 $q_n=-\lambda\partial_nu$。绝热是 $q_n=0$；给热流要先确定题给的是流入还是流出；Newton散热是 $q_n=H(u-u_e)$，故左右端的 $u_x$ 符号相反，完整作业推导见第30课。</p>
+<h3>5. 条件最后要互相核对</h3>
+<h4>教师算例：二阶方程给两个端值，仍可能无解或不唯一</h4>
+<p>新讲义第5—6页讨论 $x''=-\omega^2x$、$\omega&gt;0$，取 $x(0)=x_0,x(b)=x_1$、$b&gt;0$。此处 $x(t)$ 是常微分方程的未知函数，不是杆的空间坐标。通解先由左端条件定为
+$$
+x(t)=x_0\cos\omega t+C\sin\omega t,
+\quad C\sin\omega b=x_1-x_0\cos\omega b.
+$$
+若 $\sin\omega b\ne0$，唯一得到 $C=(x_1-x_0\cos\omega b)/\sin\omega b$。若 $\sin\omega b=0$，右边非零则无解，右边为0则 $C$ 任意、解不唯一。两个端值在某些参数下并不是两个独立约束；不能仅按“二阶配两个条件”宣布问题已定解。</p>
+<details class="background"><summary>教师原页：边值条件与退化</summary>
+
+<img src="媒体库/第33课-教师2026-12-02原页05.png" alt="第33课-教师2026-12-02原页05" loading="lazy">
+<img src="媒体库/第33课-教师2026-12-02原页06.png" alt="第33课-教师2026-12-02原页06" loading="lazy">
+
+<p>ODE意为ordinary differential equation，即常微分方程。第5页列通解与四类端值组合，第6页对第一种组合分 $\sin\omega b=0$ 与非零讨论；分母为0必须先分支，不能把闭式硬代过去。</p>
+</details>
+
+<p>初始函数在边界的值应与初边角点相容；若要求更高阶光滑，还要核对相应导数条件。若题给的理想化初边数据不相容，不能擅改原题，应说明可能只在 $t&gt;0$ 满足边界、或需要较弱解的解释。</p>
+<p>连接界面若无集中源，通常需位移/温度连续，以及相应力/热流连续；两个材料的参数不同，连续的往往是 $T u_x$、$ESu_x$ 或 $\lambda u_x$，不能一概把裸导数设相等。这一补充用于判断题干是否给足条件，完整Green与适定性证明后置。</p>
+<h3>6. 训练与答案</h3>
+<ol>
+<li>$u(x,0)=\cos kx,u_t(x,0)=0$，求整线波动解。</li>
+<li>杆左端固定、右端接无预载弹簧，写两端条件。</li>
+<li>细杆左端单位面积向内输入热流 $q_0&gt;0$，右端绝热，写条件。</li>
+</ol>
+<details class="answer"><summary>完整答案</summary>
+
+<ol>
+<li>$u=\tfrac12[\cos k(x-at)+\cos k(x+at)]=\cos kx\cos akt$，初速度为0，代入两次导数检验方程。</li>
+<li>$u(0,t)=0$，$ESu_x(l,t)+ku(l,t)=0$。</li>
+<li>左端向外流为 $-q_0$，故 $\lambda u_x(0,t)=-q_0$；右端 $u_x(l,t)=0$。先写外流再换法向，不靠记忆猜正负号。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>时间阶数定初值类型；边界从力/通量翻译，最后归类；法向先画；初边数据互相核对。我的正方向与边界式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>新教师PDF2026-12-02第1—8页；教材§11.4及必要的行波补充。达朗贝尔初值公式补齐教师通解到给定初值的调用；第8页移项勘误保留原页并另释。第11章指定题1、3已附相应考点。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第29课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第29课：作答与不确定处" aria-label="第29课：作答与不确定处的回答与不确定处"></textarea></label><label>第30课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第30课：作答与不确定处" aria-label="第30课：作答与不确定处的回答与不确定处"></textarea></label><label>第31课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第31课：作答与不确定处" aria-label="第31课：作答与不确定处的回答与不确定处"></textarea></label><label>第33课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第33课：作答与不确定处" aria-label="第33课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-equations-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 equations 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-equations-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

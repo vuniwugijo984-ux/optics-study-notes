@@ -1,0 +1,551 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-展开与留数篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第17课：Taylor展开、零点与唯一性</a><a href="#section-2">第18课：Laurent展开与分域选式</a><a href="#section-3">第19课：孤立奇点与解析延拓</a><a href="#section-4">第20课：留数与留数定理</a><a href="#section-5">第21课：有理三角积分与单位圆</a><a href="#section-6">第22课：反常积分、主值与Jordan引理</a><a href="#section-7">第23课：路径上奇点与多值函数积分</a></nav></details><h1>数学物理方法 I · 展开与留数篇讲练讲义</h1>
+<p>第五—六章课堂主线：展开、零点奇点、留数及实积分。</p>
+<p>先认题目对象与已知条件，再沿公式的来源和方法完成带练；末尾训练均有折叠答案。以教师实际讲授、指定作业和做题所需推理为主，完整教材扩展后置。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>单元</th>
+<th>任务</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>17</td>
+<td><a href="第17课-Taylor展开、零点与唯一性.html">第17课-Taylor展开、零点与唯一性</a></td>
+</tr>
+<tr>
+<td>18</td>
+<td><a href="第18课-Laurent展开与分域选式.html">第18课-Laurent展开与分域选式</a></td>
+</tr>
+<tr>
+<td>19</td>
+<td><a href="第19课-孤立奇点与解析延拓.html">第19课-孤立奇点与解析延拓</a></td>
+</tr>
+<tr>
+<td>20</td>
+<td><a href="第20课-留数与留数定理.html">第20课-留数与留数定理</a></td>
+</tr>
+<tr>
+<td>21</td>
+<td><a href="第21课-有理三角积分与单位圆.html">第21课-有理三角积分与单位圆</a></td>
+</tr>
+<tr>
+<td>22</td>
+<td><a href="第22课-反常积分、主值与Jordan引理.html">第22课-反常积分、主值与Jordan引理</a></td>
+</tr>
+<tr>
+<td>23</td>
+<td><a href="第23课-路径上奇点与多值函数积分.html">第23课-路径上奇点与多值函数积分</a></td>
+</tr>
+</tbody></table></div>
+<h2 id="section-1">第17课：Taylor展开、零点与唯一性</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第13课柯西公式、第16课幂级数。核心：<a href="知识点/Taylor展开与零点.html">Taylor展开与零点</a>。</p>
+<p><a id="route-17"></a></p>
+<h3>1. 先用一道题串起“展开—范围—零点”</h3>
+<p><strong>带练（自编）。</strong> 在0展开 $f(z)=(e^z-1)/z$，补上0点的值，求 $e^z-1$ 在0的零点阶数。</p>
+<p>先调用已知母式 $e^z=\sum_{n=0}^\infty z^n/n!$，它对所有复数收敛。减1后再除以 $z$，得
+$$
+f(z)=1+\frac z{2!}+\frac{z^2}{3!}+\cdots.
+$$
+因此补 $f(0)=1$ 后是整函数。反过来看 $e^z-1=z(1+z/2+\cdots)$：第一个非零幂是一次，所以0是<strong>一阶零点</strong>。不要把原式分母有0直接判断成极点，先看分子抵消了几阶。</p>
+<h3>2. Taylor定理：解析函数为什么能由导数重建</h3>
+<p>若 $f$ 在圆盘 $|z-a|&lt;R$ 解析，则
+$$
+f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n,qquad |z-a|&lt;R.
+$$
+$a$ 是展开中心，$n$ 是非负整数，系数是各阶导数除以阶乘；纯数学坐标无预设单位，有量纲时第 $n$ 个系数的单位为函数单位除以坐标单位的 $n$ 次幂。</p>
+<p>关键推理：在较小圆上用柯西公式，将 $1/(\zeta-z)$ 写成关于 $(z-a)/(\zeta-a)$ 的几何级数。对更小闭圆盘，公比模统一小于1，故可逐项积分；积分系数再由高阶柯西公式化成 $f^{(n)}(a)/n!$。这也说明系数唯一，使用代换、乘法、积分得到的展开都必须相同。</p>
+<p><strong>做题不必反复求高阶导数。</strong> 优先从下表的母式变形；求有限几项时可待定系数。收敛圆由从中心邻域出发作解析延拓时遇到的最近真实奇性限制；先约去可去点，不能把人为画的割线都当作不可跨越的真实奇点。多值函数须先固定所选局部分支。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>母式</th>
+<th>展开</th>
+<th>有效范围与条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指数</td>
+<td>$e^w=\sum w^n/n!$</td>
+<td>全平面</td>
+</tr>
+<tr>
+<td>几何</td>
+<td>$(1-w)^{-1}=\sum w^n$</td>
+<td>$|w|&lt;1$</td>
+</tr>
+<tr>
+<td>对数</td>
+<td>$\log(1+w)=\sum_{n\ge1}(-1)^{n-1}w^n/n$</td>
+<td>$|w|&lt;1$，取0点值为0的分支</td>
+</tr>
+<tr>
+<td>二项式</td>
+<td>$(1+w)^\alpha=\sum_{n\ge0}\binom\alpha n w^n$</td>
+<td>$|w|&lt;1$，0点值为1；非负整数指数时为有限多项式</td>
+</tr>
+</tbody></table></div>
+<h3>3. 老师的有理式：范围取所有条件的交集</h3>
+<p>10月16日第6页的式子为
+$$
+\frac1{1-3z+2z^2}=-\frac1{1-z}+\frac2{1-2z}
+=\sum_{n=0}^\infty(2^{n+1}-1)z^n,quad |z|&lt;\frac12.
+$$
+先因式分解，再部分分式，最后分别套几何级数。检查常数项 $-1+2=1=f(0)$；线性系数 $-1+4=3$。原页红字的半径提示应合并取 $1/2$，不能只沿用其中一项的 $|z|&lt;1$。</p>
+<details class="background"><summary>教师原页与读图</summary>
+
+<img src="媒体库/第17课-教师2026-10-16原页06.png" alt="第17课-教师2026-10-16原页06" loading="lazy">
+
+<p>上部是正弦的奇次幂展开，中部是上述部分分式，下部由几何级数求导得到 $(1-z)^{-2}$ 的展开。圆图强调较近的 $1/2$ 决定共同收敛圆。Taylor译泰勒，表示解析函数的非负整数幂局部展开。</p>
+</details>
+
+<p><strong>待定系数例。</strong> 求 $\tan z$ 至五次项：设 $\tan z=az+bz^3+cz^5+O(z^7)$，乘以 $\cos z=1-z^2/2+z^4/24+O(z^6)$，与 $\sin z=z-z^3/6+z^5/120+O(z^7)$ 比较，依次得 $a=1,b=1/3,c=2/15$。最近的极点在 $\pm\pi/2$，半径为 $\pi/2$。这里只比较已经合法展开的同一中心系数。</p>
+<h3>4. 零点阶数与恒等定理，怎样变成判题方法</h3>
+<p>若 $f$ 在 $a$ 邻域解析且不恒为0，设首个非零Taylor系数在第 $m$ 项，则
+$$
+f(z)=(z-a)^m g(z),\quad g(a)\ne0.
+$$
+$m$ 为正整数时，称 $a$ 为 $m$ 阶零点。等价条件：前 $m$ 个值 $f(a),f'(a),\ldots,f^{(m-1)}(a)$ 为0，而 $f^{(m)}(a)\ne0$。由于 $g$ 连续且在 $a$ 非零，小邻域内仍非零，所以这个零点<strong>孤立</strong>。</p>
+<p><strong>恒等定理。</strong> 在连通开域内，两个解析函数若在一列不同的点上相等，且这列点有落在域内的聚点，则二者在整个域相等。对差函数使用零点孤立性即可：若差不恒0，域内聚点就不可能存在，再利用连通性把局部恒等传遍整个域。</p>
+<p>题目给 $f(1/n)=0$ 且 $f$ 在含0的域解析，可以推出恒0；若只在 $0&lt;|z|&lt;1$ 解析，则不能，因为聚点0不在域内。反例 $\sin(\pi/z)$ 在 $1/n$ 为0但并非恒0。</p>
+<h3>5. 紧跟训练与答案</h3>
+<ol>
+<li>在 $a=1$ 展开 $1/z$，写范围。</li>
+<li>求 $\sin z-z$ 在0的零点阶数。</li>
+<li>在含实区间的连通域内解析的 $f$，若在该实区间上等于 $e^x$，能否确定 $f$？</li>
+</ol>
+<details class="answer"><summary>完整答案与检查</summary>
+
+<ol>
+<li>设 $h=z-1$，$1/z=(1+h)^{-1}=\sum(-1)^nh^n$，$|z-1|&lt;1$；最近奇点为0。</li>
+<li>$\sin z-z=-z^3/6+O(z^5)$，为三阶零点；检查首个非零项而不是数式子里的减号。</li>
+<li>对差 $f-e^z$ 用恒等定理，得 $f=e^z$；需要非退化实区间在域内，不能仅知道孤立的有限个点。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文名称</th>
+<th>调用动作</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>泰勒展开</td>
+<td>先选中心、母式、变形，再写范围</td>
+<td>系数唯一；共同收敛域</td>
+</tr>
+<tr>
+<td>零点阶数</td>
+<td>找首个非零幂或导数</td>
+<td>抵消后再判分子分母</td>
+</tr>
+<tr>
+<td>恒等定理</td>
+<td>对差函数找域内聚点</td>
+<td>解析、连通、聚点在域内</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>快速检查：有无穷多个零点就一定恒0吗？我的回答：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。答案：不一定，需满足上面的域内聚点条件。</p>
+</blockquote>
+<h3>来源依据</h3>
+<p>教师10月16日3—9页、10月21日1页；教材§5.1—5.3。原有理式与 $\tan z$ 方法按来源整理，其余入口与训练为自编。完整第五章章末题尚未逐分问回填，本课不标为全题覆盖。</p>
+<h2 id="section-2">第18课：Laurent展开与分域选式</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第09、16—17课。核心：<a href="知识点/Laurent展开与环域.html">Laurent展开与环域</a>。</p>
+<p><a id="route-18"></a></p>
+<h3>1. 老师例5.6：同一个式子，两个展开</h3>
+<p><strong>原例。</strong> 将 $f(z)=1/[z(z-1)]$ 分别在 $0&lt;|z|&lt;1$、$|z|&gt;1$ 展开。</p>
+<p>先拆成 $1/(z-1)-1/z$。内圈中 $z$ 小，应写成 $-(1-z)^{-1}$；外圈中 $1/z$ 小，应先提出 $z$：
+$$
+\begin{aligned}
+0&lt;|z|&lt;1:&amp;\quad f(z)=-z^{-1}-\sum_{n=0}^\infty z^n,\\
+|z|&gt;1:&amp;\quad f(z)=\sum_{n=0}^\infty z^{-n-2}.
+\end{aligned}
+$$
+第一式有正幂和负幂；第二式只有从 $z^{-2}$ 起的负幂。这不是答案冲突，两个式子在不同环域表示同一函数。</p>
+<img src="媒体库/课堂主线18-展开环域.png" alt="课堂主线18-展开环域" loading="lazy">
+
+<p>中心为0；奇点在0和1。单位圆将可用环域隔开：左图是去心单位圆内，右图是单位圆外，圆周不包含在展开的开环域内。</p>
+<h3>2. Laurent定理与每个符号</h3>
+<p>若 $f$ 在环域 $r&lt;|z-a|&lt;R$ 单值解析，则唯一地有
+$$
+f(z)=\sum_{n=-\infty}^{\infty}c_n(z-a)^n,
+\quad c_n=\frac1{2\pi i}\oint_{|\zeta-a|=\rho}
+\frac{f(\zeta)}{(\zeta-a)^{n+1}}d\zeta,
+\quad r&lt;\rho&lt;R.
+$$
+$\rho$ 是环域内任选的圆半径，围道逆时针；$n$ 可为负整数。非负幂部分叫解析部，负幂部分叫主部。在环域内部的紧子环上一致、绝对收敛，因此可逐项求导、积分。</p>
+<p>推理入口：在目标点外、内各取一个圆，用环域的柯西边界公式。外圈核按 $(z-a)/(\zeta-a)$ 展开给非负幂，内圈按 $(\zeta-a)/(z-a)$ 展开给负幂，二者相加。两种几何比值都小于1，解释了为什么天然得到环域。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第18课-教师2026-10-21原页06.png" alt="第18课-教师2026-10-21原页06" loading="lazy">
+
+<p>圆上的1是分域障碍，0是展开中心；下方从部分分式分别展开内域和外域。Laurent译洛朗，指允许整数负幂的展开。</p>
+</details>
+
+<h3>3. 做题固定四步：中心、距离、分式、小参数</h3>
+<ol>
+<li>写 $w=z-a$，所有因子改用 $w$。</li>
+<li>标出各奇点到中心的距离，按由小到大划环域。</li>
+<li>先部分分式；每个环域分别决定是 $w/b$ 小还是 $b/w$ 小。</li>
+<li>合并前列各自范围，取交集；再检查一个系数或代入一个域内点。</li>
+</ol>
+<p><strong>带练（自编）。</strong> 在0展开 $1/[(z-1)(z-2)]$：拆成 $-1/(z-1)+1/(z-2)$，于是
+$$
+\begin{array}{ll}
+|z|&lt;1:&amp;\displaystyle\sum_{n\ge0}\left(1-2^{-n-1}\right)z^n,\\
+1&lt;|z|&lt;2:&amp;\displaystyle-\sum_{n\ge0}z^{-n-1}-\sum_{n\ge0}\frac{z^n}{2^{n+1}},\\
+|z|&gt;2:&amp;\displaystyle\sum_{n\ge0}(2^n-1)z^{-n-1}.
+\end{array}
+$$
+外圈 $n=0$ 项抵消，首项为 $z^{-2}$，与原函数在远处按 $1/z^2$ 衰减一致。</p>
+<h3>4. 带分支与三角函数：先确定被展开的函数</h3>
+<p>例如0附近取 $\log(1+z)$ 在0为0的分支，用第17课母式；若换成另一局部分支，常数项加 $2k\pi i$。不能用“求导相同”把这个常数丢掉。$\cot z$ 可先用 $\cos z/\sin z$，提出 $\sin z=z(1-z^2/6+\cdots)$ 后倒幂级数，得到
+$$
+\cot z=\frac1z-\frac z3-\frac{z^3}{45}+O(z^5),\quad 0&lt;|z|&lt;\pi.
+$$
+半径边界来自最近其他极点 $\pm\pi$。首个负幂系数1也可由 $z\cot z\to1$ 检查。</p>
+<h3>5. 训练</h3>
+<ol>
+<li>把原例中心改为1，在 $0&lt;|z-1|&lt;1$ 展开。</li>
+<li>求 $e^{1/z}$ 在 $0&lt;|z|&lt;\infty$ 的展开。</li>
+<li>为什么不能把原例的内圈展开代入 $z=2$？</li>
+</ol>
+<details class="answer"><summary>完整答案</summary>
+
+<ol>
+<li>令 $w=z-1$，$f=1/[w(1+w)]=w^{-1}-1+w-w^2+\cdots$，$0&lt;|w|&lt;1$。</li>
+<li>直接代换母式：$e^{1/z}=\sum_{n\ge0}z^{-n}/n!$。负幂无限多，但对任何非零有限点都收敛。</li>
+<li>内圈几何级数要求 $|z|&lt;1$，在2通项甚至不趋0；有理函数有值不等于任意一个局部展开都能在该点求和。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>洛朗展开的对象是“函数＋中心＋环域”。系数公式中的 $c_{-1}$ 稍后就是留数。快速检查：主部负幂无穷多时，原点是什么奇点？我的回答：<strong><strong><strong>；不确定处：</strong></strong></strong>。答案见第19课本性奇点。</p>
+<h3>来源依据</h3>
+<p>教师10月21日2—9页、10月23日1—2页；教材§5.4—5.5。教师例5.6保留原式；另一有理式与训练为自编。Bessel生成函数在第27课联系，未将未列章末题记为完成。</p>
+<h2 id="section-3">第19课：孤立奇点与解析延拓</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第17—18课。核心：<a href="知识点/孤立奇点与解析延拓.html">孤立奇点与解析延拓</a>。</p>
+<p><a id="route-19"></a></p>
+<h3>1. 先认清：点附近要有一整圈解析区域</h3>
+<p>若 $f$ 在某个去心圆盘 $0&lt;|z-a|&lt;R$ 单值解析，而 $a$ 本身有问题，称 $a$ 为孤立奇点。分支点附近无法在整去心圆盘选单值解析分支，所以 $\sqrt z$ 的0不是本课三分类中的单值孤立奇点；一串奇点的聚点也不能直接当孤立点。</p>
+<h3>2. 按主部分类，再用极限快判</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>Laurent主部</th>
+<th>等价做题判据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可去奇点</td>
+<td>没有负幂</td>
+<td>邻域有界；可补值为有限极限</td>
+</tr>
+<tr>
+<td>$m$阶极点</td>
+<td>负幂有限，最负为 $(z-a)^{-m}$</td>
+<td>$(z-a)^mf(z)\to A\ne0$；$|f|\to\infty$</td>
+</tr>
+<tr>
+<td>本性奇点</td>
+<td>负幂无限多</td>
+<td>既非可去又非极点；值没有单一有限或无穷远极限</td>
+</tr>
+</tbody></table></div>
+<p>可去判据的理由：有界性代入系数估计，令小圆半径趋0会迫使所有负幂系数为0。极点可写成 $(z-a)^{-m}g(z)$，$g(a)\ne0$，因此其倒数在该点补0后有 $m$ 阶零点。两个解析函数之商应先比较零点阶数，不必展开所有项。</p>
+<p><strong>带练（自编）。</strong> $f(z)=(1-\cos z)/z^3$：分子首项 $z^2/2$，故 $f(z)=1/(2z)-z/24+\cdots$，0是一阶极点。若分母改为 $z^2$，则可去且补值为 $1/2$。$e^{1/z}$ 的主部无限多，故为本性奇点。</p>
+<details class="background"><summary>教师原页与术语</summary>
+
+<img src="媒体库/第19课-教师2026-10-23原页03.png" alt="第19课-教师2026-10-23原页03" loading="lazy">
+
+<p>从上到下按负幂系数分类：removable singularity为可去奇点，pole为极点，essential singularity为本性奇点；Laurent为洛朗展开。非零最高负幂系数决定极点阶数，不能只数原分母幂次。</p>
+</details>
+
+<h3>3. 无穷远：换坐标，不是看原式外观</h3>
+<p>令 $w=1/z$，将 $f(1/w)$ 在 $w=0$ 分类。$z^3$ 在无穷远是三阶极点；$1/z$ 在无穷远可去，补值0；$e^z$ 在无穷远本性。对有理函数先约分，分子比分母高 $m&gt;0$ 次，无穷远为 $m$ 阶极点；相等或更低则可去。</p>
+<p>注意：函数在无穷远可去，与积分微元 $f(z)dz$ 在无穷远的行为不同。后者换元还有 $dz=-dw/w^2$，是第20课无穷远留数的负号与幂次来源。</p>
+<h3>4. 延拓：保留已有函数值，扩大定义域</h3>
+<p>若两个解析函数在重叠开区域相等，就可以粘接为更大区域上的解析函数，称解析延拓。恒等定理保证在连通重叠区域的唯一性。幂级数半径有限，并不代表函数在收敛圆外处处不存在。</p>
+<p>例：$\sum_{n\ge0}z^n$ 在 $|z|&lt;1$ 代表 $1/(1-z)$。后者把它延拓到 $\mathbb C\setminus\{1\}$。在 $z=2$，延拓函数的值是 $-1$，原几何级数仍发散；不能把两种“求值”混为普通求和。</p>
+<p>沿路径用重叠圆盘延拓，在各小步上唯一；绕分支点后可能得到另一分支，例如对数绕0一圈加 $2\pi i$。因此“沿某条路唯一”和“在整个去心平面全局单值”不是同一命题。</p>
+<h3>5. 训练与检查</h3>
+<ol>
+<li>判0处的 $\sin z/z$、$\sin z/z^4$、$\sin(1/z)$。</li>
+<li>判 $f(z)=(z+1)/(z^2+1)$ 在无穷远的类型。</li>
+<li>若解析 $g$ 在 $a$ 有三阶零点，$h$ 有五阶零点，$g/h$ 在 $a$ 如何？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>依次可去、三阶极点、本性奇点。前两者首项分别1、$z^{-3}$；最后由正弦级数有无限个负奇次幂。</li>
+<li>$f(1/w)=w(1+w)/(1+w^2)$ 在0解析，故无穷远可去，值0。</li>
+<li>$g/h=(z-a)^{-2}G/H$，$G(a),H(a)\ne0$，所以二阶极点。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>先验孤立与单值，再判主部；有限点比零阶，无穷远换倒数；延拓值不替代发散级数的普通和。我的判断步骤：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师10月23日2—9页；教材§5.6—5.7。本课按教师主线保留三分类、无穷远与延拓，例题和训练为教学补充；第五章带星数列专题和未列原题后置。</p>
+<h2 id="section-4">第20课：留数与留数定理</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第11、18—19课。核心：<a href="知识点/留数计算与定理.html">留数计算与定理</a>。</p>
+<p><a id="route-20"></a></p>
+<h3>1. 为什么只有一个系数留下来</h3>
+<p>在 $a$ 附近将 $f=\sum c_n(z-a)^n$ 沿小圆积分，除 $n=-1$ 外各项积分均为0，而 $\oint dz/(z-a)=2\pi i$。因此定义
+$$
+\operatorname{Res}_{z=a}f=c_{-1}.
+$$
+它衡量闭路积分的局部贡献。留数不是“极点阶数”，可去点留数0，本性奇点也有留数；某个极点留数为0也完全可能，例如 $1/z^2$。</p>
+<h3>2. 三种算法，按计算量选</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>形式</th>
+<th>算法</th>
+<th>使用前检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>已有Laurent展开</td>
+<td>直接取 $c_{-1}$</td>
+<td>展开环域贴近该孤立点</td>
+</tr>
+<tr>
+<td>简单极点</td>
+<td>$\lim_{z\to a}(z-a)f(z)$</td>
+<td>抵消后极点确为一阶</td>
+</tr>
+<tr>
+<td>$g/h$，$h(a)=0,h'(a)\ne0$</td>
+<td>$g(a)/h'(a)$</td>
+<td>$g,h$解析，分母零点简单</td>
+</tr>
+<tr>
+<td>$m$阶极点</td>
+<td>$\frac1{(m-1)!}\left[\frac{d^{m-1}}{dz^{m-1}}((z-a)^mf(z))\right]_{a}$</td>
+<td>先判实际阶数</td>
+</tr>
+</tbody></table></div>
+<p>高阶公式来自：$(z-a)^mf$ 的第 $m-1$ 项恰对应原来的 $(z-a)^{-1}$ 项。实际计算若Taylor乘积只需一两项，就不用长求导。</p>
+<p><strong>带练（自编）。</strong> 求 $e^z/z^3$ 在0的留数。展开为 $z^{-3}+z^{-2}+\tfrac12z^{-1}+\cdots$，得 $1/2$；也可 $\tfrac1{2!}(e^z)''|_0=1/2$。求 $e^{1/z}$ 的留数则直接取 $z^{-1}$ 项，结果1，不能对本性点套有限阶极点公式。</p>
+<h3>3. 留数定理：先列点、画域、判方向</h3>
+<p>若 $f$ 在分段光滑简单闭曲线 $C$ 及其内部开邻域内除有限个孤立奇点 $a_j$ 外解析，奇点不在 $C$ 上，$C$ 逆时针，则
+$$
+\oint_Cf(z)dz=2\pi i\sum_{a_j\text{在内}}\operatorname{Res}_{a_j}f.
+$$
+证明是将每个点挖小圆，再用多连通区域的柯西定理，最后加上各小圆的局部贡献。顺时针取负；更一般围道按各点绕数加权。压在路径上的点必须另外定义普通积分或主值，不能直接算“半个留数”。</p>
+<p><strong>教师例6.3。</strong> $f(z)=1/(z^2+1)^3$ 在 $\pm i$ 为三阶极点。在 $i$ 处
+$$
+\operatorname{Res}_{i}f=\frac12\left[(z+i)^{-3}\right]''_{z=i}
+=\frac6{(2i)^5}=-\frac{3i}{16}.
+$$
+在 $-i$ 处为 $3i/16$。检查两者相加为0，与无穷远 $f(z)=O(z^{-6})$ 的行为相符。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第20课-教师2026-10-28原页07.png" alt="第20课-教师2026-10-28原页07" loading="lazy">
+
+<p>上部是简单因子先化简和三阶极点求导，下部倒数坐标连接无穷远。res是residue的缩写，即留数。外部红围道给后续无穷远讨论提供几何位置。</p>
+</details>
+
+<h3>4. 无穷远留数：负号不能丢</h3>
+<p>当无穷远是孤立奇点时，定义
+$$
+\operatorname{Res}_{\infty}f=-\operatorname{Res}_{w=0}\frac{f(1/w)}{w^2}.
+$$
+若全扩充平面仅有有限个孤立奇点，有限点留数之和加无穷远留数为0。对 $1/z$，有限点留数1，无穷远为 $-1$。这是微元坐标变化的结论，不能用“函数在无穷远为0”直接断言其无穷远留数也为0。</p>
+<h3>5. 训练</h3>
+<ol>
+<li>求 $1/[z(z-1)]$ 在0与1的留数。</li>
+<li>沿逆时针 $|z|=2$ 积分 $e^z/z^3$。</li>
+<li>求 $\sin z/z^4$ 在0的留数。</li>
+</ol>
+<details class="answer"><summary>完整答案</summary>
+
+<ol>
+<li>分别 $-1,1$，可用简单极点极限；若围住两点，总积分0，但不能说两点都不是奇点。</li>
+<li>只围住0，积分 $2\pi i\times1/2=\pi i$。</li>
+<li>$\sin z/z^4=z^{-3}-(1/6)z^{-1}+\cdots$，留数为 $-1/6$。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>选法顺序：先约分判阶→展开取系数或极点公式→判内外方向→相加。我的方法：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师10月23日9—10页、10月28日27页版1—7页；教材§6.1。例6.3按原函数复算；本课其他短题为自编。</p>
+<h2 id="section-5">第21课：有理三角积分与单位圆</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第20课。核心：<a href="知识点/单位圆代换.html">单位圆代换</a>。</p>
+<p><a id="route-21"></a></p>
+<h3>1. 看见整周期和有理三角式，先试单位圆</h3>
+<p>令 $z=e^{i\theta}$，$0\le\theta\le2\pi$ 对应单位圆逆时针一周：
+$$
+\cos\theta=\frac{z+z^{-1}}2,\quad
+\sin\theta=\frac{z-z^{-1}}{2i},\quad d\theta=\frac{dz}{iz}.
+$$
+原三角有理式化为有理函数，积分变成圈内有限个留数。必须连微元一起代换，再统一分母；原区间若不是完整周期，不能直接当整单位圆。</p>
+<h3>2. 教师例6.4：参数决定哪些极点在内</h3>
+<p><strong>原例。</strong> $I=\int_0^{2\pi}d\theta/(1+\varepsilon\cos\theta)$，$|\varepsilon|&lt;1$，这里取实参数 $\varepsilon$。</p>
+<p>当 $\varepsilon=0$，直接 $I=2\pi$。当 $\varepsilon\ne0$，代换得
+$$
+I=\oint_{|z|=1}\frac{2\,dz}{i(\varepsilon z^2+2z+\varepsilon)}.
+$$
+设 $s=\sqrt{1-\varepsilon^2}&gt;0$，两根为 $z_\pm=(-1\pm s)/\varepsilon$，乘积为1。内根 $z_+=-\varepsilon/(1+s)$，其模小于1；另一根在外。内根处留数为 $1/(is)$，所以
+$$
+\boxed{I=\frac{2\pi}{\sqrt{1-\varepsilon^2}}.}
+$$
+检查：$\varepsilon\to0$ 时趋 $2\pi$；$|\varepsilon|\to1$ 时分母可在积分区间变0，发散与公式趋无穷一致。</p>
+<img src="媒体库/课堂主线21-单位圆极点.png" alt="课堂主线21-单位圆极点" loading="lazy">
+
+<p>图取 $\varepsilon=1/2$，两根为 $-2\pm\sqrt3$；内根靠近0，外根在单位圆左侧外部。图中的根位置只用于本参数例，通解仍按上述不等式判断。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第21课-教师2026-10-28原页09.png" alt="第21课-教师2026-10-28原页09" loading="lazy">
+
+<p>原页上半部列三种代换，下半部开始处理例6.4。$R$ 表示关于两三角量的有理表达式；圈内根 $b_j$ 是需要相加留数的位置。</p>
+</details>
+
+<h3>3. 常用推广与退化</h3>
+<p>对于实数 $a&gt;|b|$，
+$$
+\int_0^{2\pi}\frac{d\theta}{a+b\cos\theta}
+=\frac{2\pi}{\sqrt{a^2-b^2}}.
+$$
+由上一例提出 $a$ 即得；条件保证分母恒正。若 $a&lt;-|b|$，结果取负，即一般为 $2\pi\operatorname{sgn}(a)/\sqrt{a^2-b^2}$。若 $|a|\le|b|$，先判断路径上的零点，原普通积分不再自动适用此式。</p>
+<p>分母含 $b\cos\theta+c\sin\theta$，可先移角合并成 $\sqrt{b^2+c^2}\cos(\theta-\phi)$，整周期积分不受平移影响；这能减少代数运算。含高次三角项仍按单位圆代换后逐点判阶。</p>
+<h3>4. 练习与答案</h3>
+<ol>
+<li>算 $\int_0^{2\pi}d\theta/(2+\cos\theta)$。</li>
+<li>算 $\int_0^{2\pi}d\theta/(3+\sin\theta)$。</li>
+<li>算 $\int_0^{2\pi}\cos\theta/(a+b\cos\theta)\,d\theta$，$a&gt;|b|,b\ne0$。</li>
+</ol>
+<details class="answer"><summary>完整解答</summary>
+
+<ol>
+<li>$2\pi/\sqrt3$。</li>
+<li>移角后为 $2\pi/\sqrt8=\pi/\sqrt2$。</li>
+<li>先拆 $\cos\theta/(a+b\cos\theta)=b^{-1}[1-a/(a+b\cos\theta)]$，得 $\frac{2\pi}{b}(1-a/\sqrt{a^2-b^2})$；$b=0$ 必须单独算为0，不能除以0。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>整周期→三代换→化有理式→圈内极点→留数；最后检查参数退化和实数正负。我的选法：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师10月28日27页版8—11页；教材§6.2。例6.4原式按实参数讨论；推广与训练为补充。</p>
+<h2 id="section-6">第22课：反常积分、主值与Jordan引理</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第12、20课。核心：<a href="知识点/实轴积分与Jordan引理.html">实轴积分与Jordan引理</a>。</p>
+<p><a id="route-22"></a></p>
+<h3>1. 先问：算普通积分还是对称主值</h3>
+<p>$\int_{-\infty}^{\infty}f(x)dx$ 的普通存在要求左右两段各自收敛；无穷远柯西主值只要求 $\lim_{R\to\infty}\int_{-R}^{R}f(x)dx$ 存在。后者可能靠正负抵消留下有限数，不能冒充普通积分。例如 $x/(1+x^2)$ 的对称主值为0，但两侧对数发散。</p>
+<h3>2. 有理函数：先用衰减次数判断大弧</h3>
+<p>对无实轴极点的有理 $Q$，若分母次数至少比分子高2，则上半圆上 $Q=O(R^{-2})$，弧长 $\pi R$，所以弧积分为 $O(R^{-1})\to0$。</p>
+<p><strong>教师例6.5。</strong> $I=\int_{-\infty}^{\infty}dx/(1+x^2)^3$。上半平面仅有 $i$，第20课已算留数 $-3i/16$，故
+$$
+I=2\pi i\left(-\frac{3i}{16}\right)=\frac{3\pi}{8}.
+$$
+原函数偶且正，结果应为正实数；半轴积分则除以2。若衰减仅 $1/z$，不能照此估计说大弧消失。</p>
+<h3>3. 振荡因子怎样帮助，怎样选上/下半平面</h3>
+<p>在 $z=x+iy$，$|e^{ibz}|=e^{-by}$。$b&gt;0$ 往上闭合衰减，$b&lt;0$ 往下闭合衰减；下半平面按实轴从左到右再闭合时为顺时针，留数前取负。</p>
+<p><strong>Jordan引理的一个常用版本。</strong> $b&gt;0$ 固定，若 $Q(z)\to0$ 在大上半圆上一致成立，则 $\int_{C_R}Q(z)e^{ibz}dz\to0$。关键不是只看 $|e^{ibz}|\le1$，而是积分中的 $e^{-bR\sin\theta}$ 在除端点附近外快速衰减。对两端用 $\sin\theta\ge2\theta/\pi$ 等界，能给出“常数×上界 $M_R$”，而 $M_R\to0$。</p>
+<img src="媒体库/课堂主线22-上下闭合.png" alt="课堂主线22-上下闭合" loading="lazy">
+
+<p>两图实轴都从左向右。上闭弧逆时针，下闭弧顺时针；指数在被选半平面衰减。不要用 $\sin(bz)$ 本身直接闭合，因为它还包含增长的另一个指数。</p>
+<h3>4. 教师例6.7：先算指数积分再取虚部</h3>
+<p>原例 $a&gt;0$，求 $\int_0^\infty x\sin x/(x^2+a^2)dx$。考虑 $ze^{iz}/(z^2+a^2)$，上半平面极点 $ia$ 的留数是 $e^{-a}/2$，Jordan引理适用，所以
+$$
+\int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+a^2}dx=\pi i e^{-a}.
+$$
+取虚部，$x\sin x/(x^2+a^2)$ 为偶函数，故原积分 $\boxed{\pi e^{-a}/2}$。该积分尾部由振荡收敛，不宜用绝对收敛来冒充理由。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第22课-教师2026-10-28原页20.png" alt="第22课-教师2026-10-28原页20" loading="lazy">
+
+<p>上部是Jordan引理与上半圆条件，下部是例6.7的构造。P.V.是principal value，即主值；要结合原实积分的尾部收敛性，分清最终是否也为普通积分。</p>
+</details>
+
+<h3>5. 训练</h3>
+<ol>
+<li>算 $\int_{-\infty}^{\infty}dx/(x^2+a^2)$，$a&gt;0$。</li>
+<li>算 $\int_{-\infty}^{\infty}\cos(bx)/(x^2+a^2)dx$，$a&gt;0,b\in\mathbb R$。</li>
+<li>$\int_{-\infty}^{\infty}x/(1+x^2)dx=0$ 为什么表述不严谨？</li>
+</ol>
+<details class="answer"><summary>答案与检查</summary>
+
+<ol>
+<li>留数 $1/(2ia)$，得 $\pi/a$。</li>
+<li>$b&gt;0$ 上闭，$b&lt;0$ 下闭，$b=0$ 单算，合并得 $\pi e^{-a|b|}/a$。余弦对 $b$ 偶，检验绝对值不能丢。</li>
+<li>只有对称主值为0；左右普通积分不收敛。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>先判收敛定义→选指数→按指数选半平面→列圈内极点→弧估计→取实虚部及半轴因子。我的围道选择：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师10月28日27页版11—23页；教材§6.3—6.4。例6.5与6.7按原题计算；训练为自编。</p>
+<h2 id="section-7">第23课：路径上奇点与多值函数积分</h2>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第09、12、20—22课。核心：<a href="知识点/凹口主值与钥匙孔围道.html">凹口主值与钥匙孔围道</a>。</p>
+<p><a id="route-23"></a></p>
+<h3>1. 实轴压着极点：先挖小半圆</h3>
+<p>设实轴上有简单极点 $a$，局部 $f(z)=A/(z-a)+O(1)$。为上半平面闭合而在 $a$ 上方挖凹口，实轴从左向右，小半圆从 $a-\varepsilon$ 到 $a+\varepsilon$，其角为 $\pi\to0$，积分趋 $-i\pi A$。其余上半平面奇点仍按整留数计算。</p>
+<p>若大弧消失，则
+$$
+\operatorname{PV}\int_{-\infty}^{\infty}f(x)dx-i\pi A
+=2\pi i\sum_{\operatorname{Im}a_j&gt;0}\operatorname{Res}_{a_j}f.
+$$
+这不是给路径上的点机械套“半留数”，而是实际小弧角度推出来的。多个实轴奇点分别挖孔；高阶极点可能还留发散项，不能直接照抄此式。</p>
+<p><strong>教师例6.8联系。</strong> 对 $e^{iz}/z$ 上凹口，内部无极点，得 $\operatorname{PV}\int e^{ix}/x\,dx=i\pi$。取虚部，$\sin x/x$ 在0实际可补为1，所以
+$$
+\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2.
+$$
+需挖孔的是构造出来的复函数，不能由原实函数在0可去就省掉凹口。</p>
+<h3>2. 多值函数：上下岸不是同一个值</h3>
+<p>取 $z^{\alpha-1}=\exp((\alpha-1)(\ln|z|+i\arg z))$，选 $0&lt;\arg z&lt;2\pi$，正实轴为割线。上岸角0，下岸角 $2\pi$，故下岸值为上岸的 $e^{2\pi i(\alpha-1)}$ 倍。下岸走向又是从 $R$ 回到 $\varepsilon$，还要一个负号。</p>
+<img src="媒体库/课堂主线23-钥匙孔.png" alt="课堂主线23-钥匙孔" loading="lazy">
+
+<p>上岸从小到大，外圆逆时针，下岸从大到小，内圆顺时针；阴影域中只有负实轴上的 $-1$ 为极点。角度在上岸0、下岸 $2\pi$，全程用同一分支。</p>
+<h3>3. 带练：Beta型积分的围道来源</h3>
+<p>对 $0&lt;\alpha&lt;1$，令
+$$
+I=\int_0^\infty\frac{x^{\alpha-1}}{1+x}dx.
+$$
+取同一割线下的 $f(z)=z^{\alpha-1}/(1+z)$。小弧量级 $O(\varepsilon^\alpha)$，大弧量级 $O(R^{\alpha-1})$，恰由 $0&lt;\alpha&lt;1$ 保证都趋0。$-1$ 的角为 $\pi$，留数为 $e^{i\pi(\alpha-1)}$。两岸合并为
+$$
+(1-e^{2\pi i\alpha})I=2\pi i e^{i\pi(\alpha-1)},
+\qquad\boxed{I=\frac\pi{\sin\pi\alpha}}.
+$$
+整理指数时保留 $1-e^{2i\theta}=-2ie^{i\theta}\sin\theta$，可避免符号凭记忆猜。</p>
+<p>教师例6.10把分母改为 $x+e^{i\phi}$，$-\pi&lt;\phi&lt;\pi$，同法得
+$$
+\int_0^\infty\frac{x^{\alpha-1}}{x+e^{i\phi}}dx
+=\frac{\pi e^{i(\alpha-1)\phi}}{\sin\pi\alpha},\quad0&lt;\alpha&lt;1.
+$$
+极点角取 $\phi+\pi$，落在 $(0,2\pi)$；弧估计与前题一致。可先在 $\phi=0$ 检查符号，再用同分支的指数还原。原教师页止于围道关系，这里补上弧极限与结论。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第23课-教师2026-11-04原页04.png" alt="第23课-教师2026-11-04原页04" loading="lazy">
+
+<p>上下岸各差 $2\pi$ 的辐角；红字提示同一割线域内极点只有 $-e^{i\phi}$。完整积分还必须说明内外弧消失，不能只列留数。</p>
+</details>
+
+<h3>4. 训练与答案</h3>
+<ol>
+<li>求 $\operatorname{PV}\int_{-\infty}^{\infty}dx/[x(1+x^2)]$。</li>
+<li>求 $\int_0^\infty x^{-1/2}/(1+x)dx$。</li>
+<li>为什么 $\alpha=1$ 不能代入上面的普通积分公式？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>实函数为奇函数，对称主值0；普通积分在0两侧分别对数发散。上闭法中0点 $A=1$，上方 $i$ 留数 $-1/2$，故 $PV-i\pi=-i\pi$，同得0。</li>
+<li>取 $\alpha=1/2$，得 $\pi$；用 $x=t^2$ 也得 $2\int_0^\infty dt/(1+t^2)=\pi$。</li>
+<li>无穷远变成 $1/x$，积分发散，大弧 $R^{\alpha-1}$ 也不再趋0；公式的正弦分母同时提示异常。</li>
+</ol>
+</details>
+
+<h3>最小记忆包与反馈</h3>
+<p>路径上点先挖弧；多值函数先定角；每段写方向、岸值、弧估计再合并。我的上下岸因子：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>来源依据</h3>
+<p>教师10月28日23—27页、11月4日1—5页；教材§6.5—6.6。例6.8与6.10按原式补全；其余带练与变式为教学补充，未覆盖的特殊围道与全部第六章课后题后置。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第17课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第17课：作答与不确定处" aria-label="第17课：作答与不确定处的回答与不确定处"></textarea></label><label>第18课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第18课：作答与不确定处" aria-label="第18课：作答与不确定处的回答与不确定处"></textarea></label><label>第19课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第19课：作答与不确定处" aria-label="第19课：作答与不确定处的回答与不确定处"></textarea></label><label>第20课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第20课：作答与不确定处" aria-label="第20课：作答与不确定处的回答与不确定处"></textarea></label><label>第21课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第21课：作答与不确定处" aria-label="第21课：作答与不确定处的回答与不确定处"></textarea></label><label>第22课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第22课：作答与不确定处" aria-label="第22课：作答与不确定处的回答与不确定处"></textarea></label><label>第23课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第23课：作答与不确定处" aria-label="第23课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-expansions-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 expansions 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-expansions-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

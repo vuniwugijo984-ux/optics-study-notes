@@ -1,0 +1,112 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第25课-Laplace变换与初值问题 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-25">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 一条主线：把求导变成代数，再反变换</a><a href="#section-2">2. 最少母式，配合平移与部分分式</a><a href="#section-3">3. 导数与积分性质为什么带初值</a><a href="#section-4">4. 完整带练：初值要在第一行代进去</a><a href="#section-5">5. 反变换的选法</a><a href="#section-6">6. 练习与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第25课：Laplace变换与初值问题</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：实积分、线性微分方程；需要的代数与卷积在本课解释。核心：<a href="知识点/Laplace变换与初值方程.html">Laplace变换与初值方程</a>。</p>
+<p><a id="route-25"></a></p>
+<h2 id="section-1">1. 一条主线：把求导变成代数，再反变换</h2>
+<p>Laplace（拉普拉斯）变换定义为
+$$
+F(s)=\mathcal L[f](s)=\int_0^\infty e^{-st}f(t)dt.
+$$
+$t$ 通常为时间，$s$ 是复频率，单位为时间倒数；$F$ 的单位为 $f$ 的单位乘时间。局部可积且具有指数增长上界是常用充分条件，例如 $|f(t)|\le Me^{\sigma_0t}$ 在充分大 $t$ 成立时，对 $\operatorname{Re}s&gt;\sigma_0$ 绝对收敛。积分存在域与积分求得的代数式延拓域须区分。</p>
+<p>例如 $\mathcal L[e^{bt}]=1/(s-b)$ 的积分只对 $\operatorname{Re}s&gt;\operatorname{Re}b$ 存在，不能因右式在其他点也能写就说原积分也收敛。</p>
+<h2 id="section-2">2. 最少母式，配合平移与部分分式</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>时域 $t\ge0$</th>
+<th>像函数</th>
+<th>常用条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$1$</td>
+<td>$1/s$</td>
+<td>$\operatorname{Re}s&gt;0$</td>
+</tr>
+<tr>
+<td>$t^n$</td>
+<td>$n!/s^{n+1}$</td>
+<td>$n=0,1,\ldots$，$\operatorname{Re}s&gt;0$</td>
+</tr>
+<tr>
+<td>$e^{bt}$</td>
+<td>$1/(s-b)$</td>
+<td>$\operatorname{Re}s&gt;\operatorname{Re}b$</td>
+</tr>
+<tr>
+<td>$\cos\omega t$</td>
+<td>$s/(s^2+\omega^2)$</td>
+<td>实 $\omega$，$\operatorname{Re}s&gt;0$</td>
+</tr>
+<tr>
+<td>$\sin\omega t$</td>
+<td>$\omega/(s^2+\omega^2)$</td>
+<td>同上</td>
+</tr>
+<tr>
+<td>$t^{\alpha-1}$</td>
+<td>$\Gamma(\alpha)/s^\alpha$</td>
+<td>$\operatorname{Re}\alpha&gt;0$，右半平面取一致对数分支</td>
+</tr>
+</tbody></table></div>
+<p>令 $H(t-a)$ 为阶跃：$t&lt;a$ 时0，$t&gt;a$ 时1，单点值不影响普通积分。两种平移必须分开：
+$$
+\mathcal L[e^{bt}f(t)]=F(s-b),\qquad
+\mathcal L[H(t-a)f(t-a)]=e^{-as}F(s),\quad a\ge0.
+$$
+前式改变增长率，后式延迟整段波形。若写 $H(t-a)f(t)$，要先将 $f(t)$ 改写成以 $t-a$ 为自变量的表达式，不能直接照抄后式。</p>
+<h2 id="section-3">3. 导数与积分性质为什么带初值</h2>
+<p>分部积分给
+$$
+\mathcal L[f']=sF-f(0+),\qquad
+\mathcal L[f'']=s^2F-sf(0+)-f'(0+).
+$$
+前提是对应函数/导数满足使积分与无穷远边界项合法的条件。减去的项来自0端，不是可省的“常数修正”。对从0起的积分：
+$$
+\mathcal L\left[\int_0^tf(\tau)d\tau\right]=F(s)/s.
+$$
+对卷积 $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau$，在绝对收敛半平面换序得 $\mathcal L[f*g]=FG$。它把两个系统连续作用时的“过去累积”化成乘积。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第25课-教师2026-11-06原页07.png" alt="第25课-教师2026-11-06原页07" loading="lazy">
+
+<p>上部正是 $f'\mapsto sF-f(0)$，下部把时域积分对应到像函数除以 $s$。Laplace为拉普拉斯；Heaviside为亥维赛阶跃。教师主段材料缺页，本课定义、反变换与完整解题步骤由教材补齐。</p>
+</details>
+
+<h2 id="section-4">4. 完整带练：初值要在第一行代进去</h2>
+<p><strong>自编。</strong> $y''+y=1$，$y(0)=y'(0)=0$。取变换：
+$$
+(s^2Y-sy(0)-y'(0))+Y=\frac1s,
+\quad Y=\frac1{s(s^2+1)}=\frac1s-\frac{s}{s^2+1}.
+$$
+逐项反变换得 $y=1-\cos t$。核验 $y''+y=\cos t+1-\cos t=1$，两个初值都满足。若右端改为 $H(t-a)$，用延迟得 $H(t-a)[1-\cos(t-a)]$。</p>
+<p><strong>教师RL动机补齐。</strong> 电感 $L&gt;0$、电阻 $R&gt;0$ 串联接恒压 $E_0$，$L i'+Ri=E_0$、$i(0)=i_0$。取变换再部分分式得
+$$
+i(t)=\frac{E_0}{R}+\left(i_0-\frac{E_0}{R}\right)e^{-Rt/L}.
+$$
+检查初值、稳态 $E_0/R$、时间常数 $L/R$，都比单记闭式可靠。</p>
+<h2 id="section-5">5. 反变换的选法</h2>
+<p>有理式优先部分分式：$(s+a)^{-n}$ 对应 $t^{n-1}e^{-at}/(n-1)!$。出现 $e^{-as}$ 先取出延迟；乘积可能用卷积。必要时用Bromwich反演
+$$
+f(t)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}e^{st}F(s)ds,
+$$
+$\sigma$ 在所有相关奇性右侧，积分按截断极限理解并需相应反演条件；分段光滑时跳点得到左右平均。对适合闭合且弧积分消失的式子，再由留数计算，不能把任何增长的像函数都机械当成普通函数的变换。</p>
+<h2 id="section-6">6. 练习与答案</h2>
+<ol>
+<li>反变换 $1/(s+2)^3$。</li>
+<li>反变换 $e^{-3s}/(s^2+4)$。</li>
+<li>解 $y'+2y=0,y(0)=3$。</li>
+</ol>
+<details class="answer"><summary>完整答案</summary>
+
+<ol>
+<li>$t^2e^{-2t}/2$。</li>
+<li>$\tfrac12H(t-3)\sin[2(t-3)]$；系数 $1/2$ 来自正弦母式的分子应是2。</li>
+<li>$sY-3+2Y=0$，故 $Y=3/(s+2)$，$y=3e^{-2t}$。</li>
+</ol>
+</details>
+
+<h2 id="section-7">最小记忆包与反馈</h2>
+<p>写变换定义/存在域→每个导数带初值→解代数式→分式/平移/卷积→验方程和全部初值。我的变换等式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-8">来源依据</h2>
+<p>教师11月6日2—7页只含引入与部分性质；教材§8.1—8.4补主线。原电路动机按一般符号整理；本课其余练习自编。复杂电路原图题、级数和及全章原题后置。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-25-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 25 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-25-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

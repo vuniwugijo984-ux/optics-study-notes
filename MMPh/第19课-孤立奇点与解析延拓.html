@@ -1,0 +1,66 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第19课-孤立奇点与解析延拓 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-19">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先认清：点附近要有一整圈解析区域</a><a href="#section-2">2. 按主部分类，再用极限快判</a><a href="#section-3">3. 无穷远：换坐标，不是看原式外观</a><a href="#section-4">4. 延拓：保留已有函数值，扩大定义域</a><a href="#section-5">5. 训练与检查</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第19课：孤立奇点与解析延拓</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第17—18课。核心：<a href="知识点/孤立奇点与解析延拓.html">孤立奇点与解析延拓</a>。</p>
+<p><a id="route-19"></a></p>
+<h2 id="section-1">1. 先认清：点附近要有一整圈解析区域</h2>
+<p>若 $f$ 在某个去心圆盘 $0&lt;|z-a|&lt;R$ 单值解析，而 $a$ 本身有问题，称 $a$ 为孤立奇点。分支点附近无法在整去心圆盘选单值解析分支，所以 $\sqrt z$ 的0不是本课三分类中的单值孤立奇点；一串奇点的聚点也不能直接当孤立点。</p>
+<h2 id="section-2">2. 按主部分类，再用极限快判</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>类型</th>
+<th>Laurent主部</th>
+<th>等价做题判据</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>可去奇点</td>
+<td>没有负幂</td>
+<td>邻域有界；可补值为有限极限</td>
+</tr>
+<tr>
+<td>$m$阶极点</td>
+<td>负幂有限，最负为 $(z-a)^{-m}$</td>
+<td>$(z-a)^mf(z)\to A\ne0$；$|f|\to\infty$</td>
+</tr>
+<tr>
+<td>本性奇点</td>
+<td>负幂无限多</td>
+<td>既非可去又非极点；值没有单一有限或无穷远极限</td>
+</tr>
+</tbody></table></div>
+<p>可去判据的理由：有界性代入系数估计，令小圆半径趋0会迫使所有负幂系数为0。极点可写成 $(z-a)^{-m}g(z)$，$g(a)\ne0$，因此其倒数在该点补0后有 $m$ 阶零点。两个解析函数之商应先比较零点阶数，不必展开所有项。</p>
+<p><strong>带练（自编）。</strong> $f(z)=(1-\cos z)/z^3$：分子首项 $z^2/2$，故 $f(z)=1/(2z)-z/24+\cdots$，0是一阶极点。若分母改为 $z^2$，则可去且补值为 $1/2$。$e^{1/z}$ 的主部无限多，故为本性奇点。</p>
+<details class="background"><summary>教师原页与术语</summary>
+
+<img src="媒体库/第19课-教师2026-10-23原页03.png" alt="第19课-教师2026-10-23原页03" loading="lazy">
+
+<p>从上到下按负幂系数分类：removable singularity为可去奇点，pole为极点，essential singularity为本性奇点；Laurent为洛朗展开。非零最高负幂系数决定极点阶数，不能只数原分母幂次。</p>
+</details>
+
+<h2 id="section-3">3. 无穷远：换坐标，不是看原式外观</h2>
+<p>令 $w=1/z$，将 $f(1/w)$ 在 $w=0$ 分类。$z^3$ 在无穷远是三阶极点；$1/z$ 在无穷远可去，补值0；$e^z$ 在无穷远本性。对有理函数先约分，分子比分母高 $m&gt;0$ 次，无穷远为 $m$ 阶极点；相等或更低则可去。</p>
+<p>注意：函数在无穷远可去，与积分微元 $f(z)dz$ 在无穷远的行为不同。后者换元还有 $dz=-dw/w^2$，是第20课无穷远留数的负号与幂次来源。</p>
+<h2 id="section-4">4. 延拓：保留已有函数值，扩大定义域</h2>
+<p>若两个解析函数在重叠开区域相等，就可以粘接为更大区域上的解析函数，称解析延拓。恒等定理保证在连通重叠区域的唯一性。幂级数半径有限，并不代表函数在收敛圆外处处不存在。</p>
+<p>例：$\sum_{n\ge0}z^n$ 在 $|z|&lt;1$ 代表 $1/(1-z)$。后者把它延拓到 $\mathbb C\setminus\{1\}$。在 $z=2$，延拓函数的值是 $-1$，原几何级数仍发散；不能把两种“求值”混为普通求和。</p>
+<p>沿路径用重叠圆盘延拓，在各小步上唯一；绕分支点后可能得到另一分支，例如对数绕0一圈加 $2\pi i$。因此“沿某条路唯一”和“在整个去心平面全局单值”不是同一命题。</p>
+<h2 id="section-5">5. 训练与检查</h2>
+<ol>
+<li>判0处的 $\sin z/z$、$\sin z/z^4$、$\sin(1/z)$。</li>
+<li>判 $f(z)=(z+1)/(z^2+1)$ 在无穷远的类型。</li>
+<li>若解析 $g$ 在 $a$ 有三阶零点，$h$ 有五阶零点，$g/h$ 在 $a$ 如何？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>依次可去、三阶极点、本性奇点。前两者首项分别1、$z^{-3}$；最后由正弦级数有无限个负奇次幂。</li>
+<li>$f(1/w)=w(1+w)/(1+w^2)$ 在0解析，故无穷远可去，值0。</li>
+<li>$g/h=(z-a)^{-2}G/H$，$G(a),H(a)\ne0$，所以二阶极点。</li>
+</ol>
+</details>
+
+<h2 id="section-6">最小记忆包与反馈</h2>
+<p>先验孤立与单值，再判主部；有限点比零阶，无穷远换倒数；延拓值不替代发散级数的普通和。我的判断步骤：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。</p>
+<h2 id="section-7">来源依据</h2>
+<p>教师10月23日2—9页；教材§5.6—5.7。本课按教师主线保留三分类、无穷远与延拓，例题和训练为教学补充；第五章带星数列专题和未列原题后置。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-19-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 19 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-19-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

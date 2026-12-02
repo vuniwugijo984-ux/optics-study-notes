@@ -1,0 +1,116 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第17课-Taylor展开、零点与唯一性 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-17">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先用一道题串起“展开—范围—零点”</a><a href="#section-2">2. Taylor定理：解析函数为什么能由导数重建</a><a href="#section-3">3. 老师的有理式：范围取所有条件的交集</a><a href="#section-4">4. 零点阶数与恒等定理，怎样变成判题方法</a><a href="#section-5">5. 紧跟训练与答案</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第17课：Taylor展开、零点与唯一性</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第13课柯西公式、第16课幂级数。核心：<a href="知识点/Taylor展开与零点.html">Taylor展开与零点</a>。</p>
+<p><a id="route-17"></a></p>
+<h2 id="section-1">1. 先用一道题串起“展开—范围—零点”</h2>
+<p><strong>带练（自编）。</strong> 在0展开 $f(z)=(e^z-1)/z$，补上0点的值，求 $e^z-1$ 在0的零点阶数。</p>
+<p>先调用已知母式 $e^z=\sum_{n=0}^\infty z^n/n!$，它对所有复数收敛。减1后再除以 $z$，得
+$$
+f(z)=1+\frac z{2!}+\frac{z^2}{3!}+\cdots.
+$$
+因此补 $f(0)=1$ 后是整函数。反过来看 $e^z-1=z(1+z/2+\cdots)$：第一个非零幂是一次，所以0是<strong>一阶零点</strong>。不要把原式分母有0直接判断成极点，先看分子抵消了几阶。</p>
+<h2 id="section-2">2. Taylor定理：解析函数为什么能由导数重建</h2>
+<p>若 $f$ 在圆盘 $|z-a|&lt;R$ 解析，则
+$$
+f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n,qquad |z-a|&lt;R.
+$$
+$a$ 是展开中心，$n$ 是非负整数，系数是各阶导数除以阶乘；纯数学坐标无预设单位，有量纲时第 $n$ 个系数的单位为函数单位除以坐标单位的 $n$ 次幂。</p>
+<p>关键推理：在较小圆上用柯西公式，将 $1/(\zeta-z)$ 写成关于 $(z-a)/(\zeta-a)$ 的几何级数。对更小闭圆盘，公比模统一小于1，故可逐项积分；积分系数再由高阶柯西公式化成 $f^{(n)}(a)/n!$。这也说明系数唯一，使用代换、乘法、积分得到的展开都必须相同。</p>
+<p><strong>做题不必反复求高阶导数。</strong> 优先从下表的母式变形；求有限几项时可待定系数。收敛圆由从中心邻域出发作解析延拓时遇到的最近真实奇性限制；先约去可去点，不能把人为画的割线都当作不可跨越的真实奇点。多值函数须先固定所选局部分支。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>母式</th>
+<th>展开</th>
+<th>有效范围与条件</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指数</td>
+<td>$e^w=\sum w^n/n!$</td>
+<td>全平面</td>
+</tr>
+<tr>
+<td>几何</td>
+<td>$(1-w)^{-1}=\sum w^n$</td>
+<td>$|w|&lt;1$</td>
+</tr>
+<tr>
+<td>对数</td>
+<td>$\log(1+w)=\sum_{n\ge1}(-1)^{n-1}w^n/n$</td>
+<td>$|w|&lt;1$，取0点值为0的分支</td>
+</tr>
+<tr>
+<td>二项式</td>
+<td>$(1+w)^\alpha=\sum_{n\ge0}\binom\alpha n w^n$</td>
+<td>$|w|&lt;1$，0点值为1；非负整数指数时为有限多项式</td>
+</tr>
+</tbody></table></div>
+<h2 id="section-3">3. 老师的有理式：范围取所有条件的交集</h2>
+<p>10月16日第6页的式子为
+$$
+\frac1{1-3z+2z^2}=-\frac1{1-z}+\frac2{1-2z}
+=\sum_{n=0}^\infty(2^{n+1}-1)z^n,quad |z|&lt;\frac12.
+$$
+先因式分解，再部分分式，最后分别套几何级数。检查常数项 $-1+2=1=f(0)$；线性系数 $-1+4=3$。原页红字的半径提示应合并取 $1/2$，不能只沿用其中一项的 $|z|&lt;1$。</p>
+<details class="background"><summary>教师原页与读图</summary>
+
+<img src="媒体库/第17课-教师2026-10-16原页06.png" alt="第17课-教师2026-10-16原页06" loading="lazy">
+
+<p>上部是正弦的奇次幂展开，中部是上述部分分式，下部由几何级数求导得到 $(1-z)^{-2}$ 的展开。圆图强调较近的 $1/2$ 决定共同收敛圆。Taylor译泰勒，表示解析函数的非负整数幂局部展开。</p>
+</details>
+
+<p><strong>待定系数例。</strong> 求 $\tan z$ 至五次项：设 $\tan z=az+bz^3+cz^5+O(z^7)$，乘以 $\cos z=1-z^2/2+z^4/24+O(z^6)$，与 $\sin z=z-z^3/6+z^5/120+O(z^7)$ 比较，依次得 $a=1,b=1/3,c=2/15$。最近的极点在 $\pm\pi/2$，半径为 $\pi/2$。这里只比较已经合法展开的同一中心系数。</p>
+<h2 id="section-4">4. 零点阶数与恒等定理，怎样变成判题方法</h2>
+<p>若 $f$ 在 $a$ 邻域解析且不恒为0，设首个非零Taylor系数在第 $m$ 项，则
+$$
+f(z)=(z-a)^m g(z),\quad g(a)\ne0.
+$$
+$m$ 为正整数时，称 $a$ 为 $m$ 阶零点。等价条件：前 $m$ 个值 $f(a),f'(a),\ldots,f^{(m-1)}(a)$ 为0，而 $f^{(m)}(a)\ne0$。由于 $g$ 连续且在 $a$ 非零，小邻域内仍非零，所以这个零点<strong>孤立</strong>。</p>
+<p><strong>恒等定理。</strong> 在连通开域内，两个解析函数若在一列不同的点上相等，且这列点有落在域内的聚点，则二者在整个域相等。对差函数使用零点孤立性即可：若差不恒0，域内聚点就不可能存在，再利用连通性把局部恒等传遍整个域。</p>
+<p>题目给 $f(1/n)=0$ 且 $f$ 在含0的域解析，可以推出恒0；若只在 $0&lt;|z|&lt;1$ 解析，则不能，因为聚点0不在域内。反例 $\sin(\pi/z)$ 在 $1/n$ 为0但并非恒0。</p>
+<h2 id="section-5">5. 紧跟训练与答案</h2>
+<ol>
+<li>在 $a=1$ 展开 $1/z$，写范围。</li>
+<li>求 $\sin z-z$ 在0的零点阶数。</li>
+<li>在含实区间的连通域内解析的 $f$，若在该实区间上等于 $e^x$，能否确定 $f$？</li>
+</ol>
+<details class="answer"><summary>完整答案与检查</summary>
+
+<ol>
+<li>设 $h=z-1$，$1/z=(1+h)^{-1}=\sum(-1)^nh^n$，$|z-1|&lt;1$；最近奇点为0。</li>
+<li>$\sin z-z=-z^3/6+O(z^5)$，为三阶零点；检查首个非零项而不是数式子里的减号。</li>
+<li>对差 $f-e^z$ 用恒等定理，得 $f=e^z$；需要非退化实区间在域内，不能仅知道孤立的有限个点。</li>
+</ol>
+</details>
+
+<h2 id="section-6">最小记忆包与反馈</h2>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>中文名称</th>
+<th>调用动作</th>
+<th>检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>泰勒展开</td>
+<td>先选中心、母式、变形，再写范围</td>
+<td>系数唯一；共同收敛域</td>
+</tr>
+<tr>
+<td>零点阶数</td>
+<td>找首个非零幂或导数</td>
+<td>抵消后再判分子分母</td>
+</tr>
+<tr>
+<td>恒等定理</td>
+<td>对差函数找域内聚点</td>
+<td>解析、连通、聚点在域内</td>
+</tr>
+</tbody></table></div>
+<blockquote>
+<p>快速检查：有无穷多个零点就一定恒0吗？我的回答：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。答案：不一定，需满足上面的域内聚点条件。</p>
+</blockquote>
+<h2 id="section-7">来源依据</h2>
+<p>教师10月16日3—9页、10月21日1页；教材§5.1—5.3。原有理式与 $\tan z$ 方法按来源整理，其余入口与训练为自编。完整第五章章末题尚未逐分问回填，本课不标为全题覆盖。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-17-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 17 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-17-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

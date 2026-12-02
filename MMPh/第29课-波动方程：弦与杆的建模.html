@@ -1,0 +1,88 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第29课-波动方程：弦与杆的建模 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-29">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 建模题第一笔：未知量与微元</a><a href="#section-2">2. 弦的小横振动</a><a href="#section-3">3. 指定作业：第十一章习题1</a><a href="#section-4">4. 弹性杆纵振动：受力形式相似，系数来源不同</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第29课：波动方程——弦与杆的建模</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；本课可独立从受力与偏导入门。核心：<a href="知识点/弦与杆的波动建模.html">弦与杆的波动建模</a>。</p>
+<p><a id="route-29"></a></p>
+<h2 id="section-1">1. 建模题第一笔：未知量与微元</h2>
+<p>弦横振动用 $u(x,t)$ 表示弦在平衡位置 $x$ 处、时刻 $t$ 的横向位移；$u_t$ 是横向速度，$u_{tt}$ 是加速度，$u_x$ 描述局部斜率。先取长度 $\Delta x$ 的微元，写“质量×加速度＝右端力－左端力＋分布外力”。不要先背一个方程，再凭题目填系数。</p>
+<img src="媒体库/课堂主线29-弦微元受力.png" alt="课堂主线29-弦微元受力" loading="lazy">
+
+<p>图中左张力沿弦切线向左，右张力沿切线向右；两个横向分量之差决定微元加速度。两处斜率分别是 $u_x(x,t)$、$u_x(x+\Delta x,t)$，不是同一个角。</p>
+<h2 id="section-2">2. 弦的小横振动</h2>
+<p>假设弦柔软、无弯曲刚度，横向小振动满足 $|u_x|\ll1$；线密度为 $\mu(x)$，横向单位长度外力为 $q(x,t)$。近似 $\sin\theta\simeq\tan\theta=u_x$，有
+$$
+\mu(x)u_{tt}=\partial_x[T(x)u_x]+q.
+$$
+无切向分布力且忽略高阶小量时，水平方向平衡给 $T_x=0$。若进一步均匀 $\mu$、恒张力 $T$，
+$$
+u_{tt}-a^2u_{xx}=\frac q\mu,\qquad a=\sqrt{T/\mu}.
+$$
+$a$ 是波速，单位m/s；右端是加速度，不再是力密度。速度由介质与张力决定，不是振幅本身。将 $u_t$、$u$ 引入外力，就得到阻尼与回复力模型。</p>
+<details class="background"><summary>教师原页与线性化</summary>
+
+<img src="媒体库/第29课-教师2026-11-25原页05.png" alt="第29课-教师2026-11-25原页05" loading="lazy">
+
+<p>上部 $T_x=0$ 配合横向受力，下部计算弧长 $\int\sqrt{1+u_x^2}\,dx$，显示长度变化是斜率的二阶小量。这里解释为何在线性模型中可把平衡坐标、长度与恒张力近似配套使用。</p>
+</details>
+
+<h2 id="section-3">3. 指定作业：第十一章习题1</h2>
+<p><a id="hw11-1"></a>
+<strong>原题。</strong> 在弦的横振动问题中，若弦受到一与速度成正比（比例系数为 $-\alpha$）的阻尼，试导出弦的有阻尼振动方程。又若除了阻尼力之外，弦还受到与弦的位移成正比（比例系数为 $-k$）的回复力，则此时弦的振动满足的方程是什么？</p>
+<p><strong>落笔入口：</strong> 先画弦的微元，把原有张力差、阻尼和回复力都写成单位长度的力；先力平衡，再除质量系数。</p>
+<details class="answer"><summary>完整答案：两种情形分别列式</summary>
+
+<p>令 $u(x,t)$ 为横向位移，$x$ 是平衡弦上的坐标，$T&gt;0$ 为恒张力，$\mu&gt;0$ 为线密度；按连续介质常规，将题设阻尼、回复力的比例系数理解为<strong>单位长度力</strong>的系数。假设横向小振动，$|u_x|\ll1$，忽略二阶小量。</p>
+<p>长为 $\Delta x$ 的微元质量是 $\mu\Delta x$。右端向上的张力分量减去左端分量，近似为
+$$
+T u_x(x+\Delta x,t)-T u_x(x,t)
+=T u_{xx}\Delta x+o(\Delta x).
+$$
+仅有阻尼时，微元阻尼力为 $-\alpha u_t\Delta x$。牛顿第二定律给
+$$
+\mu\Delta x\,u_{tt}=T u_{xx}\Delta x-\alpha u_t\Delta x+o(\Delta x).
+$$
+除以 $\Delta x$ 并取极限，得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t-\frac T\mu u_{xx}=0.}
+$$
+再加入单位长度回复力 $-ku$，同理得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t-ku},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t+\frac k\mu u-\frac T\mu u_{xx}=0.}
+$$
+若使用波速 $a^2=T/\mu$、阻尼参数 $2\beta=\alpha/\mu$、固有频率平方 $\omega_0^2=k/\mu$，可写 $u_{tt}+2\beta u_t+\omega_0^2u-a^2u_{xx}=0$；必须先定义参数，不能把原力密度系数直接当成已除以质量的系数。</p>
+<p><strong>量纲与物理检查。</strong> $\mu u_{tt},Tu_{xx},\alpha u_t,ku$ 都是力/长度。取 $\alpha=k=0$ 退化回波动方程。对固定端或无能流入的端点、$\alpha,k\ge0$，总能量
+$$
+E(t)=\frac12\int\left(\mu u_t^2+T u_x^2+k u^2\right)dx
+$$
+满足 $E'=-\alpha\int u_t^2dx\le0$，检查阻尼号确实对应耗散；回复项的正势能也检查了 $ku$ 移到左侧后的正号。</p>
+</details>
+
+<h2 id="section-4">4. 弹性杆纵振动：受力形式相似，系数来源不同</h2>
+<p>对横截面积 $S$、材料密度 $\rho$ 的杆，$u(x,t)$ 改为沿杆轴方向位移。相邻截面的伸长比给应变 $u_x$（无量纲）；Hooke胡克定律给应力 $\sigma=Eu_x$，其中 $E$ 为杨氏模量，单位Pa。截面拉力 $N=ESu_x$。</p>
+<p>微元受力为 $N(x+\Delta x)-N(x)$，质量为 $\rho S\Delta x$，所以
+$$
+\rho S u_{tt}=\partial_x(ESu_x)+q_l.
+$$
+$q_l$ 为单位长度轴向外力。均匀杆无外力时
+$$
+\boxed{u_{tt}=a_r^2u_{xx},\qquad a_r=\sqrt{E/\rho}.}
+$$
+不能把弦的 $T/\mu$ 直接替换为杆的恒定端拉力除线密度；杆的增量恢复力由弹性模量决定。固定端给 $u=0$，自由端给 $ESu_x=0$；有指定端力或弹簧则见第33课。</p>
+<h2 id="section-5">5. 训练</h2>
+<ol>
+<li>张力变为原来的4倍、线密度不变，弦波速怎样变？</li>
+<li>均匀弦受外力密度 $q=q_0\cos\Omega t$，写方程。</li>
+<li>均匀杆密度为原来4倍、$E$ 不变，波速怎样变？</li>
+</ol>
+<details class="answer"><summary>答案</summary>
+
+<ol>
+<li>变为2倍。2. $u_{tt}-(T/\mu)u_{xx}=(q_0/\mu)\cos\Omega t$。3. 变为原来 $1/2$。三问均先写波速或力平衡通式再代入，不能把平方关系当线性关系。</li>
+</ol>
+</details>
+
+<h2 id="section-6">最小记忆包与反馈</h2>
+<p>弦：张力差；杆：应力差；源项先按力密度写，最后除质量密度；小振动假设必须和线性方程一起出现。我的微元平衡式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-7">来源依据</h2>
+<p>教师11月25日18页版1—7页；教材§11.1。杆纵振动原教师页未收束的部分按教材补齐。习题1原题和答案独立核对；其他训练自编。</p>
+<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-29-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 29 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-29-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

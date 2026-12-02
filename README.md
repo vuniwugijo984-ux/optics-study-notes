@@ -2,7 +2,7 @@
 
 **[直接在线阅读](https://vuniwugijo984-ux.github.io/optics-study-notes/)**，无需进入GitHub或下载文件。
 
-- **[数学物理方法 I](https://vuniwugijo984-ux.github.io/optics-study-notes/MMPh/)**：第01—16课、六册讲义、前四章课后原题完整答案；全部16课已加做题入口；[做题主线](MMPh/做题主线.html)与[前13章暂定路线](MMPh/期末范围与做题路线.html)。离线下载后打开MMPh/课程首页.html，保留同目录assets与媒体库。
+- **[数学物理方法 I](https://vuniwugijo984-ux.github.io/optics-study-notes/MMPh/)**：32课九册，新增第五至十一章课堂与做题主线；第十一章指定1、3完整答案。
 
 - **[往年题01：抄题、解析与考试方法](https://vuniwugijo984-ux.github.io/optics-study-notes/optics/往年题/)**：完整保留原题和5幅原图裁切，含练习PDF、完整解析PDF、考点与作图方法；原题缺条件处明确注明。
 - **[公式图解与解题路径](https://vuniwugijo984-ux.github.io/optics-study-notes/optics/公式定理手册/光学公式与定理手册.html)**：132节，统一公式、条件、推导与图示；按自由度、题干翻译和解题路径组织，含32组配套练习、六幅作图练习、20组保留原题原图的作图/图解训练，解析可折叠。[来源覆盖表](optics/公式定理手册/来源与覆盖表.md)。

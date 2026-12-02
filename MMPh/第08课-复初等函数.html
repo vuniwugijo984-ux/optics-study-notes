@@ -1,8 +1,66 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第08课-复初等函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 直观入口：长度和方向分开变化</a><a href="#section-3">2. 整数幂、多项式与有理函数</a><a href="#section-4">3. 复指数的性质与解析性</a><a href="#section-5">4. 三角函数：定义不变，值域发生变化</a><a href="#section-6">5. 双曲函数与教师的快度拓展</a><a href="#section-7">6. 选法与检查</a><a href="#section-8">7. 分层练习（均为自编训练）</a><a href="#section-9">最小记忆包与反馈</a><a href="#section-10">来源依据</a></nav></details><h1>第08课：复初等函数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第08课-复初等函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-08">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：复三角方程，先变成指数代数方程</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 直观入口：长度和方向分开变化</a><a href="#section-4">2. 整数幂、多项式与有理函数</a><a href="#section-5">3. 复指数的性质与解析性</a><a href="#section-6">4. 三角函数：定义不变，值域发生变化</a><a href="#section-7">5. 双曲函数与教师的快度拓展</a><a href="#section-8">6. 选法与检查</a><a href="#section-9">7. 分层练习（均为自编训练）</a><a href="#section-10">最小记忆包与反馈</a><a href="#section-11">来源依据</a></nav></details><h1>第08课：复初等函数</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：复数指数形式、复导数、解析性</p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-08"></a></p>
+<h2 id="section-1">做题入口：复三角方程，先变成指数代数方程</h2>
+<p><strong>入口带练（自编）。</strong> 求 $\sin z=2$ 的全部复数解。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>用 $\sin z=(e^{iz}-e^{-iz})/(2i)$。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>令 $w=e^{iz}\ne0$，先解 $w$，再恢复模与辐角。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>原式化为 $w-w^{-1}=4i$，即 $w^2-4iw-1=0$，故 $w=i(2\pm\sqrt3)$。设 $z=x+iy$，则 $e^{iz}=e^{-y}e^{ix}$。两根的辐角均为 $\pi/2+2k\pi$，模为互为倒数的两个正数。因此
+$$
+\boxed{z=\frac\pi2+2k\pi\pm i\ln(2+\sqrt3),\quad k\in\mathbb Z.}
+$$
+核验 $\sin(\pi/2+iy)=\cosh y$，并用 $\cosh\ln(2+\sqrt3)=2$。实数范围的 $|\sin x|\le1$ 不能限制复正弦。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> $\cos z=2$ 的全部解？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>$z=2k\pi\pm i\ln(2+\sqrt3)$。同样令 $w=e^{iz}$，得 $w+w^{-1}=4$，两根为 $2\pm\sqrt3$，均为正实数。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第3节学指数的模与周期；第4节将三角函数代数化；第5节对照双曲函数，避免实数经验误用。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>指数等于给定非零数</td>
+<td>比较模与全部辐角</td>
+<td>指数永远不为0</td>
+</tr>
+<tr>
+<td>三角或双曲方程</td>
+<td>设指数为新未知数，解代数方程再恢复</td>
+<td>保留全部周期，删去不允许的零根</td>
+</tr>
+<tr>
+<td>有理式与整数幂</td>
+<td>先登记定义域，再约分或因式分解</td>
+<td>约分不自动补回原来缺的点</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第一章题2；第二章题6七个方程及题7单位根与乘积。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>核心：<a href="知识点/有理函数与整数幂.html">有理函数与整数幂</a>、<a href="知识点/复指数与三角双曲函数.html">复指数与三角双曲函数</a>。本课把实数域熟悉的函数搬到复数域，但每次都重新检查定义域、周期、零点与取值范围。先用通式组织条件，再代入题目；结构恒等式的不同变形不算多条独立约束。</p>
-<h2 id="section-2">1. 直观入口：长度和方向分开变化</h2>
+<h2 id="section-3">1. 直观入口：长度和方向分开变化</h2>
 <p>第一课的 $e^{iy}=\cos y+i\sin y$ 在单位圆上转动。现在再乘正实数 $e^x$：</p>
 <p>$$
 e^{x+iy}:=e^x(\cos y+i\sin y).
@@ -11,7 +69,7 @@ $$</p>
 <img src="媒体库/第08课-指数映射.png" alt="第08课-指数映射" loading="lazy">
 
 <p>教学图。左图 $z$ 平面上竖线 $x=0$、$x=\ln2$ 映成右图半径1、2的圆；横线 $y=0$、$y=\pi/2$ 映成正实轴、正虚轴射线。颜色逐项对应。输出角从正实轴逆时针量起；输入沿竖直方向增加 $2\pi$，输出完整转一圈又回原处。</p>
-<h2 id="section-3">2. 整数幂、多项式与有理函数</h2>
+<h2 id="section-4">2. 整数幂、多项式与有理函数</h2>
 <h3>整数幂的范围与退化</h3>
 <p>正整数幂 $z^n$ 是 $n$ 个 $z$ 相乘，在全平面解析，导数 $nz^{n-1}$。常数多项式1可以在全平面定义；不要把极限里的不定式“$0^0$”直接当作其定义依据。负整数幂 $z^{-n}=1/z^n$ 仅在 $z\ne0$ 定义，导数公式仍成立。</p>
 <p>从结构看，正幂反复乘复数，负幂再取逆；任意非整数幂则涉及辐角分支，留到第09课，不能把整数规则无条件推广。</p>
@@ -29,7 +87,7 @@ R(z)=\frac{P(z)}{Q(z)},\qquad Q\text{不是零多项式}.
 $$</p>
 <p>自然定义域排除 $Q$ 的全部零点，在其余点解析。约去公因子不自动补回原来被排除的点。例如 $(z^2-1)/(z-1)$ 原定义域不含1，约成 $z+1$ 后还需另作补值，才得到全平面解析函数。</p>
 <p><strong>例1（自编）：</strong> $R(z)=(z^2+1)/(z-i)$。通式先找分母零点 $i$；因 $z^2+1=(z-i)(z+i)$，去心邻域内等于 $z+i$。故原式在 $i$ 未定义，但可补 $R(i)=2i$ 消除缺口。检查的是函数的定义与补值，而非见分母零就一概判成无法修复。</p>
-<h2 id="section-4">3. 复指数的性质与解析性</h2>
+<h2 id="section-5">3. 复指数的性质与解析性</h2>
 <p>由定义直接读出</p>
 <p>$$
 |e^z|=e^x&gt;0,\qquad \arg(e^z)=y+2k\pi\ (k\in\mathbb Z).
@@ -63,6 +121,10 @@ $$</p>
 <p>$e^z$ 在有限全平面解析，但沿正实轴模趋无穷、沿负实轴趋零，因此在复无穷远没有统一极限，也不能在那里补成有限解析函数。</p>
 <p>复函数通常没有实函数那种中值等式：取 $f(z)=e^z$，线段端点 $0,2\pi i$ 的函数值都为1，割线商为0；但沿线段处处 $f'(z)=e^z\ne0$，找不到中间点使导数等于割线商。这补全教材练习2.5对应的反例，不能用复中值等式偷代前面充分性证明中的实变量步骤。</p>
 <h3>教材原题·第一章题2：实部、虚部、模和辐角</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先选实虚部分拆或指数形式；全部辐角要保留 $2k\pi$。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 写出下列复数的实部、虚部、模和辐角：</p>
 <p>(1) $1+i\sqrt3$；(2) $e^{i\sin x}$，$x$ 为实数；(3) $e^{iz}$；(4) $e^z$；(5) $e^{i\phi(x)}$，$\phi(x)$ 是实变数 $x$ 的实函数；(6) $1-\cos\alpha+i\sin\alpha$，$0\le\alpha&lt;2\pi$。</p>
 <details class="answer"><summary>完整答案与退化点</summary>
@@ -129,7 +191,7 @@ $$
 指定范围内半角正弦为正，才可直接作为模；$\alpha=0$ 时原数为0，实部虚部模均为0，辐角无定义。不能把非零情形的角公式硬套到0。</p>
 </details>
 
-<h2 id="section-5">4. 三角函数：定义不变，值域发生变化</h2>
+<h2 id="section-6">4. 三角函数：定义不变，值域发生变化</h2>
 <p>由欧拉式相加减，定义</p>
 <p>$$
 \cos z=\frac{e^{iz}+e^{-iz}}2,\qquad
@@ -175,7 +237,7 @@ $$</p>
 <p>定义域要求 $\cos z\ne0$。方程推出 $\sin z-i\cos z=-ie^{iz}=0$，与指数不为零矛盾，因此无解。不能认为复三角函数一定取到所有复数值。</p>
 </details>
 
-<h2 id="section-6">5. 双曲函数与教师的快度拓展</h2>
+<h2 id="section-7">5. 双曲函数与教师的快度拓展</h2>
 <p>对复数定义 $\sinh z=(e^z-e^{-z})/2$、$\cosh z=(e^z+e^{-z})/2$，旧记号 $\operatorname{sh},\operatorname{ch}$ 与它们相同。其余四种为比值或倒数：$\tanh=\sinh/\cosh$、$\coth=\cosh/\sinh$、$\operatorname{sech}=1/\cosh$、$\operatorname{csch}=1/\sinh$。</p>
 <p>由指数定义直接得</p>
 <p>$$
@@ -202,6 +264,10 @@ $$</p>
 $$</p>
 <p>所以快度相减，把分式速度变换化为加减。若有横向速度 $u_y$，则 $u'_y=u_y/[\gamma(1-u_xv/c^2)]$，不能对它直接套一维快度相减。这是教师应用拓展，不把相对论推作本课新的整章前置。</p>
 <h3>教材原题·第二章题6：解复三角与双曲方程</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 把三角或双曲函数改写成指数，设非零新未知数，解完代数方程后恢复全部周期。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 解下列方程：</p>
 <p>(1) $\sin z=3/4+i/4$；(2) $\cos z=4$；(3) $\tan z=i$；(4) $2\cosh^2z-3\cosh z+1=0$。</p>
 <details class="answer"><summary>完整答案：指数代换、全部整数族与无解检查</summary>
@@ -229,6 +295,10 @@ $$</p>
 
 
 <h3>教材原题·第二章题7：单位根及正弦乘积</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先列单位根，再按共轭根或 $x^n-1$ 的因式分解处理乘积；留心被除掉的零因子。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> (1) 求解方程 $(1-z)^n-1=0$；</p>
 <p>(2) 证明 $\sin(\pi/n)\sin(2\pi/n)\cdots\sin((n-1)\pi/n)=n/2^{n-1}$。</p>
 <p>按此类单位根题的 $n\in\mathbb Z_{&gt;0}$ 处理；第(2)问 $n=1$ 按空乘积为1成立。</p>
@@ -247,7 +317,7 @@ $$
 正弦均为正，因此取模没有引入符号不确定，结论成立。</p>
 </details>
 
-<h2 id="section-7">6. 选法与检查</h2>
+<h2 id="section-8">6. 选法与检查</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -282,7 +352,7 @@ $$
 <td>不能悄悄填回原来空点</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-8">7. 分层练习（均为自编训练）</h2>
+<h2 id="section-9">7. 分层练习（均为自编训练）</h2>
 <h3>A组</h3>
 <ol>
 <li>求 $e^{\ln3+i\pi/3}$ 的实部、虚部、模。</li>
@@ -326,7 +396,7 @@ $$
 </ol>
 </details>
 
-<h2 id="section-9">最小记忆包与反馈</h2>
+<h2 id="section-10">最小记忆包与反馈</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -369,6 +439,6 @@ $$
 <blockquote>
 <p>[!note] 反馈：独立完成题号、分母/周期遗漏及卡住步骤可写入笔记。</p>
 </blockquote>
-<h2 id="section-10">来源依据</h2>
+<h2 id="section-11">来源依据</h2>
 <p>9月18日手写讲义第4—13页；教材第三版§2.4，书页17—19、PDF36—38页。原页09按原貌保留；例1—3及练习均为自编训练。原讲义中多项式因式分解的乘积上下标按“次数为n时恰有n个一次因子（含重数）”理解，未改原图。保角性专节§2.5不是本课覆盖范围，第06—07课已讲导数几何的基础部分。exponential function译指数函数，hyperbolic functions译双曲函数；两者的标准定义、直观含义及用法均在正文展开。</p>
 <section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-08-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 08 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-08-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

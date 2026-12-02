@@ -1,8 +1,65 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第12课-小圆弧引理与大圆弧引理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 为什么“弧缩短了”或“函数变小了”都不够</a><a href="#section-3">2. 圆弧的全部符号先说清</a><a href="#section-4">3. 一致极限到底要求什么</a><a href="#section-5">4. 小圆弧引理：有限点附近</a><a href="#section-6">5. 大圆弧引理：无穷远附近</a><a href="#section-7">6. 两条引理放在同一张解题表里</a><a href="#section-8">7. 凹口围道：方向必须直接从图读</a><a href="#section-9">最小记忆包</a><a href="#section-10">练习回查与反馈</a><a href="#section-11">快速检查与反馈</a><a href="#section-12">来源依据</a></nav></details><h1>第12课：小圆弧引理与大圆弧引理</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第12课-小圆弧引理与大圆弧引理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-12">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：圆弧积分，先算角度变化与留下的系数</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 为什么“弧缩短了”或“函数变小了”都不够</a><a href="#section-4">2. 圆弧的全部符号先说清</a><a href="#section-5">3. 一致极限到底要求什么</a><a href="#section-6">4. 小圆弧引理：有限点附近</a><a href="#section-7">5. 大圆弧引理：无穷远附近</a><a href="#section-8">6. 两条引理放在同一张解题表里</a><a href="#section-9">7. 凹口围道：方向必须直接从图读</a><a href="#section-10">最小记忆包</a><a href="#section-11">练习回查与反馈</a><a href="#section-12">快速检查与反馈</a><a href="#section-13">来源依据</a></nav></details><h1>第12课：小圆弧引理与大圆弧引理</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第10课ML估计、第11课围道变形、圆弧参数化</p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-12"></a></p>
+<h2 id="section-1">做题入口：圆弧积分，先算角度变化与留下的系数</h2>
+<p><strong>入口带练（自编）。</strong> 小上半圆从 $-\varepsilon$ 顺时针到 $\varepsilon$，求 $\int e^z\,dz/z$ 的极限；另求大上半圆从 $R$ 逆时针到 $-R$ 时 $\int dz/(z+1)$ 的极限。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>小弧用 $zF(z)\to A$，大弧同样看 $zF(z)\to A$；极限为 $iA\Delta\theta$。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>先按行走方向写出带符号的 $\Delta\theta$。</p>
+</details>
+
+<img src="媒体库/做题入口12-大小圆弧.png" alt="做题入口12-大小圆弧" loading="lazy">
+
+<p>左图小弧按 $\theta:\pi\to0$ 行走，右图大弧按 $\theta:0\to\pi$ 行走；两图均从正实方向量角，箭头直接确定积分符号。</p>
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>第一问 $z(e^z/z)=e^z\to1$，小弧 $\theta:\pi\to0$，故积分趋于 $i(0-\pi)=-i\pi$。第二问 $z/(z+1)\to1$，在大上半圆上一致成立，因为 $|z/(z+1)-1|\le1/(R-1)$；角度为 $0\to\pi$，故趋于 $i\pi$。大弧上函数虽趋0，弧长却随 $R$ 增长，积分并不因此趋0。两问都须保留一致控制。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 大弧的函数改成 $1/(z+1)^2$ 呢？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>当 $R&gt;1$，ML给 $|I_R|\le\pi R/(R-1)^2\to0$。本题的衰减次数比弧长增长次数多1，确实消失。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第2—3节统一角度和一致极限；第4—5节分别做小弧与大弧；第7节把结果放回凹口围道。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>小弧经过简单极点附近</td>
+<td>计算 $(z-a)F(z)$ 的一致极限</td>
+<td>顺时针凹口常带负角度</td>
+</tr>
+<tr>
+<td>大弧上的有理函数</td>
+<td>比较次数，再核对分母下界</td>
+<td>只衰减为 $1/R$ 一般不够消失</td>
+</tr>
+<tr>
+<td>非完整角区间或含分支</td>
+<td>写实际角区间，固定同一分支</td>
+<td>不能套整圈 $2\pi$ 或混上下岸</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第三章题6(2)；小弧、上下岸和外圈分别算，最后按围道方向合并。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>把一个围道拆成直线和辅助圆弧后，判断圆弧究竟消失、留下非零常数，还是不能用现有条件判断。核心是 <a href="知识点/圆弧积分的极限与估计.html">圆弧积分的极限与估计</a>；辅助是角度方向、一致极限、幂次尺度与分支。两条引理都只需要相应弧上的连续性与一致极限，不要求函数在整个扇形内解析；若随后使用柯西定理，解析性要另外检查。</p>
-<h2 id="section-2">1. 为什么“弧缩短了”或“函数变小了”都不够</h2>
+<h2 id="section-3">1. 为什么“弧缩短了”或“函数变小了”都不够</h2>
 <p>沿圆弧累计时，有两个因素同时变化：被积函数的大小，以及弧长。小圆弧半径 $\varepsilon$ 趋0，长度虽为 $O(\varepsilon)$，函数却可能像 $1/\varepsilon$ 变大；大圆弧长度为 $O(R)$，函数虽趋0，仍可能只按 $1/R$ 衰减。</p>
 <p>$O(\varepsilon)$ 表示大小被某个与 $\varepsilon$ 无关的常数乘 $\varepsilon$ 控制；此处只是给出量级，不表示两者精确相等。</p>
 <p>最简单的对照为</p>
@@ -12,7 +69,7 @@
 =i(\theta_1-\theta_0).
 $$</p>
 <p>结果与半径无关；小弧不自动趋0，大弧也不自动趋0。引理要找的正是这个 $1/(z-a)$ 型主导项留下的贡献。</p>
-<h2 id="section-3">2. 圆弧的全部符号先说清</h2>
+<h2 id="section-4">2. 圆弧的全部符号先说清</h2>
 <p>小弧写为</p>
 <p>$$
 C_\varepsilon:\ z=a+\varepsilon e^{i\theta},\qquad \theta:\theta_0\to\theta_1,\quad \varepsilon&gt;0.
@@ -22,7 +79,7 @@ $$</p>
 
 <p>先看过 $a$ 的水平正向射线，再看两根固定半径射线，分别对应起角 $\theta_0$、终角 $\theta_1$。三条彩弧共用起终方向，只改变半径；箭头均逆时针。图示角较小的为起角，较大的为终角，不是从倾斜半径另起一个新角。</p>
 <p>通常一个弧的张角不超过 $2\pi$；走多圈时分段相加。顺时针行进用递减的连续角，不能只把角差换成无符号的几何夹角。</p>
-<h2 id="section-4">3. 一致极限到底要求什么</h2>
+<h2 id="section-5">3. 一致极限到底要求什么</h2>
 <p>设 $g(\rho,\theta)$ 定义在固定角区间 $J$ 上。说它在 $\rho\to0$ 时<strong>关于角度一致趋于 $k$</strong>，指</p>
 <p>$$
 \sup_{\theta\in J}|g(\rho,\theta)-k|\longrightarrow0.
@@ -51,7 +108,7 @@ $$</p>
 </details>
 
 
-<h2 id="section-5">4. 小圆弧引理：有限点附近</h2>
+<h2 id="section-6">4. 小圆弧引理：有限点附近</h2>
 <p><strong>引理3.4。</strong> 若 $f$ 在所考察去心扇形及弧端方向连续，且在固定角区间 $J$ 上</p>
 <p>$$
 (z-a)f(z)\longrightarrow k\qquad(|z-a|\to0)
@@ -117,7 +174,7 @@ $$</p>
 </details>
 
 
-<h2 id="section-6">5. 大圆弧引理：无穷远附近</h2>
+<h2 id="section-7">5. 大圆弧引理：无穷远附近</h2>
 <p>记</p>
 <p>$$
 C_R:\ z=Re^{i\theta},\qquad \theta:\theta_0\to\theta_1,\quad R\to\infty.
@@ -191,7 +248,7 @@ $$</p>
 </details>
 
 
-<h2 id="section-7">6. 两条引理放在同一张解题表里</h2>
+<h2 id="section-8">6. 两条引理放在同一张解题表里</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -232,7 +289,7 @@ $$</p>
 </tr>
 </tbody></table></div>
 <p>表中消失条件是充分条件，不能反推必要性。若想让误差不超过 $E&gt;0$，按证明中的误差界选择半径，使整弧乘积误差不超过 $E/|\Delta\theta|$；选更小或更大的半径是可调手段，代价是可能更难保持数值稳定或避开其他未定义点。不能只追求半径变化，不检查弧是否碰到别的点。</p>
-<h2 id="section-8">7. 凹口围道：方向必须直接从图读</h2>
+<h2 id="section-9">7. 凹口围道：方向必须直接从图读</h2>
 <img src="媒体库/第12课-凹口围道方向.png" alt="第12课-凹口围道方向" loading="lazy">
 
 <p>阴影是上半圆内部去掉原点小半圆后的区域。正向沿实轴由 $-R$ 到 $-\varepsilon$，再绕小弧从角 $\pi$ 到0，然后由 $\varepsilon$ 到 $R$，最后沿大弧从0到 $\pi$ 回去。</p>
@@ -267,6 +324,10 @@ $$
 
 
 <h3>教材原题·6(2)：割线上下岸</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先画带方向的完整围道，分别登记上岸、下岸、小弧和外弧，再用同一分支合并。</p>
+<!-- CALL:END -->
+
 <p>计算 $\oint_{|z|=1}\ln\frac{2z+1}{2z-1}\frac{dz}{z+2}$，在实轴上沿 $-1/2$ 到 $1/2$ 作割线，规定割线上岸 $\arg\frac{2z+1}{2z-1}=\pi$。</p>
 <img src="媒体库/第三章习题6-割线上下岸.png" alt="第三章习题6-割线上下岸" loading="lazy">
 
@@ -292,7 +353,7 @@ $$
 
 
 <p><a href="%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch3-6">原页与第6题其余分问</a>。</p>
-<h2 id="section-9">最小记忆包</h2>
+<h2 id="section-10">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -322,9 +383,9 @@ $$
 <td>顺时针为负，固定角范围</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-10">练习回查与反馈</h2>
+<h2 id="section-11">练习回查与反馈</h2>
 <p>本课8道自编题已放到对应考点后：A组练基础，B组练方法，C组练综合；答案可折叠。教材原题另标题号，不能用自编题完成情况替代教材覆盖。</p>
-<h2 id="section-11">快速检查与反馈</h2>
+<h2 id="section-12">快速检查与反馈</h2>
 <blockquote>
 <p>[!question] 自检1：小弧和大弧各应先乘掉什么因子，为什么不是只看 $f$ 本身？</p>
 <ul>
@@ -350,6 +411,6 @@ $$
 <p>[!todo] 反馈入口
 记录主导系数、统一估计或方向的具体错误；优先反馈一题独立作答及不确定的一步。</p>
 </blockquote>
-<h2 id="section-12">来源依据</h2>
+<h2 id="section-13">来源依据</h2>
 <p>教材第三版§3.3，书页38—39（PDF57—58），引理3.4、3.5及证明已逐页核对。教师10月9日第6—7页为小圆弧引理与证明，第8页仅出现大半径连续性开头，随后转入§3.4；大圆弧完整定理与证明以教材补齐。全部教学图、带练例题、紧跟变式、8道分层题为教学补充；C2提前连接主值但未采用留数公式。Jordan引理未在本课作为已完成专题。</p>
 <section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-12-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 12 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-12-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,9 +1,67 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06课-复导数与柯西–黎曼条件 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 底层引线：放大镜下，一张网格怎样变化</a><a href="#section-3">2. 定义：差商对所有复增量有同一个极限</a><a href="#section-4">3. 复可微：线性主部加相对消失的误差</a><a href="#section-5">4. 偏导数只抽查坐标方向，实可微控制全部方向</a><a href="#section-6">5. 柯西–黎曼条件怎样推出来</a><a href="#section-7">6. 何时充分：补上实可微，才能从两轴推到所有增量</a><a href="#section-8">7. C-R加连续仍可能不够：完整反例</a><a href="#section-9">8. 求导规则与局部几何的使用条件</a><a href="#section-10">9. 考点总结：完整判定链</a><a href="#section-11">10. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第06课：复导数与柯西–黎曼条件</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06课-复导数与柯西–黎曼条件 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-06">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：可导点和解析区域，要分成两问</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 底层引线：放大镜下，一张网格怎样变化</a><a href="#section-4">2. 定义：差商对所有复增量有同一个极限</a><a href="#section-5">3. 复可微：线性主部加相对消失的误差</a><a href="#section-6">4. 偏导数只抽查坐标方向，实可微控制全部方向</a><a href="#section-7">5. 柯西–黎曼条件怎样推出来</a><a href="#section-8">6. 何时充分：补上实可微，才能从两轴推到所有增量</a><a href="#section-9">7. C-R加连续仍可能不够：完整反例</a><a href="#section-10">8. 求导规则与局部几何的使用条件</a><a href="#section-11">9. 考点总结：完整判定链</a><a href="#section-12">10. 分层练习</a><a href="#section-13">最小记忆包</a><a href="#section-14">来源依据</a></nav></details><h1>第06课：复导数与柯西–黎曼条件</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第05课-复变函数的极限与连续.html">第05课-复变函数的极限与连续</a></p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-06"></a></p>
+<h2 id="section-1">做题入口：可导点和解析区域，要分成两问</h2>
+<p><strong>入口带练（自编）。</strong> 求 $f(z)=|z|^2+z$ 的全部复可导点、导数及解析区域。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先设 $z=x+iy$，写出 $u,v$。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>C-R筛候选点后，还要说明充分条件；解析要求一个开邻域。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>$u=x^2+y^2+x$、$v=y$，四个偏导处处连续。C-R为
+$$
+u_x=v_y:\ 2x+1=1,\qquad u_y=-v_x:\ 2y=0,
+$$
+所以仅 $z=0$ 可导，$f'(0)=u_x+iv_x=1$。直接核验也有 $[f(h)-f(0)]/h=1+\bar h\to1$。单个点不含任何开邻域，因此没有解析区域。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 若改成 $z^2+\bar z$，会在某些点可导吗？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>不会。$u=x^2-y^2+x$、$v=2xy-y$，有 $u_x=2x+1$、$v_y=2x-1$，第一条C-R处处失败，已足以排除全部点。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第2—3节理解差商与误差；第5—6节学C-R筛选及充分性；第7节看为什么不能只验两轴。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实虚部由光滑初等式给出</td>
+<td>列四偏导、解两条C-R、算 $u_x+iv_x$</td>
+<td>说明偏导连续等充分条件</td>
+</tr>
+<tr>
+<td>分段定义的特殊点</td>
+<td>先筛选，再直接算该点差商或余项</td>
+<td>在点连续加C-R仍未必够</td>
+</tr>
+<tr>
+<td>问何处解析</td>
+<td>从可导点集中找二维开邻域</td>
+<td>曲线或孤立点可导不是解析</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第二章题1六问及题2极坐标C-R；极坐标公式的 $r=0$ 必须另判。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>核心：<a href="知识点/复可导与可微.html">复可导与可微</a>、<a href="知识点/柯西–黎曼条件.html">柯西–黎曼条件</a>。辅助：偏导数、二元实可微、线性近似与矩阵。</p>
 <p>本课要能区分“连续”“实可微”“复可导”，正确求出一个函数的全部复可导点，并说明柯西–黎曼条件在什么假设下充分。所有判定最后都要落回同一个问题：<strong>从任意方向给出很小的输入，是否能用同一个复乘数近似输出变化？</strong></p>
-<h2 id="section-2">1. 底层引线：放大镜下，一张网格怎样变化</h2>
+<h2 id="section-3">1. 底层引线：放大镜下，一张网格怎样变化</h2>
 <p>把输入点 $a$ 周围的小网格放大。一般平面变换可以把小圆拉成椭圆、剪切成斜网格，也可以翻面。但若局部变换能由“乘同一个复数 $A$”描述，它只能统一伸缩并转角，不能让不同方向各用一套比例。</p>
 <p>第一课已经知道乘 $A=\alpha+i\beta$ 对应</p>
 <p>$$
@@ -16,7 +74,7 @@ $$</p>
 <img src="媒体库/第06课-复导数的局部几何.png" alt="第06课-复导数的局部几何" loading="lazy">
 
 <p>教学补充图。左侧输入小圆上的方向经过同一个复数相乘，右侧仍构成圆，只统一改变大小和朝向。下方对照图中，水平、竖直方向被不同倍数拉长，圆变成椭圆；该实线性变换不能由一个复数乘法表示。曲线表示局部线性模型，并不声称原非线性函数把有限圆盘精确变成圆盘。</p>
-<h2 id="section-3">2. 定义：差商对所有复增量有同一个极限</h2>
+<h2 id="section-4">2. 定义：差商对所有复增量有同一个极限</h2>
 <p>设 $f$ 在 $a$ 的邻域有定义。如果有限极限</p>
 <p>$$
 f'(a)=\lim_{h\to0,\ h\ne0}\frac{f(a+h)-f(a)}h
@@ -36,7 +94,7 @@ $$</p>
 <h3>例2：共轭函数连续，却处处不可导</h3>
 <p>若 $f(z)=\bar z$，差商为 $\bar h/h$。沿实增量 $h=t$ 得1，沿纯虚增量 $h=it$ 得 $-1$，所以任意 $a$ 都不可导。另一方面 $|\bar z-\bar a|=|z-a|$，它处处连续，甚至满足统一距离估计。</p>
 <p>因此“看起来很平滑”“实虚部都是一次函数”都不能代替复可导判定。共轭反射翻转了平面取向，一个非零复数相乘只能旋转伸缩，二者的局部结构不同。</p>
-<h2 id="section-4">3. 复可微：线性主部加相对消失的误差</h2>
+<h2 id="section-5">3. 复可微：线性主部加相对消失的误差</h2>
 <p>称 $f$ 在 $a$ 复可微，若存在复数 $A$，使</p>
 <p>$$
 f(a+h)-f(a)=Ah+r(h),\qquad
@@ -51,7 +109,7 @@ $$</p>
 <p>当 $f'(a)\ne0$ 时，$|f'(a)|$ 是局部线性伸缩率，$\arg f'(a)$ 是转角；当导数为0时，线性主部退化为零，不能再给它指定转角或直接套保角结论。例如 $z^2$ 在0可导但导数为0。</p>
 <h3>跟练：把“误差很小”换成“相对输入更小”</h3>
 <p>对 $f(z)=z^2$，在 $a$ 的线性近似是 $f(a)+2ah$，误差为 $h^2$。其误差模除以 $|h|$ 为 $|h|\to0$，所以合格。若误差为 $|h|$，即使它本身趋零，相对误差仍恒为1，不能称作这个意义的可微余项。</p>
-<h2 id="section-5">4. 偏导数只抽查坐标方向，实可微控制全部方向</h2>
+<h2 id="section-6">4. 偏导数只抽查坐标方向，实可微控制全部方向</h2>
 <p>对 $f=u(x,y)+iv(x,y)$，偏导数 $u_x$ 表示保持 $y$ 不变，沿水平方向看 $u$ 的变化率；$u_y$ 同理。偏导存在只说明两条坐标直线上的变化有意义。</p>
 <p>二元实可微要求存在完整的一阶近似，例如</p>
 <p>$$
@@ -69,7 +127,7 @@ $$</p>
 \begin{pmatrix}\alpha&amp;-\beta\\\beta&amp;\alpha\end{pmatrix},
 $$</p>
 <p>也就是同一个复数 $\alpha+i\beta$ 的乘法矩阵。额外限制正是下面的两条方程。</p>
-<h2 id="section-6">5. 柯西–黎曼条件怎样推出来</h2>
+<h2 id="section-7">5. 柯西–黎曼条件怎样推出来</h2>
 <p>假设 $f'(a)$ 已存在，其中 $a=x_0+iy_0$。</p>
 <p>沿实增量 $h=\Delta x$，差商极限给出</p>
 <p>$$
@@ -102,7 +160,7 @@ $$</p>
 =\frac12\left(\frac{\partial}{\partial x}-i\frac{\partial}{\partial y}\right).
 $$</p>
 <p>则C-R等价于 $f_{\bar z}=0$；实可微时，若此条件成立，$f_z=f'(z)$。这里把 $z,\bar z$ 当成坐标组合进行微分换元，并不是说实际输入中的二者能独立取值。这对应教材练习2.1、2.2的表述。</p>
-<h2 id="section-7">6. 何时充分：补上实可微，才能从两轴推到所有增量</h2>
+<h2 id="section-8">6. 何时充分：补上实可微，才能从两轴推到所有增量</h2>
 <p><strong>判定定理：</strong> $f$ 在 $a$ 复可导，当且仅当 $u,v$ 在 $(x_0,y_0)$ 实可微且满足C-R条件。</p>
 <p>必要性由复线性近似展开成两个实分量即得。证明充分性时，令 $\alpha=u_x=v_y$、$\beta=v_x=-u_y$，代入实微分：</p>
 <p>$$
@@ -129,6 +187,10 @@ $$</p>
 $$</p>
 <p>它处处连续、处处实可微，却只有一个复可导点。</p>
 <h3>教材原题·第二章题1：可导点与解析区域</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 每问先列C-R并说明充分条件；可导点、导数、解析区域要分三栏回答。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 判断下列函数在何处可导（并求出其导数），在何处解析：</p>
 <p>(1) $|z|$；(2) $z^*$；(3) $z\operatorname{Re}z$；(4) $(x^2+2y)+i(x^2+y^2)$；(5) $3x^2+2iy^3$；(6) $(x-y)^2+2i(x+y)$。</p>
 <details class="answer"><summary>完整答案：先检查C-R，再检查邻域是否成立</summary>
@@ -185,6 +247,10 @@ $$</p>
 
 
 <h3>教材原题·第二章题2：极坐标C-R与导数</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先写 $x=r\cos\theta,y=r\sin\theta$ 的链式法则；两套坐标的转换只在 $r&gt;0$ 使用。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 证明平面极坐标系 $(r,\theta)$ 下的Cauchy–Riemann方程：</p>
 <p>$$
 u_r=\frac1r v_\theta,\qquad v_r=-\frac1r u_\theta,
@@ -209,7 +275,7 @@ $$
 再代入极坐标C-R，得到第二个表达式。$z=0$ 不在此坐标公式适用范围，需单独用差商判断，不能除以0。</p>
 </details>
 
-<h2 id="section-8">7. C-R加连续仍可能不够：完整反例</h2>
+<h2 id="section-9">7. C-R加连续仍可能不够：完整反例</h2>
 <p>定义实值函数（视为虚部为零的复函数）</p>
 <p>$$
 f(x+iy)=\begin{cases}
@@ -225,7 +291,7 @@ $$</p>
 $$</p>
 <p>因此原点不可导。遗漏的是 $u$ 的实可微性：沿对角线 $|u|/|h|=1/2$，不能用零线性主部留下 $o(|h|)$ 余项。</p>
 <p>这道反例同时回答：偏导都存在、函数连续、C-R成立，三者合起来仍未必足够；必须验证实可微或其他有效的充分条件。</p>
-<h2 id="section-9">8. 求导规则与局部几何的使用条件</h2>
+<h2 id="section-10">8. 求导规则与局部几何的使用条件</h2>
 <p>当有关函数在相应点复可导时，和差、乘积、商（分母非零）、复合的求导规则与实函数形式相同。例如</p>
 <p>$$
 (fg)'=f'g+fg',\qquad
@@ -245,7 +311,7 @@ $$</p>
 =u_x^2+u_y^2=v_x^2+v_y^2.
 $$</p>
 <p>对两行两列矩阵 $\begin{pmatrix}p&amp;q\\r&amp;s\end{pmatrix}$，其行列式定义为 $ps-qr$；两列是两根坐标单位箭头的像，这个数给出它们张成的平行四边形的有向面积，绝对值就是线性面积倍率。实微分矩阵的行列式因此等于 $u_xv_y-u_yv_x=u_x^2+v_x^2=|f'|^2$，非退化时为正，局部线性面积倍率为 $|f'|^2$、取向保持。面积与长度倍率不能混写。</p>
-<h2 id="section-10">9. 考点总结：完整判定链</h2>
+<h2 id="section-11">9. 考点总结：完整判定链</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -281,7 +347,7 @@ $$</p>
 </tr>
 </tbody></table></div>
 <p>对共轭差商、分段原点，直接使用定义常更快。对光滑的坐标多项式，C-R配连续偏导通常更稳。</p>
-<h2 id="section-11">10. 分层练习</h2>
+<h2 id="section-12">10. 分层练习</h2>
 <h3>A组：定义过关</h3>
 <ol>
 <li>用定义或已证明规则求 $f(z)=z^3$ 在 $a=1+i$ 的导数。</li>
@@ -325,7 +391,7 @@ $$</p>
 </ol>
 </details>
 
-<h2 id="section-12">最小记忆包</h2>
+<h2 id="section-13">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -376,7 +442,7 @@ $$</p>
 混淆的必要/充分条件：
 需要重算的差商或偏导：</p>
 </blockquote>
-<h2 id="section-13">来源依据</h2>
+<h2 id="section-14">来源依据</h2>
 <ul>
 <li>教师讲义：9月16日PDF第5—10页，复导数、两坐标方向推C-R、微分与几何意义。</li>
 <li>教材：第三版§2.2，书页13—15、PDF第32—34页；C-R充分性中的实可微假设及连续偏导脚注。§2.3书页16的等价形式用于算符补充。</li>

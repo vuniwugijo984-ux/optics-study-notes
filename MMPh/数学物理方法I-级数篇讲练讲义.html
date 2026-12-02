@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-级数篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">第15课：复数项级数与二重级数</a><a href="#section-2">第16课：函数级数与幂级数</a></nav></details><h1>数学物理方法 I · 级数篇讲练讲义</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-级数篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第15课：复数项级数与二重级数</a><a href="#section-2">第16课：函数级数与幂级数</a></nav></details><h1>数学物理方法 I · 级数篇讲练讲义</h1>
 <p>第15—16课：部分和与尾部 → 振荡和绝对收敛 → 二重求和 → 一致控制 → 幂级数的内外与边界。</p>
 <p>每节先提出一个需要解决的问题，用定义与反例建立条件，再把条件翻译成解题入口。第四章8题组29个课后核对项、随堂练习4.1—4.3共10分问全部随考点列答；另有16道自编分层题。较长证明和带星渐近拓展可折叠，关键定义与适用条件保留。</p>
 <div class="tablewrap"><table>
@@ -20,8 +20,68 @@
 <td>判一致与换序，算半径再查边界，用Abel连接内外</td>
 </tr>
 </tbody></table></div>
+<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
+<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
 <h2 id="section-1">第15课：复数项级数与二重级数</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第02课序列极限、复数的模与有限等比和</p>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-15"></a></p>
+<h3>做题入口：比值为1，就换一条判别路线</h3>
+<p><strong>入口带练（自编）。</strong> 判断 $\sum_{n=1}^\infty(-1)^{n-1}n/(n^2+1)$ 是绝对收敛、条件收敛还是发散。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先看通项，再去掉符号判绝对收敛；若不绝对收敛，再利用正负抵消。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>比值极限为1时不能下结论。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>设 $b_n=n/(n^2+1)$，有 $b_n\to0$，且 $b_{n+1}\le b_n$（交叉相乘后等价于 $n^2+n-1\ge0$）。交错判别或Dirichlet判别得原级数收敛。取模后
+$$
+b_n=\frac n{n^2+1}\ge\frac1{2n}\quad(n\ge1),
+$$
+因此绝对值级数发散，原级数为条件收敛。必须分别完成“原级数收敛”与“绝对值级数发散”两份判断。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 分子 $n$ 改为1，判断如何变化？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>取模后 $1/(n^2+1)\le1/n^2$，比较判别给绝对收敛；此时无需再靠交错判别来证明收敛。</p>
+</details>
+
+<h4>从这道题读正文</h4>
+<p>第1—3节先通项与绝对值；第4—5节在比值等于1后选择Gauss或抵消；第6—8节再谈重排、二重和及乘积。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>正项或先判绝对值</td>
+<td>比较、比值、根值；极限为1须换法</td>
+<td>通项趋0只是必要条件</td>
+</tr>
+<tr>
+<td>带振荡且不绝对收敛</td>
+<td>控制振荡部分的部分和，再用Dirichlet等</td>
+<td>检查单调或相应充分条件</td>
+</tr>
+<tr>
+<td>要换序、重排、乘级数</td>
+<td>先找绝对收敛等保护条件</td>
+<td>不同求和顺序可能给不同结果</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第四章题1—3、随堂4.1；二重级数须逐一说明矩形和、累次和或按对角线求和。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
 <h3>本课问题与推理主线</h3>
 <p>一个无限表达式有三个依次要回答的问题：<strong>它按原次序有没有和？取模后还能不能求和？改变次序或分组后，是否仍是同一个和？</strong> 不先回答这些问题，写出一个漂亮的分式也不能说明原级数等于它。</p>
 <p>核心知识：<a href="知识点/复级数收敛判别.html">复级数收敛判别</a>、<a href="知识点/绝对收敛.html">绝对收敛</a>、<a href="知识点/二重级数与乘积.html">二重级数与乘积</a>。先用部分和把新问题还原成已定义的序列，再从尾部控制推出判别和运算法则；每种方法后接原题与变式。</p>
@@ -71,6 +131,10 @@ $$
 $$
 $|q|&lt;1$ 才能令余项趋0，得到 $1/(1-q)$；$|q|\ge1$ 时通项不趋0，发散。分式在 $q=2$ 有定义，不表示 $\sum2^n$ 有普通和。</p>
 <h4>教材原题·第四章题2</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先写有限部分和再取极限；有闭式时不必强套一般判别。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 证明级数</p>
 <p>$$
 \sum_{n=1}^{\infty}
@@ -212,6 +276,10 @@ $$
 $$
 离 $\theta=0\bmod2\pi$ 越近，上界越大；以后判断整个角区间是否一致收敛时，正要检查这个分母能不能统一远离0。</p>
 <h4>教材原题·第四章题1</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先问是否绝对收敛；不绝对时用单调或有界部分和组织抵消，最后分类。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 判断下列级数的收敛性与绝对收敛性：</p>
 <p>$$
 (1)\ \sum_{n=2}^{\infty}\frac{i^n}{\ln n};
@@ -324,6 +392,10 @@ $(\ln2-1/4)/6$。相邻边长截断 $S_{N,N+1}$ 则趋 $(\ln2-5/8)/6$；这些�
 <p>若 $\sum_{k,l}|a_{kl}|&lt;\infty$，即非负矩形和有有限上界，则任意遗漏大有限矩形之外的项，其绝对和都可以统一做小。所以矩形、逐行、逐列以及枚举所有项的次对角线求和都给同一个结果。</p>
 <p>对于非负数组，可先做其中一个累次和：若结果有限，就同时证明绝对收敛，换序合法。这正是下面原题提示的实际用法。</p>
 <h4>教材原题·第四章题3</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 题目指定哪种截止方式，就先保留哪种有限和；换成累次和前必须证明换序合法。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 求下列二重级数之和：</p>
 <p>$$
 \begin{aligned}
@@ -490,6 +562,65 @@ $|w_n|\ge2(n+1)/(n+2)\to2$，所以乘积通项不趋0，级数发散。Mertens�
 <p>教材第三版§4.1—4.2，书页48—52（PDF67—71上），以及书页63的复数级数判别补充（PDF82下）；教师10月14日第4页下至第7页上。定义、各判别法、并项/拆项/重排、三种乘积条件、二重级数三个反例均有正文解释。课后题1—3全部原文与答案、随堂4.1四问随考点排列。八道A/B/C题及推理图为自编补充；教材Kelvin细算作为折叠逻辑反例，不把背景人物史列为必背。</p>
 <h2 id="section-2">第16课：函数级数与幂级数</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第13—15课，极限、连续、柯西公式与级数</p>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-16"></a></p>
+<h3>做题入口：半径只做完一半，圆周还要逐点判</h3>
+<p><strong>入口带练（自编）。</strong> 求 $\sum_{n=1}^\infty z^n/n$ 的完整收敛集合，并判断它在整个 $|z|&lt;1$ 内是否一致收敛。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先用系数求半径；$|z|=1$ 上分 $z=1$ 与其余点。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>证明一致失败，可找随截止项数移动的点，让尾和一直不小。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>$\lim_{n\to\infty}(1/n)^{1/n}=1$，故半径 $R=1$。圆内绝对收敛，圆外通项不趋0；圆周上 $z=1$ 是调和级数，发散。若 $|z|=1,z\ne1$，几何部分和有界：$|\sum_{k=1}^N z^k|\le2/|1-z|$，配 $1/n\downarrow0$，Dirichlet给收敛；取模均为调和级数，故这些边界点均条件收敛。完整集合是 $\{|z|&lt;1\}\cup\{|z|=1,z\ne1\}$。</p>
+<p>在每个闭子圆盘 $|z|\le r&lt;1$，用 $|z^n/n|\le r^n$ 得一致收敛。在整个开单位圆内却不一致：取 $x_N=2^{-1/(2N)}\in(0,1)$，则
+$$
+\sum_{n=N+1}^{2N}\frac{x_N^n}{n}\ge N\frac{1/2}{2N}=\frac14.
+$$
+任意远的尾部仍能在某个域内点不小于 $1/4$，违反一致柯西条件。各点收敛与全域同一尾部控制必须分开。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 改成 $\sum(-z)^n/n$，半径与圆周发散点是什么？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>半径仍为1；发散点改为 $z=-1$，其余圆周点条件收敛。这是 $w=-z$ 的变量替换，不可沿用旧的边界点标签。</p>
+</details>
+
+<h4>从这道题读正文</h4>
+<p>第2—4节分清逐点、一致与换序；第5—6节求半径并判圆周；第7—8节处理求和、逐项运算和Abel边界。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>幂级数收敛范围</td>
+<td>半径→圆内/外→圆周逐点</td>
+<td>只给半径不是完整答案</td>
+</tr>
+<tr>
+<td>一致收敛或交换运算</td>
+<td>先说集合，找统一尾部界/优级数；否定时选移动点</td>
+<td>紧子集一致不能直接说全域一致</td>
+</tr>
+<tr>
+<td>求和或边界值</td>
+<td>圆内合法运算，再核边界收敛与Abel条件</td>
+<td>圆内公式不能直接替边界级数定义</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第四章题4—8及随堂4.2、4.3；半径、边界、和函数与一致性分别核对。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
 <h3>本课问题与推理主线</h3>
 <p>“每个点最后都算对”不保证“同一批项数能让所有点都算准”。这一差别决定无限求和后能不能保留连续、积分和解析性，也决定幂级数为什么有收敛圆。</p>
 <p>本课沿一条链展开：<strong>逐点求和→统一控制余项→合法交换运算→幂级数的圆形收敛域→边界另判→从内部恢复边界值</strong>。核心：<a href="知识点/逐点与一致收敛.html">逐点与一致收敛</a>、<a href="知识点/幂级数与收敛半径.html">幂级数与收敛半径</a>；辅助：局部一致、Abel两定理、原函数与复对数的支。题目既用于调用结论，也用于发现结论为什么需要那些条件。</p>
@@ -568,6 +699,10 @@ $[1/(n+x^2)]/(1/n)\to1$，绝对值级数与调和级数同样发散。逐点绝
 </details>
 
 <h4>教材原题·第四章题5：连续多项式的和出现跳变</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先写出部分和的可控表达式，再分别求内部与端点极限；分组不能悄悄改变。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 证明级数
 $$
 \sum_{n=0}^{\infty}
@@ -709,6 +844,10 @@ $\sum_{n\ge1}c_nz^n$ 的半径，后一题 $c_{2k}=1,\ c_{2k-1}=2^{2k-1}$。</p>
 </details>
 
 <h4>教材原题·第四章题8</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先求半径；不能直接用比值的分问改用根值或逐项估计。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 试求下列幂级数的收敛半径：</p>
 <p>$$
 \begin{aligned}
@@ -818,6 +957,10 @@ $$</p>
 </details>
 
 <h4>教材原题·第四章题4</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 半径确定后，圆周上的特殊点和普通点分别判，最后合并完整收敛集合。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 试确定下列级数的收敛区域：</p>
 <p>$$
 \begin{aligned}
@@ -908,6 +1051,10 @@ $$
 路径须全在收敛圆内；圆盘单连通，所以结果与允许路径无关。求导、积分后的收敛半径仍为 $R$，因为乘除 $n$ 的根值影响趋1；更严格地，导数半径至少 $R$，若更大，其积分恢复原函数便会让原半径也更大，矛盾。积分同理。</p>
 <p>这允许从一个熟悉的几何和生成新公式，而不是分别死记许多展开。</p>
 <h4>教材原题·第四章题6</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 从圆内可合法运算的几何级数出发，求导或积分前说明紧子集一致收敛。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 证明：
 $$
 \ln(1-z)=-z-\frac{z^2}2-\frac{z^3}3-\frac{z^4}4-\cdots,\qquad |z|&lt;1,
@@ -984,6 +1131,10 @@ $\lim_{r\uparrow1}\sum(-1)^nr^n=1/2$。能否援引Abel第二定理，反推它�
 </details>
 
 <h4>教材原题·第四章题7</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 圆内公式先单独建立；边界级数先证明收敛，再核对Abel定理的趋近条件。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 求下列级数之和：</p>
 <p>(1)
 $$

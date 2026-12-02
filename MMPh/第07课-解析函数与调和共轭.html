@@ -1,12 +1,70 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第07课-解析函数与调和共轭 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 底层引线：知道一个面的高度，能不能配出另一张面</a><a href="#section-3">2. 解析性的定义：在一点谈的是一整个邻域</a><a href="#section-4">3. 光滑与解析：老师引入的区别需要保留</a><a href="#section-5">4. 调和函数：先用二阶条件筛选能否成为实部</a><a href="#section-6">5. 构造调和共轭：积分后必须再用另一条方程</a><a href="#section-7">6. 恰当微分与全局存在：有洞时多问一句</a><a href="#section-8">7. 等值线正交：先有非零梯度，才能谈切向</a><a href="#section-9">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</a><a href="#section-10">9. 考点总结与错因回查</a><a href="#section-11">10. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第07课：解析函数与调和共轭</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第07课-解析函数与调和共轭 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-07">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：已知实部，先筛选再构造</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 底层引线：知道一个面的高度，能不能配出另一张面</a><a href="#section-4">2. 解析性的定义：在一点谈的是一整个邻域</a><a href="#section-5">3. 光滑与解析：老师引入的区别需要保留</a><a href="#section-6">4. 调和函数：先用二阶条件筛选能否成为实部</a><a href="#section-7">5. 构造调和共轭：积分后必须再用另一条方程</a><a href="#section-8">6. 恰当微分与全局存在：有洞时多问一句</a><a href="#section-9">7. 等值线正交：先有非零梯度，才能谈切向</a><a href="#section-10">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</a><a href="#section-11">9. 考点总结与错因回查</a><a href="#section-12">10. 分层练习</a><a href="#section-13">最小记忆包</a><a href="#section-14">来源依据</a></nav></details><h1>第07课：解析函数与调和共轭</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第06课-复导数与柯西–黎曼条件.html">第06课-复导数与柯西–黎曼条件</a>、点集与区域</p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-07"></a></p>
+<h2 id="section-1">做题入口：已知实部，先筛选再构造</h2>
+<p><strong>入口带练（自编）。</strong> 已知解析函数的实部 $u=x^2-y^2+2x$，并且 $f(0)=0$，求 $f$。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先算 $u_{xx}+u_{yy}$。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>由C-R得到 $v_y=u_x$、$v_x=-u_y$；第一次积分留下的应是另一个变量的函数。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>先验调和性：$u_{xx}+u_{yy}=2-2=0$。在本题全平面上可用C-R构造：
+$$
+v_y=2x+2\ \Longrightarrow\ v=(2x+2)y+\varphi(x),
+$$
+再由 $v_x=2y+\varphi'(x)=-u_y=2y$ 得 $\varphi=C$。故 $v=2xy+2y+C$，其中 $C$ 为实常数，$f=z^2+2z+iC$。代入 $f(0)=0$ 得 $C=0$。最后取实部、再代初值，二者均相符。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 把实部改成 $x^2+y^2$，还能同样构造吗？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>不能：$u_{xx}+u_{yy}=4\ne0$，任何开区域内都不能成为解析函数的实部。应在积分前停止；有洞区域还须另查全局单值条件。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第4节判调和；第5节用两条C-R构造；第6节检查有洞区域的全局障碍；第8节处理线性组合。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>给 $u$ 或 $v$ 求 $f$</td>
+<td>先调和，再积分一条C-R，用另一条定函数</td>
+<td>积分常数可能是另一变量的函数</td>
+</tr>
+<tr>
+<td>只求 $f^{\prime}$</td>
+<td>直接由已知分量的偏导组合</td>
+<td>无需先求完整共轭</td>
+</tr>
+<tr>
+<td>给 $au+bv$</td>
+<td>构造一个以该组合为实部的解析函数</td>
+<td>还原时除数 $a^2+b^2$ 不能为0</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第二章题3、4、5和16；局部可构造与全局单值须分别检查。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>核心：<a href="知识点/解析性.html">解析性</a>、<a href="知识点/调和函数.html">调和函数</a>、<a href="知识点/共轭调和函数的构造.html">共轭调和函数的构造</a>。辅助：二阶偏导、恰当微分、曲线积分、等值线。</p>
 <p>本课形成一条主线：<strong>邻域内处处复可导 → 实虚部满足同一组C-R方程 → 二者调和且相互制约 → 已知一个分量，可按条件恢复另一个。</strong> 做题时既要会积分，也要先检查能不能存在、在哪个区域存在。</p>
-<h2 id="section-2">1. 底层引线：知道一个面的高度，能不能配出另一张面</h2>
+<h2 id="section-3">1. 底层引线：知道一个面的高度，能不能配出另一张面</h2>
 <p>把 $u(x,y)$ 看成一张高度图，同一高度的位置连成等值线。希望找到另一张高度图 $v(x,y)$，使两个分量组合成复可导函数 $u+iv$。这不是任意拼两张图：两个面的斜率必须同时满足C-R，水平与竖直变化因此互相锁定。</p>
 <p>例如第一课的平方函数给 $u=x^2-y^2$、$v=2xy$。两族等值线看似形状不同，却在非临界交点处垂直相交；这种约束来自同一个复数局部乘法。以下先明确“在一个点可导”怎样升级为“在一片邻域解析”。</p>
-<h2 id="section-3">2. 解析性的定义：在一点谈的是一整个邻域</h2>
+<h2 id="section-4">2. 解析性的定义：在一点谈的是一整个邻域</h2>
 <p>若 $f$ 在区域 $G$ 的每一点都复可导，称 $f$ 在 $G$ <strong>解析</strong>，也称<strong>全纯</strong>（holomorphic）。称 $f$ 在点 $a$ 解析，是说存在 $a$ 的一个开邻域，使 $f$ 在该邻域处处复可导。</p>
 <p>对照三个例子：</p>
 <div class="tablewrap"><table>
@@ -46,7 +104,7 @@
 
 <h3>无穷远处解析怎样检查</h3>
 <p>按第04课倒数坐标，称 $f$ 在无穷远处解析，是指 $F(\zeta)=f(1/\zeta)$ 能在 $\zeta=0$ 补成有限解析函数。例如 $f(z)=1/z$ 对应 $F(\zeta)=\zeta$，补 $f(\infty)=0$ 后在无穷远解析；$f(z)=z^2$ 对应 $F(\zeta)=1/\zeta^2$，不能有限连续补值，所以在那里不解析。整函数指在全部有限点解析，并不自动包括无穷远。</p>
-<h2 id="section-4">3. 光滑与解析：老师引入的区别需要保留</h2>
+<h2 id="section-5">3. 光滑与解析：老师引入的区别需要保留</h2>
 <p>对实函数，$C^k$ 表示至 $k$ 阶导数存在且连续，$C^\infty$ 表示任意阶都连续。实解析要求在每点附近等于自己的收敛Taylor级数，比无穷次可微更强。</p>
 <p>典型反例为</p>
 <p>$$
@@ -55,7 +113,7 @@ $$</p>
 <p>它在0的所有阶导数都是0，却在非零点取正值，因此0处Taylor级数恒为0，不能等于原函数。说明“级数有正收敛半径”也不够，还须证明展开等于函数。</p>
 <p>为什么各阶导数确实为0？对 $x\ne0$ 反复求导，只会得到 $e^{-1/x^2}$ 乘 $1/x$ 的多项式；指数衰减快于任意 $|x|$ 的负幂，所以这些表达式及用于下一阶差商的商都趋零，可归纳得到结论。</p>
 <p>在复函数中，本课程先用“邻域内处处复可导”定义解析；后面的柯西积分公式和Taylor展开定理会证明，它自动具有任意阶导数并能局部展开为幂级数。这是一个要证明的强定理，不是把实函数的结论直接搬来。下面推导调和性时，使用的二阶连续偏导保证也由这一后续定理提供；对本课多项式例子则可直接核验。</p>
-<h2 id="section-5">4. 调和函数：先用二阶条件筛选能否成为实部</h2>
+<h2 id="section-6">4. 调和函数：先用二阶条件筛选能否成为实部</h2>
 <p>设实值函数 $u$ 在开集 $G$ 内有连续二阶偏导，调和性将用这两个二阶量之和判断。</p>
 <p>这里 $u_{xx}$ 表示先对 $x$ 求偏导，再对 $x$ 求一次，$u_{yy}$ 同理；它们比较两个方向上斜率怎样继续变化。要求 $C^2$ 是为了让这些二阶量及后面的混合偏导交换有依据。定义写为</p>
 <p>$$
@@ -81,7 +139,7 @@ $$</p>
 <p>$u_{xx}=6x,u_{yy}=-6x$，和为0。在全平面调和，可继续寻找全局调和共轭。</p>
 </details>
 
-<h2 id="section-6">5. 构造调和共轭：积分后必须再用另一条方程</h2>
+<h2 id="section-7">5. 构造调和共轭：积分后必须再用另一条方程</h2>
 <p>已知 $u$，C-R要求</p>
 <p>$$
 v_x=-u_y,\qquad v_y=u_x.
@@ -116,6 +174,10 @@ $$</p>
 
 
 <h3>教材原题·第二章题3：已知实部求解析函数</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先验调和性，再积分一条C-R，用另一条确定留下的函数，最后代入题给初值。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 设 $z=x+iy$，已知解析函数 $f=u+iv$ 的实部 $u$ 如下，试求出解析函数：</p>
 <p>(1) $x^2-y^2+x$；(2) $x/(x^2+y^2)$；(3) $e^y\cos x$；(4) $\cos x\cosh y$。</p>
 <details class="answer"><summary>完整答案：C-R积分与常数</summary>
@@ -155,6 +217,10 @@ $$</p>
 
 
 <h3>教材原题·第二章题4：只求导数，不必先求全部原函数</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 题目只要导数时，直接用偏导组合，省去不必要的共轭构造。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 设 $z=x+iy$，已知解析函数 $f(z)=u(x,y)+iv(x,y)$ 的实部或虚部如下，试求 $f'(z)$：</p>
 <p>(1) $u=x+y$；(2) $u=\sin x\cosh y$。</p>
 <details class="answer"><summary>完整答案与选法</summary>
@@ -164,7 +230,7 @@ $$</p>
 <p>(2) $u_x=\cos x\cosh y$、$u_y=\sin x\sinh y$，故 $f'=\cos x\cosh y-i\sin x\sinh y=\cos z$。实部与虚部的负号要与通式一致。</p>
 </details>
 
-<h2 id="section-7">6. 恰当微分与全局存在：有洞时多问一句</h2>
+<h2 id="section-8">6. 恰当微分与全局存在：有洞时多问一句</h2>
 <p>先解释本节要使用的实变量积分工具。$dx,dy$ 表示沿路径前进时两个坐标的微小改变量；$P(x,y)\,dx+Q(x,y)\,dy$ 由两个系数函数与这两种改变量组合而成。沿路径累积它，得到<strong>曲线积分</strong>。</p>
 <p>若路径写成 $\gamma(t)=(x(t),y(t))$，$\alpha\le t\le\beta$，参数 $t$ 只标记行进顺序；假设路径分段连续可微，即可分成有限段，每段坐标有连续导数。按一元换元定义</p>
 <p>$$
@@ -211,7 +277,7 @@ $$</p>
 
 <p>教学补充图。左图黑色小空圈是被排除的原点，绿色箭头沿单位圆逆时针，角度从正实轴的0增加到 $2\pi$，起终点相同；蓝色径向线表示角度的起点。右图红色负实轴连同原点被割去，绿弧的上、下端分别接近 $\pi$ 与 $-\pi$，不允许跨过红线闭合。虚线只提示“跨割线”的禁行段，不属于允许路径。图展示的是同一局部微分在不同定义域上的全局差别。</p>
 <p>在不穿过割线的小区域内，$v$ 可取连续辐角；选定割平面后也能全局取一个分支。绕一圈辐角增加 $2\pi$，正是障碍所在；第09课再系统讨论分支。</p>
-<h2 id="section-8">7. 等值线正交：先有非零梯度，才能谈切向</h2>
+<h2 id="section-9">7. 等值线正交：先有非零梯度，才能谈切向</h2>
 <p>梯度 $\nabla u=(u_x,u_y)$ 是把两个坐标方向变化率排成的实向量；它给出局部增长最快的方向。沿 $u=c$ 的等值线走，链式法则给 $u_x\,dx+u_y\,dy=0$，所以切向量须与梯度垂直。向量点积按对应分量乘积相加，点积为零且两向量非零，才能用它判断正交。</p>
 <p>对 $u=c$ 的等值线，切向量可取 $T_u=(u_y,-u_x)$；对 $v=d$，可取 $T_v=(v_y,-v_x)$。点积为</p>
 <p>$$
@@ -224,7 +290,7 @@ $$</p>
 
 <p>教学补充图。蓝色曲线为 $x^2-y^2$ 的等值线，红色为 $2xy$ 的等值线。左图标出非临界交点，两切线正交；右图单看原点附近的零等值集：$u=0$ 为 $y=\pm x$，$v=0$ 为两坐标轴，各自已经分叉，不能套普通单支曲线正交结论。颜色对应函数分量，不代表场线方向。</p>
 <p>这也解释物理中的一个用途：二维无源稳态势可满足拉普拉斯方程，其共轭分量能给出一族正交曲线。数学上须先确认区域、正则性和非临界点，不能把“像等势线”当成解析性的证明。</p>
-<h2 id="section-9">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</h2>
+<h2 id="section-10">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</h2>
 <h3>导数处处为零，则在连通区域上为常数</h3>
 <p>若 $f'=0$，则C-R给出 $u_x=u_y=v_x=v_y=0$。沿区域内连接两点的折线路径，实、虚部分别由一元微积分保持常数，所以两点函数值相同。区域连通是必要的：分离的两块上可以各取不同常数。</p>
 <h3>实部或虚部恒定，整个解析函数就恒定</h3>
@@ -242,6 +308,10 @@ $$</p>
 <p>若 $au+bv$ 恒为实常数，且 $a,b$ 不同时为零，那么 $g$ 实部恒定，故 $g$ 在区域上为常数；又因 $a-ib\ne0$，$f$ 也必为常数。这里连通性仍不可省略。</p>
 <p><strong>例6：</strong> 已知 $u+v=2x$ 且 $f(0)=0$。求 $g$ 的实部为 $2x$，得到 $g=2z+iC$；初值给 $C=0$，所以 $f=2z/(1-i)=(1+i)z$。</p>
 <h3>教材原题·第二章题5：已知两分量的组合</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先把给定组合变成一个新解析函数的实部，再按已知实部的题型构造并还原。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 若 $f(z)=u(x,y)+iv(x,y)$ 解析，且 $u-v=(x-y)(x^2+4xy+y^2)$，试求 $f(z)$。</p>
 <details class="answer"><summary>完整答案：先把组合改造成另一个解析函数的实部</summary>
 
@@ -258,6 +328,10 @@ $$
 
 
 <h3>教材原题·第二章题16：模为常数的解析函数</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 将模的约束与C-R联立，说明为什么两个分量都必须固定；不能只写“显然常数”。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 若函数 $f(z)$ 在区域 $G$ 内解析，且其模为常数，证明 $f(z)$ 本身也必为常数。</p>
 <details class="answer"><summary>完整证明：零模退化与非零模分开</summary>
 
@@ -268,7 +342,7 @@ $$
 这组关于 $u_x,v_x$ 的齐次方程，系数行列式为 $-(u^2+v^2)=-c^2\ne0$，所以 $u_x=v_x=0$，再由C-R得 $u_y=v_y=0$。故 $f'=0$，在连通区域 $G$ 上 $f$ 为常数。若定义域不连通，只能分别在各连通分支上说常数，题设“区域”的连通条件不可省略。</p>
 </details>
 
-<h2 id="section-10">9. 考点总结与错因回查</h2>
+<h2 id="section-11">9. 考点总结与错因回查</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -304,7 +378,7 @@ $$
 </tr>
 </tbody></table></div>
 <p>错解：“调和，所以任意区域都能配全局单值共轭。”回到例5；“两个分量都调和，所以解析。”用 $u=v=x$ 反驳；“已知实部后加任意复常数。”重新检查实部是否被改变。</p>
-<h2 id="section-11">10. 分层练习</h2>
+<h2 id="section-12">10. 分层练习</h2>
 <h3>A组：概念与筛选</h3>
 <ol>
 <li>说明 $|z|^2$ 在0可导，为什么仍不在0解析。</li>
@@ -348,7 +422,7 @@ $$
 </ol>
 </details>
 
-<h2 id="section-12">最小记忆包</h2>
+<h2 id="section-13">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -399,7 +473,7 @@ $$
 容易遗漏的区域条件：
 常数或初值处理仍不确定处：</p>
 </blockquote>
-<h2 id="section-13">来源依据</h2>
+<h2 id="section-14">来源依据</h2>
 <ul>
 <li>教师讲义：9月16日PDF第1—2页（光滑与解析的区别）、第8—12页（全纯、微分、调和共轭）；9月18日第1—4页（恰当微分、正交曲线、调和性）。</li>
 <li>教材：第三版§2.3，书页15—17、PDF第34—36页，解析定义、已知实部求函数、正交性、调和性与常值性质。二阶正则性的后续依据见教材§3.5。</li>

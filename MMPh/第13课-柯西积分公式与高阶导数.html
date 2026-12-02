@@ -1,12 +1,70 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第13课-柯西积分公式与高阶导数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 先区分三个对象：函数、运行点、被求值点</a><a href="#section-3">2. 有界区域的柯西积分公式</a><a href="#section-4">3. 多个简单分母因子：逐点取局部系数</a><a href="#section-5">4. 高阶导数公式：分母幂次比导数阶数多1</a><a href="#section-6">5. 单值原函数：先找闭路障碍，再验证充分性</a><a href="#section-7">6. 无界外域：必须带上无穷远处的常数</a><a href="#section-8">最小记忆包</a><a href="#section-9">快速检查与反馈</a><a href="#section-10">来源依据</a></nav></details><h1>第13课：柯西积分公式与高阶导数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第13课-柯西积分公式与高阶导数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-13">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：高阶分母，先把“剩下部分”命名</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 先区分三个对象：函数、运行点、被求值点</a><a href="#section-4">2. 有界区域的柯西积分公式</a><a href="#section-5">3. 多个简单分母因子：逐点取局部系数</a><a href="#section-6">4. 高阶导数公式：分母幂次比导数阶数多1</a><a href="#section-7">5. 单值原函数：先找闭路障碍，再验证充分性</a><a href="#section-8">6. 无界外域：必须带上无穷远处的常数</a><a href="#section-9">最小记忆包</a><a href="#section-10">快速检查与反馈</a><a href="#section-11">来源依据</a></nav></details><h1>第13课：柯西积分公式与高阶导数</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：柯西定理、围道变形、小圆弧引理、复函数求导</p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-13"></a></p>
+<h2 id="section-1">做题入口：高阶分母，先把“剩下部分”命名</h2>
+<p><strong>入口带练（自编）。</strong> 沿逆时针 $|z|=2$，计算 $\oint e^z\,dz/[z^2(z-3)]$。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>0在圈内，3在圈外。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>令 $F(z)=e^z/(z-3)$，在闭圆盘邻域解析；$z^2$ 对应一阶导数。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>通式为 $\oint_C F(z)/(z-a)^{n+1}dz=(2\pi i/n!)F^{(n)}(a)$，这里 $a=0,n=1$。因此
+$$
+F'(z)=\frac{e^z}{z-3}-\frac{e^z}{(z-3)^2},\quad F'(0)=-\frac13-\frac19=-\frac49,
+$$
+积分等于 $-8\pi i/9$。分母为2次幂，所取的是1阶导数；不能先把 $F(0)$ 当答案。若半径改为3，奇点落在路径上，普通积分公式不能直接使用。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 反向走 $|z|=2$，或者仍逆时针但改为 $|z|=1$，分别如何？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>反向取 $8\pi i/9$；半径1仍只围住0，结果仍为 $-8\pi i/9$。围道形状/大小改变与方向改变须分开处理。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第2节认公式的内外位置；第3节处理多个简单因子；第4节处理重幂；第5节用闭路条件构造原函数。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单个 $(z-a)^{n+1}$</td>
+<td>把其余部分定义为 $F$，先验解析再求 $n$ 阶导数</td>
+<td>$n!$、方向、内外</td>
+</tr>
+<tr>
+<td>多个简单零点</td>
+<td>先列点并定位，再取各局部系数相加</td>
+<td>分子也为0或零点重合时重判阶数</td>
+</tr>
+<tr>
+<td>要求存在单值原函数</td>
+<td>先使所有非零闭路贡献消失，再构造验证</td>
+<td>必要条件还须证明充分</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第三章题3全部8问、题4全部8问和题5；各分问保留原围道条件。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>从围道上的函数值求内部的函数值或导数，并据此完成第三章题3—5。核心：<a href="知识点/柯西积分公式.html">柯西积分公式</a>、<a href="知识点/解析函数高阶导数.html">解析函数高阶导数</a>。辅助：简单零点、绕数、到曲线的距离、无穷远极限。题目放在对应考点后，答案可展开；长证明和原页对照可按需阅读。</p>
-<h2 id="section-2">1. 先区分三个对象：函数、运行点、被求值点</h2>
+<h2 id="section-3">1. 先区分三个对象：函数、运行点、被求值点</h2>
 <p>围道上的读数可以决定内部读数，但不是把边界数值直接相加。柯西积分公式给每个边界点一个权重，权重随内部目标点而变。</p>
 <p>记 $C$ 为固定有向围道，$\zeta$ 为沿围道运行的复数，$a$ 为固定目标点，$f$ 是解析函数。积分 $\oint_C f(\zeta)/(\zeta-a)\,d\zeta$ 中，<strong>积分变量是 $\zeta$，不是 $a$</strong>。可以改变 $a$ 来研究一个新函数，但不能把两种角色混用。</p>
 <p>本课先按数学无量纲量理解。若用于有量纲坐标，积分核 $d\zeta/(\zeta-a)$ 无量纲；高阶导数的单位为函数单位除以坐标单位的相应次幂。</p>
-<h2 id="section-3">2. 有界区域的柯西积分公式</h2>
+<h2 id="section-4">2. 有界区域的柯西积分公式</h2>
 <p>设 $C$ 是逆时针、分段光滑简单闭围道，$f$ 在 $C$ 及其内部的一个开邻域解析，则</p>
 <p>$$
 \boxed{\frac1{2\pi i}\oint_C\frac{f(\zeta)}{\zeta-a}\,d\zeta
@@ -37,7 +95,7 @@ $$</p>
 \boxed{f(a)=\frac1{2\pi}\int_0^{2\pi}f(a+Re^{it})dt.}
 $$</p>
 <p>因为核的分母与微元恰好相消，角度均匀平均就给圆心值。实部和虚部也分别满足同样平均关系。这是<strong>等角、整圈</strong>的平均，不是任意几处采样点的普通算术平均。自编检查：$f(z)=e^z$ 在以0为心的任意允许圆上，整圈平均为 $f(0)=1$。</p>
-<h2 id="section-4">3. 多个简单分母因子：逐点取局部系数</h2>
+<h2 id="section-5">3. 多个简单分母因子：逐点取局部系数</h2>
 <p>面对 $N(\zeta)/h(\zeta)$，先找 $h=0$ 的点并确定是否在围道内。若 $h(a)=0$ 且 $h'(a)\ne0$，称 $a$ 为 $h$ 的简单零点，因为</p>
 <p>$$
 \frac{h(\zeta)}{\zeta-a}\to h'(a),\qquad
@@ -48,6 +106,10 @@ $$</p>
 <h3>绕数与题目中“一周”的含义</h3>
 <p>沿闭路连续跟踪 $\arg(\zeta-a)$，其总变化为 $2\pi w$，整数 $w$ 称绕数。简单逆时针一圈的内部点 $w=1$，外部点 $w=0$。可拆成有限个简单围道的路径，按各圈实际方向相加；若同一点绕两周，其局部贡献乘2。不能把自交曲线未经检查就按一周处理。</p>
 <h3>教材原题：第3题全部8分问</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 逐小问列出分母零点、所在位置、是否压线；简单点再取局部系数，分母重根须重判。</p>
+<!-- CALL:END -->
+
 <p>先标出分母零点与围道的位置，再按实际方向和绕行次数计算。</p>
 <p><strong>原题。</strong> 计算下列积分：</p>
 <p>(1) $\oint_C\frac1{z^2-1}\sin\frac{\pi z}{4}\,dz$，$C$ 分别为：(i) $|z|=1/2$；(ii) $|z-1|=1$；(iii) $|z|=3$；(iv) $|z|=R,\ R\to\infty$。</p>
@@ -82,6 +144,10 @@ $$
 </details>
 
 <h3>教材原题：第4题(1)—(4)</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先把一个分母因子以外的部分命名为解析函数，简单点用取值，高阶点用导数。</p>
+<!-- CALL:END -->
+
 <p>计算下列积分：</p>
 <p>$$
 \begin{aligned}
@@ -105,7 +171,7 @@ $$</p>
 <p>第一条不围住0，内部解析，积分0。第二条绕0两次，每次贡献 $2\pi i\cos0$，共 $4\pi i$。改变围道时，函数公式不变，位置条件和次数却改变。</p>
 </details>
 
-<h2 id="section-5">4. 高阶导数公式：分母幂次比导数阶数多1</h2>
+<h2 id="section-6">4. 高阶导数公式：分母幂次比导数阶数多1</h2>
 <p>设 $f$ 与 $C$ 满足上一节条件，$a$ 在内部，$n=0,1,2,\ldots$，则所有阶导数存在，并且</p>
 <p>$$
 \boxed{f^{(n)}(a)=\frac{n!}{2\pi i}\oint_C
@@ -138,6 +204,10 @@ $$</p>
 $$</p>
 <p>它来自高阶公式与ML：分母模 $R^{n+1}$，弧长 $2\pi R$。用来估计导数，不意味着该上界一定取到。</p>
 <h3>教材原题：第4题(5)—(8)</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 分母 $m$ 次幂对应 $m-1$ 阶导数；写通式后再代数，保留阶乘和方向。</p>
+<!-- CALL:END -->
+
 <p>计算下列积分：</p>
 <p>$$
 \begin{aligned}
@@ -164,9 +234,13 @@ $$
 <p>通式取 $m=3,g=e^{2z}$，$g''(0)=4$，故积分 $2\pi i\cdot4/2!=4\pi i$。两条圆都只围住0，分子全平面解析，结果不变。</p>
 </details>
 
-<h2 id="section-6">5. 单值原函数：先找闭路障碍，再验证充分性</h2>
+<h2 id="section-7">5. 单值原函数：先找闭路障碍，再验证充分性</h2>
 <p>第11课已说明原函数存在等价于所有闭路积分为0。对只有0被排除的函数，全域单值问题常可先计算绕0一圈的积分，再构造原函数验证所得参数确实充分。积分值为0是一条约束，不能把它的不同代数变形重复算成多条独立条件。</p>
 <h3>教材原题：第5题</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先用闭路积分消失给出必要条件，再构造单值原函数证明充分性。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> (1) 计算积分 $\oint_{|z|=1}e^z\,dz/z^3$；</p>
 <p>(2) $a$ 取何值时，函数 $F(z)=\int_{z_0}^z e^z(1/z+a/z^3)dz$ 是单值的？</p>
 <p>原题的积分变量与上限使用同一个字母。本解析改用 $\zeta$ 作运行变量，保留原题函数与条件。第(2)问按自然域 $\mathbb C\setminus\{0\}$ 上任意允许路径的全域单值理解；若只限制在已割开的单连通域，任意 $a$ 都有单值原函数，不能混淆这两个问题。</p>
@@ -192,7 +266,7 @@ $$
 <p>绕0一圈的积分由公式为 $2\pi i(a+1)$，所以必要条件 $a=-1$。此时 $(-e^z/z)'=e^z(-1/z+1/z^2)$，给出全域单值原函数，故也充分。</p>
 </details>
 
-<h2 id="section-7">6. 无界外域：必须带上无穷远处的常数</h2>
+<h2 id="section-8">6. 无界外域：必须带上无穷远处的常数</h2>
 <p>设简单闭曲线 $C$ 的外域中 $f$ 解析，边界附近亦解析，且 $f(z)\to K$ 于无穷远处；这里极限按外域全方向理解。外域的正向边界是<strong>顺时针</strong>。对外域内的有限目标点 $a$，</p>
 <p>$$
 \boxed{f(a)-K=\frac1{2\pi i}\oint_C^{\rm 顺时针}
@@ -219,7 +293,7 @@ $$</p>
 <p>$K=2$。单位圆内目标点2不在内，常数项 $2/(\zeta-2)$ 的圆周积分为0；对 $1/[\zeta(\zeta-2)]$，顺时针积分为 $\pi i$。故 $f(2)=2+\pi i/(2\pi i)=5/2$。若漏掉 $K$，只得到 $1/2$，恰少2。最终值可直接代入检查。</p>
 </details>
 
-<h2 id="section-8">最小记忆包</h2>
+<h2 id="section-9">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -249,7 +323,7 @@ $$</p>
 <td>有限目标点在外域，保留无穷远常数</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-9">快速检查与反馈</h2>
+<h2 id="section-10">快速检查与反馈</h2>
 <blockquote>
 <p>[!question] 自检1：目标点在内、在外、压线，三种情况能否套同一行公式？</p>
 <ul>
@@ -271,6 +345,6 @@ $$</p>
 <li>我不确定的地方：</li>
 </ul>
 </blockquote>
-<h2 id="section-10">来源依据</h2>
+<h2 id="section-11">来源依据</h2>
 <p>教材第三版§3.4—3.5，书页40—42（PDF59—61），以及书页47（PDF66）外域高阶导数补充：内外域公式、平均值定理、任意高阶可导与误差估计逐项核对。教师10月9日8—9页为内域积分公式及围道变形；高阶导数在10月14日1—3页被使用，完整证明用教材补齐。第三章题3—5原文及完整答案沿用已逐项核验的全量题册，图面与参数歧义不改写；4道变式为自编补充。完整原页见 <a href="第三章教材习题-原题与完整解答.html">第三章教材习题-原题与完整解答</a>。</p>
 <section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-13-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 13 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-13-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

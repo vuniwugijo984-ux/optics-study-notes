@@ -1,9 +1,63 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第02课-复数序列与收敛 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 先看轨迹：反复靠近与最后留下来</a><a href="#section-3">2. 极限：把“最终留在任意小圆盘里”写成定义</a><a href="#section-4">3. 收敛后一定成立的性质</a><a href="#section-5">4. 聚点与子列：只要求无穷多次靠近</a><a href="#section-6">5. 无界与趋于无穷：量词差在哪里</a><a href="#section-7">6. 柯西准则：不知道目标点，也能判断是否稳定</a><a href="#section-8">7. 教材补充：实数列的上极限与下极限</a><a href="#section-9">8. 考点总结与解题模板</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第02课：复数序列与收敛</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第02课-复数序列与收敛 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-02">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：振荡因子出现时，先拆子列</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 先看轨迹：反复靠近与最后留下来</a><a href="#section-4">2. 极限：把“最终留在任意小圆盘里”写成定义</a><a href="#section-5">3. 收敛后一定成立的性质</a><a href="#section-6">4. 聚点与子列：只要求无穷多次靠近</a><a href="#section-7">5. 无界与趋于无穷：量词差在哪里</a><a href="#section-8">6. 柯西准则：不知道目标点，也能判断是否稳定</a><a href="#section-9">7. 教材补充：实数列的上极限与下极限</a><a href="#section-10">8. 考点总结与解题模板</a><a href="#section-11">9. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第02课：复数序列与收敛</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第01课-复数的代数与几何.html">第01课-复数的代数与几何</a></p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-02"></a></p>
+<h2 id="section-1">做题入口：振荡因子出现时，先拆子列</h2>
+<p><strong>入口带练（自编）。</strong> 求 $z_n=i^n+1/n$ 的全部聚点，并判断是否收敛。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>$i^n$ 每4项重复。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>把 $n$ 按除以4的余数分类；聚点来自子列，不只来自最初几项。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>写 $n=4k+r$，其中 $r=0,1,2,3$。每一类都有 $1/n\to0$，故四类子列分别趋于 $1,i,-1,-i$。反过来，任何无限子列中总有一个余数类出现无穷多次；若该子列收敛，其极限也必须是这个余数类的极限。因此全部聚点恰为这四个数。它们不相等，所以原列不收敛。另有 $|z_n|\le1+1/n\le2$，说明有界仍可不收敛。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 若改成 $i^n/n$，还要拆四类吗？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>直接用 $|i^n/n|=1/n\to0$，便得整个序列趋0，唯一聚点为0。先看模，能省去分列。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第2节先学分量与误差；第4节学子列与聚点；第6节解决未知极限时的尾部控制。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>周期因子加趋零项</td>
+<td>按周期分列，再证明没有别的聚点</td>
+<td>不能把有界当收敛</td>
+</tr>
+<tr>
+<td>候选极限已知</td>
+<td>计算 $|z_n-a|$，把它压到 $\varepsilon$ 以下</td>
+<td>须控制全部足够大的 $n$</td>
+</tr>
+<tr>
+<td>部分和，极限未知</td>
+<td>估计任意两项之差或尾和</td>
+<td>相邻差趋0不够</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第一章题5六个分问；实序列才按通常大小讨论上、下极限。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>核心：<a href="知识点/复数序列的极限.html">复数序列的极限</a>、<a href="知识点/聚点与有界性.html">聚点与有界性</a>、<a href="知识点/柯西收敛准则.html">柯西收敛准则</a>。辅助：实数序列极限、子列、三角不等式。</p>
 <p>要解决的问题：一串复数点在平面上怎样运动，才算“最后稳定到一个点”？本课结束应能判断收敛与发散、求聚点，用距离估计写出规范证明，并分清有界、聚点与极限的关系。</p>
-<h2 id="section-2">1. 先看轨迹：反复靠近与最后留下来</h2>
+<h2 id="section-3">1. 先看轨迹：反复靠近与最后留下来</h2>
 <p>把每隔一秒的位置依次记为 $z_1,z_2,\ldots$，这就是复数序列。下标是时间顺序，不是坐标。点的位置可以重复，取值集合却会抹掉重复次数与顺序，二者不能混同。</p>
 <p>考虑三组运动：</p>
 <p>$$
@@ -14,7 +68,7 @@ $$</p>
 <img src="媒体库/第02课-序列三种行为.png" alt="第02课-序列三种行为" loading="lazy">
 
 <p>图为教学补充，依次标出有限项的位置。横纵轴分别是实部、虚部；相邻点用浅线提示先后顺序，不表示连续运动。左图沿直线进入原点附近并最终留住；中图在 $1$ 和 $-1$ 附近反复切换；右图一半项停在原点，另一半向远处走。<strong>“有些项回来”不等于“后面所有项都留下”。</strong> 有限项图像只提示猜想，结论仍要由公式证明。</p>
-<h2 id="section-3">2. 极限：把“最终留在任意小圆盘里”写成定义</h2>
+<h2 id="section-4">2. 极限：把“最终留在任意小圆盘里”写成定义</h2>
 <p>设 $z_n=x_n+iy_n$。若存在 $a\in\mathbb C$，使</p>
 <p>$$
 \forall\varepsilon&gt;0,\ \exists N=N(\varepsilon)\in\mathbb N,
@@ -50,7 +104,7 @@ $$</p>
 <img src="媒体库/第02课-序列极限-讲义14页.png" alt="第02课-序列极限-讲义14页" loading="lazy">
 
 <p>来源：9月9日讲义第14页。上半页把 $z_n$ 拆成实部列与虚部列，中间列出分量极限与距离定义两种说法，底部提醒复数不能直接比较大小。图中 $n,N$ 是整数指标，$\varepsilon$ 为正实数，$|z_n-z|$ 为距离，故能与 $\varepsilon$ 比较。</p>
-<h2 id="section-4">3. 收敛后一定成立的性质</h2>
+<h2 id="section-5">3. 收敛后一定成立的性质</h2>
 <h3>极限唯一</h3>
 <p>假设同一列趋于不同的 $a,b$，令 $d=|a-b|&gt;0$。从足够后面起，同时有 $|z_n-a|&lt;d/3$、$|z_n-b|&lt;d/3$。于是</p>
 <p>$$
@@ -71,7 +125,7 @@ $$</p>
 |z_nw_n-ab|\le|z_n|\,|w_n-b|+|b|\,|z_n-a|.
 $$</p>
 <p>收敛使 $|z_n|$ 有统一界，右边才会趋于零。模的连续性由反三角不等式 $\bigl||z_n|-|a|\bigr|\le|z_n-a|$ 直接得到。反向不成立：$|i^n|=1$ 有极限，$i^n$ 却不收敛。</p>
-<h2 id="section-5">4. 聚点与子列：只要求无穷多次靠近</h2>
+<h2 id="section-6">4. 聚点与子列：只要求无穷多次靠近</h2>
 <p><strong>子列</strong>是按严格递增下标抽出的 $z_{n_1},z_{n_2},\ldots$，不能打乱顺序，不能反复选同一项。</p>
 <p>称 $a$ 为序列的聚点，若任意 $\varepsilon&gt;0$ 下，都有无穷多个下标 $n$ 满足 $|z_n-a|&lt;\varepsilon$。等价地：存在一个子列收敛到 $a$。证明方法是依次在半径 $1,1/2,1/3,\ldots$ 内选择越来越靠后的项。</p>
 <div class="tablewrap"><table>
@@ -117,7 +171,7 @@ $$</p>
 <p>理由：实部有界，可抽出实部收敛的子列；在此子列内再利用虚部有界抽一次，实虚部便同时收敛。</p>
 <p>由此可得：<strong>有界列收敛，当且仅当只有一个有限聚点。</strong> 反向证明不能省略“有界”：若唯一聚点为 $a$ 而整列不趋于 $a$，就有某个 $\varepsilon_0&gt;0$ 和无限子列始终在 $|z-a|\ge\varepsilon_0$ 外。它仍有界，故再抽出收敛子列，其极限也是聚点且不等于 $a$，矛盾。</p>
 <p>开头图C的序列只有一个有限聚点0，却有无界子列 $z_{2k}=k$，整列不收敛。这是检验条件是否漏掉的必备反例。</p>
-<h2 id="section-6">5. 无界与趋于无穷：量词差在哪里</h2>
+<h2 id="section-7">5. 无界与趋于无穷：量词差在哪里</h2>
 <p>无界表示</p>
 <p>$$
 \forall M&gt;0,\ \exists n,\quad |z_n|&gt;M.
@@ -127,7 +181,7 @@ $$</p>
 \forall M&gt;0,\ \exists N,\ \forall n&gt;N,\quad |z_n|&gt;M.
 $$</p>
 <p>前者说“总能找到逃得很远的项”，后者说“后来全部逃出去”。趋于无穷一定无界，反向不成立，图C就是反例。$z_n=n(-1)^n$ 虽然方向跳动，模恒为 $n$，仍趋于复平面的无穷远点；第04课解释为什么复无穷远只有一个。</p>
-<h2 id="section-7">6. 柯西准则：不知道目标点，也能判断是否稳定</h2>
+<h2 id="section-8">6. 柯西准则：不知道目标点，也能判断是否稳定</h2>
 <p>称 $z_n$ 为柯西列（Cauchy sequence），若</p>
 <p>$$
 \forall\varepsilon&gt;0,\ \exists N,\ \forall m,n&gt;N,
@@ -155,7 +209,7 @@ s_n=\frac{q(1-q^n)}{1-q}\to\frac{q}{1-q}
 =\frac{-1+2i}{5}.
 $$</p>
 <p>这道题同时训练两件事：柯西估计证明“存在极限”，等比和公式计算“极限是多少”。两种任务不要混为一谈。</p>
-<h2 id="section-8">7. 教材补充：实数列的上极限与下极限</h2>
+<h2 id="section-9">7. 教材补充：实数列的上极限与下极限</h2>
 <p>复数没有通常意义的大小，本段只讨论<strong>有界实数序列</strong> $a_n$。其全部聚点中最大者为上极限 $\limsup a_n$，最小者为下极限 $\liminf a_n$。可理解为尾部波动最后保留的上、下边缘。</p>
 <p>更便于证明的定义是</p>
 <p>$$
@@ -172,6 +226,10 @@ $$</p>
 $$</p>
 <p>上式可由尾部两列分别小于各自上极限加 $\varepsilon$ 推出；下式由非负性及尾部下界推出，最后令 $\varepsilon\downarrow0$。为什么一般不是等号？两列的大值可能从不同时出现：$a_n$ 在奇数项为1、偶数项为0，$b_n=1-a_n$，则两列上极限均为1，乘积恒为0。</p>
 <h3>教材原题·第一章题5：聚点、极限、上极限和下极限</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先按奇偶或周期分列，再检查模是否趋无穷；实序列最后才补上下极限。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 求下列序列 $\{z_n\}$ 的聚点和极限，如果是实数序列，则同时求出上极限和下极限：</p>
 <p>$$
 \begin{aligned}
@@ -236,7 +294,7 @@ $$</p>
 <p>(5)按 $n$ 模12分列，正弦取有限个值，因 $1+i/n\to1$，每个剩余类子列趋于相应正弦值；任意聚点必须来自这些值，故列表完整。(6)按 $n$ 模6分列，余弦取 $1,1/2,-1/2,-1$；因前因子趋1，聚点恰为这四值，最大最小分别为上下极限。出现过的有限前几项不决定上下极限。</p>
 </details>
 
-<h2 id="section-9">8. 考点总结与解题模板</h2>
+<h2 id="section-10">8. 考点总结与解题模板</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -277,7 +335,7 @@ $$</p>
 <td>是否缺少唯一聚点条件</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-10">9. 分层练习</h2>
+<h2 id="section-11">9. 分层练习</h2>
 <h3>A组：基础过关</h3>
 <ol>
 <li>求 $z_n=(2n+i)/(n+1)$ 的极限，并写出误差模。</li>
@@ -321,7 +379,7 @@ $$</p>
 </ol>
 </details>
 
-<h2 id="section-11">最小记忆包</h2>
+<h2 id="section-12">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -367,7 +425,7 @@ $$</p>
 需要提示的关键一步：
 重做仍会错的地方：</p>
 </blockquote>
-<h2 id="section-12">来源依据</h2>
+<h2 id="section-13">来源依据</h2>
 <ul>
 <li>教师讲义：9月9日PDF第14—17页；9月11日PDF第2—3页。正文对照原图补全序列与点集聚点的区别和量词。</li>
 <li>教材：第三版§1.2，书页7、PDF第26页；有界列、Bolzano–Weierstrass定理、柯西准则、上/下极限。</li>

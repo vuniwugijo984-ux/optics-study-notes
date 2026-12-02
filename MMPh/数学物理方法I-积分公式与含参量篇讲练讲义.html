@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-积分公式与含参量篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">第13课：柯西积分公式与高阶导数</a><a href="#section-2">第14课：柯西型积分与含参量积分</a></nav></details><h1>数学物理方法 I · 积分公式与含参量篇讲练讲义</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-积分公式与含参量篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第13课：柯西积分公式与高阶导数</a><a href="#section-2">第14课：柯西型积分与含参量积分</a></nav></details><h1>数学物理方法 I · 积分公式与含参量篇讲练讲义</h1>
 <p>第13—14课：由边界求内值与导数 → 连续权重定义解析函数 → 含参量积分的换序条件。</p>
 <p>第三章尚余原题全部随考点列出，答案可展开。另有8道自编变式；长证明、教师原页与带星Poisson拓展分层阅读，核心条件始终保留。</p>
 <div class="tablewrap"><table>
@@ -20,8 +20,68 @@
 <td>区分运行变量和参数；正距离、紧集与一致控制</td>
 </tr>
 </tbody></table></div>
+<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
+<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
 <h2 id="section-1">第13课：柯西积分公式与高阶导数</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：柯西定理、围道变形、小圆弧引理、复函数求导</p>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-13"></a></p>
+<h3>做题入口：高阶分母，先把“剩下部分”命名</h3>
+<p><strong>入口带练（自编）。</strong> 沿逆时针 $|z|=2$，计算 $\oint e^z\,dz/[z^2(z-3)]$。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>0在圈内，3在圈外。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>令 $F(z)=e^z/(z-3)$，在闭圆盘邻域解析；$z^2$ 对应一阶导数。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>通式为 $\oint_C F(z)/(z-a)^{n+1}dz=(2\pi i/n!)F^{(n)}(a)$，这里 $a=0,n=1$。因此
+$$
+F'(z)=\frac{e^z}{z-3}-\frac{e^z}{(z-3)^2},\quad F'(0)=-\frac13-\frac19=-\frac49,
+$$
+积分等于 $-8\pi i/9$。分母为2次幂，所取的是1阶导数；不能先把 $F(0)$ 当答案。若半径改为3，奇点落在路径上，普通积分公式不能直接使用。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> 反向走 $|z|=2$，或者仍逆时针但改为 $|z|=1$，分别如何？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>反向取 $8\pi i/9$；半径1仍只围住0，结果仍为 $-8\pi i/9$。围道形状/大小改变与方向改变须分开处理。</p>
+</details>
+
+<h4>从这道题读正文</h4>
+<p>第2节认公式的内外位置；第3节处理多个简单因子；第4节处理重幂；第5节用闭路条件构造原函数。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>单个 $(z-a)^{n+1}$</td>
+<td>把其余部分定义为 $F$，先验解析再求 $n$ 阶导数</td>
+<td>$n!$、方向、内外</td>
+</tr>
+<tr>
+<td>多个简单零点</td>
+<td>先列点并定位，再取各局部系数相加</td>
+<td>分子也为0或零点重合时重判阶数</td>
+</tr>
+<tr>
+<td>要求存在单值原函数</td>
+<td>先使所有非零闭路贡献消失，再构造验证</td>
+<td>必要条件还须证明充分</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第三章题3全部8问、题4全部8问和题5；各分问保留原围道条件。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
 <h3>本课目标与知识点</h3>
 <p>从围道上的函数值求内部的函数值或导数，并据此完成第三章题3—5。核心：<a href="知识点/柯西积分公式.html">柯西积分公式</a>、<a href="知识点/解析函数高阶导数.html">解析函数高阶导数</a>。辅助：简单零点、绕数、到曲线的距离、无穷远极限。题目放在对应考点后，答案可展开；长证明和原页对照可按需阅读。</p>
 <h3>1. 先区分三个对象：函数、运行点、被求值点</h3>
@@ -70,6 +130,10 @@ $$</p>
 <h4>绕数与题目中“一周”的含义</h4>
 <p>沿闭路连续跟踪 $\arg(\zeta-a)$，其总变化为 $2\pi w$，整数 $w$ 称绕数。简单逆时针一圈的内部点 $w=1$，外部点 $w=0$。可拆成有限个简单围道的路径，按各圈实际方向相加；若同一点绕两周，其局部贡献乘2。不能把自交曲线未经检查就按一周处理。</p>
 <h4>教材原题：第3题全部8分问</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 逐小问列出分母零点、所在位置、是否压线；简单点再取局部系数，分母重根须重判。</p>
+<!-- CALL:END -->
+
 <p>先标出分母零点与围道的位置，再按实际方向和绕行次数计算。</p>
 <p><strong>原题。</strong> 计算下列积分：</p>
 <p>(1) $\oint_C\frac1{z^2-1}\sin\frac{\pi z}{4}\,dz$，$C$ 分别为：(i) $|z|=1/2$；(ii) $|z-1|=1$；(iii) $|z|=3$；(iv) $|z|=R,\ R\to\infty$。</p>
@@ -104,6 +168,10 @@ $$
 </details>
 
 <h4>教材原题：第4题(1)—(4)</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先把一个分母因子以外的部分命名为解析函数，简单点用取值，高阶点用导数。</p>
+<!-- CALL:END -->
+
 <p>计算下列积分：</p>
 <p>$$
 \begin{aligned}
@@ -160,6 +228,10 @@ $$</p>
 $$</p>
 <p>它来自高阶公式与ML：分母模 $R^{n+1}$，弧长 $2\pi R$。用来估计导数，不意味着该上界一定取到。</p>
 <h4>教材原题：第4题(5)—(8)</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 分母 $m$ 次幂对应 $m-1$ 阶导数；写通式后再代数，保留阶乘和方向。</p>
+<!-- CALL:END -->
+
 <p>计算下列积分：</p>
 <p>$$
 \begin{aligned}
@@ -189,6 +261,10 @@ $$
 <h3>5. 单值原函数：先找闭路障碍，再验证充分性</h3>
 <p>第11课已说明原函数存在等价于所有闭路积分为0。对只有0被排除的函数，全域单值问题常可先计算绕0一圈的积分，再构造原函数验证所得参数确实充分。积分值为0是一条约束，不能把它的不同代数变形重复算成多条独立条件。</p>
 <h4>教材原题：第5题</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 先用闭路积分消失给出必要条件，再构造单值原函数证明充分性。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> (1) 计算积分 $\oint_{|z|=1}e^z\,dz/z^3$；</p>
 <p>(2) $a$ 取何值时，函数 $F(z)=\int_{z_0}^z e^z(1/z+a/z^3)dz$ 是单值的？</p>
 <p>原题的积分变量与上限使用同一个字母。本解析改用 $\zeta$ 作运行变量，保留原题函数与条件。第(2)问按自然域 $\mathbb C\setminus\{0\}$ 上任意允许路径的全域单值理解；若只限制在已割开的单连通域，任意 $a$ 都有单值原函数，不能混淆这两个问题。</p>
@@ -297,6 +373,60 @@ $$</p>
 <p>教材第三版§3.4—3.5，书页40—42（PDF59—61），以及书页47（PDF66）外域高阶导数补充：内外域公式、平均值定理、任意高阶可导与误差估计逐项核对。教师10月9日8—9页为内域积分公式及围道变形；高阶导数在10月14日1—3页被使用，完整证明用教材补齐。第三章题3—5原文及完整答案沿用已逐项核验的全量题册，图面与参数歧义不改写；4道变式为自编补充。完整原页见 <a href="第三章教材习题-原题与完整解答.html">第三章教材习题-原题与完整解答</a>。</p>
 <h2 id="section-2">第14课：柯西型积分与含参量积分</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第10—13课、连续函数与一致估计</p>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-14"></a></p>
+<h3>做题入口：先看原积分，再判断表面上的奇点</h3>
+<p><strong>入口带练（自编）。</strong> 令 $F(z)=\int_0^1e^{zt}dt$。求闭式、$F(0)$、$F^{\prime}(0)$，并说明解析域。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先积分时可暂设 $z\ne0$，但解析性应从原积分判断。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>积分区间固定且有限；求导后核为 $te^{zt}$。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>当 $z\ne0$ 时，$F(z)=(e^z-1)/z$；直接用原式得 $F(0)=\int_0^1 1\,dt=1$。核及其对 $z$ 的导数连续，且对 $z$ 解析；在任意 $|z|\le M$ 上有 $|t e^{zt}|\le e^M$，故可把对参数的求导移入积分：$F'(z)=\int_0^1te^{zt}dt$，于是 $F'(0)=1/2$。这些局部控制覆盖全平面，故 $F$ 为整函数；闭式在0的分母零只是表达式造成的可去点。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> $F^{\prime\prime}(0)$ 是多少？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>再次核对求导条件后，$F^{\prime\prime}(0)=\int_0^1t^2dt=1/3$。一般 $F^{(n)}(0)=1/(n+1)$。</p>
+</details>
+
+<h4>从这道题读正文</h4>
+<p>第1—2节辨柯西型积分；第3节学有限区间换序；第4节补反常积分的无穷尾部控制。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>柯西型核 $\varphi(\zeta)/(\zeta-z)$</td>
+<td>先看 $z$ 与围道的距离，再求导</td>
+<td>密度不解析时，不能直接取内部函数值</td>
+</tr>
+<tr>
+<td>固定有限区间参数积分</td>
+<td>核对连续、对参数解析及局部一致控制</td>
+<td>写出换序依据再计算</td>
+</tr>
+<tr>
+<td>区间无界或有端点奇性</td>
+<td>分紧区间与尾部，找紧子集上的可积支配</td>
+<td>逐点收敛不够支持换序</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第三章题6(1)；教材高斯积分例在第16课再次检查反常换序条件。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
 <h3>本课目标与知识点</h3>
 <p>看清“沿曲线的积分变量”与“曲线外的参数”是两种角色，学会判断积分定义的新函数在哪里解析、何时可以在积分号下求导。核心：<a href="知识点/柯西型积分的解析性.html">柯西型积分的解析性</a>、<a href="知识点/积分号下求导条件.html">积分号下求导条件</a>。教材第6题(1)附在对应考点后；有限区间、反常积分及带星Poisson公式分层处理。</p>
 <h3>1. 同一个积分核，不同的函数条件</h3>
@@ -351,6 +481,10 @@ $$
 </details>
 
 <h4>教材原题：第6题(1)</h4>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 固定积分路径，先看参数点与路径距离；圈内、圈外分别判，不能把密度误当内部解析函数。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 计算下列积分：</p>
 <p>(1) $f(z)=\oint_{|\zeta|=2}\frac{(\zeta^*)^2e^\zeta}{\zeta-z}d\zeta$（其中 $\zeta^*$ 是复数 $\zeta$ 的复共轭，$z$ 是复数，且 $|z|\ne2$）；</p>
 <details class="answer"><summary>完整答案：(1)区分ζ的圈内奇点和参数z的圈内外</summary>

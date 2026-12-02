@@ -1,8 +1,62 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第14课-柯西型积分与含参量积分 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>本地离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><details><summary>本页目录</summary><nav><a href="#section-1">本课目标与知识点</a><a href="#section-2">1. 同一个积分核，不同的函数条件</a><a href="#section-3">2. 解析性与高阶导数</a><a href="#section-4">3. 有限区间的含参量积分</a><a href="#section-5">4. 反常含参量积分：有限区间结论还不够</a><a href="#section-6">5. 教材带星拓展：Poisson公式</a><a href="#section-7">最小记忆包</a><a href="#section-8">快速检查与反馈</a><a href="#section-9">来源依据</a></nav></details><h1>第14课：柯西型积分与含参量积分</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第14课-柯西型积分与含参量积分 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-14">本课带练</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：先看原积分，再判断表面上的奇点</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 同一个积分核，不同的函数条件</a><a href="#section-4">2. 解析性与高阶导数</a><a href="#section-5">3. 有限区间的含参量积分</a><a href="#section-6">4. 反常含参量积分：有限区间结论还不够</a><a href="#section-7">5. 教材带星拓展：Poisson公式</a><a href="#section-8">最小记忆包</a><a href="#section-9">快速检查与反馈</a><a href="#section-10">来源依据</a></nav></details><h1>第14课：柯西型积分与含参量积分</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第10—13课、连续函数与一致估计</p>
-<h2 id="section-1">本课目标与知识点</h2>
+<!-- PROBLEM-FIRST:START -->
+<p><a id="route-14"></a></p>
+<h2 id="section-1">做题入口：先看原积分，再判断表面上的奇点</h2>
+<p><strong>入口带练（自编）。</strong> 令 $F(z)=\int_0^1e^{zt}dt$。求闭式、$F(0)$、$F^{\prime}(0)$，并说明解析域。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
+<details class="hint"><summary>提示1：先认对象</summary>
+
+<p>先积分时可暂设 $z\ne0$，但解析性应从原积分判断。</p>
+</details>
+
+<details class="hint"><summary>提示2：再选方法</summary>
+
+<p>积分区间固定且有限；求导后核为 $te^{zt}$。</p>
+</details>
+
+<details class="answer"><summary>完整带练：选法、计算与检查</summary>
+
+<p>当 $z\ne0$ 时，$F(z)=(e^z-1)/z$；直接用原式得 $F(0)=\int_0^1 1\,dt=1$。核及其对 $z$ 的导数连续，且对 $z$ 解析；在任意 $|z|\le M$ 上有 $|t e^{zt}|\le e^M$，故可把对参数的求导移入积分：$F'(z)=\int_0^1te^{zt}dt$，于是 $F'(0)=1/2$。这些局部控制覆盖全平面，故 $F$ 为整函数；闭式在0的分母零只是表达式造成的可去点。</p>
+</details>
+
+<p><strong>单步变式（自编）。</strong> $F^{\prime\prime}(0)$ 是多少？</p>
+<details class="answer"><summary>变式答案</summary>
+
+<p>再次核对求导条件后，$F^{\prime\prime}(0)=\int_0^1t^2dt=1/3$。一般 $F^{(n)}(0)=1/(n+1)$。</p>
+</details>
+
+<h3>从这道题读正文</h3>
+<p>第1—2节辨柯西型积分；第3节学有限区间换序；第4节补反常积分的无穷尾部控制。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>题干信号</th>
+<th>落笔动作</th>
+<th>必查条件或反例</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>柯西型核 $\varphi(\zeta)/(\zeta-z)$</td>
+<td>先看 $z$ 与围道的距离，再求导</td>
+<td>密度不解析时，不能直接取内部函数值</td>
+</tr>
+<tr>
+<td>固定有限区间参数积分</td>
+<td>核对连续、对参数解析及局部一致控制</td>
+<td>写出换序依据再计算</td>
+</tr>
+<tr>
+<td>区间无界或有端点奇性</td>
+<td>分紧区间与尾部，找紧子集上的可积支配</td>
+<td>逐点收敛不够支持换序</td>
+</tr>
+</tbody></table></div>
+<p><strong>回到教材原题：</strong> 第三章题6(1)；教材高斯积分例在第16课再次检查反常换序条件。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
+<!-- PROBLEM-FIRST:END -->
+
+<h2 id="section-2">本课目标与知识点</h2>
 <p>看清“沿曲线的积分变量”与“曲线外的参数”是两种角色，学会判断积分定义的新函数在哪里解析、何时可以在积分号下求导。核心：<a href="知识点/柯西型积分的解析性.html">柯西型积分的解析性</a>、<a href="知识点/积分号下求导条件.html">积分号下求导条件</a>。教材第6题(1)附在对应考点后；有限区间、反常积分及带星Poisson公式分层处理。</p>
-<h2 id="section-2">1. 同一个积分核，不同的函数条件</h2>
+<h2 id="section-3">1. 同一个积分核，不同的函数条件</h2>
 <p>第13课中，$f(\zeta)$ 在围道内部也解析，柯西积分给出内部 $f(z)$。现在只给曲线上的连续权重 $\varphi(\zeta)$，内部可能根本没有一个解析函数能与它对应。</p>
 <p>设 $C$ 为固定分段光滑曲线，可闭合也可不闭合，$\varphi$ 在曲线上连续。定义</p>
 <p>$$
@@ -13,7 +67,7 @@ $$</p>
 <img src="媒体库/第14课-曲线外参数与权重.png" alt="第14课-曲线外参数与权重" loading="lazy">
 
 <p>蓝圈上取 $\varphi(\zeta)=\overline\zeta$；这是连续的边界读数，并非全平面的解析函数。绿色内点和红色外点都不碰曲线，分别有自己的距离下界；输出 $F(z)$ 在两片区域都解析，不意味着能跨过蓝圈连续拼成同一解析函数。</p>
-<h2 id="section-3">2. 解析性与高阶导数</h2>
+<h2 id="section-4">2. 解析性与高阶导数</h2>
 <p>对任意非负整数 $n$，</p>
 <p>$$
 \boxed{F^{(n)}(z)=\frac{n!}{2\pi i}
@@ -54,6 +108,10 @@ $$
 </details>
 
 <h3>教材原题：第6题(1)</h3>
+<!-- CALL:START -->
+<p><strong>落笔前先决定：</strong> 固定积分路径，先看参数点与路径距离；圈内、圈外分别判，不能把密度误当内部解析函数。</p>
+<!-- CALL:END -->
+
 <p><strong>原题。</strong> 计算下列积分：</p>
 <p>(1) $f(z)=\oint_{|\zeta|=2}\frac{(\zeta^*)^2e^\zeta}{\zeta-z}d\zeta$（其中 $\zeta^*$ 是复数 $\zeta$ 的复共轭，$z$ 是复数，且 $|z|\ne2$）；</p>
 <details class="answer"><summary>完整答案：(1)区分ζ的圈内奇点和参数z的圈内外</summary>
@@ -90,7 +148,7 @@ $F(z)=(2\pi i)^{-1}\oint\overline\zeta\,d\zeta/(\zeta-z)$，$|z|\ne R$。</p>
 <p>路径上 $\overline\zeta=R^2/\zeta$，重复上题的内外分类，得圈内 $F=0$，圈外 $F=-R^2/z$。$z=0$ 要用原积分核验，不能直接把0代入仅适用于外域的表达式。</p>
 </details>
 
-<h2 id="section-4">3. 有限区间的含参量积分</h2>
+<h2 id="section-5">3. 有限区间的含参量积分</h2>
 <p>设 $a&lt;b$ 为固定实数，$G$ 是开区域，$f(t,z)$ 在 $[a,b]\times G$ 上联合连续，且每个固定 $t$ 的 $z\mapsto f(t,z)$ 在 $G$ 解析。则</p>
 <p>$$
 H(z)=\int_a^b f(t,z)dt
@@ -140,7 +198,7 @@ $$</p>
 <p>存在 $t\in(0,1]$ 使 $1+tz=0$ 等价于 $z\in(-\infty,-1]$。所以在 $G=\mathbb C\setminus(-\infty,-1]$ 上可用有限区间定理，任意紧子集上分母都有共同的正下界。$H'(z)=-\int_0^1 t/(1+tz)^2dt$，故 $H'(0)=-1/2$。排除的是一条实射线，不只是端点 $z=-1$。</p>
 </details>
 
-<h2 id="section-5">4. 反常含参量积分：有限区间结论还不够</h2>
+<h2 id="section-6">4. 反常含参量积分：有限区间结论还不够</h2>
 <p>对 $H(z)=\int_a^\infty f(t,z)dt$，先定义截断积分 $H_T(z)=\int_a^T f(t,z)dt$。每个有限 $T$ 解析，不自动保证极限也解析。</p>
 <p>一个足够条件是：$f$ 在每个有限参数条带上联合连续、逐 $t$ 解析，并且对每个紧子集 $K\subset G$，</p>
 <p>$$
@@ -170,7 +228,7 @@ $$
 若 $z=i\omega,\omega\ne0$，截断积分 $(1-e^{-i\omega T})/(i\omega)$ 无极限；$z=0$ 时积分增长为 $T$。左半平面指数增长也不收敛。故原积分的收敛域确为右半平面。分式 $1/z$ 能在更大区域定义，不表示原积分在那里也收敛；这一区别以后用于解析延拓。</p>
 </details>
 
-<h2 id="section-6">5. 教材带星拓展：Poisson公式</h2>
+<h2 id="section-7">5. 教材带星拓展：Poisson公式</h2>
 <details class="background"><summary>上半平面与圆盘的边界重建：教材带星，课堂考查未确认，默认收起</summary>
 
 <p>本节保留教材§3.7的主要公式、条件与推理。Poisson译为泊松；这里的泊松积分公式与后续偏微分方程中的同名方程有联系，但不是同一个公式。</p>
@@ -217,7 +275,7 @@ $$</p>
 <p>以上都是“边界读数决定内部”的精确表达；只有需要该带星内容时展开，不把它混进第三章课后28分问的必用工具。</p>
 </details>
 
-<h2 id="section-7">最小记忆包</h2>
+<h2 id="section-8">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -247,7 +305,7 @@ $$</p>
 <td>带星拓展按需展开，不擅删归一化条件</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-8">快速检查与反馈</h2>
+<h2 id="section-9">快速检查与反馈</h2>
 <blockquote>
 <p>[!question] 自检1：柯西型积分中，权重不解析为何不妨碍输出对参数解析？</p>
 <ul>
@@ -269,6 +327,6 @@ $$</p>
 <li>我不确定的地方：</li>
 </ul>
 </blockquote>
-<h2 id="section-9">来源依据</h2>
+<h2 id="section-10">来源依据</h2>
 <p>教材第三版§3.6，书页42—44（PDF61—63上部）：柯西型积分及各阶导数、例3.6、含参量积分解析性定理3.3、固定曲线参数推广。教师10月14日1—4页上部：定义、共轭权重、求导及定理，补全联合连续、统一距离和紧性条件。教材§3.7书页44—46（PDF63—65上部）的上半平面与圆盘Poisson公式、归一化思考题，作为默认折叠带星拓展保留；第三章习题6(1)保留原文与完整答案。反常积分紧集一致条件与4道带练题为教学补充，亦对应10月16日§4.5标题所需的后续工具，不宣称该标题在教师原页已完整展开。</p>
 <section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-14-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 14 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-14-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,70 +1,13 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第15课-复数项级数与二重级数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-15">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：比值为1，就换一条判别路线</a><a href="#section-2">本课问题与推理主线</a><a href="#section-3">1. 级数不是“把无穷多个数一次相加”</a><a href="#section-4">2. 先写有限恒等式：望远镜和与几何和</a><a href="#section-5">3. 绝对收敛提供了什么</a><a href="#section-6">4. 比值等于1以后：Gauss判别</a><a href="#section-7">5. 利用抵消：Dirichlet与分部求和</a><a href="#section-8">6. 分组、拆组、重排：各自改变了什么</a><a href="#section-9">7. 二重级数：两个截止下标必须各自趋大</a><a href="#section-10">8. 柯西乘积：有限卷积何时能传到无限</a><a href="#section-11">选法回路与最小记忆包</a><a href="#section-12">快速检查与反馈</a><a href="#section-13">来源依据</a></nav></details><h1>第15课：复数项级数与二重级数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第15课-复数项级数与二重级数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-15">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课问题与推理主线</a><a href="#section-2">1. 级数不是“把无穷多个数一次相加”</a><a href="#section-3">2. 先写有限恒等式：望远镜和与几何和</a><a href="#section-4">3. 绝对收敛提供了什么</a><a href="#section-5">4. 比值等于1以后：Gauss判别</a><a href="#section-6">5. 利用抵消：Dirichlet与分部求和</a><a href="#section-7">6. 分组、拆组、重排：各自改变了什么</a><a href="#section-8">7. 二重级数：两个截止下标必须各自趋大</a><a href="#section-9">8. 柯西乘积：有限卷积何时能传到无限</a><a href="#section-10">选法回路与最小记忆包</a><a href="#section-11">来源依据</a></nav></details><h1>第15课：复数项级数与二重级数</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第02课序列极限、复数的模与有限等比和</p>
-<!-- PROBLEM-FIRST:START -->
 <p><a id="route-15"></a></p>
-<h2 id="section-1">做题入口：比值为1，就换一条判别路线</h2>
-<p><strong>入口带练（自编）。</strong> 判断 $\sum_{n=1}^\infty(-1)^{n-1}n/(n^2+1)$ 是绝对收敛、条件收敛还是发散。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
-<details class="hint"><summary>提示1：先认对象</summary>
-
-<p>先看通项，再去掉符号判绝对收敛；若不绝对收敛，再利用正负抵消。</p>
-</details>
-
-<details class="hint"><summary>提示2：再选方法</summary>
-
-<p>比值极限为1时不能下结论。</p>
-</details>
-
-<details class="answer"><summary>完整带练：选法、计算与检查</summary>
-
-<p>设 $b_n=n/(n^2+1)$，有 $b_n\to0$，且 $b_{n+1}\le b_n$（交叉相乘后等价于 $n^2+n-1\ge0$）。交错判别或Dirichlet判别得原级数收敛。取模后
-$$
-b_n=\frac n{n^2+1}\ge\frac1{2n}\quad(n\ge1),
-$$
-因此绝对值级数发散，原级数为条件收敛。必须分别完成“原级数收敛”与“绝对值级数发散”两份判断。</p>
-</details>
-
-<p><strong>单步变式（自编）。</strong> 分子 $n$ 改为1，判断如何变化？</p>
-<details class="answer"><summary>变式答案</summary>
-
-<p>取模后 $1/(n^2+1)\le1/n^2$，比较判别给绝对收敛；此时无需再靠交错判别来证明收敛。</p>
-</details>
-
-<h3>从这道题读正文</h3>
-<p>第1—3节先通项与绝对值；第4—5节在比值等于1后选择Gauss或抵消；第6—8节再谈重排、二重和及乘积。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>题干信号</th>
-<th>落笔动作</th>
-<th>必查条件或反例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>正项或先判绝对值</td>
-<td>比较、比值、根值；极限为1须换法</td>
-<td>通项趋0只是必要条件</td>
-</tr>
-<tr>
-<td>带振荡且不绝对收敛</td>
-<td>控制振荡部分的部分和，再用Dirichlet等</td>
-<td>检查单调或相应充分条件</td>
-</tr>
-<tr>
-<td>要换序、重排、乘级数</td>
-<td>先找绝对收敛等保护条件</td>
-<td>不同求和顺序可能给不同结果</td>
-</tr>
-</tbody></table></div>
-<p><strong>回到教材原题：</strong> 第四章题1—3、随堂4.1；二重级数须逐一说明矩形和、累次和或按对角线求和。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
-<!-- PROBLEM-FIRST:END -->
-
-<h2 id="section-2">本课问题与推理主线</h2>
+<h2 id="section-1">本课问题与推理主线</h2>
 <p>一个无限表达式有三个依次要回答的问题：<strong>它按原次序有没有和？取模后还能不能求和？改变次序或分组后，是否仍是同一个和？</strong> 不先回答这些问题，写出一个漂亮的分式也不能说明原级数等于它。</p>
 <p>核心知识：<a href="知识点/复级数收敛判别.html">复级数收敛判别</a>、<a href="知识点/绝对收敛.html">绝对收敛</a>、<a href="知识点/二重级数与乘积.html">二重级数与乘积</a>。先用部分和把新问题还原成已定义的序列，再从尾部控制推出判别和运算法则；每种方法后接原题与变式。</p>
 <img src="媒体库/第15课-级数逻辑与选法.png" alt="第15课-级数逻辑与选法" loading="lazy">
 
 <p>图从上到下读：部分和是定义入口；通项趋0只作否定筛查；绝对收敛是获得稳定运算的充分条件，条件收敛仍须保持次序。箭头不能倒读。</p>
-<h2 id="section-3">1. 级数不是“把无穷多个数一次相加”</h2>
+<h2 id="section-2">1. 级数不是“把无穷多个数一次相加”</h2>
 <p>给定复数列 $u_0,u_1,\ldots$，定义有限的部分和
 $$
 S_N=\sum_{n=0}^Nu_n.
@@ -98,7 +41,7 @@ $$
 <p>第4页上方是前课有限含参量积分的结尾，下方才进入复数列、形式和与部分和。第5页的Cauchy是“柯西”，test意为“判别法”。原页把 $S_{n+p}-S_n$ 写成从 $k=n$ 起的和，按 $S_n=\sum_{k=0}^nu_k$ 应从 $n+1$ 起；若改用尾块起点的其他编号，量词必须同步平移，不能把两种起点混写。正文采用统一的 $n+1$ 起点。</p>
 </details>
 
-<h2 id="section-4">2. 先写有限恒等式：望远镜和与几何和</h2>
+<h2 id="section-3">2. 先写有限恒等式：望远镜和与几何和</h2>
 <p>若能写成 $u_n=A_n-A_{n+1}$，先得到
 $S_N=A_1-A_{N+1}$，再研究 $A_{N+1}$ 的极限。这样既找到和，也证明收敛。</p>
 <p>几何级数同理。$q\ne1$ 时，
@@ -107,10 +50,6 @@ $$
 $$
 $|q|&lt;1$ 才能令余项趋0，得到 $1/(1-q)$；$|q|\ge1$ 时通项不趋0，发散。分式在 $q=2$ 有定义，不表示 $\sum2^n$ 有普通和。</p>
 <h3>教材原题·第四章题2</h3>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先写有限部分和再取极限；有闭式时不必强套一般判别。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 证明级数</p>
 <p>$$
 \sum_{n=1}^{\infty}
@@ -119,6 +58,7 @@ $$</p>
 <p>收敛，并求其和。</p>
 <details class="answer"><summary>完整答案：圆内、圆外及零点</summary>
 
+<p class="method"><strong>关键方法：</strong> 先写有限部分和再取极限；有闭式时不必强套一般判别。</p>
 <p>先取 $z\ne0$，题设还保证 $z\ne1$ 且所有分母非零。通项为
 $$
 \frac1{z(1-z)}
@@ -147,7 +87,7 @@ $z=0$ 回原式：第一项为1，其后为0，所以和为1，与圆内表达�
 <p>$S_N=1/(1+i)-1/(N+1+i)$，故和为 $1/(1+i)=(1-i)/2$，误差的模为 $1/|N+1+i|\le1/(N+1)$。每个通项也为 $1/[(n+i)(n+1+i)]$，可比较 $1/n^2$ 验证绝对收敛。</p>
 </details>
 
-<h2 id="section-5">3. 绝对收敛提供了什么</h2>
+<h2 id="section-4">3. 绝对收敛提供了什么</h2>
 <p>若正项实级数 $\sum|u_n|$ 收敛，称 $\sum u_n$ <strong>绝对收敛</strong>。由三角不等式，
 $$
 \left|\sum_{k=n+1}^{n+p}u_k\right|
@@ -194,7 +134,7 @@ $$
 <p>两题都适合比值。第一题 $|u_{n+1}/u_n|=(n+1)/3&gt;1$ 最终使通项增长，发散。第二题比值 $(n+1)^2/(3n^2)\to1/3$，绝对收敛。不能只看到分母指数就断言一定压过阶乘。</p>
 </details>
 
-<h2 id="section-6">4. 比值等于1以后：Gauss判别</h2>
+<h2 id="section-5">4. 比值等于1以后：Gauss判别</h2>
 <p>若最终 $u_n\ne0$，且
 $$
 \frac{u_n}{u_{n+1}}=1+\frac{\mu}{n}+O(n^{-\lambda}),
@@ -235,7 +175,7 @@ $u_n=Cn^{-\mu}(1+O(n^{-\delta}))$，其中某个 $\delta&gt;0$，$C\ne0$，并�
 <p>d&#39;Alembert译为达朗贝尔，Gauss译为高斯，$\mu\in\mathbb C$ 表示修正参数可以是复数。原页该处只写比值假设，没有列完结论；本课按教材书页49及63补齐实部阈值与临界分支。底部是有限多项式相乘，后文再说明无限相乘需要的条件。</p>
 </details>
 
-<h2 id="section-7">5. 利用抵消：Dirichlet与分部求和</h2>
+<h2 id="section-6">5. 利用抵消：Dirichlet与分部求和</h2>
 <p>设 $A_N=\sum_{n=1}^Na_n$ 有共同上界 $|A_N|\le M$，$v_n\to0$，并且
 $\sum|v_n-v_{n+1}|&lt;\infty$，则 $\sum a_nv_n$ 收敛。这是教材补充中的Dirichlet（狄利克雷）判别；“部分和有界”不等于“$\sum a_n$ 收敛”。</p>
 <p><strong>推理从哪里来：</strong> 有限分部求和把振荡集中进 $A_n$：
@@ -252,10 +192,6 @@ $$
 $$
 离 $\theta=0\bmod2\pi$ 越近，上界越大；以后判断整个角区间是否一致收敛时，正要检查这个分母能不能统一远离0。</p>
 <h3>教材原题·第四章题1</h3>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先问是否绝对收敛；不绝对时用单调或有界部分和组织抵消，最后分类。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 判断下列级数的收敛性与绝对收敛性：</p>
 <p>$$
 (1)\ \sum_{n=2}^{\infty}\frac{i^n}{\ln n};
@@ -264,6 +200,7 @@ $$</p>
 <p><strong>方法入口：</strong> $i^n$ 的部分和有界；正实幅度递减趋0，用Dirichlet证明收敛，再单独取模判断。</p>
 <details class="answer"><summary>完整答案</summary>
 
+<p class="method"><strong>关键方法：</strong> 先问是否绝对收敛；不绝对时用单调或有界部分和组织抵消，最后分类。</p>
 <p>$\sum_{n=p}^q i^n=i^p(1-i^{q-p+1})/(1-i)$，模不超过 $\sqrt2$。两个幅度 $1/\ln n$、$1/n$ 均最终单调递减且趋0，故两级数都收敛。</p>
 <p>取模后分别为 $\sum_{n=2}^\infty1/\ln n$ 和 $\sum_{n=1}^\infty1/n$。前者因 $\ln n&lt;n$ 而逐项大于发散的调和级数尾部，后者本身就是调和级数，均发散。因此两题都<strong>条件收敛</strong>。比值模趋1不能直接判发散；不绝对收敛也不能直接判原级数发散。</p>
 </details>
@@ -295,7 +232,25 @@ $$</p>
 <p>(4) 令 $a_{2n}=b_{2n+1}=1/n$、$a_{2n+1}=b_{2n}=1/n^3$，首项任取正数。$\sum a_n,\sum b_n$ 各有调和子级数而发散，但两种奇偶位置均有 $\sqrt{a_nb_n}=1/n^2$，故乘积平方根级数收敛。发散发生在哪些下标位置，也属于条件的一部分。</p>
 </details>
 
-<h2 id="section-8">6. 分组、拆组、重排：各自改变了什么</h2>
+<h3>补充题：比值为1，就换一条判别路线</h3>
+<p>判断 $\sum_{n=1}^\infty(-1)^{n-1}n/(n^2+1)$ 是绝对收敛、条件收敛还是发散。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先利用抵消判收敛，再单独判绝对值级数。</p>
+<p>设 $b_n=n/(n^2+1)$，有 $b_n\to0$，且 $b_{n+1}\le b_n$（交叉相乘后等价于 $n^2+n-1\ge0$）。交错判别或Dirichlet判别得原级数收敛。取模后
+$$
+b_n=\frac n{n^2+1}\ge\frac1{2n}\quad(n\ge1),
+$$
+因此绝对值级数发散，原级数为条件收敛。必须分别完成“原级数收敛”与“绝对值级数发散”两份判断。</p>
+</details>
+
+<p><strong>变式。</strong> 分子 $n$ 改为1，判断如何变化？</p>
+<details class="answer"><summary>解析</summary>
+
+<p>取模后 $1/(n^2+1)\le1/n^2$，比较判别给绝对收敛；此时无需再靠交错判别来证明收敛。</p>
+</details>
+
+<h2 id="section-7">6. 分组、拆组、重排：各自改变了什么</h2>
 <p>保持次序，把若干连续项括起来，所得部分和只是原部分和的子列。因此原级数收敛时，任意有限块分组仍收敛到同一和。反向不成立：$(1-1)+(1-1)+\cdots=0$，拆括号后的 $1-1+1-1+\cdots$ 不收敛。</p>
 <p>有限个收敛级数可以按相同截断下标相加减；从绝对收敛级数中取任意子级数，仍绝对收敛。条件收敛级数的某个子级数却可能发散。</p>
 <p>重排是让每一项恰出现一次、但次序改变。若 $\sum|u_n|&lt;\infty$，先固定足够大的有限首项集合，让剩余项绝对值总和小于 $\varepsilon$；任何重排最终都包含该集合，剩余误差就小。因此任意重排仍取原和。没有绝对收敛保证时，不能以此换序。</p>
@@ -310,7 +265,7 @@ $$
 每组内部最多三项，遗漏至多两项且其值趋0，故全体部分和也取此极限。原级数条件收敛，不能引用重排不变性；所得结果确与 $\ln2$ 不同。</p>
 </details>
 
-<h2 id="section-9">7. 二重级数：两个截止下标必须各自趋大</h2>
+<h2 id="section-8">7. 二重级数：两个截止下标必须各自趋大</h2>
 <p>给出数组 $a_{kl}$，以第一下标表示行、第二下标表示列。矩形部分和
 $$
 S_{mn}=\sum_{k=1}^m\sum_{l=1}^na_{kl}.
@@ -368,10 +323,6 @@ $(\ln2-1/4)/6$。相邻边长截断 $S_{N,N+1}$ 则趋 $(\ln2-5/8)/6$；这些�
 <p>若 $\sum_{k,l}|a_{kl}|&lt;\infty$，即非负矩形和有有限上界，则任意遗漏大有限矩形之外的项，其绝对和都可以统一做小。所以矩形、逐行、逐列以及枚举所有项的次对角线求和都给同一个结果。</p>
 <p>对于非负数组，可先做其中一个累次和：若结果有限，就同时证明绝对收敛，换序合法。这正是下面原题提示的实际用法。</p>
 <h3>教材原题·第四章题3</h3>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 题目指定哪种截止方式，就先保留哪种有限和；换成累次和前必须证明换序合法。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 求下列二重级数之和：</p>
 <p>$$
 \begin{aligned}
@@ -384,6 +335,7 @@ $$</p>
 <p><strong>原提示。</strong> 上述级数均绝对收敛，因此它们的和与求和次序无关。不妨先对 $n$ 求和。</p>
 <details class="answer"><summary>完整答案：先求指数方向的几何和</summary>
 
+<p class="method"><strong>关键方法：</strong> 题目指定哪种截止方式，就先保留哪种有限和；换成累次和前必须证明换序合法。</p>
 <p>各项均非负，先求 $n$ 的几何和后，得到关于 $m$ 的收敛正项级数，也就直接验证了原题提示的绝对收敛。</p>
 <p>所用常数不必另背：将 $1/(1+t)$ 的有限几何和在 $[0,1]$ 积分，积分余项模不超过 $1/(N+2)$，得到 $1-1/2+1/3-\cdots=\ln2$；将 $1/(1+t^2)$ 同样处理，得到 $1-1/3+1/5-\cdots=\arctan1=\pi/4$。有限式的余项负责允许取极限。</p>
 <p>(1) 固定 $m\ge2$，
@@ -427,7 +379,7 @@ $$
 <p>当 $|a|&lt;1,|b|&lt;1$，绝对和为 $1/[(1-|a|)(1-|b|)]&lt;\infty$，所以任意枚举均取 $1/[(1-a)(1-b)]$。若 $a=b=-1$，矩形和随边长奇偶变化，无共同极限；分式 $1/4$ 只是另种延伸表达的值，不能称原二重级数的普通和。</p>
 </details>
 
-<h2 id="section-10">8. 柯西乘积：有限卷积何时能传到无限</h2>
+<h2 id="section-9">8. 柯西乘积：有限卷积何时能传到无限</h2>
 <p>有限多项式相乘时，相同幂次 $n$ 的系数来自所有 $k+l=n$，所以定义
 $$
 w_n=\sum_{k=0}^nu_kv_{n-k}.
@@ -466,7 +418,7 @@ $|w_n|\ge2(n+1)/(n+2)\to2$，所以乘积通项不趋0，级数发散。Mertens�
 <p>顶端 $w_k=\sum u_lv_{k-l}$ 是有限卷积；中间两种写法是累次和，下方双下标记号是共同矩形极限。原页直接并列各式，没有在每一行重写假设；正文必须先检查绝对收敛或具体的放宽条件，才能建立等号。下半页已进入函数级数，归下一课。</p>
 </details>
 
-<h2 id="section-11">选法回路与最小记忆包</h2>
+<h2 id="section-10">选法回路与最小记忆包</h2>
 <p>先问“求普通和还是判收敛”→检查原定义域与通项→有有限消项先算有限和→否则取模判断绝对→振荡另用Dirichlet→遇到换序、分组、乘法再检查相应条件。算出和后，反查首项、符号、参数范围和剩余误差。</p>
 <div class="tablewrap"><table>
 <thead>
@@ -512,28 +464,6 @@ $|w_n|\ge2(n+1)/(n+2)\to2$，所以乘积通项不趋0，级数发散。Mertens�
 <td>至少一绝对且另一收敛足以合法</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-12">快速检查与反馈</h2>
-<blockquote>
-<p>[!question] 自检1：$u_n\to0$、$\sum|u_n|$ 发散，分别还能推出什么，不能推出什么？</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
-<blockquote>
-<p>[!question] 自检2：某个矩形、正方形或累次极限算出来，为什么仍可能没有二重级数的和？</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
-<blockquote>
-<p>[!question] 自检3：看见“换序”时，用什么条件为这一步负责？两种同式变形是否算两条不同条件？</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
-<h2 id="section-13">来源依据</h2>
+<h2 id="section-11">来源依据</h2>
 <p>教材第三版§4.1—4.2，书页48—52（PDF67—71上），以及书页63的复数级数判别补充（PDF82下）；教师10月14日第4页下至第7页上。定义、各判别法、并项/拆项/重排、三种乘积条件、二重级数三个反例均有正文解释。课后题1—3全部原文与答案、随堂4.1四问随考点排列。八道A/B/C题及推理图为自编补充；教材Kelvin细算作为折叠逻辑反例，不把背景人物史列为必背。</p>
-<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-15-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 15 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-15-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-15-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 15 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-15-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

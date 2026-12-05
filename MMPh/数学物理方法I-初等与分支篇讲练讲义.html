@@ -1,70 +1,12 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-初等与分支篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第08课：复初等函数</a><a href="#section-2">第09课：多值函数与单值分支</a></nav></details><h1>数学物理方法 I · 初等与分支篇讲练讲义</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-初等与分支篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第08课：复初等函数</a><a href="#section-2">第09课：多值函数与单值分支</a></nav></details><h1>数学物理方法 I · 初等与分支篇讲练讲义</h1>
 <p>第08—09课：复初等函数、多值函数与单值分支。含16道自编分层练习、即时变式及折叠解析。</p>
 <p>先用定义域和独立约束选法，再代入；涉及分支先写宗量、角区间、基点值和允许路径。</p>
 <p>教材课后原题已附在相应考点后；完整题号索引见<a href="教材习题覆盖总账.html">教材习题覆盖总账</a>。原题与自编题分别列出，答案先折叠，作答后核对。</p>
-<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
-<p><strong>做题阅读顺序：</strong> 各课先看入口带练与单步变式，再沿“题干信号—落笔动作—条件检查”进入正文和教材原题；完整定义与关键推理保留。原分层训练不变，入口题与变式另列。</p>
+<p>概念与方法见正文；题目随相关知识排列，解析突出关键方法。复习见<a href="做题回想册.html">做题回想册</a>与<a href="复习安排.html">复习安排</a>。</p>
 <h2 id="section-1">第08课：复初等函数</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：复数指数形式、复导数、解析性</p>
-<!-- PROBLEM-FIRST:START -->
 <p><a id="route-08"></a></p>
-<h3>做题入口：复三角方程，先变成指数代数方程</h3>
-<p><strong>入口带练（自编）。</strong> 求 $\sin z=2$ 的全部复数解。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
-<details class="hint"><summary>提示1：先认对象</summary>
-
-<p>用 $\sin z=(e^{iz}-e^{-iz})/(2i)$。</p>
-</details>
-
-<details class="hint"><summary>提示2：再选方法</summary>
-
-<p>令 $w=e^{iz}\ne0$，先解 $w$，再恢复模与辐角。</p>
-</details>
-
-<details class="answer"><summary>完整带练：选法、计算与检查</summary>
-
-<p>原式化为 $w-w^{-1}=4i$，即 $w^2-4iw-1=0$，故 $w=i(2\pm\sqrt3)$。设 $z=x+iy$，则 $e^{iz}=e^{-y}e^{ix}$。两根的辐角均为 $\pi/2+2k\pi$，模为互为倒数的两个正数。因此
-$$
-\boxed{z=\frac\pi2+2k\pi\pm i\ln(2+\sqrt3),\quad k\in\mathbb Z.}
-$$
-核验 $\sin(\pi/2+iy)=\cosh y$，并用 $\cosh\ln(2+\sqrt3)=2$。实数范围的 $|\sin x|\le1$ 不能限制复正弦。</p>
-</details>
-
-<p><strong>单步变式（自编）。</strong> $\cos z=2$ 的全部解？</p>
-<details class="answer"><summary>变式答案</summary>
-
-<p>$z=2k\pi\pm i\ln(2+\sqrt3)$。同样令 $w=e^{iz}$，得 $w+w^{-1}=4$，两根为 $2\pm\sqrt3$，均为正实数。</p>
-</details>
-
-<h4>从这道题读正文</h4>
-<p>第3节学指数的模与周期；第4节将三角函数代数化；第5节对照双曲函数，避免实数经验误用。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>题干信号</th>
-<th>落笔动作</th>
-<th>必查条件或反例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>指数等于给定非零数</td>
-<td>比较模与全部辐角</td>
-<td>指数永远不为0</td>
-</tr>
-<tr>
-<td>三角或双曲方程</td>
-<td>设指数为新未知数，解代数方程再恢复</td>
-<td>保留全部周期，删去不允许的零根</td>
-</tr>
-<tr>
-<td>有理式与整数幂</td>
-<td>先登记定义域，再约分或因式分解</td>
-<td>约分不自动补回原来缺的点</td>
-</tr>
-</tbody></table></div>
-<p><strong>回到教材原题：</strong> 第一章题2；第二章题6七个方程及题7单位根与乘积。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
-<!-- PROBLEM-FIRST:END -->
-
-<h3>本课目标与知识点</h3>
+<h3>本课内容</h3>
 <p>核心：<a href="知识点/有理函数与整数幂.html">有理函数与整数幂</a>、<a href="知识点/复指数与三角双曲函数.html">复指数与三角双曲函数</a>。本课把实数域熟悉的函数搬到复数域，但每次都重新检查定义域、周期、零点与取值范围。先用通式组织条件，再代入题目；结构恒等式的不同变形不算多条独立约束。</p>
 <h3>1. 直观入口：长度和方向分开变化</h3>
 <p>第一课的 $e^{iy}=\cos y+i\sin y$ 在单位圆上转动。现在再乘正实数 $e^x$：</p>
@@ -127,14 +69,11 @@ $$</p>
 <p>$e^z$ 在有限全平面解析，但沿正实轴模趋无穷、沿负实轴趋零，因此在复无穷远没有统一极限，也不能在那里补成有限解析函数。</p>
 <p>复函数通常没有实函数那种中值等式：取 $f(z)=e^z$，线段端点 $0,2\pi i$ 的函数值都为1，割线商为0；但沿线段处处 $f'(z)=e^z\ne0$，找不到中间点使导数等于割线商。这补全教材练习2.5对应的反例，不能用复中值等式偷代前面充分性证明中的实变量步骤。</p>
 <h4>教材原题·第一章题2：实部、虚部、模和辐角</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先选实虚部分拆或指数形式；全部辐角要保留 $2k\pi$。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 写出下列复数的实部、虚部、模和辐角：</p>
 <p>(1) $1+i\sqrt3$；(2) $e^{i\sin x}$，$x$ 为实数；(3) $e^{iz}$；(4) $e^z$；(5) $e^{i\phi(x)}$，$\phi(x)$ 是实变数 $x$ 的实函数；(6) $1-\cos\alpha+i\sin\alpha$，$0\le\alpha&lt;2\pi$。</p>
 <details class="answer"><summary>完整答案与退化点</summary>
 
+<p class="method"><strong>关键方法：</strong> 先选实虚部分拆或指数形式；全部辐角要保留 $2k\pi$。</p>
 <p>对(3)(4)设 $z=x+iy$，其中 $x,y$ 均实；表中 $k\in\mathbb Z$。</p>
 <div class="tablewrap"><table>
 <thead>
@@ -243,6 +182,24 @@ $$</p>
 <p>定义域要求 $\cos z\ne0$。方程推出 $\sin z-i\cos z=-ie^{iz}=0$，与指数不为零矛盾，因此无解。不能认为复三角函数一定取到所有复数值。</p>
 </details>
 
+<h4>补充题：复三角方程，先变成指数代数方程</h4>
+<p>求 $\sin z=2$ 的全部复数解。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 令 $w=e^{iz}$，先解代数方程，再恢复全部周期。</p>
+<p>原式化为 $w-w^{-1}=4i$，即 $w^2-4iw-1=0$，故 $w=i(2\pm\sqrt3)$。设 $z=x+iy$，则 $e^{iz}=e^{-y}e^{ix}$。两根的辐角均为 $\pi/2+2k\pi$，模为互为倒数的两个正数。因此
+$$
+\boxed{z=\frac\pi2+2k\pi\pm i\ln(2+\sqrt3),\quad k\in\mathbb Z.}
+$$
+核验 $\sin(\pi/2+iy)=\cosh y$，并用 $\cosh\ln(2+\sqrt3)=2$。实数范围的 $|\sin x|\le1$ 不能限制复正弦。</p>
+</details>
+
+<p><strong>变式。</strong> $\cos z=2$ 的全部解？</p>
+<details class="answer"><summary>解析</summary>
+
+<p>$z=2k\pi\pm i\ln(2+\sqrt3)$。同样令 $w=e^{iz}$，得 $w+w^{-1}=4$，两根为 $2\pm\sqrt3$，均为正实数。</p>
+</details>
+
 <h3>5. 双曲函数与教师的快度拓展</h3>
 <p>对复数定义 $\sinh z=(e^z-e^{-z})/2$、$\cosh z=(e^z+e^{-z})/2$，旧记号 $\operatorname{sh},\operatorname{ch}$ 与它们相同。其余四种为比值或倒数：$\tanh=\sinh/\cosh$、$\coth=\cosh/\sinh$、$\operatorname{sech}=1/\cosh$、$\operatorname{csch}=1/\sinh$。</p>
 <p>由指数定义直接得</p>
@@ -270,14 +227,11 @@ $$</p>
 $$</p>
 <p>所以快度相减，把分式速度变换化为加减。若有横向速度 $u_y$，则 $u'_y=u_y/[\gamma(1-u_xv/c^2)]$，不能对它直接套一维快度相减。这是教师应用拓展，不把相对论推作本课新的整章前置。</p>
 <h4>教材原题·第二章题6：解复三角与双曲方程</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 把三角或双曲函数改写成指数，设非零新未知数，解完代数方程后恢复全部周期。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 解下列方程：</p>
 <p>(1) $\sin z=3/4+i/4$；(2) $\cos z=4$；(3) $\tan z=i$；(4) $2\cosh^2z-3\cosh z+1=0$。</p>
 <details class="answer"><summary>完整答案：指数代换、全部整数族与无解检查</summary>
 
+<p class="method"><strong>关键方法：</strong> 把三角或双曲函数改写成指数，设非零新未知数，解完代数方程后恢复全部周期。</p>
 <p>(1) 令 $q=e^{iz}\ne0$，则 $q^2-2iwq-1=0$，其中 $w=(3+i)/4$。算得
 $$
 q=iw\pm\sqrt{1-w^2}=\frac{1+i}{2}\quad\text{或}\quad -1+i.
@@ -301,15 +255,12 @@ $$</p>
 
 
 <h4>教材原题·第二章题7：单位根及正弦乘积</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先列单位根，再按共轭根或 $x^n-1$ 的因式分解处理乘积；留心被除掉的零因子。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> (1) 求解方程 $(1-z)^n-1=0$；</p>
 <p>(2) 证明 $\sin(\pi/n)\sin(2\pi/n)\cdots\sin((n-1)\pi/n)=n/2^{n-1}$。</p>
 <p>按此类单位根题的 $n\in\mathbb Z_{&gt;0}$ 处理；第(2)问 $n=1$ 按空乘积为1成立。</p>
 <details class="answer"><summary>完整答案与证明</summary>
 
+<p class="method"><strong>关键方法：</strong> 先列单位根，再按共轭根或 $x^n-1$ 的因式分解处理乘积；留心被除掉的零因子。</p>
 <p>(1) $1-z$ 为 $n$ 次单位根：
 $$
 \boxed{z=1-e^{2\pi ik/n},\quad k=0,1,\ldots,n-1.}
@@ -432,81 +383,12 @@ $$
 <td>非整数幂另查分支</td>
 </tr>
 </tbody></table></div>
-<blockquote>
-<p>[!question] 自检1：$|e^z|$ 与 $\operatorname{Re}e^z$ 分别是什么？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!question] 自检2：为什么反解 $e^{iz}$ 后不能只留下一个 $z$？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!note] 反馈：独立完成题号、分母/周期遗漏及卡住步骤可写入笔记。</p>
-</blockquote>
 <h3>来源依据</h3>
 <p>9月18日手写讲义第4—13页；教材第三版§2.4，书页17—19、PDF36—38页。原页09按原貌保留；例1—3及练习均为自编训练。原讲义中多项式因式分解的乘积上下标按“次数为n时恰有n个一次因子（含重数）”理解，未改原图。保角性专节§2.5不是本课覆盖范围，第06—07课已讲导数几何的基础部分。exponential function译指数函数，hyperbolic functions译双曲函数；两者的标准定义、直观含义及用法均在正文展开。</p>
 <h2 id="section-2">第09课：多值函数与单值分支</h2>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：辐角、复指数、解析区域与第07课闭路障碍</p>
-<!-- PROBLEM-FIRST:START -->
 <p><a id="route-09"></a></p>
-<h3>做题入口：绕行以后有没有变值，沿路追踪</h3>
-<p><strong>入口带练（自编）。</strong> 从 $z=1$、$\sqrt z=1$ 出发，沿 $z(t)=e^{it}$、$0\le t\le2\pi$ 连续追踪平方根，终点取什么值？ 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
-<details class="hint"><summary>提示1：先认对象</summary>
-
-<p>沿路连续记录的角从0增长到 $2\pi$。</p>
-</details>
-
-<details class="hint"><summary>提示2：再选方法</summary>
-
-<p>不要走到负实轴后把角突然跳回主值；根的角是原角的一半。</p>
-</details>
-
-<img src="媒体库/做题入口09-绕行.png" alt="做题入口09-绕行" loading="lazy">
-
-<p>左图记录 $z$ 逆时针一圈；右图记录 $w=\sqrt z$ 从1沿上半圆走到 $-1$。两个图的输入角与输出角分别为 $t$、$t/2$。</p>
-<details class="answer"><summary>完整带练：选法、计算与检查</summary>
-
-<p>沿路根值只能连续取为 $w(t)=e^{it/2}$，起点为1，终点为 $e^{i\pi}=-1$。输入回到1，连续追踪的值没有回来，说明0是平方根的分支点。固定割线域 $\mathbb C\setminus(-\infty,0]$ 的主分支不能容纳这整条圆周；越过割线的追踪是在继续选择局部解析值，不能说主分支在原域里绕了一圈后自相矛盾。</p>
-</details>
-
-<p><strong>单步变式（自编）。</strong> 沿同一方向绕两圈，终点是多少？</p>
-<details class="answer"><summary>变式答案</summary>
-
-<p>$e^{i4\pi/2}=1$。一般 $n$ 次根一圈乘 $e^{2\pi i/n}$，是否还原取决于实际累计转角。</p>
-</details>
-
-<h4>从这道题读正文</h4>
-<p>第2—3节分清全部值、主值与分支；第4—5节跟踪绕行；第6—7节处理对数、复幂及复合函数。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>题干信号</th>
-<th>落笔动作</th>
-<th>必查条件或反例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>求全部值</td>
-<td>先写全部辐角或全部对数值</td>
-<td>不能只给主值</td>
-</tr>
-<tr>
-<td>指定基点、割线、上岸下岸</td>
-<td>选角区间，再用初值固定分支</td>
-<td>不同因子的主值不能随意各取</td>
-</tr>
-<tr>
-<td>问分支点、绕行变化</td>
-<td>数局部零极点阶数，累加转角</td>
-<td>无穷远用倒数坐标另判</td>
-</tr>
-</tbody></table></div>
-<p><strong>回到教材原题：</strong> 第二章题8—15；第三章题6(2)再将岸值用于积分。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
-<!-- PROBLEM-FIRST:END -->
-
-<h3>本课目标与知识点</h3>
+<h3>本课内容</h3>
 <p>核心：<a href="知识点/辐角分支.html">辐角分支</a>、<a href="知识点/根式分支与割线.html">根式分支与割线</a>、<a href="知识点/黎曼面.html">黎曼面</a>。本课解决开方、对数等逆运算的共同困难：一个输入为什么对应多个值，怎样连续地选择一个值，为什么绕路会改变结果。</p>
 <h3>1. 直观入口：记录位置，还要记录绕过几圈</h3>
 <p>$e^w=z$ 的输出 $z$ 只记录方向模整圈的结果，丢掉了输入虚部中的整圈次数。反求 $w$ 时，必须把这些可能性全部找回来。平方同样把角度翻倍，因此反求平方根时会留下两个相反数。</p>
@@ -555,6 +437,23 @@ $$</p>
 <p>若根内函数局部写成 $F(z)=(z-a)^m g(z)$，其中 $g$ 在该点解析且 $g(a)\ne0$，$m$ 可为负整数（表示极点阶数的负值），则 $F^{1/n}$ 绕一次乘 $e^{2\pi i m/n}$。还原所需最少圈数为 $n/\gcd(n,|m|)$（$m=0$ 时为1）。分支发生当且仅当 $m$ 不是 $n$ 的倍数。</p>
 <p>这里“极点”只先用它的局部形式认识：若 $F=g(z)/(z-a)^p$、$g(a)\ne0$、$p$ 为正整数，分母令模趋无穷，这种点叫 $p$ 阶极点，所以对应 $m=-p$。$\gcd$ 表示最大公约数；最少圈数是在找最小正整数 $j$，使 $mj$ 可被 $n$ 整除。后面讨论孤立奇点时再系统整理极点。</p>
 <p>例如 $\sqrt{z^2}$ 可取两支 $z$、$-z$，0不是分支点；$\sqrt z$ 的0才是。只凭“根号内部等于零”会误判。</p>
+<h4>补充题：绕行以后有没有变值，沿路追踪</h4>
+<p>从 $z=1$、$\sqrt z=1$ 出发，沿 $z(t)=e^{it}$、$0\le t\le2\pi$ 连续追踪平方根，终点取什么值？</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 连续累积辐角，再除以根指数。</p>
+<p>沿路根值只能连续取为 $w(t)=e^{it/2}$，起点为1，终点为 $e^{i\pi}=-1$。输入回到1，连续追踪的值没有回来，说明0是平方根的分支点。固定割线域 $\mathbb C\setminus(-\infty,0]$ 的主分支不能容纳这整条圆周；越过割线的追踪是在继续选择局部解析值，不能说主分支在原域里绕了一圈后自相矛盾。</p>
+<img src="媒体库/做题入口09-绕行.png" alt="做题入口09-绕行" loading="lazy">
+
+<p>左图记录 $z$ 逆时针一圈；右图记录 $w=\sqrt z$ 从1沿上半圆走到 $-1$。两个图的输入角与输出角分别为 $t$、$t/2$。</p>
+</details>
+
+<p><strong>变式。</strong> 沿同一方向绕两圈，终点是多少？</p>
+<details class="answer"><summary>解析</summary>
+
+<p>$e^{i4\pi/2}=1$。一般 $n$ 次根一圈乘 $e^{2\pi i/n}$，是否还原取决于实际累计转角。</p>
+</details>
+
 <h3>5. 两分支点根式：计总转角，核对无穷远</h3>
 <p>设 $a\ne b$，$w^2=(z-a)(z-b)$。分别绕 $a$、$b$ 一圈都变号；同时包围二者绕一圈，两个因子的角各增加 $2\pi$，宗量总角增加 $4\pi$，根的角增加 $2\pi$，所以还原。</p>
 <img src="媒体库/第09课-双分支点-原页14.png" alt="第09课-双分支点-原页14" loading="lazy">
@@ -571,14 +470,11 @@ $$</p>
 <p>自编：$f^2=z$，从 $z=1,f=1$ 出发，到 $z=i$。若沿第一象限短圆弧，连续角为 $\pi/2$，得 $e^{i\pi/4}$；若先多逆时针绕原点一圈再沿同一短弧，连续角为 $5\pi/2$，得 $e^{5i\pi/4}=-e^{i\pi/4}$。</p>
 <p>两条路终点相同，历史不同；如果题目已限定不许穿过某割线，多绕一圈的路线可能不再允许，须先检查路径是否在指定域内。</p>
 <h4>教材原题·第二章题9：分支点及绕行变化</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先找各因子的局部阶数，计算绕行的总因子；无穷远另用倒数坐标判断。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 找出下列多值函数的分支点，并讨论 $z$ 绕一个分支点移动一周回到原处后多值函数值的变化。如果同时绕两个、三个，乃至更多个分支点一周，多值函数的值又如何变化？</p>
 <p>(1) $\sqrt{(z-a)(z-b)},a\ne b$；(2) $\sqrt[3]{(z-a)(z-b)},a\ne b$；(3) $\sqrt{1-z^3}$；(4) $\sqrt[3]{1-z^3}$；(5) $\ln(z^2+1)$；(6) $\ln\cos z$。</p>
 <details class="answer"><summary>完整答案：有限点计重数，无穷远另换坐标</summary>
 
+<p class="method"><strong>关键方法：</strong> 先找各因子的局部阶数，计算绕行的总因子；无穷远另用倒数坐标判断。</p>
 <p>以下有限点回路均指逆时针。若 $P$ 在点 $a$ 有 $m$ 重零点，沿小圈 $P$ 的连续辐角增加 $2\pi m$；$q$ 次根乘 $e^{2\pi im/q}$，对数增加 $2\pi im$。同时绕多个有限点，将带绕数的重数相加。</p>
 <div class="tablewrap"><table>
 <thead>
@@ -640,31 +536,25 @@ $$</p>
 
 
 <h4>教材原题·第二章题10：割线两岸与三个分支</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先由割线与基点固定角区间，再沿上下两岸连续读角，不对每个因子任意取主值。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 规定在图2.10所示割线上岸 $\arg(z-2)=0$，求多值函数 $w=z\sqrt[3]{z-2}$ 在割线下岸 $z=3$ 处的数值。又问：这个多值函数有几个单值分支？求出它在其他分支中割线下岸 $z=3$ 处的值。</p>
 <img src="媒体库/第二章习题-图2-10原图.png" alt="第二章习题-图2-10原图" loading="lazy">
 
 <p>原图割线从2沿正实轴到无穷远。上岸取角0，则同一连续分支的下岸角为 $2\pi$，而不是又重置为0。</p>
 <details class="answer"><summary>完整答案</summary>
 
+<p class="method"><strong>关键方法：</strong> 先由割线与基点固定角区间，再沿上下两岸连续读角，不对每个因子任意取主值。</p>
 <p>在题设所选分支上，$z=3$ 下岸的根式为 $e^{2\pi i/3}$，故 $w=3e^{2\pi i/3}$。共3个单值分支，相邻分支相乘 $e^{2\pi i/3}$；另外两个分支的同位置值为 $3e^{4\pi i/3}$ 和3。三者为同一立方关系的全部根，模均为3。</p>
 </details>
 
 
 <h4>教材原题·第二章题11：指定圆上的连续跟踪</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 把路径参数和初始值一起登记，连续累加角变化；终点复数相同不保证值相同。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 规定函数 $w=\sqrt{z^2-2z+2}$ 在 $z=0$ 时 $w=\sqrt2$，求当 $z$ 由原点出发沿圆 $|z-(1+i)|=\sqrt2$ 逆时针通过 $z=2$ 时的函数值。当 $z$ 继续沿该圆移动而回到原点时，函数值又如何？</p>
 <img src="媒体库/第二章习题11-圆路径.png" alt="第二章习题11-圆路径" loading="lazy">
 
 <p>教学图：从0逆时针出发，先走下方蓝弧到2，不是先走上方长弧。分支点 $1+i$ 在圆内，$1-i$ 在圆外。</p>
 <details class="answer"><summary>完整答案</summary>
 
+<p class="method"><strong>关键方法：</strong> 把路径参数和初始值一起登记，连续累加角变化；终点复数相同不保证值相同。</p>
 <p>令 $Q(z)=(z-1)^2+1=(z-1-i)(z-1+i)$。沿最先通过2的下方圆弧，$0\le x\le2$、$1-\sqrt2\le y\le0$，故
 $$
 \operatorname{Re}Q=(x-1)^2-y^2+1\ge1-(\sqrt2-1)^2&gt;0.
@@ -690,16 +580,13 @@ $$</p>
 <p>且各输入都须在相应支域。例：$z_1=z_2=e^{3\pi i/4}$ 均不在割线上，主对数之和为 $3\pi i/2$，而乘积 $-i$ 的主对数为 $-\pi i/2$，相差 $2\pi i$。</p>
 <p>平方根也不能无条件分配到乘积：以点值主平方根计算，$\sqrt{(-1)(-1)}=1$，而 $\sqrt{-1}\sqrt{-1}=i^2=-1$。若分支与路径已相容，等式才可另行验证。</p>
 <h4>教材原题·第二章题12：不同割线怎样决定对数值</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 每小问单独画割线并登记角区间；不同割线定义的对数值不能混算。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 已知 $w=\ln(1-z^2)$，规定 $w(0)=0$，讨论当 $z$ 限制在图2.11(a)、(b)中时的 $w(3)$ 值。若作割线如图2.11(c)，则在割线上、下岸 $z=3$ 处 $w$ 又取何值？</p>
 <img src="媒体库/第二章习题-图2-11原图.png" alt="第二章习题-图2-11原图" loading="lazy">
 
 <p>原图(a)在 $-1$ 与1间的割线向上拱，(b)向下拱，(c)从两分支点分别沿实轴向外。不是把不同图中的函数值都取成同一个主对数。</p>
 <details class="answer"><summary>完整答案及逐图带读</summary>
 
+<p class="method"><strong>关键方法：</strong> 每小问单独画割线并登记角区间；不同割线定义的对数值不能混算。</p>
 <p>模的部分均为 $\ln|1-3^2|=\ln8$，差别在连续辐角。</p>
 <img src="媒体库/第二章习题12-a路径.png" alt="第二章习题12-a路径" loading="lazy">
 
@@ -725,14 +612,11 @@ $$</p>
 $$</p>
 <p>例如 $\sin w=z$，设 $t=e^{iw}\ne0$，则 $t^2-2izt-1=0$，所以 $t=iz\pm\sqrt{1-z^2}$，再用 $w=-i\log t$ 恢复全部值。这给出第一式的来源。余弦同理由 $t^2-2zt+1=0$；正切令 $t=e^{2iw}$，得到 $t=(1+iz)/(1-iz)$。$z=\pm i$ 时正切反解没有有限解，须单独剔除。不能把这些式子作为任意独立“主值按钮”的组合而期待分支自动一致。</p>
 <h4>教材原题·第二章题8：复合之后还多值吗</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先将全部可能值写成整数指标族，再看复合运算是否把多值差异消掉。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 判断下列哪些是函数，哪些是多值函数：</p>
 <p>(1) $\sqrt{z^2-1}$；(2) $z+\sqrt{z-1}$；(3) $\sin\sqrt z$；(4) $\cos\sqrt z$；(5) $\sin\sqrt z/\sqrt z$；(6) $\cos\sqrt z/\sqrt z$；(7) $\ln\sin z$；(8) $\sin(i\ln z)$。</p>
 <details class="answer"><summary>完整答案：把内部所有可能值代入外层再比较</summary>
 
+<p class="method"><strong>关键方法：</strong> 先将全部可能值写成整数指标族，再看复合运算是否把多值差异消掉。</p>
 <p>(1)(2)(3)(6)(7)一般仍多值；(4)(5)(8)单值。</p>
 <p>根式两值互为相反数，故(3)外层正弦为奇函数，通常仍给两值；(4)余弦为偶函数，两值输出相同；(5)分子分母同时变号，比值不变，$z=0$ 原式为 $0/0$，可连续补值1；(6)分子不变、分母变号，通常仍给两值，0处未定义。个别点两个分支恰巧数值相同，不改变整个多值对应的分类。</p>
 <p>(7)在 $\sin z\ne0$ 处，对数仍有 $2\pi ik$ 的无穷多个值。对(8)，令 $L$ 为任意对数值，换 $L\mapsto L+2\pi ik$ 后 $iL$ 减少 $2\pi k$，正弦不变；而且
@@ -744,14 +628,11 @@ $$
 
 
 <h4>教材原题·第二章题13：指定点的全部可能值</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 用全部对数值定义复幂，再检查不同整数指标是否给相同结果。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 求下列多值函数在指定点的全部可能取值：</p>
 <p>(1) $\ln z,\ z=1,i,-1,1+i$；(2) $z^i,\ z=2,i,-1,1+i$。</p>
 <details class="answer"><summary>全部8个指定点的答案</summary>
 
+<p class="method"><strong>关键方法：</strong> 用全部对数值定义复幂，再检查不同整数指标是否给相同结果。</p>
 <p>通式为 $\ln z=\ln r+i(\theta+2\pi k)$、$z^i=e^{-\theta-2\pi k}e^{i\ln r}$，$k\in\mathbb Z$。</p>
 <div class="tablewrap"><table>
 <thead>
@@ -806,13 +687,10 @@ $$
 
 
 <h4>教材原题·第二章题14：割线连接两分支点及无穷远取值</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 先核对无穷远处要求的归一化，再选同一根式分支；上下岸用连续跟踪验证。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 已知多值函数 $f(z)=z^{-p}(1-z)^p$，$p$ 为实数。若在实轴上沿0到1作割线，规定割线上岸 $\arg z=\arg(1-z)=0$，试求 $f(\pm i)$ 和 $f(\infty)$。</p>
 <details class="answer"><summary>完整答案：组合对数的辐角不能分别重置</summary>
 
+<p class="method"><strong>关键方法：</strong> 先核对无穷远处要求的归一化，再选同一根式分支；上下岸用连续跟踪验证。</p>
 <p>设 $q=(1-z)/z$。在上岸 $0&lt;x&lt;1$，$q$ 从正实轴的下侧逼近，题设使其连续辐角为 $0^-$；在整个割平面中可以用 $\arg q\in(-2\pi,0)$ 表示这一分支。于是
 $$
 q(i)=-1-i,\quad \arg q(i)=-3\pi/4;
@@ -829,16 +707,13 @@ $z\to\infty$ 时 $q\to-1$，同一分支的连续辐角趋 $-\pi$，故 $\boxed{
 
 
 <h4>教材原题·第二章题15：反正切分支与导数</h4>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 从对数表达式规定反正切分支；求导前先列分支点与割线，导数公式不能代替分支条件。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> $\arctan z=(2i)^{-1}\ln[(1+iz)/(1-iz)]$。若作割线如图2.12，并规定 $\arctan z|_{z=0}=\pi$，求函数在 $z=2$ 处的导数值。</p>
 <img src="媒体库/第二章习题-图2-12原图.png" alt="第二章习题-图2-12原图" loading="lazy">
 
 <p>原图割线从 $\pm i$ 沿虚轴分别向上、向下延伸，0和2在允许域内。给定0点值固定一个分支，但求导会消去分支间的加性常数。</p>
 <details class="answer"><summary>完整答案</summary>
 
+<p class="method"><strong>关键方法：</strong> 从对数表达式规定反正切分支；求导前先列分支点与割线，导数公式不能代替分支条件。</p>
 <p>在指定解析支内，对数求导给
 $$
 \frac d{dz}\arctan z
@@ -961,19 +836,6 @@ $$
 <td>根式有限页，对数无限页</td>
 </tr>
 </tbody></table></div>
-<blockquote>
-<p>[!question] 自检1：为什么平方根的割线可以换，而分支点不能靠换线消去？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!question] 自检2：两个有限分支点为什么不自动意味着无穷远也分支？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!note] 反馈：记录题号、所用角区间、是否漏初值或绕行历史。</p>
-</blockquote>
 <h3>来源依据</h3>
 <p>教师9月23日PDF第1—17页（第15页为空白），教材第三版§2.6书页21—27（PDF40—46页）。原页14保留原貌；其余例题和练习明确为自编。教师“分支点相交”的直观说法以本课局部绕行判据精确化；二次根式无穷远的前后简记按倒数坐标勘误。branch为分支，branch point为分支点，branch cut为割线，Riemann surface为黎曼面；它们的数学含义和直观角色分别在正文定义。第08—09课不等于覆盖保角变换专节§2.5或本学期所有后续材料。</p>
-<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第08课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第08课：作答与不确定处" aria-label="第08课：作答与不确定处的回答与不确定处"></textarea></label><label>第09课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第09课：作答与不确定处" aria-label="第09课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-branches-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 branches 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-branches-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第08课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第08课：作答与不确定处" aria-label="第08课：作答与不确定处的回答与不确定处"></textarea></label><label>第09课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第09课：作答与不确定处" aria-label="第09课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-branches-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 branches 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-branches-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

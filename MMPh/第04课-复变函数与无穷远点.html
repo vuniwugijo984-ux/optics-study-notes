@@ -1,69 +1,13 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04课-复变函数与无穷远点 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-04">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：求像集，需要把答案反向验一遍</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 底层引线：平面上的每个点，都能有一个输出位置</a><a href="#section-4">2. 正式定义：对应关系和定义域缺一不可</a><a href="#section-5">3. 把复函数拆成两个实函数</a><a href="#section-6">4. 平方映射：半径平方、方向加倍</a><a href="#section-7">5. 无穷远点：方向可以不同，离原点都越来越远</a><a href="#section-8">6. 黎曼球面：为什么各个方向会到同一个点</a><a href="#section-9">7. 倒数变换：把远处搬到原点附近</a><a href="#section-10">8. 考点总结：选择适合对象的表示</a><a href="#section-11">9. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第04课：复变函数与无穷远点</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第04课-复变函数与无穷远点 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-04">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 底层引线：平面上的每个点，都能有一个输出位置</a><a href="#section-3">2. 正式定义：对应关系和定义域缺一不可</a><a href="#section-4">3. 把复函数拆成两个实函数</a><a href="#section-5">4. 平方映射：半径平方、方向加倍</a><a href="#section-6">5. 无穷远点：方向可以不同，离原点都越来越远</a><a href="#section-7">6. 黎曼球面：为什么各个方向会到同一个点</a><a href="#section-8">7. 倒数变换：把远处搬到原点附近</a><a href="#section-9">8. 考点总结：选择适合对象的表示</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第04课：复变函数与无穷远点</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第01—03课</p>
-<!-- PROBLEM-FIRST:START -->
 <p><a id="route-04"></a></p>
-<h2 id="section-1">做题入口：求像集，需要把答案反向验一遍</h2>
-<p><strong>入口带练（自编）。</strong> 求 $w=z^2$ 将第一象限 $x&gt;0,y&gt;0$ 映到的集合。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
-<details class="hint"><summary>提示1：先认对象</summary>
-
-<p>写 $z=re^{i\theta}$。</p>
-</details>
-
-<details class="hint"><summary>提示2：再选方法</summary>
-
-<p>先找所有可能输出，再检查所写的每个输出能否找到原像。</p>
-</details>
-
-<img src="媒体库/做题入口04-平方映射.png" alt="做题入口04-平方映射" loading="lazy">
-
-<p>左图是 $z$ 平面的第一象限，右图是 $w$ 平面的上半平面。半径 $r$ 变成 $r^2$，角 $\theta$ 变成 $2\theta$；两条不取的边射线分别映到正、负实轴。</p>
-<details class="answer"><summary>完整带练：选法、计算与检查</summary>
-
-<p>原域满足 $r&gt;0$、$0&lt;\theta&lt;\pi/2$。平方后 $w=r^2e^{2i\theta}$，故 $|w|&gt;0$、$0&lt;\arg w&lt;\pi$，输出都在上半平面。反向取任意 $w=\rho e^{i\phi}$，$\rho&gt;0,0&lt;\phi&lt;\pi$，令 $z=\sqrt\rho e^{i\phi/2}$，便在第一象限且满足 $z^2=w$。所以像集恰为 $\operatorname{Im}w&gt;0$，不含实轴。</p>
-</details>
-
-<p><strong>单步变式（自编）。</strong> 原域换成整个上半平面，像集是什么？</p>
-<details class="answer"><summary>变式答案</summary>
-
-<p>$0&lt;\theta&lt;\pi$ 变成 $0&lt;2\theta&lt;2\pi$，故像集为 $\mathbb C\setminus[0,+\infty)$。正实轴和0均取不到；其余点均有一个上半平面中的平方根。</p>
-</details>
-
-<h3>从这道题读正文</h3>
-<p>第3节练实虚部分拆；第4节学像集的正向与反向检查；第5—7节把无穷远换成倒数坐标。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>题干信号</th>
-<th>落笔动作</th>
-<th>必查条件或反例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>求实部、虚部</td>
-<td>写 $z=x+iy$ 后展开</td>
-<td>实部和虚部必须都是实值</td>
-</tr>
-<tr>
-<td>求映射的像</td>
-<td>先推出范围，再为任意输出构造输入</td>
-<td>只证包含不等于求出像集</td>
-</tr>
-<tr>
-<td>求无穷远极限</td>
-<td>看最高次幂，或令 $\zeta=1/z\to0$</td>
-<td>各方向都须成立</td>
-</tr>
-</tbody></table></div>
-<p><strong>回到教材原题：</strong> 本课的映射与无穷远练习；第一章题2、题5分别与第08、02课衔接，题号不重复计数。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
-<!-- PROBLEM-FIRST:END -->
-
-<h2 id="section-2">本课目标与知识点</h2>
+<h2 id="section-1">本课内容</h2>
 <p>核心：<a href="知识点/复变函数的实虚部.html">复变函数的实虚部</a>、<a href="知识点/扩充复平面与黎曼球面.html">扩充复平面与黎曼球面</a>。辅助：区域、序列极限、极坐标与共轭。</p>
 <p>本课有两个相接的问题：复函数怎样把整个平面上的图形变成另一幅图？当点离原点越来越远时，又怎样把这种行为当作一个“点附近”的问题？学完应能拆实虚部、确定定义域、求简单图形的像，并用 $\zeta=1/z$ 把无穷远问题转成原点问题。</p>
-<h2 id="section-3">1. 底层引线：平面上的每个点，都能有一个输出位置</h2>
+<h2 id="section-2">1. 底层引线：平面上的每个点，都能有一个输出位置</h2>
 <p>实函数 $y=f(x)$ 常画成一条曲线；复函数 $w=f(z)$ 则输入一个平面点，输出另一个平面点。例如 $w=(1+i)z$ 把整张坐标纸统一旋转 $45^\circ$、放大 $\sqrt2$ 倍；$w=\bar z$ 把坐标纸上下翻折。</p>
 <p>输入用 $z$ 平面，输出用 $w$ 平面，避免将原来的点与变换后的点混在一张坐标系里。一般复函数的图像涉及输入两个实坐标和输出两个实坐标，不能完整挤进普通二维函数曲线；最实用的画法是比较“输入的一组网格或曲线”与“输出的像”。</p>
-<h2 id="section-4">2. 正式定义：对应关系和定义域缺一不可</h2>
+<h2 id="section-3">2. 正式定义：对应关系和定义域缺一不可</h2>
 <p>设 $G\subset\mathbb C$。若对每个 $z\in G$，规则 $f$ 都给出唯一的复数 $w$，则称 $f:G\to\mathbb C$ 为复变函数，记 $w=f(z)$。本课程通常重点研究区域上定义的函数；一般意义的复函数也可定义在其他点集上。</p>
 <ul>
 <li><strong>定义域</strong>是允许输入的集合 $G$。</li>
@@ -85,7 +29,7 @@
 <p>全平面上单值，1的原像为 $1,-1$。限定输入为正实数时，输出像为正实数，1只剩原像1；改变定义域会改变一一对应性质与像。</p>
 </details>
 
-<h2 id="section-5">3. 把复函数拆成两个实函数</h2>
+<h2 id="section-4">3. 把复函数拆成两个实函数</h2>
 <p>写 $z=x+iy$、$w=u+iv$，则</p>
 <p>$$
 f(z)=f(x+iy)=u(x,y)+iv(x,y).
@@ -113,7 +57,7 @@ $$</p>
 <p>$f=2x$，$u=2x,v=0$，像为实轴。$g=x^2+y^2$，$u=x^2+y^2,v=0$，像为非负实轴；两个函数的输出都可视为复数，但始终虚部为零。</p>
 </details>
 
-<h2 id="section-6">4. 平方映射：半径平方、方向加倍</h2>
+<h2 id="section-5">4. 平方映射：半径平方、方向加倍</h2>
 <p>若 $z=re^{i\theta}$，则 $w=z^2=r^2e^{2i\theta}$。因此模变成 $r^2$，辐角加倍。用极坐标求圆、射线、扇形的像，比消元更直接。</p>
 <img src="媒体库/第04课-平方映射.png" alt="第04课-平方映射" loading="lazy">
 
@@ -131,7 +75,24 @@ u=c^2-y^2,\quad v=2cy
 u=c^2-\frac{v^2}{4c^2}.
 $$</p>
 <p>输出是一条开口朝负实方向的抛物线。若 $c=0$，不能除以 $c$；需单独算得 $w=-y^2$，像为非正实轴。选用消元法时，首先检查被除数是否可能为零。</p>
-<h2 id="section-7">5. 无穷远点：方向可以不同，离原点都越来越远</h2>
+<h3>补充题：求像集，需要把答案反向验一遍</h3>
+<p>求 $w=z^2$ 将第一象限 $x&gt;0,y&gt;0$ 映到的集合。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 用极坐标求输出范围，再反求原像。</p>
+<p>原域满足 $r&gt;0$、$0&lt;\theta&lt;\pi/2$。平方后 $w=r^2e^{2i\theta}$，故 $|w|&gt;0$、$0&lt;\arg w&lt;\pi$，输出都在上半平面。反向取任意 $w=\rho e^{i\phi}$，$\rho&gt;0,0&lt;\phi&lt;\pi$，令 $z=\sqrt\rho e^{i\phi/2}$，便在第一象限且满足 $z^2=w$。所以像集恰为 $\operatorname{Im}w&gt;0$，不含实轴。</p>
+<img src="媒体库/做题入口04-平方映射.png" alt="做题入口04-平方映射" loading="lazy">
+
+<p>左图是 $z$ 平面的第一象限，右图是 $w$ 平面的上半平面。半径 $r$ 变成 $r^2$，角 $\theta$ 变成 $2\theta$；两条不取的边射线分别映到正、负实轴。</p>
+</details>
+
+<p><strong>变式。</strong> 原域换成整个上半平面，像集是什么？</p>
+<details class="answer"><summary>解析</summary>
+
+<p>$0&lt;\theta&lt;\pi$ 变成 $0&lt;2\theta&lt;2\pi$，故像集为 $\mathbb C\setminus[0,+\infty)$。正实轴和0均取不到；其余点均有一个上半平面中的平方根。</p>
+</details>
+
+<h2 id="section-6">5. 无穷远点：方向可以不同，离原点都越来越远</h2>
 <p>在实轴上常区分 $+\infty,-\infty$；扩充复平面只添加<strong>一个</strong>无穷远点 $\infty$。定义</p>
 <p>$$
 z_n\to\infty\iff |z_n|\to+\infty.
@@ -146,7 +107,7 @@ $$</p>
 <p>$z_{2k-1}=i,z_{2k}=2k$ 无界，在扩充平面里有两个聚点：$i$ 与 $\infty$。只有偶数子列趋于无穷，奇数子列一直留在 $i$，所以整列不趋于无穷。</p>
 <p>任何无界序列都能抽出模逐渐超过 $1,2,3,\ldots$ 的子列，因此 $\infty$ 至少是其一个扩充聚点。若一列无界且在有限平面没有任何聚点，那么它必趋于无穷：否则某个固定闭圆盘内会留有无穷多项，由有界子列定理产生有限聚点，矛盾。</p>
 <p>不能把 $\infty$ 当作普通数随意运算。$\infty-\infty$、$0\cdot\infty$、$\infty/\infty$ 等没有统一定义；具体极限须回到变化过程，而不是代入这些符号。</p>
-<h2 id="section-8">6. 黎曼球面：为什么各个方向会到同一个点</h2>
+<h2 id="section-7">6. 黎曼球面：为什么各个方向会到同一个点</h2>
 <img src="媒体库/第04课-黎曼球面-讲义09页.png" alt="第04课-黎曼球面-讲义09页" loading="lazy">
 
 <p>来源：9月11日讲义第9页。上图中平面是复平面，竖直方向的球顶 $N$ 是北极；从 $N$ 向平面点 $z$ 连直线，与球面另一个交点 $\vec r$ 对应。下图是包含原点、北极与输入点的截面，球与平面接触处是南极 $S$。$x,y$ 是输入的两个实分量，$\vec e_1,\vec e_2,\vec e_3$ 是三个坐标方向的单位向量，$\lambda$ 是同一直线上的比例系数；$\theta,\phi$ 标记球面方向，$\phi=\arg z$，$h$ 为高度。</p>
@@ -170,7 +131,7 @@ $$</p>
 <p>当 $r\to\infty$ 时，前两坐标模不超过 $4r/(r^2+4)\to0$，第三坐标趋于2，所以 $Q\to N$，与输入方向无关。这补全了图像背后的推导。</p>
 <p>教材图1.6使用直径1的球，球的比例与此不同；“原点对应南极、无穷远对应北极”的结构相同，不能把两幅图的坐标比例直接混用。在本课半径1的模型中，赤道投影对应 $|z|=2$；在教材直径1的模型中对应 $|z|=1$。</p>
 <p>这还是一种一一对应。若球面点 $Q=(X,Y,Z)\ne N$，由共线关系可反求 $x=2X/(2-Z),y=2Y/(2-Z)$，从而恢复唯一有限复数。北极无法用该分母恢复，正好留给 $\infty$。</p>
-<h2 id="section-9">7. 倒数变换：把远处搬到原点附近</h2>
+<h2 id="section-8">7. 倒数变换：把远处搬到原点附近</h2>
 <p>令 $\zeta=1/z$，则 $|\zeta|=1/|z|$。因此</p>
 <p>$$
 z\to\infty\iff\zeta\to0,
@@ -195,7 +156,7 @@ $$</p>
 $$</p>
 <p>这里 $O(1/z)$ 表示其模被常数倍 $1/|z|$ 控制。于是：$m&lt;n$ 时趋于0；$m=n$ 时趋于 $a_m/b_n$；$m&gt;n$ 时模趋于无穷，故在扩充复平面中趋于 $\infty$。最后一项不要求函数值方向固定。</p>
 <p>例如 $z^2/z=z$（$z\ne0$）趋于无穷，即使沿正实轴、负实轴、虚轴方向不同，扩充复极限仍相同。</p>
-<h2 id="section-10">8. 考点总结：选择适合对象的表示</h2>
+<h2 id="section-9">8. 考点总结：选择适合对象的表示</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -230,7 +191,7 @@ $$</p>
 <td>不直接代 $\infty/\infty$</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-11">9. 分层练习</h2>
+<h2 id="section-10">9. 分层练习</h2>
 <h3>A组：定义与分量</h3>
 <ol>
 <li>对 $f(z)=z^2+iz$ 求实虚部。</li>
@@ -274,7 +235,7 @@ $$</p>
 </ol>
 </details>
 
-<h2 id="section-12">最小记忆包</h2>
+<h2 id="section-11">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -309,27 +270,11 @@ $$</p>
 <td>零与无穷的补值是扩充映射约定</td>
 </tr>
 </tbody></table></div>
-<blockquote>
-<p>[!question] 自检1：为什么 $z^2$ 可以单值，却把两个输入映到同一点？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!question] 自检2：$z_n=(-1)^nn$ 在实数意义下没有正、负无穷极限，为什么在扩充复平面中却有极限？
-我的回答：
-我不确定的地方：</p>
-</blockquote>
-<blockquote>
-<p>[!note] 学习反馈
-能独立求像的题号：
-反查覆盖性时卡住的步骤：
-我能解释的无穷远含义：</p>
-</blockquote>
-<h2 id="section-13">来源依据</h2>
+<h2 id="section-12">来源依据</h2>
 <ul>
 <li>教师讲义：9月11日PDF第4—11页，函数/像/陪域、实虚部、无穷远点、黎曼球面及射影平面比较。球面坐标推导按第9页半径1切平面模型展开。</li>
 <li>教材：第三版§1.3—1.4，书页8—10、PDF第27—29页；函数定义、扩充复平面与倒数变换。</li>
 <li>平方映射网格、例题推导、分层练习为教学补充。教师第10—11页还对比射影平面：其中相反方向共享同一无穷远方向，而不同方向可对应不同无穷远点；它与本课只添一个点的黎曼球面是不同构造，不能替换定义。</li>
 <li>术语：mapping映射，image像，preimage原像，domain定义域，codomain陪域，Riemann sphere黎曼球面，stereographic projection球极投影。球极投影通过北极连线建立球面与平面的对应，白话理解为把平面卷入一个带北极的球面表示；推导及一一性以本课坐标公式为准。</li>
 </ul>
-<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-04-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 04 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-04-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-04-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 04 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-04-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

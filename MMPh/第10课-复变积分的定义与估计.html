@@ -1,73 +1,13 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第10课-复变积分的定义与估计 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题主线.html">按题型进入</a><a href="期末范围与做题路线.html">前13章暂定范围</a><a href="#route-10">本课起步</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">做题入口：不能先假设路径无关</a><a href="#section-2">本课目标与知识点</a><a href="#section-3">1. 从“沿路累加”进入复积分</a><a href="#section-4">2. 把复积分还原成实积分</a><a href="#section-5">3. 常用路径、方向与弧长</a><a href="#section-6">4. 贯穿例题：同端点不保证同积分</a><a href="#section-7">5. 基本性质与ML估计</a><a href="#section-8">6. 题干翻译与选法</a><a href="#section-9">最小记忆包</a><a href="#section-10">练习回查与反馈</a><a href="#section-11">快速检查与反馈</a><a href="#section-12">来源依据</a></nav></details><h1>第10课：复变积分的定义与估计</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第10课-复变积分的定义与估计 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-10">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 从“沿路累加”进入复积分</a><a href="#section-3">2. 把复积分还原成实积分</a><a href="#section-4">3. 常用路径、方向与弧长</a><a href="#section-5">4. 贯穿例题：同端点不保证同积分</a><a href="#section-6">5. 基本性质与ML估计</a><a href="#section-7">6. 题干翻译与选法</a><a href="#section-8">最小记忆包</a><a href="#section-9">练习回查与反馈</a><a href="#section-10">快速检查与反馈</a><a href="#section-11">来源依据</a></nav></details><h1>第10课：复变积分的定义与估计</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：复数乘法、连续函数、实变量定积分与求导</p>
-<!-- PROBLEM-FIRST:START -->
 <p><a id="route-10"></a></p>
-<h2 id="section-1">做题入口：不能先假设路径无关</h2>
-<p><strong>入口带练（自编）。</strong> 计算 $\int_C\bar z\,dz$，其中 $C$ 分别为从0到 $1+i$ 的直线段，以及折线 $0\to1\to1+i$。 先试着写出第一步；尚不会时可直接展开提示，再读带练。</p>
-<details class="hint"><summary>提示1：先认对象</summary>
-
-<p>每段均写 $z=z(t)$，把 $dz$ 换成 $z^{\prime}(t)dt$。</p>
-</details>
-
-<details class="hint"><summary>提示2：再选方法</summary>
-
-<p>代入共轭时，只共轭 $z(t)$，不共轭后面的 $dz$。</p>
-</details>
-
-<img src="媒体库/做题入口10-两条路径.png" alt="做题入口10-两条路径" loading="lazy">
-
-<p>实线是 $C_1:0\to1+i$；橙色折线是 $C_2:0\to1\to1+i$。图上标出的参数、方向与解析中的三段计算一一对应。</p>
-<details class="answer"><summary>完整带练：选法、计算与检查</summary>
-
-<p>通式是 $\int_C f(z)dz=\int_\alpha^\beta f(z(t))z'(t)dt$。直线取 $z=(1+i)t$、$0\le t\le1$：
-$$
-I_1=\int_0^1(1-i)t(1+i)dt=\int_0^1 2t\,dt=1.
-$$
-折线第一段 $z=t$ 给 $1/2$；第二段 $z=1+it$ 给 $\int_0^1(1-it)i\,dt=1/2+i$，所以 $I_2=1+i$。同端点却不同值，因而不能把 $\bar z$ 的积分当成只看端点。</p>
-</details>
-
-<p><strong>单步变式（自编）。</strong> 把被积函数换成 $z$，上述两条路径的积分是多少？</p>
-<details class="answer"><summary>变式答案</summary>
-
-<p>都有原函数 $z^2/2$，结果均为 $(1+i)^2/2=i$。不能把这条结论反套到共轭函数上。</p>
-</details>
-
-<h3>从这道题读正文</h3>
-<p>第2—3节学参数与微元；第4节对比两路积分；第5节遇到只需估计时用ML。 首次遇到的定义、符号与条件按正文学习；能独立完成的步骤可直接进入对应原题，卡住再回查该步。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>题干信号</th>
-<th>落笔动作</th>
-<th>必查条件或反例</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>出现共轭、模或指定非闭路径</td>
-<td>优先参数化，逐段代入</td>
-<td>方向与参数端点一起登记</td>
-</tr>
-<tr>
-<td>函数已有合法原函数</td>
-<td>用终点值减起点值</td>
-<td>原函数须在整条路径所在域有效</td>
-</tr>
-<tr>
-<td>只问上界或趋零</td>
-<td>估计函数最大模乘路径长度</td>
-<td>不必强行求精确积分</td>
-</tr>
-</tbody></table></div>
-<p><strong>回到教材原题：</strong> 第三章题1、2各四问；同样的函数需分别匹配每一条路径。 原题仍紧跟相应考点，完整答案可展开。入口题只检查一条主线，不能代替本课全部原题。</p>
-<!-- PROBLEM-FIRST:END -->
-
-<h2 id="section-2">本课目标与知识点</h2>
+<h2 id="section-1">本课内容</h2>
 <p>把有方向的曲线翻译成实参数积分；区分 $dz$ 与 $|dz|$；会分段、反向、计算和估计，并用具体计算判断积分是否依赖路径。下一课再研究何时可以只看端点。</p>
 <ul>
 <li>核心：<a href="知识点/复积分参数化.html">复积分参数化</a>、<a href="知识点/复积分估计与方向.html">复积分估计与方向</a>。</li>
 <li>辅助：分段光滑曲线、弧长、三角不等式。变量通常视为无量纲；用于物理时，若 $z$ 表示长度，则 $f\,dz$ 的量纲为 $f$ 的量纲乘长度。</li>
 </ul>
-<h2 id="section-3">1. 从“沿路累加”进入复积分</h2>
+<h2 id="section-2">1. 从“沿路累加”进入复积分</h2>
 <p>沿一条路行走，把每一小段的“当地数值×这一小段位移”加起来。实积分在数轴上进行；复积分的位移可以向任意平面方向，因而既有大小，也有方向。复数乘法还会旋转位移，结果通常也是复数。</p>
 <p>用 $C$ 表示带方向的路径。将路径按行进顺序分割为 $z_0=A,z_1,\ldots,z_n=B$，在每段取一点 $\zeta_k$，得到</p>
 <p>$$
@@ -79,7 +19,7 @@ $$</p>
 $$</p>
 <p>本课程可用每段子弧长度的最大值趋于0来保证“越来越细”。仅要求段数增加不够；也不能让一段绕很远后回到原处，只凭端点距离小就称分割细。</p>
 <p><strong>分段光滑</strong>表示路径可分成有限段，每段能写成连续可微的参数曲线，通常要求各段内部切向量不为零；有限个拐角允许存在。若 $f$ 在这条路径上连续，积分就存在，<strong>不要求 $f$ 解析</strong>。起终点重合的路径称围道，常写 $\oint_C$；圆圈符号本身不保证答案为0。</p>
-<h2 id="section-4">2. 把复积分还原成实积分</h2>
+<h2 id="section-3">2. 把复积分还原成实积分</h2>
 <h3>参数化是什么</h3>
 <p>把行进位置写成实参数 $t$ 的函数：</p>
 <p>$$
@@ -97,7 +37,7 @@ $$</p>
 \boxed{\int_C f(z)dz=\int_C(u\,dx-v\,dy)+i\int_C(v\,dx+u\,dy).}
 $$</p>
 <p>这里 $\int_C(P\,dx+Q\,dy)$ 的含义，是沿 $x(t),y(t)$ 计算 $\int[P(x(t),y(t))x'(t)+Q(x(t),y(t))y'(t)]dt$。复积分是两组耦合的实积分，不能误写成 $\int u\,dx+i\int v\,dy$。</p>
-<h2 id="section-5">3. 常用路径、方向与弧长</h2>
+<h2 id="section-4">3. 常用路径、方向与弧长</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -162,10 +102,6 @@ $$
 
 
 <h3>教材原题·第2题（4分问）</h3>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 按原题逐条参数化路径，先写 $dz=z\prime(t)dt$，再把被积函数与方向一起代入。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 计算下列积分：</p>
 <p>$$
 \text{(1)}\ \oint_{|z|=1}\frac{dz}{z};\qquad
@@ -175,6 +111,7 @@ $$
 $$</p>
 <details class="answer"><summary>完整答案：四题不能使用同一个微元</summary>
 
+<p class="method"><strong>关键方法：</strong> 按原题逐条参数化路径，先写 $dz=z\prime(t)dt$，再把被积函数与方向一起代入。</p>
 <p>统一令 $z=e^{it},0\le t\le2\pi$，则 $dz=ie^{it}dt$、$|dz|=dt$、$|z|=1$。四题依次变为
 $$
 i\int_0^{2\pi}dt=2\pi i,\quad
@@ -187,7 +124,7 @@ $$
 
 
 <p>完整原页与全章题册：<a href="%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch3-2">第三章教材习题-原题与完整解答</a>。</p>
-<h2 id="section-6">4. 贯穿例题：同端点不保证同积分</h2>
+<h2 id="section-5">4. 贯穿例题：同端点不保证同积分</h2>
 <p><strong>教材例3.1原题：</strong> 求 $\int_C\operatorname{Re}z\,dz$，其中 $C$ 为 (i) 沿实轴由 $0\to1$，再平行于虚轴由 $1\to1+i$；(ii) 沿虚轴由 $0\to i$，再平行于实轴由 $i\to1+i$；(iii) 沿直线由 $0\to1+i$。</p>
 <img src="媒体库/第10课-三条积分路径.png" alt="第10课-三条积分路径" loading="lazy">
 
@@ -232,15 +169,12 @@ $$
 
 
 <h3>教材原题·第1题（4分问）</h3>
-<!-- CALL:START -->
-<p><strong>落笔前先决定：</strong> 同端点的各路径分别计算；若要用原函数，先证明它在题设域中合法。</p>
-<!-- CALL:END -->
-
 <p><strong>原题。</strong> 试按给定的路径计算下列积分：</p>
 <p>(1) $\int_0^{2+i}\operatorname{Re}z\,dz$，积分路径为：(i) 线段 $[0,2]$ 和 $[2,2+i]$ 组成的折线；(ii) 线段 $z=(2+i)t,\ 0\le t\le1$。</p>
 <p>(2) $\int_C dz/\sqrt z$，规定 $\sqrt z|_{z=1}=1$，积分路径为由 $z=1$ 出发的：(i) 单位圆的上半周；(ii) 单位圆的下半周。</p>
 <details class="answer"><summary>完整答案：先代路径与微元，再积分</summary>
 
+<p class="method"><strong>关键方法：</strong> 同端点的各路径分别计算；若要用原函数，先证明它在题设域中合法。</p>
 <p>(1)(i) 实轴段设 $z=x,\ x:0\to2$；竖段设 $z=2+iy,\ y:0\to1$：
 $$
 I=\int_0^2x\,dx+\int_0^1 2i\,dy=2+2i.
@@ -255,7 +189,28 @@ $$
 
 
 <p>完整原页与全章题册：<a href="%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch3-1">第三章教材习题-原题与完整解答</a>。</p>
-<h2 id="section-7">5. 基本性质与ML估计</h2>
+<h3>补充题：不能先假设路径无关</h3>
+<p>计算 $\int_C\bar z\,dz$，其中 $C$ 分别为从0到 $1+i$ 的直线段，以及折线 $0\to1\to1+i$。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 分别参数化各段，并代入 $dz=z^{\prime}(t)dt$。</p>
+<p>通式是 $\int_C f(z)dz=\int_\alpha^\beta f(z(t))z'(t)dt$。直线取 $z=(1+i)t$、$0\le t\le1$：
+$$
+I_1=\int_0^1(1-i)t(1+i)dt=\int_0^1 2t\,dt=1.
+$$
+折线第一段 $z=t$ 给 $1/2$；第二段 $z=1+it$ 给 $\int_0^1(1-it)i\,dt=1/2+i$，所以 $I_2=1+i$。同端点却不同值，因而不能把 $\bar z$ 的积分当成只看端点。</p>
+<img src="媒体库/做题入口10-两条路径.png" alt="做题入口10-两条路径" loading="lazy">
+
+<p>实线是 $C_1:0\to1+i$；橙色折线是 $C_2:0\to1\to1+i$。图上标出的参数、方向与解析中的三段计算一一对应。</p>
+</details>
+
+<p><strong>变式。</strong> 把被积函数换成 $z$，上述两条路径的积分是多少？</p>
+<details class="answer"><summary>解析</summary>
+
+<p>都有原函数 $z^2/2$，结果均为 $(1+i)^2/2=i$。不能把这条结论反套到共轭函数上。</p>
+</details>
+
+<h2 id="section-6">5. 基本性质与ML估计</h2>
 <p>若积分存在，$a,b$ 为复常数，则</p>
 <p>$$
 \int_C(af+bg)dz=a\int_C fdz+b\int_C gdz.
@@ -283,7 +238,7 @@ $$</p>
 </details>
 
 
-<h2 id="section-8">6. 题干翻译与选法</h2>
+<h2 id="section-7">6. 题干翻译与选法</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -319,7 +274,7 @@ $$</p>
 </tr>
 </tbody></table></div>
 <p>物理中的功或环量也是沿曲线累加。一般功为 $\int(F_xdx+F_ydy)$；若要与复积分某个分量对应，必须先比较分量公式与正负号，不能把所有实线积分认成同一个复积分。</p>
-<h2 id="section-9">最小记忆包</h2>
+<h2 id="section-8">最小记忆包</h2>
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -349,34 +304,13 @@ $$</p>
 <td>同轨迹，反方向</td>
 </tr>
 </tbody></table></div>
-<h2 id="section-10">练习回查与反馈</h2>
+<h2 id="section-9">练习回查与反馈</h2>
 <p>本课8道自编题已放到对应考点后：A组练基础，B组练方法，C组练综合；答案可折叠。教材原题另标题号，不能用自编题完成情况替代教材覆盖。</p>
-<h2 id="section-11">快速检查与反馈</h2>
-<blockquote>
-<p>[!question] 自检1：为什么 $dz$ 必须随参数式改变，不能总写 $dt$？</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
-<blockquote>
-<p>[!question] 自检2：积分存在需要解析吗？闭合积分必为0吗？各给依据。</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
-<blockquote>
-<p>[!question] 自检3：圆弧半径改变时，ML估计哪两部分必须同时检查？</p>
-<ul>
-<li>我的回答：</li>
-<li>我不确定的地方：</li>
-</ul>
-</blockquote>
+<h2 id="section-10">快速检查与反馈</h2>
 <blockquote>
 <p>[!todo] 反馈入口
 记录最先卡住的参数式、方向或估计；本页笔记可导出实际作答。</p>
 </blockquote>
-<h2 id="section-12">来源依据</h2>
+<h2 id="section-11">来源依据</h2>
 <p>教材第三版§3.1，书页30—31（PDF49—50）：定义、实线积分分解、存在条件、六条性质与例3.1，已逐页核对。细分说明、通用参数式、方向图与全部分层练习为教学补充。教材例3.1原题及条件保留，解析重新分步展开。教师复积分定义前段尚缺，本课以教材补齐，不把自编题标成教师原题。</p>
-<section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></main><script>const key='mmph-v1-10-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 10 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-10-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-10-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 10 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-10-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

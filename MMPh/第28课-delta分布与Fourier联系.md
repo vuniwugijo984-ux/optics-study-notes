@@ -14,6 +14,20 @@ Dirac delta译狄拉克δ分布。测试函数像一个平滑探测窗口，分�
 
 ## 2. 抽样、缩放、复合：先找根再算权重
 
+<!-- STEPWISE-28:START -->
+### 缩放系数先用换元核对
+
+教材的抽样性质为 $\int\delta(x-a)g(x)dx=g(a)$，前提是积分区间包含抽样点。计算 $\int_{\mathbb R}e^x\delta(2x-4)dx$，令 $y=2x-4$，则 $x=(y+4)/2,dx=dy/2$。代入得到
+$$
+\int_{\mathbb R}e^{(y+4)/2}\delta(y)\frac{dy}{2}
+=\frac12e^{(0+4)/2}=\frac{e^2}{2}.
+$$
+等价地先写 $\delta(2x-4)=\tfrac12\delta(x-2)$，再抽样。若系数为负，换元会把上下限交换，最终权重仍为正，所以一般公式出现 $1/|b|$。
+
+遇到 $\delta(x^2-a^2)$，先解 $x^2-a^2=0$ 得 $x=\pm a$，再分别除以导数模 $|2x|=2a$；两个抽样点各带自己的权重。
+<!-- STEPWISE-END -->
+
+
 $$
 g(x)\delta(x-a)=g(a)\delta(x-a),\qquad
 \delta(bx-c)=\frac1{|b|}\delta(x-c/b),\quad b\ne0.
@@ -53,6 +67,34 @@ $$
 上部通过乘积求导得到 $g\delta'$，下部是Heaviside阶跃。Heaviside译亥维赛，generalized function即广义函数，此处按测试函数作用理解；“支集在0”不表示它是通常的点值函数。
 
 </details>
+
+<!-- BANK-10:START -->
+### 教材第十章·题1：δ函数性质
+
+**原题。** 证明δ函数的下列性质：(1) $\delta(x)=\delta(-x)$；(2) $x\delta(x)=0$；(3) $g(x)\delta(x)=g(0)\delta(x)$；(4) $x\delta'(x)=-\delta(x)$；(5) $\delta(ax)=\delta(x)/a,a>0$；(6) $g(x)\delta'(x)=g(0)\delta'(x)-g'(0)\delta(x)$；(7) $\delta(x^2-a^2)=[\delta(x-a)+\delta(x+a)]/(2a),a>0$。
+
+<details><summary>逐项证明</summary>
+
+**关键方法：** 让等式两边作用于任意光滑测试函数 $\varphi$，比较积分结果。
+
+(1) $x\mapsto-x$ 换元并交换上下限，两边均给 $\varphi(0)$。
+
+(2) $\int x\delta(x)\varphi(x)dx=(x\varphi(x))|_0=0$。
+
+(3) 左边为 $g(0)\varphi(0)$，恰为右边作用结果。
+
+(4) $\int x\delta'(x)\varphi(x)dx=-(x\varphi(x))'|_0=-\varphi(0)$。
+
+(5) 令 $y=ax$，$dx=dy/a$，得 $\int\delta(ax)\varphi(x)dx=\varphi(0)/a$。
+
+(6) 左边为 $-(g\varphi)'(0)=-g'(0)\varphi(0)-g(0)\varphi'(0)$；右边也为这两项。
+
+(7) $h=x^2-a^2$ 有简单根 $\pm a$，每根附近换元的Jacobian绝对值为 $|h'(\pm a)|=2a$，故作用结果为 $[\varphi(a)+\varphi(-a)]/(2a)$，即右边。所有等式按分布作用成立。
+
+</details>
+
+[本题原页与全章题册](第十章教材习题-原题与完整解答.html#ch10-1)。
+<!-- BANK-10:END -->
 
 ## 4. Fourier约定与三维点源
 
@@ -94,4 +136,4 @@ $\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少�
 
 ## 来源依据
 
-教师11月20日1—11页；教材§10.1及与积分有关的必要补充。完整Green函数专题和第十章全部原题后置；本课不冒充完整Fourier变换专题。
+教师11月20日1—11页；教材§10.1及与积分有关的必要补充。第十章题1附本课，Green专题与题2—8见第32课；本课只作Fourier与δ联系，不称完整Fourier专题。

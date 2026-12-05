@@ -1,0 +1,270 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第五章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">题1：Taylor展开与半径</a><a href="#section-2">题2：分支条件决定展开的函数</a><a href="#section-3">题3：求和函数与收敛区域</a><a href="#section-4">题4：指定环域的Laurent展开</a><a href="#section-5">题5：级数相乘</a><a href="#section-6">题6：有限孤立奇点</a><a href="#section-7">题7：无穷远处的性质</a><a href="#section-8">题8：两个级数互为解析延拓</a><a href="#section-9">题9：形式相同的级数，和函数不同</a><a href="#section-10">题10：单位圆成为解析延拓的障碍</a><a href="#section-11">学后回想</a></nav></details><h1>第五章教材习题：原题与完整解答</h1>
+<p>教材第三版书页82—83（PDF101—102），题1—10。题1—3对应第17课，题4—5对应第18课，题6—10对应第19课；原题、数值、分支条件保留。题2(1)的指定辐角使展开中心落在跳变处，须先判断能否展开。</p>
+<details class="background"><summary>教材原页：题目及全部分问</summary>
+
+<img src="媒体库/第五章教材习题-原页82.png" alt="第五章教材习题-原页82" loading="lazy">
+<img src="媒体库/第五章教材习题-原页83.png" alt="第五章教材习题-原页83" loading="lazy">
+
+<p>第82页习题标题以上是正文及随堂练习5.5，章末题从题1开始。</p>
+</details>
+
+<p><a id="ch5-1"></a></p>
+<h2 id="section-1">题1：Taylor展开与半径</h2>
+<p><strong>原题。</strong> 将下列函数在指定点展开为Taylor级数，并给出其收敛半径：</p>
+<p>(1) $1-z^2$，在 $z=1$ 展开；(2) $\sin z$，在 $z=n\pi$ 展开；(3) $1/(1+z+z^2)$，在 $z=0$ 展开；(4) $\sin z/(1-z)$，在 $z=0$ 展开；(5) $\exp\{1/(1-z)\}$，在 $z=0$ 展开（可只求前四项）。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先改用距中心的变量，再套母式；半径由最近的真实奇点决定。</p>
+<p>(1) 令 $h=z-1$，即 $z=1+h$。则 $1-z^2=1-(1+h)^2=-2h-h^2$，所以
+$$
+1-z^2=-2(z-1)-(z-1)^2,\qquad R=\infty.
+$$
+有限多项式对所有 $h$ 都有意义。</p>
+<p>(2) $n$ 为整数。令 $h=z-n\pi$，用加法公式，$\sin(n\pi+h)=(-1)^n\sin h$，所以
+$$
+\sin z=(-1)^n\sum_{k=0}^\infty\frac{(-1)^k(z-n\pi)^{2k+1}}{(2k+1)!},\quad R=\infty.
+$$</p>
+<p>(3) 因 $(1-z)(1+z+z^2)=1-z^3$，在0附近
+$$
+\frac1{1+z+z^2}=\frac{1-z}{1-z^3}
+=\sum_{k=0}^\infty(z^{3k}-z^{3k+1}),\quad |z|&lt;1.
+$$
+分母的两个根是 $e^{\pm2\pi i/3}$，距0均为1，且分子不抵消它们，故 $R=1$。变形式中的 $z=1$ 是已抵消的点。</p>
+<p>(4) 将 $\sin z=\sum_{j\ge0}(-1)^jz^{2j+1}/(2j+1)!$ 与 $1/(1-z)=\sum_{k\ge0}z^k$ 相乘。要得到 $z^n$，须有 $k=n-2j-1\ge0$，所以
+$$
+\frac{\sin z}{1-z}=\sum_{n=1}^\infty
+\left[\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\frac{(-1)^j}{(2j+1)!}\right]z^n.
+$$
+首项是 $z+z^2+\tfrac56z^3+\tfrac56z^4+\cdots$。$z=1$ 为未抵消的极点，故 $R=1$。</p>
+<p>(5) $1/(1-z)=1+z+z^2+z^3+O(z^4)$。令 $v=z+z^2+z^3+O(z^4)$，则 $v^2=z^2+2z^3+O(z^4),v^3=z^3+O(z^4)$。代入 $e^v=1+v+v^2/2+v^3/6+O(z^4)$：
+$$
+\exp\frac1{1-z}
+=e\left(1+z+\frac32z^2+\frac{13}{6}z^3+O(z^4)\right),\quad R=1.
+$$
+其中三次系数为 $1+1+1/6=13/6$，$z=1$ 为本性奇点。</p>
+</details>
+
+<p><a id="ch5-2"></a></p>
+<h2 id="section-2">题2：分支条件决定展开的函数</h2>
+<p><strong>原题。</strong> 将下列函数在指定点展开为Taylor级数，并给出其收敛半径：</p>
+<p>(1) $\ln z$，在 $z=1$ 展开，规定 $0\le\arg z&lt;2\pi$；</p>
+<p>(2) $\ln z$，在 $z=i$ 展开，规定 $\left.\ln z\right|_{z=i}=-\tfrac32\pi i$；</p>
+<p>(3) $\arctan z$ 的主值，在 $z=0$ 展开；</p>
+<p>(4) $\ln\frac{1+z}{1-z}$，在 $z=\infty$ 展开，规定其在无穷远的值为 $(2k+1)\pi i$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先固定中心值并检查局部解析性；无穷远改用 $w=1/z$。</p>
+<p>(1) 按原题的辐角规定，$\ln1=0$。从1的上方趋近，辐角趋0；从下方趋近，辐角趋 $2\pi$，所以函数在1不连续，不能在1展开为等于该指定函数的Taylor级数。若改选1附近连续且在1取0的局部分支，可写 $\sum_{n\ge1}(-1)^{n-1}(z-1)^n/n$、半径1，但那是改变分支后的函数，须另行说明。</p>
+<p>(2) 令 $h=z-i$，则 $z=i(1+h/i)$。按规定的中心值，
+$$
+\ln z=-\frac{3\pi i}{2}
++\sum_{n=1}^\infty\frac{(-1)^{n-1}}n\left(\frac{z-i}{i}\right)^n,
+\quad |z-i|&lt;1.
+$$
+后面的对数局部分支在 $h=0$ 取0。最近分支点0距 $i$ 为1，所以 $R=1$。</p>
+<p>(3) 主值在0取0，且导数为 $1/(1+z^2)=\sum_{n\ge0}(-1)^nz^{2n}$。从0积分得到
+$$
+\arctan z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{2n+1},\quad R=1.
+$$
+最近奇点为 $\pm i$。</p>
+<p>(4) 令 $w=1/z$，则 $(1+z)/(1-z)=-(1+w)/(1-w)$。以题给常数 $C=(2k+1)\pi i$ 选取无穷远附近的局部分支：
+$$
+\ln\frac{1+z}{1-z}
+=C+\ln(1+w)-\ln(1-w)
+=C+2\sum_{n=0}^\infty\frac{z^{-2n-1}}{2n+1},\quad |z|&gt;1.
+$$
+它是关于 $w$ 的Taylor展开，$w$ 平面的半径为1；写回 $z$ 后范围为 $|z|&gt;1$。</p>
+</details>
+
+<p><a id="ch5-3"></a></p>
+<h2 id="section-3">题3：求和函数与收敛区域</h2>
+<p><strong>原题。</strong> 求下列无穷级数之和，注意给出相应的收敛区域：</p>
+<p>$$
+\begin{aligned}
+&amp;(1)\ \sum_{n=0}^\infty\frac{z^{2n+1}}{2n+1};\qquad
+(2)\ \sum_{n=0}^\infty\frac{z^{2n}}{(2n)!};\\
+&amp;(3)\ \sum_{n=0}^\infty\sum_{m=0}^\infty\frac{(n+m)!}{n!m!}(z/2)^{n+m};\\
+&amp;(4)\ \sum_{n,m,p=0}^\infty\frac{(n+m+p)!}{n!m!p!}(z/3)^{n+m+p}.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>解析：先求绝对收敛域内的和，再讨论边界</summary>
+
+<p class="method"><strong>关键方法：</strong> 一元式用母式积分或取偶次项；多重和先在绝对收敛域按总次数分组。</p>
+<p>(1) 在 $|z|&lt;1$，由题2(4)所用的对数差，和为 $\tfrac12[\log(1+z)-\log(1-z)]$，取0处为0的分支。圆周 $|z|=1$ 上，除 $z=\pm1$ 外，由Dirichlet判别收敛，和取圆内径向极限；$\pm1$ 处发散。圆外通项不趋0，发散。因此收敛集合为 $|z|\le1,z\ne\pm1$；绝对收敛域为 $|z|&lt;1$。</p>
+<p>(2) 对指数展开取偶次幂，和为 $(e^z+e^{-z})/2=\cosh z$，全平面绝对收敛。</p>
+<p>(3) 设总次数为 $N=n+m$。在 $|z|&lt;1$，绝对值总和按总次数分组为
+$$
+\sum_{N=0}^\infty (|z|/2)^N\sum_{n=0}^N\binom Nn
+=\sum_{N=0}^\infty|z|^N&lt;\infty.
+$$
+因此原和也可合法分组，内层系数和为 $2^N$，得到 $\sum z^N=1/(1-z)$。</p>
+<p>(4) 同样用三项式系数和 $\sum_{n+m+p=N}N!/(n!m!p!)=3^N$，在 $|z|&lt;1$ 绝对收敛，和也为 $1/(1-z)$。</p>
+<p>(3)(4)的绝对收敛域均为 $|z|&lt;1$；按教材矩形（多重时为长方体）部分和定义，圆周 $|z|=1,z\ne1$ 还条件收敛到 $1/(1-z)$，$z=1$ 发散，圆外发散。若将“按总次数组成的对角层”作为新的单级数，边界则是 $\sum z^N$，不收敛；这里需保留原来的多重部分和定义。</p>
+</details>
+
+<details class="background"><summary>多重和的圆周判断：为何与先按对角层求和不同</summary>
+
+<p>写 $z=e^{i\theta}\ne1$，$x=z/2$，$a_{nm}=\binom{n+m}{n}x^{n+m}$。由系数递推 $a_{nm}=x a_{n-1,m}+x a_{n,m-1}$，对矩形部分和 $S_{NM}$ 求和，得
+$$
+(1-z)S_{NM}=1-x\sum_{m=0}^Ma_{Nm}-x\sum_{n=0}^Na_{nM}.
+$$
+边界行的模系数 $b_m=\binom{N+m}{N}2^{-N-m}$ 先增后减，其最大值为 $O((N+1)^{-1/2})$；由相邻比 $b_{m+1}/b_m=(N+m+1)/(2m+2)$ 找到峰值，再用中心二项系数估计可得这一上界。相位的有限和 $\sum e^{im\theta}$ 有统一上界 $2/|1-e^{i\theta}|$；分部求和把带权和压到常数乘 $\max b_m$。因此整个边界行对任意截断 $M$ 都趋0，边界列同理，得到 $S_{NM}\to1/(1-z)$。</p>
+<p>三重情形将递推对长方体求和，得到三个边界面的修正。固定一面的首下标，先对其中一个下标分部求和，再对另一个下标求和；同一二项系数峰值估计给边界面修正为 $O((N+1)^{-1/2})$，三个下标各自趋大时均消失。$z=1$ 时各项非负，已包含越来越多完整对角层，和无界。$|z|&gt;1$ 时在相近下标处的单项呈指数增长，必要条件失败。</p>
+<p>这一补充只处理边界求和次序；通常的母式换序先在绝对收敛域使用。</p>
+</details>
+
+<p><a id="ch5-4"></a></p>
+<h2 id="section-4">题4：指定环域的Laurent展开</h2>
+<p><strong>原题。</strong> 求下列函数的Laurent展开：</p>
+<p>(1) $1/[z^2(z-1)]$，在 $z=1$ 附近展开；(2) $1/[z^2(z-1)]$，展开区域为 $1&lt;|z|&lt;\infty$；(3) $1/(z^2-3z+2)$，展开区域为 $1&lt;|z|&lt;2$；(4) 同一函数，展开区域为 $2&lt;|z|&lt;\infty$；(5) $(z-1)(z-2)/[(z-3)(z-4)]$，展开区域为 $3&lt;|z|&lt;4$；(6) 同一函数，展开区域为 $4&lt;|z|&lt;\infty$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 每个分式按指定环域选择小公比，各项有效范围取交集。</p>
+<p>(1) 令 $w=z-1$，原式为 $1/[w(1+w)^2]$。由 $(1+w)^{-2}=\sum_{n\ge0}(-1)^n(n+1)w^n$，得
+$$
+\frac1{z^2(z-1)}=\sum_{n=0}^\infty(-1)^n(n+1)(z-1)^{n-1},\quad0&lt;|z-1|&lt;1.
+$$
+(2) 提出 $z^3$，得 $z^{-3}/(1-z^{-1})=\sum_{n\ge0}z^{-n-3}$，$|z|&gt;1$。</p>
+<p>(3)(4) 先拆成 $-1/(z-1)+1/(z-2)$。在 $1&lt;|z|&lt;2$，前者用 $1/z$、后者用 $z/2$ 作小参数：
+$$
+-\sum_{n=0}^\infty z^{-n-1}-\sum_{n=0}^\infty\frac{z^n}{2^{n+1}}.
+$$
+在 $|z|&gt;2$，两者都提出 $z$，得
+$$
+\sum_{n=0}^\infty(2^n-1)z^{-n-1}.
+$$
+注意 $n=0$ 项抵消，首项为 $z^{-2}$。</p>
+<p>(5)(6) 先作除法和部分分式：
+$$
+\frac{(z-1)(z-2)}{(z-3)(z-4)}=1-\frac2{z-3}+\frac6{z-4}.
+$$
+在 $3&lt;|z|&lt;4$，得到
+$$
+1-2\sum_{n=0}^\infty3^n z^{-n-1}-\frac32\sum_{n=0}^\infty(z/4)^n.
+$$
+在 $|z|&gt;4$，得到
+$$
+1+\sum_{n=0}^\infty(6\cdot4^n-2\cdot3^n)z^{-n-1}.
+$$
+远处常数项为1，与原有理式最高次项系数比一致。</p>
+</details>
+
+<p><a id="ch5-5"></a></p>
+<h2 id="section-5">题5：级数相乘</h2>
+<p><strong>原题。</strong> 用级数相乘的方法求下列函数（取主值分支）在 $z=0$ 点附近的级数展开：</p>
+<p>(1) $-\ln(1-z)\ln(1+z)$；(2) $\ln(1+z^2)\arctan z$。</p>
+<details class="answer"><summary>解析：先列出产生同次幂的下标组合</summary>
+
+<p class="method"><strong>关键方法：</strong> 一个目标幂次对应有限个下标组合，把这些系数相加。</p>
+<p>(1) $-\ln(1-z)=\sum_{k\ge1}z^k/k$，$\ln(1+z)=\sum_{l\ge1}(-1)^{l-1}z^l/l$。$z^N$ 的系数为 $\sum_{k=1}^{N-1}(-1)^{N-k-1}/[k(N-k)]$。原函数为偶函数，奇次系数为0；令 $N=2m$，利用 $1/[k(2m-k)]=[1/k+1/(2m-k)]/(2m)$，得
+$$
+-\ln(1-z)\ln(1+z)
+=\sum_{m=1}^\infty\frac{H_{2m-1}-H_{m-1}}m z^{2m}
+=z^2+\frac5{12}z^4+\frac{47}{180}z^6+\cdots.
+$$
+$H_j=\sum_{k=1}^j1/k,H_0=0$，范围 $|z|&lt;1$。</p>
+<p>(2) 将 $\sum_{k\ge1}(-1)^{k-1}z^{2k}/k$ 与 $\sum_{j\ge0}(-1)^jz^{2j+1}/(2j+1)$ 相乘。要得到 $z^{2m+1}$，须有 $j=m-k$，所以
+$$
+\ln(1+z^2)\arctan z
+=\sum_{m=1}^\infty(-1)^{m-1}
+\left[\sum_{k=1}^m\frac1{k(2m-2k+1)}\right]z^{2m+1}
+=z^3-\frac56z^5+\frac7{10}z^7+\cdots,
+$$
+范围 $|z|&lt;1$。两题在该圆盘内均绝对收敛，故可按柯西乘积合并。</p>
+</details>
+
+<p><a id="ch5-6"></a></p>
+<h2 id="section-6">题6：有限孤立奇点</h2>
+<p><strong>原题。</strong> 判断下列函数孤立奇点的性质，如果是极点，确定其阶数：</p>
+<p>(1) $1/(z^2+a^2),a\ne0$；(2) $\cos(az)/z^2$；(3) $[\cos(az)-\cos(bz)]/z^2,a^2\ne b^2$；(4) $\sin z/z^2-1/z$；(5) $\cos(1/\sqrt z)$；(6) $\sqrt z/\sin\sqrt z$；(7) $1/[(z-1)\ln z]$；(8) $\int_0^z(\sinh\sqrt\zeta/\sqrt\zeta)\,d\zeta$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先利用展开判断根式是否消去多值性，再找实际奇点。</p>
+<p>(1) $z^2+a^2=(z-ia)(z+ia)$，两根不同，各为简单极点。</p>
+<p>(2) $\cos az=1-a^2z^2/2+\cdots$，除以 $z^2$ 后从 $z^{-2}$ 起，0为二阶极点。</p>
+<p>(3) 分子为 $(b^2-a^2)z^2/2+O(z^4)$，除后趋于 $(b^2-a^2)/2$，0为可去奇点。</p>
+<p>(4) 合并为 $(\sin z-z)/z^2=-z/6+O(z^3)$，0为可去奇点，补值0。</p>
+<p>(5) $\cos(1/\sqrt z)=\sum_{n\ge0}(-1)^nz^{-n}/(2n)!$，平方根的正负在余弦中消去；0为单值函数的本性奇点。</p>
+<p>(6) 先看分母比例 $\sin\sqrt z/\sqrt z=\sum_{n\ge0}(-1)^nz^n/(2n+1)!$，是整函数，0处值1。因此原式在0可去，补值1；在 $z=n^2\pi^2,n=1,2,\ldots$ 处为简单极点，根式的正负同样消去。</p>
+<p>(7) 采用1附近 $\ln1=0$ 的局部分支，令 $h=z-1$，有 $\ln z=h-h^2/2+\cdots$，分母 $h\ln(1+h)$ 从 $h^2$ 起，所以1为二阶极点。0为对数分支点，不能纳入孤立奇点三分类。若另外指定 $\ln1=2k\pi i\ne0$ 的局部分支，则1为简单极点；结论随所选函数而定。</p>
+<p>(8) 被积式为整函数 $\sum_{n\ge0}\zeta^n/(2n+1)!$，故可逐项积分：
+$$
+\int_0^z\frac{\sinh\sqrt\zeta}{\sqrt\zeta}d\zeta
+=\sum_{n=0}^\infty\frac{z^{n+1}}{(n+1)(2n+1)!}.
+$$
+它是整函数，无有限奇点，0处被积式补值1。</p>
+</details>
+
+<p><a id="ch5-7"></a></p>
+<h2 id="section-7">题7：无穷远处的性质</h2>
+<p><strong>原题。</strong> 判断下列函数在 $\infty$ 点的性质：</p>
+<p>(1) $z^2$；(2) $1/z$；(3) $\cos z/z$；(4) $z/\cos z$；(5) $(z^2+1)/e^z$；(6) $\exp\{-1/z^2\}$；(7) $1/\cosh\sqrt z$；(8) $\sqrt{(z-1)(z-2)}$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先问外部是否有一整圈解析区域，再令 $w=1/z$ 检查0。</p>
+<p>(1) $f(1/w)=w^{-2}$，∞为二阶极点。</p>
+<p>(2) $f(1/w)=w$，∞为可去点，补值0。</p>
+<p>(3) $f(1/w)=w\cos(1/w)=w-1/(2!w)+1/(4!w^3)-\cdots$，有无限多个负幂项，∞为本性奇点。</p>
+<p>(4) 在 $z=\pi/2+k\pi$ 有无穷多个趋向∞的极点，∞的任何邻域都碰到其他奇点，故∞是非孤立奇点，不适用三分类。</p>
+<p>(5) $f(1/w)=(w^{-2}+1)e^{-1/w}$，∞为本性奇点；有限次多项式因子不能消掉指数的无限主部。</p>
+<p>(6) $f(1/w)=e^{-w^2}$ 在0解析，∞为可去点，补值1。</p>
+<p>(7) $\cosh\sqrt z$ 是关于 $z$ 的整函数，零点为 $z=-\pi^2(k+1/2)^2$，$k=0,1,\ldots$。这些极点趋于∞，故∞为非孤立奇点。</p>
+<p>(8) 改写为 $w^{-1}\sqrt{1-3w+2w^2}$。根号内部在0取1，可在0附近选两支解析平方根，各支在0非零，因此每支的∞都是一阶极点。绕∞时包住两个有限分支点，总变号两次，所以∞本身不是分支点。</p>
+</details>
+
+<p><a id="ch5-8"></a></p>
+<h2 id="section-8">题8：两个级数互为解析延拓</h2>
+<p><strong>原题。</strong> 定义在不同区域内的两个级数可以互为解析延拓。作为一个例子，证明
+$$
+f_1(z)=1+az+a^2z^2+a^3z^3+\cdots
+$$
+与
+$$
+f_2(z)=\frac1{1-z}-\frac{(1-a)z}{(1-z)^2}
++\frac{(1-a)^2z^2}{(1-z)^3}-\cdots
+$$
+互为解析延拓。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 分别求和，确认在非空重叠区域表示同一解析函数。</p>
+<p>$f_1$ 在 $|az|&lt;1$ 求和为 $1/(1-az)$。$f_2$ 提出 $1/(1-z)$，剩下公比 $q=-(1-a)z/(1-z)$，在 $|q|&lt;1$ 时
+$$
+f_2=\frac1{1-z}\frac1{1+(1-a)z/(1-z)}=\frac1{1-az}.
+$$
+两个收敛域都包含0附近的小圆盘，在那里相等；因此可由同一有理函数连接延拓。特殊 $a=0,1$ 时级数可能退化，但约化后的同一函数关系仍成立，原表达式的可去点可另补值。</p>
+</details>
+
+<p><a id="ch5-9"></a></p>
+<h2 id="section-9">题9：形式相同的级数，和函数不同</h2>
+<p><strong>原题。</strong> 无穷级数在不同区域内可以收敛到不同的和函数。这两个和函数尽管（在不同区域内）有相同形式的级数表达式，但却不互为解析延拓。作为一个例子，证明级数
+$$
+\sum_{n=1}^\infty\left(\frac1{1-z^{n+1}}-\frac1{1-z^n}\right)
+$$
+在区域 $|z|&lt;1$ 与 $|z|&gt;1$ 内分别代表两个解析函数，但不互为解析延拓。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 写有限项，望远镜消去后，分别取两个区域中的极限。</p>
+<p>前 $N$ 项为 $S_N=1/(1-z^{N+1})-1/(1-z)$。$|z|&lt;1$ 时，$z^{N+1}\to0$，得 $f_{\rm 内}=1-1/(1-z)=z/(z-1)$；$|z|&gt;1$ 时，$1/(1-z^{N+1})\to0$，得 $f_{\rm 外}=1/(z-1)$。两个有理函数均在各自区域解析。</p>
+<p>内域和函数的有理式可延拓到 $\mathbb C\setminus\{1\}$，延拓值仍为 $z/(z-1)$；它与外域所给函数恒差1。解析延拓必须保留已有局部值并由恒等定理保证唯一，因此这两个和函数不互为解析延拓。</p>
+</details>
+
+<p><a id="ch5-10"></a></p>
+<h2 id="section-10">题10：单位圆成为解析延拓的障碍</h2>
+<p><strong>原题。</strong> 已知级数 $\sum_{n=0}^\infty z^{2^n}=z+z^2+z^4+z^8+z^{16}+\cdots$ 在单位圆内收敛，其和函数为 $f(z)$。</p>
+<p>(1) 证明 $z=1$ 是 $f$ 的奇点；(2) 证明 $f(z)=z+f(z^2)$，因此 $z^2=1$ 的根都是奇点；(3) 类似地证明 $z^{2^k}=1$ 的 $2^k$ 个根都是奇点，$k$ 为任意正整数；(4) 由此证明不可能将 $f$ 延拓到单位圆外。</p>
+<details class="answer"><summary>逐步证明</summary>
+
+<p class="method"><strong>关键方法：</strong> 先证1处无界，再用函数关系把奇性传到越来越密的单位根。</p>
+<p>(1) 取实数 $0&lt;r&lt;1$。任取正整数 $M$，$f(r)\ge\sum_{n=0}^{M-1}r^{2^n}$。当 $r\uparrow1$，这 $M$ 项之和趋于 $M$。因 $M$ 可任意大，$f(r)$ 无界，不能在1处解析延拓，所以1是奇点。</p>
+<p>(2) 单位圆内级数绝对收敛，移去首项并重编号，得到 $f(z)-z=z^2+z^4+\cdots=f(z^2)$。若 $f$ 能在 $z=-1$ 解析延拓，因映射 $w=z^2$ 在 $-1$ 附近有解析局部逆函数，则 $f(w)=f(z)-z$ 会给出1附近的解析延拓，与(1)矛盾。1、$-1$ 都是奇点。</p>
+<p>(3) 反复代入得到
+$$
+f(z)=z+z^2+\cdots+z^{2^{k-1}}+f(z^{2^k}).
+$$
+在任一满足 $a^{2^k}=1$ 的点 $a$，映射 $z^{2^k}$ 的导数 $2^ka^{2^k-1}\ne0$，同样有解析局部逆。若 $a$ 可延拓，就将推出1可延拓，矛盾。</p>
+<p>(4) 这些单位根的辐角为 $2\pi j/2^k$，相邻角距 $2\pi/2^k\to0$，因此在单位圆上稠密。要从圆内解析延拓到圆外，需在某个穿过圆周的邻域中解析；这个邻域必包含上述某个奇点，矛盾。故单位圆为自然边界。</p>
+</details>
+
+<h2 id="section-11">学后回想</h2>
+<p>展开先选中心与分支；有理式先分式再选小公比；奇点先查去心解析邻域；∞先换 $w=1/z$；解析延拓须在重叠域保留同一函数值。复习时从每类抽一分问，先闭卷写出方法及范围，再核对解析。</p>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>第7题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第7题：作答与不确定处" aria-label="第7题：作答与不确定处的回答与不确定处"></textarea></label><label>第8题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第8题：作答与不确定处" aria-label="第8题：作答与不确定处的回答与不确定处"></textarea></label><label>第9题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第9题：作答与不确定处" aria-label="第9题：作答与不确定处的回答与不确定处"></textarea></label><label>第10题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第10题：作答与不确定处" aria-label="第10题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch5problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch5problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch5problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

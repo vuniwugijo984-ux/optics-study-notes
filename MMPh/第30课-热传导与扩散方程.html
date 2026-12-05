@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第30课-热传导与扩散方程 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-30">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 区分温度、能量、通量与源项</a><a href="#section-2">2. 守恒的负号来自“流出就减少”</a><a href="#section-3">3. 一维杆：先算单位长度源，最不容易漏横截面积</a><a href="#section-4">4. 指定作业：第十一章习题3</a><a href="#section-5">5. 扩散方程：守恒结构可迁移，物理量要换</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第30课：热传导与扩散方程</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第30课-热传导与扩散方程 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-30">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 区分温度、能量、通量与源项</a><a href="#section-2">2. 守恒的负号来自“流出就减少”</a><a href="#section-3">3. 一维杆：先算单位长度源，最不容易漏横截面积</a><a href="#section-4">4. 指定作业：第十一章习题3</a><a href="#section-5">5. 扩散方程：守恒结构可迁移，物理量要换</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第30课：热传导与扩散方程</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；无需先学完复变函数即可从守恒入门。核心：<a href="知识点/热传导与扩散建模.html">热传导与扩散建模</a>。</p>
 <p><a id="route-30"></a></p>
 <h2 id="section-1">1. 区分温度、能量、通量与源项</h2>
@@ -28,6 +28,18 @@ $\kappa$ 是热扩散率，单位m²/s。若 $\lambda$ 随位置变化，$\nabla
 </details>
 
 <h2 id="section-3">3. 一维杆：先算单位长度源，最不容易漏横截面积</h2>
+<!-- STEPWISE-30:START -->
+<h3>一维热平衡先逐项写成“每秒多少能量”</h3>
+<p>对短杆段 $[x,x+\Delta x]$，质量为 $\rho S\Delta x$，每秒升温 $u_t$，所以内能每秒增加 $\rho cS\Delta x\,u_t$。以向右为正，穿过截面的热功率是 $P(x,t)=-\lambda S u_x(x,t)$。</p>
+<p>左截面送入的功率为 $P(x,t)$，右截面送出的功率为 $P(x+\Delta x,t)$。两者相减为
+$$
+P(x,t)-P(x+\Delta x,t)
+=\lambda S[u_x(x+\Delta x,t)-u_x(x,t)].
+$$
+若单位长度每秒产生热量 $p_l$，短段还得到 $p_l\Delta x$。把三项放进守恒式，再除以 $\Delta x$、取极限，得到 $\rho cS u_t=\lambda S u_{xx}+p_l$。指定作业中 $p_l=I^2R/l$，按此代入即可；总功率先分配到长度，源项的单位就能与方程相符。</p>
+<!-- STEPWISE-END -->
+
+
 <p>侧面绝热、截面温度近似均匀的杆，设截面积 $S$，单位长度产热率 $p_l$，则
 $$
 \rho cS u_t=\partial_x(\lambda S u_x)+p_l.
@@ -78,6 +90,28 @@ $$
 n_t=\nabla\cdot(D\nabla n)+s.
 $$
 常数 $D$ 时为 $n_t=D\nabla^2n+s$。若单位体积净增殖率为 $\alpha n$，则源项为 $s=\alpha n$，方程 $n_t=D\nabla^2n+\alpha n$；$\alpha$ 的单位是s⁻¹。热方程中的 $\rho c$ 来自热容量，粒子数守恒不能无理由再加同一因子。</p>
+<!-- BANK-11:START -->
+<h3>教材第十一章·习题4：中子的扩散、吸收和增殖</h3>
+<p><strong>原题。</strong> 在铀块中，除了中子的扩散运动外，还存在中子的吸收和增殖过程。设在单位时间内、单位体积中吸收和增殖的中子数均正比于该时刻、该处的中子浓度 $u(\mathbf r,t)$，因而净增中子数可表为 $\alpha u(\mathbf r,t)$，$\alpha$ 为比例常数。试导出 $u(\mathbf r,t)$ 所满足的偏微分方程。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 浓度变化＝扩散净流入＋题给净增项。</p>
+<p>设均匀各向同性介质的扩散系数为 $D&gt;0$，通量为 $\mathbf j=-D\nabla u$。任意体积 $V$ 中，中子数每秒变化等于边界净流入加内部净增：
+$$
+\frac d{dt}\int_Vu\,dV
+=-\oint_{\partial V}\mathbf j\cdot\mathbf n\,dS
++\int_V\alpha u\,dV.
+$$
+用散度定理并代入通量，得 $\int_V[u_t-D\nabla^2u-\alpha u]dV=0$。因任意 $V$ 均成立，
+$$
+\boxed{u_t=D\nabla^2u+\alpha u.}
+$$
+$D$ 的单位为长度平方/时间，$\alpha$ 的单位为时间倒数；$\alpha&gt;0$ 表示净增殖，$\alpha&lt;0$ 表示净吸收。若介质非均匀，扩散项保留为 $\nabla\cdot(D\nabla u)$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch11-4">本题原页与全章题册</a>。</p>
+<!-- BANK-11:END -->
+
 <h2 id="section-6">6. 训练与答案</h2>
 <ol>
 <li>常温边界能否推出杆内温度不随时间变？</li>

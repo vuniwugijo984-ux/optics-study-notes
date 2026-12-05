@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-展开与留数篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第17课：Taylor展开、零点与唯一性</a><a href="#section-2">第18课：Laurent展开与分域选式</a><a href="#section-3">第19课：孤立奇点与解析延拓</a><a href="#section-4">第20课：留数与留数定理</a><a href="#section-5">第21课：有理三角积分与单位圆</a><a href="#section-6">第22课：反常积分、主值与Jordan引理</a><a href="#section-7">第23课：路径上奇点与多值函数积分</a></nav></details><h1>数学物理方法 I · 展开与留数篇讲练讲义</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>数学物理方法I-展开与留数篇讲练讲义 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">第17课：Taylor展开、零点与唯一性</a><a href="#section-2">第18课：Laurent展开与分域选式</a><a href="#section-3">第19课：孤立奇点与解析延拓</a><a href="#section-4">第20课：留数与留数定理</a><a href="#section-5">第21课：有理三角积分与单位圆</a><a href="#section-6">第22课：反常积分、主值与Jordan引理</a><a href="#section-7">第23课：路径上奇点与多值函数积分</a></nav></details><h1>数学物理方法 I · 展开与留数篇讲练讲义</h1>
 <p>第五—六章课堂主线：展开、零点奇点、留数及实积分。</p>
 <p>先认题目对象与已知条件，再沿公式的来源和方法完成带练；末尾训练均有折叠答案。以教师实际讲授、指定作业和做题所需推理为主，完整教材扩展后置。</p>
 <div class="tablewrap"><table>
@@ -51,7 +51,7 @@ $$
 <h3>2. Taylor定理：解析函数为什么能由导数重建</h3>
 <p>若 $f$ 在圆盘 $|z-a|&lt;R$ 解析，则
 $$
-f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n,qquad |z-a|&lt;R.
+f(z)=\sum_{n=0}^{\infty}\frac{f^{(n)}(a)}{n!}(z-a)^n,\qquad |z-a|&lt;R.
 $$
 $a$ 是展开中心，$n$ 是非负整数，系数是各阶导数除以阶乘；纯数学坐标无预设单位，有量纲时第 $n$ 个系数的单位为函数单位除以坐标单位的 $n$ 次幂。</p>
 <p>关键推理：在较小圆上用柯西公式，将 $1/(\zeta-z)$ 写成关于 $(z-a)/(\zeta-a)$ 的几何级数。对更小闭圆盘，公比模统一小于1，故可逐项积分；积分系数再由高阶柯西公式化成 $f^{(n)}(a)/n!$。这也说明系数唯一，使用代换、乘法、积分得到的展开都必须相同。</p>
@@ -85,11 +85,141 @@ $a$ 是展开中心，$n$ 是非负整数，系数是各阶导数除以阶乘；
 <td>$|w|&lt;1$，0点值为1；非负整数指数时为有限多项式</td>
 </tr>
 </tbody></table></div>
+<!-- CH5-INSERT:START -->
+<h4>教材第五章·题1：Taylor展开与半径</h4>
+<p><strong>原题。</strong> 将下列函数在指定点展开为Taylor级数，并给出其收敛半径：</p>
+<p>(1) $1-z^2$，在 $z=1$ 展开；(2) $\sin z$，在 $z=n\pi$ 展开；(3) $1/(1+z+z^2)$，在 $z=0$ 展开；(4) $\sin z/(1-z)$，在 $z=0$ 展开；(5) $\exp\{1/(1-z)\}$，在 $z=0$ 展开（可只求前四项）。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先改用距中心的变量，再套母式；半径由最近的真实奇点决定。</p>
+<p>(1) 令 $h=z-1$，即 $z=1+h$。则 $1-z^2=1-(1+h)^2=-2h-h^2$，所以
+$$
+1-z^2=-2(z-1)-(z-1)^2,\qquad R=\infty.
+$$
+有限多项式对所有 $h$ 都有意义。</p>
+<p>(2) $n$ 为整数。令 $h=z-n\pi$，用加法公式，$\sin(n\pi+h)=(-1)^n\sin h$，所以
+$$
+\sin z=(-1)^n\sum_{k=0}^\infty\frac{(-1)^k(z-n\pi)^{2k+1}}{(2k+1)!},\quad R=\infty.
+$$</p>
+<p>(3) 因 $(1-z)(1+z+z^2)=1-z^3$，在0附近
+$$
+\frac1{1+z+z^2}=\frac{1-z}{1-z^3}
+=\sum_{k=0}^\infty(z^{3k}-z^{3k+1}),\quad |z|&lt;1.
+$$
+分母的两个根是 $e^{\pm2\pi i/3}$，距0均为1，且分子不抵消它们，故 $R=1$。变形式中的 $z=1$ 是已抵消的点。</p>
+<p>(4) 将 $\sin z=\sum_{j\ge0}(-1)^jz^{2j+1}/(2j+1)!$ 与 $1/(1-z)=\sum_{k\ge0}z^k$ 相乘。要得到 $z^n$，须有 $k=n-2j-1\ge0$，所以
+$$
+\frac{\sin z}{1-z}=\sum_{n=1}^\infty
+\left[\sum_{j=0}^{\lfloor(n-1)/2\rfloor}\frac{(-1)^j}{(2j+1)!}\right]z^n.
+$$
+首项是 $z+z^2+\tfrac56z^3+\tfrac56z^4+\cdots$。$z=1$ 为未抵消的极点，故 $R=1$。</p>
+<p>(5) $1/(1-z)=1+z+z^2+z^3+O(z^4)$。令 $v=z+z^2+z^3+O(z^4)$，则 $v^2=z^2+2z^3+O(z^4),v^3=z^3+O(z^4)$。代入 $e^v=1+v+v^2/2+v^3/6+O(z^4)$：
+$$
+\exp\frac1{1-z}
+=e\left(1+z+\frac32z^2+\frac{13}{6}z^3+O(z^4)\right),\quad R=1.
+$$
+其中三次系数为 $1+1+1/6=13/6$，$z=1$ 为本性奇点。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-1">原页与全章题册</a>。</p>
+<h4>教材第五章·题2：分支条件决定展开的函数</h4>
+<p><strong>原题。</strong> 将下列函数在指定点展开为Taylor级数，并给出其收敛半径：</p>
+<p>(1) $\ln z$，在 $z=1$ 展开，规定 $0\le\arg z&lt;2\pi$；</p>
+<p>(2) $\ln z$，在 $z=i$ 展开，规定 $\left.\ln z\right|_{z=i}=-\tfrac32\pi i$；</p>
+<p>(3) $\arctan z$ 的主值，在 $z=0$ 展开；</p>
+<p>(4) $\ln\frac{1+z}{1-z}$，在 $z=\infty$ 展开，规定其在无穷远的值为 $(2k+1)\pi i$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先固定中心值并检查局部解析性；无穷远改用 $w=1/z$。</p>
+<p>(1) 按原题的辐角规定，$\ln1=0$。从1的上方趋近，辐角趋0；从下方趋近，辐角趋 $2\pi$，所以函数在1不连续，不能在1展开为等于该指定函数的Taylor级数。若改选1附近连续且在1取0的局部分支，可写 $\sum_{n\ge1}(-1)^{n-1}(z-1)^n/n$、半径1，但那是改变分支后的函数，须另行说明。</p>
+<p>(2) 令 $h=z-i$，则 $z=i(1+h/i)$。按规定的中心值，
+$$
+\ln z=-\frac{3\pi i}{2}
++\sum_{n=1}^\infty\frac{(-1)^{n-1}}n\left(\frac{z-i}{i}\right)^n,
+\quad |z-i|&lt;1.
+$$
+后面的对数局部分支在 $h=0$ 取0。最近分支点0距 $i$ 为1，所以 $R=1$。</p>
+<p>(3) 主值在0取0，且导数为 $1/(1+z^2)=\sum_{n\ge0}(-1)^nz^{2n}$。从0积分得到
+$$
+\arctan z=\sum_{n=0}^\infty\frac{(-1)^nz^{2n+1}}{2n+1},\quad R=1.
+$$
+最近奇点为 $\pm i$。</p>
+<p>(4) 令 $w=1/z$，则 $(1+z)/(1-z)=-(1+w)/(1-w)$。以题给常数 $C=(2k+1)\pi i$ 选取无穷远附近的局部分支：
+$$
+\ln\frac{1+z}{1-z}
+=C+\ln(1+w)-\ln(1-w)
+=C+2\sum_{n=0}^\infty\frac{z^{-2n-1}}{2n+1},\quad |z|&gt;1.
+$$
+它是关于 $w$ 的Taylor展开，$w$ 平面的半径为1；写回 $z$ 后范围为 $|z|&gt;1$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-2">原页与全章题册</a>。</p>
+<h4>教材第五章·题3：求和函数与收敛区域</h4>
+<p><strong>原题。</strong> 求下列无穷级数之和，注意给出相应的收敛区域：</p>
+<p>$$
+\begin{aligned}
+&amp;(1)\ \sum_{n=0}^\infty\frac{z^{2n+1}}{2n+1};\qquad
+(2)\ \sum_{n=0}^\infty\frac{z^{2n}}{(2n)!};\\
+&amp;(3)\ \sum_{n=0}^\infty\sum_{m=0}^\infty\frac{(n+m)!}{n!m!}(z/2)^{n+m};\\
+&amp;(4)\ \sum_{n,m,p=0}^\infty\frac{(n+m+p)!}{n!m!p!}(z/3)^{n+m+p}.
+\end{aligned}
+$$</p>
+<details class="answer"><summary>解析：先求绝对收敛域内的和，再讨论边界</summary>
+
+<p class="method"><strong>关键方法：</strong> 一元式用母式积分或取偶次项；多重和先在绝对收敛域按总次数分组。</p>
+<p>(1) 在 $|z|&lt;1$，由题2(4)所用的对数差，和为 $\tfrac12[\log(1+z)-\log(1-z)]$，取0处为0的分支。圆周 $|z|=1$ 上，除 $z=\pm1$ 外，由Dirichlet判别收敛，和取圆内径向极限；$\pm1$ 处发散。圆外通项不趋0，发散。因此收敛集合为 $|z|\le1,z\ne\pm1$；绝对收敛域为 $|z|&lt;1$。</p>
+<p>(2) 对指数展开取偶次幂，和为 $(e^z+e^{-z})/2=\cosh z$，全平面绝对收敛。</p>
+<p>(3) 设总次数为 $N=n+m$。在 $|z|&lt;1$，绝对值总和按总次数分组为
+$$
+\sum_{N=0}^\infty (|z|/2)^N\sum_{n=0}^N\binom Nn
+=\sum_{N=0}^\infty|z|^N&lt;\infty.
+$$
+因此原和也可合法分组，内层系数和为 $2^N$，得到 $\sum z^N=1/(1-z)$。</p>
+<p>(4) 同样用三项式系数和 $\sum_{n+m+p=N}N!/(n!m!p!)=3^N$，在 $|z|&lt;1$ 绝对收敛，和也为 $1/(1-z)$。</p>
+<p>(3)(4)的绝对收敛域均为 $|z|&lt;1$；按教材矩形（多重时为长方体）部分和定义，圆周 $|z|=1,z\ne1$ 还条件收敛到 $1/(1-z)$，$z=1$ 发散，圆外发散。若将“按总次数组成的对角层”作为新的单级数，边界则是 $\sum z^N$，不收敛；这里需保留原来的多重部分和定义。</p>
+</details>
+
+<details class="background"><summary>多重和的圆周判断：为何与先按对角层求和不同</summary>
+
+<p>写 $z=e^{i\theta}\ne1$，$x=z/2$，$a_{nm}=\binom{n+m}{n}x^{n+m}$。由系数递推 $a_{nm}=x a_{n-1,m}+x a_{n,m-1}$，对矩形部分和 $S_{NM}$ 求和，得
+$$
+(1-z)S_{NM}=1-x\sum_{m=0}^Ma_{Nm}-x\sum_{n=0}^Na_{nM}.
+$$
+边界行的模系数 $b_m=\binom{N+m}{N}2^{-N-m}$ 先增后减，其最大值为 $O((N+1)^{-1/2})$；由相邻比 $b_{m+1}/b_m=(N+m+1)/(2m+2)$ 找到峰值，再用中心二项系数估计可得这一上界。相位的有限和 $\sum e^{im\theta}$ 有统一上界 $2/|1-e^{i\theta}|$；分部求和把带权和压到常数乘 $\max b_m$。因此整个边界行对任意截断 $M$ 都趋0，边界列同理，得到 $S_{NM}\to1/(1-z)$。</p>
+<p>三重情形将递推对长方体求和，得到三个边界面的修正。固定一面的首下标，先对其中一个下标分部求和，再对另一个下标求和；同一二项系数峰值估计给边界面修正为 $O((N+1)^{-1/2})$，三个下标各自趋大时均消失。$z=1$ 时各项非负，已包含越来越多完整对角层，和无界。$|z|&gt;1$ 时在相近下标处的单项呈指数增长，必要条件失败。</p>
+<p>这一补充只处理边界求和次序；通常的母式换序先在绝对收敛域使用。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-3">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
+<h4>展开系数为什么是各阶导数</h4>
+<p>固定展开中心 $a$，在解析圆盘中取半径为 $\rho$ 的圆，目标点满足 $|z-a|&lt;\rho$。柯西公式的分母先写为
+$$
+\frac1{\zeta-z}=\frac1{\zeta-a}\frac1{1-(z-a)/(\zeta-a)}.
+$$
+圆上 $|\zeta-a|=\rho$，所以公比的模为 $|z-a|/\rho&lt;1$，可以展开几何级数。将它代回柯西公式，逐项积分得到
+$$
+f(z)=\sum_{n=0}^\infty\left[\frac1{2\pi i}\oint
+\frac{f(\zeta)}{(\zeta-a)^{n+1}}d\zeta\right](z-a)^n.
+$$
+方括号正是第13课高阶柯西公式中的 $f^{(n)}(a)/n!$。在更小闭圆盘中，公比模有同一个小于1的上界，保证逐项积分合法。于是“解析→幂级数展开→导数决定系数”三步接在一起。</p>
 <h3>3. 老师的有理式：范围取所有条件的交集</h3>
+<!-- STEPWISE-17:START -->
+<h4>把老师例题中的三个计算步骤展开</h4>
+<p>先分解 $1-3z+2z^2=(1-z)(1-2z)$。设
+$$
+\frac1{(1-z)(1-2z)}=\frac A{1-z}+\frac B{1-2z}.
+$$
+同乘分母，得 $1=A(1-2z)+B(1-z)=(A+B)+(-2A-B)z$。比较常数项与一次项，得到 $A+B=1,2A+B=0$，相减得 $A=-1$，再得 $B=2$。</p>
+<p>然后分别使用几何级数：$1/(1-z)=\sum z^n$ 需要 $|z|&lt;1$；$1/(1-2z)=\sum(2z)^n$ 需要 $|z|&lt;1/2$。两式同时成立的范围是 $|z|&lt;1/2$。最后把同次幂合并，$z^n$ 的系数为 $-1+2\cdot2^n=2^{n+1}-1$。这就得到下方教师原式，展开与范围每一步对应同一次计算。</p>
+<!-- STEPWISE-END -->
+
+
 <p>10月16日第6页的式子为
 $$
 \frac1{1-3z+2z^2}=-\frac1{1-z}+\frac2{1-2z}
-=\sum_{n=0}^\infty(2^{n+1}-1)z^n,quad |z|&lt;\frac12.
+=\sum_{n=0}^\infty(2^{n+1}-1)z^n,\quad |z|&lt;\frac12.
 $$
 先因式分解，再部分分式，最后分别套几何级数。检查常数项 $-1+2=1=f(0)$；线性系数 $-1+4=3$。原页红字的半径提示应合并取 $1/2$，不能只沿用其中一项的 $|z|&lt;1$。</p>
 <details class="background"><summary>教师原页与读图</summary>
@@ -152,11 +282,27 @@ $m$ 为正整数时，称 $a$ 为 $m$ 阶零点。等价条件：前 $m$ 个值 
 <p>快速检查：有无穷多个零点就一定恒0吗？我的回答：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。答案：不一定，需满足上面的域内聚点条件。</p>
 </blockquote>
 <h3>来源依据</h3>
-<p>教师10月16日3—9页、10月21日1页；教材§5.1—5.3。原有理式与 $\tan z$ 方法按来源整理，其余入口与训练为自编。完整第五章章末题尚未逐分问回填，本课不标为全题覆盖。</p>
+<p>教师10月16日3—9页、10月21日1页；教材§5.1—5.3。原有理式与 $\tan z$ 方法按来源整理，其余入口与训练为自编。第五章题1—3原题与答案已随对应考点编入，题4—10见第18—19课。</p>
 <h2 id="section-2">第18课：Laurent展开与分域选式</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第09、16—17课。核心：<a href="知识点/Laurent展开与环域.html">Laurent展开与环域</a>。</p>
 <p><a id="route-18"></a></p>
 <h3>1. 老师例5.6：同一个式子，两个展开</h3>
+<!-- STEPWISE-18:START -->
+<h4>先把部分分式和两个小参数算出来</h4>
+<p>老师例5.6的分解来自 $1=(z)-(z-1)$，所以
+$$
+\frac1{z(z-1)}=\frac1{z-1}-\frac1z.
+$$
+在 $0&lt;|z|&lt;1$，把第一项写为 $-1/(1-z)$，用几何级数得到 $-1-z-z^2-\cdots$，再减 $1/z$。于是首几项是 $-1/z-1-z-z^2-\cdots$。</p>
+<p>在 $|z|&gt;1$，此时 $|1/z|&lt;1$，需提出分母中的 $z$：
+$$
+\frac1{z-1}=\frac1z\frac1{1-1/z}
+=\frac1z\left(1+\frac1z+\frac1{z^2}+\cdots\right).
+$$
+减去原式中的 $1/z$ 后，剩下 $1/z^2+1/z^3+\cdots$。两次都使用同一个几何级数公式，区别在于要把模小于1的量选作公比。下方给出求和记号的写法。</p>
+<!-- STEPWISE-END -->
+
+
 <p><strong>原例。</strong> 将 $f(z)=1/[z(z-1)]$ 分别在 $0&lt;|z|&lt;1$、$|z|&gt;1$ 展开。</p>
 <p>先拆成 $1/(z-1)-1/z$。内圈中 $z$ 小，应写成 $-(1-z)^{-1}$；外圈中 $1/z$ 小，应先提出 $z$：
 $$
@@ -186,6 +332,17 @@ $\rho$ 是环域内任选的圆半径，围道逆时针；$n$ 可为负整数。
 <p>圆上的1是分域障碍，0是展开中心；下方从部分分式分别展开内域和外域。Laurent译洛朗，指允许整数负幂的展开。</p>
 </details>
 
+<h4>外圈产生正幂，内圈产生负幂</h4>
+<p>在环域中，取两个同心圆，目标点在两圆之间。完整正向边界是外圆逆时针、内圆顺时针。把两个圆都按逆时针记积分时，柯西公式写为“外圆积分减内圆积分”。</p>
+<p>外圆上 $|z-a|&lt;|\zeta-a|$，故
+$$
+\frac1{\zeta-z}=\sum_{k=0}^\infty\frac{(z-a)^k}{(\zeta-a)^{k+1}}.
+$$
+它产生关于 $z-a$ 的非负次幂。内圆上 $|\zeta-a|&lt;|z-a|$，先提出负号，得到
+$$
+\frac1{\zeta-z}=-\sum_{k=0}^\infty\frac{(\zeta-a)^k}{(z-a)^{k+1}}.
+$$
+再与边界公式中的减号相乘，得到正号的负幂部分。两次几何展开各自要求一个半径不等式，合起来就是目标点所在的环域。这也解释了Laurent展开为何必须同时说明内、外半径。</p>
 <h3>3. 做题固定四步：中心、距离、分式、小参数</h3>
 <ol>
 <li>写 $w=z-a$，所有因子改用 $w$。</li>
@@ -208,6 +365,69 @@ $$
 \cot z=\frac1z-\frac z3-\frac{z^3}{45}+O(z^5),\quad 0&lt;|z|&lt;\pi.
 $$
 半径边界来自最近其他极点 $\pm\pi$。首个负幂系数1也可由 $z\cot z\to1$ 检查。</p>
+<!-- CH5-INSERT:START -->
+<h4>教材第五章·题4：指定环域的Laurent展开</h4>
+<p><strong>原题。</strong> 求下列函数的Laurent展开：</p>
+<p>(1) $1/[z^2(z-1)]$，在 $z=1$ 附近展开；(2) $1/[z^2(z-1)]$，展开区域为 $1&lt;|z|&lt;\infty$；(3) $1/(z^2-3z+2)$，展开区域为 $1&lt;|z|&lt;2$；(4) 同一函数，展开区域为 $2&lt;|z|&lt;\infty$；(5) $(z-1)(z-2)/[(z-3)(z-4)]$，展开区域为 $3&lt;|z|&lt;4$；(6) 同一函数，展开区域为 $4&lt;|z|&lt;\infty$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 每个分式按指定环域选择小公比，各项有效范围取交集。</p>
+<p>(1) 令 $w=z-1$，原式为 $1/[w(1+w)^2]$。由 $(1+w)^{-2}=\sum_{n\ge0}(-1)^n(n+1)w^n$，得
+$$
+\frac1{z^2(z-1)}=\sum_{n=0}^\infty(-1)^n(n+1)(z-1)^{n-1},\quad0&lt;|z-1|&lt;1.
+$$
+(2) 提出 $z^3$，得 $z^{-3}/(1-z^{-1})=\sum_{n\ge0}z^{-n-3}$，$|z|&gt;1$。</p>
+<p>(3)(4) 先拆成 $-1/(z-1)+1/(z-2)$。在 $1&lt;|z|&lt;2$，前者用 $1/z$、后者用 $z/2$ 作小参数：
+$$
+-\sum_{n=0}^\infty z^{-n-1}-\sum_{n=0}^\infty\frac{z^n}{2^{n+1}}.
+$$
+在 $|z|&gt;2$，两者都提出 $z$，得
+$$
+\sum_{n=0}^\infty(2^n-1)z^{-n-1}.
+$$
+注意 $n=0$ 项抵消，首项为 $z^{-2}$。</p>
+<p>(5)(6) 先作除法和部分分式：
+$$
+\frac{(z-1)(z-2)}{(z-3)(z-4)}=1-\frac2{z-3}+\frac6{z-4}.
+$$
+在 $3&lt;|z|&lt;4$，得到
+$$
+1-2\sum_{n=0}^\infty3^n z^{-n-1}-\frac32\sum_{n=0}^\infty(z/4)^n.
+$$
+在 $|z|&gt;4$，得到
+$$
+1+\sum_{n=0}^\infty(6\cdot4^n-2\cdot3^n)z^{-n-1}.
+$$
+远处常数项为1，与原有理式最高次项系数比一致。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-4">原页与全章题册</a>。</p>
+<h4>教材第五章·题5：级数相乘</h4>
+<p><strong>原题。</strong> 用级数相乘的方法求下列函数（取主值分支）在 $z=0$ 点附近的级数展开：</p>
+<p>(1) $-\ln(1-z)\ln(1+z)$；(2) $\ln(1+z^2)\arctan z$。</p>
+<details class="answer"><summary>解析：先列出产生同次幂的下标组合</summary>
+
+<p class="method"><strong>关键方法：</strong> 一个目标幂次对应有限个下标组合，把这些系数相加。</p>
+<p>(1) $-\ln(1-z)=\sum_{k\ge1}z^k/k$，$\ln(1+z)=\sum_{l\ge1}(-1)^{l-1}z^l/l$。$z^N$ 的系数为 $\sum_{k=1}^{N-1}(-1)^{N-k-1}/[k(N-k)]$。原函数为偶函数，奇次系数为0；令 $N=2m$，利用 $1/[k(2m-k)]=[1/k+1/(2m-k)]/(2m)$，得
+$$
+-\ln(1-z)\ln(1+z)
+=\sum_{m=1}^\infty\frac{H_{2m-1}-H_{m-1}}m z^{2m}
+=z^2+\frac5{12}z^4+\frac{47}{180}z^6+\cdots.
+$$
+$H_j=\sum_{k=1}^j1/k,H_0=0$，范围 $|z|&lt;1$。</p>
+<p>(2) 将 $\sum_{k\ge1}(-1)^{k-1}z^{2k}/k$ 与 $\sum_{j\ge0}(-1)^jz^{2j+1}/(2j+1)$ 相乘。要得到 $z^{2m+1}$，须有 $j=m-k$，所以
+$$
+\ln(1+z^2)\arctan z
+=\sum_{m=1}^\infty(-1)^{m-1}
+\left[\sum_{k=1}^m\frac1{k(2m-2k+1)}\right]z^{2m+1}
+=z^3-\frac56z^5+\frac7{10}z^7+\cdots,
+$$
+范围 $|z|&lt;1$。两题在该圆盘内均绝对收敛，故可按柯西乘积合并。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-5">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
 <h3>5. 训练</h3>
 <ol>
 <li>把原例中心改为1，在 $0&lt;|z-1|&lt;1$ 展开。</li>
@@ -226,13 +446,24 @@ $$
 <h3>最小记忆包与反馈</h3>
 <p>洛朗展开的对象是“函数＋中心＋环域”。系数公式中的 $c_{-1}$ 稍后就是留数。快速检查：主部负幂无穷多时，原点是什么奇点？我的回答：<strong><strong><strong>；不确定处：</strong></strong></strong>。答案见第19课本性奇点。</p>
 <h3>来源依据</h3>
-<p>教师10月21日2—9页、10月23日1—2页；教材§5.4—5.5。教师例5.6保留原式；另一有理式与训练为自编。Bessel生成函数在第27课联系，未将未列章末题记为完成。</p>
+<p>教师10月21日2—9页、10月23日1—2页；教材§5.4—5.5。教师例5.6保留原式；另一有理式与训练为自编。Bessel生成函数在第27课联系，第五章题4—5已随对应考点编入，题1—3与6—10分别见第17、19课。</p>
 <h2 id="section-3">第19课：孤立奇点与解析延拓</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第17—18课。核心：<a href="知识点/孤立奇点与解析延拓.html">孤立奇点与解析延拓</a>。</p>
 <p><a id="route-19"></a></p>
 <h3>1. 先认清：点附近要有一整圈解析区域</h3>
 <p>若 $f$ 在某个去心圆盘 $0&lt;|z-a|&lt;R$ 单值解析，而 $a$ 本身有问题，称 $a$ 为孤立奇点。分支点附近无法在整去心圆盘选单值解析分支，所以 $\sqrt z$ 的0不是本课三分类中的单值孤立奇点；一串奇点的聚点也不能直接当孤立点。</p>
 <h3>2. 按主部分类，再用极限快判</h3>
+<!-- STEPWISE-19:START -->
+<h4>用首项判断极点阶数</h4>
+<p>教材§5.6要求先在去心邻域中解析，再判断中心点的奇性。看 $f(z)=\sin z/z^4$ 在0的情形：$\sin z=z-z^3/6+z^5/120-\cdots$，逐项除以 $z^4$，得
+$$
+f(z)=\frac1{z^3}-\frac1{6z}+\frac z{120}-\cdots.
+$$
+最负的幂是 $z^{-3}$，因此0是三阶极点。也可以乘回 $z^3$：$z^3f(z)=\sin z/z\to1$，得到有限非零极限，确认阶数为3。</p>
+<p>同样地，$\sin z/z$ 的展开从常数1开始，可以补上0点的值；它在0为可去奇点。$e^{1/z}=1+1/z+1/(2!z^2)+\cdots$ 有无穷多个非零负幂项，0为本性奇点。判断时先写最低几项或可识别的完整母式，再对照下表的正式分类。</p>
+<!-- STEPWISE-END -->
+
+
 <div class="tablewrap"><table>
 <thead>
 <tr>
@@ -266,13 +497,114 @@ $$
 <p>从上到下按负幂系数分类：removable singularity为可去奇点，pole为极点，essential singularity为本性奇点；Laurent为洛朗展开。非零最高负幂系数决定极点阶数，不能只数原分母幂次。</p>
 </details>
 
+<!-- CH5-INSERT:START -->
+<h4>教材第五章·题6：有限孤立奇点</h4>
+<p><strong>原题。</strong> 判断下列函数孤立奇点的性质，如果是极点，确定其阶数：</p>
+<p>(1) $1/(z^2+a^2),a\ne0$；(2) $\cos(az)/z^2$；(3) $[\cos(az)-\cos(bz)]/z^2,a^2\ne b^2$；(4) $\sin z/z^2-1/z$；(5) $\cos(1/\sqrt z)$；(6) $\sqrt z/\sin\sqrt z$；(7) $1/[(z-1)\ln z]$；(8) $\int_0^z(\sinh\sqrt\zeta/\sqrt\zeta)\,d\zeta$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先利用展开判断根式是否消去多值性，再找实际奇点。</p>
+<p>(1) $z^2+a^2=(z-ia)(z+ia)$，两根不同，各为简单极点。</p>
+<p>(2) $\cos az=1-a^2z^2/2+\cdots$，除以 $z^2$ 后从 $z^{-2}$ 起，0为二阶极点。</p>
+<p>(3) 分子为 $(b^2-a^2)z^2/2+O(z^4)$，除后趋于 $(b^2-a^2)/2$，0为可去奇点。</p>
+<p>(4) 合并为 $(\sin z-z)/z^2=-z/6+O(z^3)$，0为可去奇点，补值0。</p>
+<p>(5) $\cos(1/\sqrt z)=\sum_{n\ge0}(-1)^nz^{-n}/(2n)!$，平方根的正负在余弦中消去；0为单值函数的本性奇点。</p>
+<p>(6) 先看分母比例 $\sin\sqrt z/\sqrt z=\sum_{n\ge0}(-1)^nz^n/(2n+1)!$，是整函数，0处值1。因此原式在0可去，补值1；在 $z=n^2\pi^2,n=1,2,\ldots$ 处为简单极点，根式的正负同样消去。</p>
+<p>(7) 采用1附近 $\ln1=0$ 的局部分支，令 $h=z-1$，有 $\ln z=h-h^2/2+\cdots$，分母 $h\ln(1+h)$ 从 $h^2$ 起，所以1为二阶极点。0为对数分支点，不能纳入孤立奇点三分类。若另外指定 $\ln1=2k\pi i\ne0$ 的局部分支，则1为简单极点；结论随所选函数而定。</p>
+<p>(8) 被积式为整函数 $\sum_{n\ge0}\zeta^n/(2n+1)!$，故可逐项积分：
+$$
+\int_0^z\frac{\sinh\sqrt\zeta}{\sqrt\zeta}d\zeta
+=\sum_{n=0}^\infty\frac{z^{n+1}}{(n+1)(2n+1)!}.
+$$
+它是整函数，无有限奇点，0处被积式补值1。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-6">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
 <h3>3. 无穷远：换坐标，不是看原式外观</h3>
 <p>令 $w=1/z$，将 $f(1/w)$ 在 $w=0$ 分类。$z^3$ 在无穷远是三阶极点；$1/z$ 在无穷远可去，补值0；$e^z$ 在无穷远本性。对有理函数先约分，分子比分母高 $m&gt;0$ 次，无穷远为 $m$ 阶极点；相等或更低则可去。</p>
 <p>注意：函数在无穷远可去，与积分微元 $f(z)dz$ 在无穷远的行为不同。后者换元还有 $dz=-dw/w^2$，是第20课无穷远留数的负号与幂次来源。</p>
+<!-- CH5-INSERT:START -->
+<h4>教材第五章·题7：无穷远处的性质</h4>
+<p><strong>原题。</strong> 判断下列函数在 $\infty$ 点的性质：</p>
+<p>(1) $z^2$；(2) $1/z$；(3) $\cos z/z$；(4) $z/\cos z$；(5) $(z^2+1)/e^z$；(6) $\exp\{-1/z^2\}$；(7) $1/\cosh\sqrt z$；(8) $\sqrt{(z-1)(z-2)}$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先问外部是否有一整圈解析区域，再令 $w=1/z$ 检查0。</p>
+<p>(1) $f(1/w)=w^{-2}$，∞为二阶极点。</p>
+<p>(2) $f(1/w)=w$，∞为可去点，补值0。</p>
+<p>(3) $f(1/w)=w\cos(1/w)=w-1/(2!w)+1/(4!w^3)-\cdots$，有无限多个负幂项，∞为本性奇点。</p>
+<p>(4) 在 $z=\pi/2+k\pi$ 有无穷多个趋向∞的极点，∞的任何邻域都碰到其他奇点，故∞是非孤立奇点，不适用三分类。</p>
+<p>(5) $f(1/w)=(w^{-2}+1)e^{-1/w}$，∞为本性奇点；有限次多项式因子不能消掉指数的无限主部。</p>
+<p>(6) $f(1/w)=e^{-w^2}$ 在0解析，∞为可去点，补值1。</p>
+<p>(7) $\cosh\sqrt z$ 是关于 $z$ 的整函数，零点为 $z=-\pi^2(k+1/2)^2$，$k=0,1,\ldots$。这些极点趋于∞，故∞为非孤立奇点。</p>
+<p>(8) 改写为 $w^{-1}\sqrt{1-3w+2w^2}$。根号内部在0取1，可在0附近选两支解析平方根，各支在0非零，因此每支的∞都是一阶极点。绕∞时包住两个有限分支点，总变号两次，所以∞本身不是分支点。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-7">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
 <h3>4. 延拓：保留已有函数值，扩大定义域</h3>
 <p>若两个解析函数在重叠开区域相等，就可以粘接为更大区域上的解析函数，称解析延拓。恒等定理保证在连通重叠区域的唯一性。幂级数半径有限，并不代表函数在收敛圆外处处不存在。</p>
 <p>例：$\sum_{n\ge0}z^n$ 在 $|z|&lt;1$ 代表 $1/(1-z)$。后者把它延拓到 $\mathbb C\setminus\{1\}$。在 $z=2$，延拓函数的值是 $-1$，原几何级数仍发散；不能把两种“求值”混为普通求和。</p>
 <p>沿路径用重叠圆盘延拓，在各小步上唯一；绕分支点后可能得到另一分支，例如对数绕0一圈加 $2\pi i$。因此“沿某条路唯一”和“在整个去心平面全局单值”不是同一命题。</p>
+<!-- CH5-INSERT:START -->
+<h4>教材第五章·题8：两个级数互为解析延拓</h4>
+<p><strong>原题。</strong> 定义在不同区域内的两个级数可以互为解析延拓。作为一个例子，证明
+$$
+f_1(z)=1+az+a^2z^2+a^3z^3+\cdots
+$$
+与
+$$
+f_2(z)=\frac1{1-z}-\frac{(1-a)z}{(1-z)^2}
++\frac{(1-a)^2z^2}{(1-z)^3}-\cdots
+$$
+互为解析延拓。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 分别求和，确认在非空重叠区域表示同一解析函数。</p>
+<p>$f_1$ 在 $|az|&lt;1$ 求和为 $1/(1-az)$。$f_2$ 提出 $1/(1-z)$，剩下公比 $q=-(1-a)z/(1-z)$，在 $|q|&lt;1$ 时
+$$
+f_2=\frac1{1-z}\frac1{1+(1-a)z/(1-z)}=\frac1{1-az}.
+$$
+两个收敛域都包含0附近的小圆盘，在那里相等；因此可由同一有理函数连接延拓。特殊 $a=0,1$ 时级数可能退化，但约化后的同一函数关系仍成立，原表达式的可去点可另补值。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-8">原页与全章题册</a>。</p>
+<h4>教材第五章·题9：形式相同的级数，和函数不同</h4>
+<p><strong>原题。</strong> 无穷级数在不同区域内可以收敛到不同的和函数。这两个和函数尽管（在不同区域内）有相同形式的级数表达式，但却不互为解析延拓。作为一个例子，证明级数
+$$
+\sum_{n=1}^\infty\left(\frac1{1-z^{n+1}}-\frac1{1-z^n}\right)
+$$
+在区域 $|z|&lt;1$ 与 $|z|&gt;1$ 内分别代表两个解析函数，但不互为解析延拓。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 写有限项，望远镜消去后，分别取两个区域中的极限。</p>
+<p>前 $N$ 项为 $S_N=1/(1-z^{N+1})-1/(1-z)$。$|z|&lt;1$ 时，$z^{N+1}\to0$，得 $f_{\rm 内}=1-1/(1-z)=z/(z-1)$；$|z|&gt;1$ 时，$1/(1-z^{N+1})\to0$，得 $f_{\rm 外}=1/(z-1)$。两个有理函数均在各自区域解析。</p>
+<p>内域和函数的有理式可延拓到 $\mathbb C\setminus\{1\}$，延拓值仍为 $z/(z-1)$；它与外域所给函数恒差1。解析延拓必须保留已有局部值并由恒等定理保证唯一，因此这两个和函数不互为解析延拓。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-9">原页与全章题册</a>。</p>
+<h4>教材第五章·题10：单位圆成为解析延拓的障碍</h4>
+<p><strong>原题。</strong> 已知级数 $\sum_{n=0}^\infty z^{2^n}=z+z^2+z^4+z^8+z^{16}+\cdots$ 在单位圆内收敛，其和函数为 $f(z)$。</p>
+<p>(1) 证明 $z=1$ 是 $f$ 的奇点；(2) 证明 $f(z)=z+f(z^2)$，因此 $z^2=1$ 的根都是奇点；(3) 类似地证明 $z^{2^k}=1$ 的 $2^k$ 个根都是奇点，$k$ 为任意正整数；(4) 由此证明不可能将 $f$ 延拓到单位圆外。</p>
+<details class="answer"><summary>逐步证明</summary>
+
+<p class="method"><strong>关键方法：</strong> 先证1处无界，再用函数关系把奇性传到越来越密的单位根。</p>
+<p>(1) 取实数 $0&lt;r&lt;1$。任取正整数 $M$，$f(r)\ge\sum_{n=0}^{M-1}r^{2^n}$。当 $r\uparrow1$，这 $M$ 项之和趋于 $M$。因 $M$ 可任意大，$f(r)$ 无界，不能在1处解析延拓，所以1是奇点。</p>
+<p>(2) 单位圆内级数绝对收敛，移去首项并重编号，得到 $f(z)-z=z^2+z^4+\cdots=f(z^2)$。若 $f$ 能在 $z=-1$ 解析延拓，因映射 $w=z^2$ 在 $-1$ 附近有解析局部逆函数，则 $f(w)=f(z)-z$ 会给出1附近的解析延拓，与(1)矛盾。1、$-1$ 都是奇点。</p>
+<p>(3) 反复代入得到
+$$
+f(z)=z+z^2+\cdots+z^{2^{k-1}}+f(z^{2^k}).
+$$
+在任一满足 $a^{2^k}=1$ 的点 $a$，映射 $z^{2^k}$ 的导数 $2^ka^{2^k-1}\ne0$，同样有解析局部逆。若 $a$ 可延拓，就将推出1可延拓，矛盾。</p>
+<p>(4) 这些单位根的辐角为 $2\pi j/2^k$，相邻角距 $2\pi/2^k\to0$，因此在单位圆上稠密。要从圆内解析延拓到圆外，需在某个穿过圆周的邻域中解析；这个邻域必包含上述某个奇点，矛盾。故单位圆为自然边界。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-10">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
 <h3>5. 训练与检查</h3>
 <ol>
 <li>判0处的 $\sin z/z$、$\sin z/z^4$、$\sin(1/z)$。</li>
@@ -291,11 +623,22 @@ $$
 <h3>最小记忆包与反馈</h3>
 <p>先验孤立与单值，再判主部；有限点比零阶，无穷远换倒数；延拓值不替代发散级数的普通和。我的判断步骤：<strong><strong><strong>；我不确定的地方：</strong></strong></strong>。</p>
 <h3>来源依据</h3>
-<p>教师10月23日2—9页；教材§5.6—5.7。本课按教师主线保留三分类、无穷远与延拓，例题和训练为教学补充；第五章带星数列专题和未列原题后置。</p>
+<p>教师10月23日2—9页；教材§5.6—5.7。本课按教师主线保留三分类、无穷远与延拓，例题和训练为教学补充；第五章题6—10已逐题编入；第5.8节专门理论仍按来源另行补齐，不把题解等同于全章理论无缺。</p>
 <h2 id="section-4">第20课：留数与留数定理</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第11、18—19课。核心：<a href="知识点/留数计算与定理.html">留数计算与定理</a>。</p>
 <p><a id="route-20"></a></p>
 <h3>1. 为什么只有一个系数留下来</h3>
+<!-- STEPWISE-20:START -->
+<h4>把“只有负一次幂留下来”算一遍</h4>
+<p>在以 $a$ 为心、半径 $r$ 的逆时针小圆上，令 $z-a=re^{it}$，$0\le t\le2\pi$。对整数 $n$，
+$$
+\oint(z-a)^n dz=ir^{n+1}\int_0^{2\pi}e^{i(n+1)t}dt.
+$$
+若 $n=-1$，指数为0，右边是 $i\int_0^{2\pi}dt=2\pi i$。若 $n\ne-1$，积分后含 $e^{2\pi i(n+1)}-1=0$，结果为0。因此一个Laurent展开沿小圆积分时，只有 $c_{-1}/(z-a)$ 贡献 $2\pi i c_{-1}$。</p>
+<p>例如上一课的 $\sin z/z^4=z^{-3}-(1/6)z^{-1}+\cdots$，留数是 $-1/6$；三阶极点说明最负幂的次数，留数则专取负一次幂的系数。这两个量分别用于判奇点、算积分。</p>
+<!-- STEPWISE-END -->
+
+
 <p>在 $a$ 附近将 $f=\sum c_n(z-a)^n$ 沿小圆积分，除 $n=-1$ 外各项积分均为0，而 $\oint dz/(z-a)=2\pi i$。因此定义
 $$
 \operatorname{Res}_{z=a}f=c_{-1}.
@@ -333,6 +676,12 @@ $$
 </tbody></table></div>
 <p>高阶公式来自：$(z-a)^mf$ 的第 $m-1$ 项恰对应原来的 $(z-a)^{-1}$ 项。实际计算若Taylor乘积只需一两项，就不用长求导。</p>
 <p><strong>带练（自编）。</strong> 求 $e^z/z^3$ 在0的留数。展开为 $z^{-3}+z^{-2}+\tfrac12z^{-1}+\cdots$，得 $1/2$；也可 $\tfrac1{2!}(e^z)''|_0=1/2$。求 $e^{1/z}$ 的留数则直接取 $z^{-1}$ 项，结果1，不能对本性点套有限阶极点公式。</p>
+<h4>高阶极点公式中为什么求m−1次导数</h4>
+<p>若 $a$ 为 $m$ 阶极点，令 $g(z)=(z-a)^mf(z)$，则 $g$ 在 $a$ 解析。将其Taylor展开除回 $(z-a)^m$：
+$$
+f(z)=\sum_{k=0}^\infty\frac{g^{(k)}(a)}{k!}(z-a)^{k-m}.
+$$
+留数专取负一次幂，因此解 $k-m=-1$，得到 $k=m-1$。对应的系数就是 $g^{(m-1)}(a)/(m-1)!$。实际求导前，先检查分子是否也在 $a$ 为0，以确定实际极点阶数。</p>
 <h3>3. 留数定理：先列点、画域、判方向</h3>
 <p>若 $f$ 在分段光滑简单闭曲线 $C$ 及其内部开邻域内除有限个孤立奇点 $a_j$ 外解析，奇点不在 $C$ 上，$C$ 逆时针，则
 $$
@@ -358,6 +707,114 @@ $$
 \operatorname{Res}_{\infty}f=-\operatorname{Res}_{w=0}\frac{f(1/w)}{w^2}.
 $$
 若全扩充平面仅有有限个孤立奇点，有限点留数之和加无穷远留数为0。对 $1/z$，有限点留数1，无穷远为 $-1$。这是微元坐标变化的结论，不能用“函数在无穷远为0”直接断言其无穷远留数也为0。</p>
+<!-- BANK-6:START -->
+<h4>教材第六章·题1：指定点的留数</h4>
+<p><strong>原题。</strong> 求下列函数在指定点 $z_0$ 处的留数：</p>
+<p>(1) $e^{z^2}/(z-1),z_0=1$；(2) $e^{z^2}/(z-1)^2,z_0=1$；(3) $[z/(1-\cos z)]^2,z_0=0$；(4) $1/(z^2\sin z),z_0=0$；(5) $e^z/(z^2-1)^2,z_0=1$；(6) $1/\cosh^2\sqrt z,z_0=-[(2n+1)\pi/2]^2,n=0,1,2,\ldots$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 简单极点消因子，二阶极点求一次导数，偶函数优先看幂次。</p>
+<p>(1) 简单极点，乘 $z-1$ 再代1，得 $e$。</p>
+<p>(2) 二阶极点，求 $(e^{z^2})'|_1=2ze^{z^2}|_1=2e$。</p>
+<p>(3) $z/(1-\cos z)=2/z+z/6+O(z^3)$，平方是 $4/z^2+2/3+O(z^2)$，没有 $z^{-1}$，留数0。</p>
+<p>(4) $1/\sin z=z^{-1}+z/6+O(z^3)$，再除 $z^2$，留数为 $1/6$。</p>
+<p>(5) 消去 $(z-1)^2$，求 $[e^z/(z+1)^2]'|_1=e/4-2e/8=0$。该点仍是二阶极点，留数可以为0。</p>
+<p>(6) 记 $a=z_0,r=\sqrt a=i(2n+1)\pi/2,h(z)=\cosh\sqrt z$。在 $a$，$h=0$、$h'=\sinh r/(2r)\ne0$，$h''=-\sinh r/(4r^3)$。展开 $h=h'(a)(z-a)+h''(a)(z-a)^2/2+\cdots$ 后，$1/h^2$ 的负一次系数为 $-h''(a)/h'(a)^3=2/\sinh^2r=-2$。换平方根的符号不改变结果。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-1">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题2：全部有限孤立奇点的留数</h4>
+<p><strong>原题。</strong> 求下列函数在复平面 $\mathbb C$ 内每一个孤立奇点处的留数：</p>
+<p>(1) $1/(z^3-z^5)$；(2) $(1+z^2)^{-m-1}$，$m$ 为正整数；(3) $z/(1-\cos z)$；(4) $\sqrt z/\sinh\sqrt z$；(5) $\exp[\tfrac12(z-1/z)]$；(6) $\cos(1/\sqrt z)$；(7) $1/[(z-1)\ln z]$；(8) $\frac1z[1+\frac1{z+1}+\cdots+\frac1{(z+1)^n}]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先列尽实际孤立点，再逐点选最短的系数计算。</p>
+<p>(1) $f=z^{-3}(1-z^2)^{-1}=z^{-3}+z^{-1}+\cdots$，所以0处留数1。在 $\pm1$ 为简单极点，分母导数 $3z^2-5z^4$ 在两点均为 $-2$，留数各 $-1/2$。</p>
+<p>(2) 在 $i,-i$ 均为 $m+1$ 阶极点。在 $i$ 消去 $(z-i)^{m+1}$，对 $(z+i)^{-m-1}$ 求 $m$ 次导数、除以 $m!$：
+$$
+\operatorname{Res}_{i}f
+=\frac{(-1)^m(2m)!}{(m!)^2(2i)^{2m+1}}
+=-\frac{i}{2^{2m+1}}\binom{2m}m.
+$$
+$-i$ 处为相反数。</p>
+<p>(3) 0处展开从 $2/z$ 起，留数2。在 $a=2k\pi\ne0$，令 $w=z-a$，$1-\cos z=w^2/2+O(w^4)$，故 $f=2a/w^2+2/w+O(1)$，留数仍为2，$k$ 为非零整数。</p>
+<p>(4) 将它看作 $(\sinh\sqrt z/\sqrt z)^{-1}$，0可去、留数0。其他奇点为 $a=-n^2\pi^2,n\ge1$，均简单。用 $\sinh\sqrt a=0,\cosh\sqrt a=(-1)^n$，得
+$$
+\operatorname{Res}_{a}f
+=\frac{\sqrt a}{\cosh\sqrt a/(2\sqrt a)}
+=2(-1)^{n+1}n^2\pi^2.
+$$
+(5) 仅0为本性奇点。将 $e^{z/2}$ 与 $e^{-1/(2z)}$ 相乘，选出幂次满足 $k-l=-1$ 的项：
+$$
+\operatorname{Res}_0f
+=-\frac12\sum_{k=0}^\infty\frac{(-1)^k}{4^k k!(k+1)!}=-J_1(1).
+$$
+最后一个符号可待第27课再用，前面的显式收敛级数已给出答案。</p>
+<p>(6) $\cos(1/\sqrt z)=1-1/(2!z)+1/(4!z^2)-\cdots$，仅0为本性奇点，留数 $-1/2$。</p>
+<p>(7) 在1附近取 $\ln1=0$ 的分支，$1/[w\ln(1+w)]=w^{-2}+\tfrac12w^{-1}+O(1)$，留数 $1/2$。0是分支点，不能使用孤立奇点留数。若另取 $\ln1=2k\pi i\ne0$ 的局部分支，1的留数为 $1/(2k\pi i)$。</p>
+<p>(8) 0为简单极点，乘 $z$ 后代0，得 $n+1$。在 $-1$ 令 $w=z+1$，$1/z=-\sum_{j\ge0}w^j$；对每个 $w^{-k}$，$k=1,\ldots,n$，负一次项各贡献 $-1$，共得留数 $-n$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-2">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题3：无穷远留数</h4>
+<p><strong>原题。</strong> 求下列函数在 $\infty$ 点处的留数：</p>
+<p>(1) $1/z$；(2) $\cos z/z$；(3) $z/\cos z$；(4) $(z^2+1)e^z$；(5) $\exp(-1/z^2)$；(6) $\sqrt{(z-1)(z-2)}$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 外部Laurent展开的 $z^{-1}$ 系数再加负号，且先确认∞是孤立点。</p>
+<p>(1) 负一次系数1，故留数 $-1$。</p>
+<p>(2) $\cos z/z=z^{-1}-z/2!+z^3/4!-\cdots$，负一次系数1，故 $-1$。</p>
+<p>(3) 有无限多个趋于∞的极点，∞非孤立，无穷远留数不按本章定义存在。</p>
+<p>(4) 函数整，其任何大圆积分为0，故∞留数0；也可看展开没有负一次项。</p>
+<p>(5) $1-z^{-2}+z^{-4}/2!-\cdots$，留数0。</p>
+<p>(6) 选择∞附近的一支，令 $f(z)/z\to\sigma$，$\sigma=\pm1$。由二项展开，
+$$
+f(z)=\sigma z\sqrt{1-3/z+2/z^2}
+=\sigma\left(z-\frac32-\frac1{8z}+O(z^{-2})\right).
+$$
+故∞留数为 $\sigma/8$；题未指定分支时，两种符号都应说明。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-3">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题4：闭路积分</h4>
+<p><strong>原题。</strong> 计算下列积分值：</p>
+<p>(1) $\oint_{|z-1|=1}dz/(1+z^4)$；(2) $\oint_{|z-1|=2}dz/(1+z^4)$；(3) $\oint_{|z-1|=1}\sin(\pi z/4)/(z^2-1)dz$；(4) $\oint_{|z|=3}\sin(\pi z/4)/(z^2-1)dz$；(5) $\oint_{|z|=n}\tan(\pi z)dz$，$n$ 为正整数；(6) $\oint_{|z|=2}dz/[z^3(z^{10}-2)]$；(7) $\oint_{|z|=1}e^z/z^3dz$；(8) $\oint_{|z|=R}z^2/(e^{2\pi iz^3}-1)dz$，$n&lt;R^3&lt;n+1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先用实际围道筛极点，再乘 $2\pi i$；圆内外的根数量需要算清。</p>
+<p>(1) 四根 $e^{i(\pi/4+k\pi/2)}$ 中，距1小于1的只有 $e^{\pm i\pi/4}$，留数为 $1/(4a^3)$，两者和为 $-\sqrt2/4$，积分为 $-\pi i/\sqrt2$。</p>
+<p>(2) 四根距1均小于2，全部在内。四个留数之和0，故积分0。</p>
+<p>(3) 仅1在内，留数 $\sin(\pi/4)/2=\sqrt2/4$，积分 $\pi i/\sqrt2$。</p>
+<p>(4) $\pm1$ 都在内，两处留数均为 $\sqrt2/4$，积分 $\sqrt2\pi i$。</p>
+<p>(5) 极点为半整数，$|z|&lt;n$ 内有 $2n$ 个，每个留数为 $-1/\pi$，积分 $-4ni$。</p>
+<p>(6) 所有有限奇点都在内。也可在 $|z|=2$ 写 $f=z^{-13}(1-2z^{-10})^{-1}=\sum_{k\ge0}2^kz^{-13-10k}$，无负一次项，所以积分0。</p>
+<p>(7) 负一次系数为 $1/2!$，积分 $\pi i$。</p>
+<p>(8) $z^3=k\in\mathbb Z$。0处留数 $1/(2\pi i)$；每个非零根的留数为 $z^2/(6\pi iz^2)=1/(6\pi i)$。圆内有 $k=\pm1,\ldots,\pm n$ 对应的 $6n$ 个非零根，总留数为 $(2n+1)/(2\pi i)$，积分 $2n+1$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-4">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题海拾贝：系数平方和</h4>
+<p><strong>原题。</strong> 已知 $1/(1+bx+ax^2)=\sum_{n=0}^\infty p_nx^n$，求 $\sum_{n=0}^\infty p_n^2x^{2n}$，其中 $a,b$ 为已知实数，$x$ 为足够小的正数。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先将二次母式分解，得到系数通式，再分别求三个几何和。</p>
+<p>令 $\alpha+\beta=-b,\alpha\beta=a$，则 $1+bx+ax^2=(1-\alpha x)(1-\beta x)$。当 $\alpha\ne\beta$，部分分式给 $p_n=(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$。令 $t=x^2$，平方后求和：
+$$
+\sum p_n^2t^n
+=\frac1{(\alpha-\beta)^2}
+\left(\frac{\alpha^2}{1-\alpha^2t}+\frac{\beta^2}{1-\beta^2t}-\frac{2\alpha\beta}{1-\alpha\beta t}\right).
+$$
+通分，再用两根和与积消去根，得到
+$$
+\boxed{\sum_{n=0}^\infty p_n^2x^{2n}
+=\frac{1+ax^2}{(1-ax^2)[(1+ax^2)^2-b^2x^2]}.}
+$$
+足够小的 $x$ 保证三个几何和均收敛；重根时取连续极限，公式仍成立。首项为1、$x^2$ 系数为 $b^2$，与 $p_0=1,p_1=-b$ 一致。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-extra">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
+
 <h3>5. 训练</h3>
 <ol>
 <li>求 $1/[z(z-1)]$ 在0与1的留数。</li>
@@ -388,6 +845,24 @@ $$
 $$
 原三角有理式化为有理函数，积分变成圈内有限个留数。必须连微元一起代换，再统一分母；原区间若不是完整周期，不能直接当整单位圆。</p>
 <h3>2. 教师例6.4：参数决定哪些极点在内</h3>
+<!-- STEPWISE-21:START -->
+<h4>单位圆代换的代数每一步都保留</h4>
+<p>教师例6.4中，$z=e^{i\theta}$ 给 $d\theta=dz/(iz)$，同时 $\cos\theta=(z+z^{-1})/2$。分母先通分：
+$$
+1+\varepsilon\cos\theta
+=1+\frac\varepsilon2(z+z^{-1})
+=\frac{\varepsilon z^2+2z+\varepsilon}{2z}.
+$$
+于是原来的一个积分微元变为
+$$
+\frac{d\theta}{1+\varepsilon\cos\theta}
+=\frac{2z}{\varepsilon z^2+2z+\varepsilon}\frac{dz}{iz}
+=\frac{2\,dz}{i(\varepsilon z^2+2z+\varepsilon)}.
+$$
+这说明代换后无需额外保留一个 $z=0$ 极点，因 $z$ 已约掉；$\varepsilon=0$ 的退化情形仍先单算。求出内根 $z_+$ 后，分母对 $z$ 求导为 $2\varepsilon z+2$，在 $z_+$ 等于 $2s$，所以留数为 $(2/i)/(2s)=1/(is)$。再乘 $2\pi i$ 得下方结果。</p>
+<!-- STEPWISE-END -->
+
+
 <p><strong>原例。</strong> $I=\int_0^{2\pi}d\theta/(1+\varepsilon\cos\theta)$，$|\varepsilon|&lt;1$，这里取实参数 $\varepsilon$。</p>
 <p>当 $\varepsilon=0$，直接 $I=2\pi$。当 $\varepsilon\ne0$，代换得
 $$
@@ -416,6 +891,22 @@ $$
 $$
 由上一例提出 $a$ 即得；条件保证分母恒正。若 $a&lt;-|b|$，结果取负，即一般为 $2\pi\operatorname{sgn}(a)/\sqrt{a^2-b^2}$。若 $|a|\le|b|$，先判断路径上的零点，原普通积分不再自动适用此式。</p>
 <p>分母含 $b\cos\theta+c\sin\theta$，可先移角合并成 $\sqrt{b^2+c^2}\cos(\theta-\phi)$，整周期积分不受平移影响；这能减少代数运算。含高次三角项仍按单位圆代换后逐点判阶。</p>
+<!-- BANK-6:START -->
+<h4>教材第六章·题5：有理三角积分</h4>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_0^{2\pi}\cos^{2n}\theta\,d\theta$，$n$ 为正整数；(2) $\int_0^{2\pi}dx/(a+b\cos x)^2$，$a&gt;b&gt;0$；(3) $\int_0^\pi d\theta/(1+\sin^2\theta)$；(4) $\int_0^\pi d\theta/(1+\sin^2\theta)^2$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 整周期积分只留下指数展开的常数项；平方分母可对参数求导。</p>
+<p>(1) $\cos^{2n}\theta=2^{-2n}(e^{i\theta}+e^{-i\theta})^{2n}$。展开后仅选择 $n$ 个正指数与 $n$ 个负指数时总指数为0，其他项整周期积分0，所以结果为 $2\pi\binom{2n}n/4^n$。</p>
+<p>(2) 对 $\int_0^{2\pi}(a+b\cos x)^{-1}dx=2\pi/\sqrt{a^2-b^2}$ 求 $a$ 导数再乘负号，得 $2\pi a/(a^2-b^2)^{3/2}$。$a&gt;b$ 保证参数邻域内分母统一不为0，换序合法。</p>
+<p>(3) $1+\sin^2\theta=3/2-(1/2)\cos2\theta$。令 $t=2\theta$，原积分为半个整周期，结果 $\pi/\sqrt2$。</p>
+<p>(4) 使用同一代换和(2)，得 $\tfrac12\cdot2\pi(3/2)/[(3/2)^2-(1/2)^2]^{3/2}=3\pi/(4\sqrt2)$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-5">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
+
 <h3>4. 练习与答案</h3>
 <ol>
 <li>算 $\int_0^{2\pi}d\theta/(2+\cos\theta)$。</li>
@@ -454,6 +945,22 @@ $$
 
 <p>两图实轴都从左向右。上闭弧逆时针，下闭弧顺时针；指数在被选半平面衰减。不要用 $\sin(bz)$ 本身直接闭合，因为它还包含增长的另一个指数。</p>
 <h3>4. 教师例6.7：先算指数积分再取虚部</h3>
+<!-- STEPWISE-22:START -->
+<h4>教师例6.7：留数、虚部和半轴因子逐项计算</h4>
+<p>取 $F(z)=ze^{iz}/[(z-ia)(z+ia)]$，其中 $a&gt;0$。上半平面内只有 $ia$。它是简单极点，先消掉对应因子，再代入：
+$$
+\operatorname{Res}_{ia}F
+=\left.\frac{ze^{iz}}{z+ia}\right|_{z=ia}
+=\frac{ia\,e^{-a}}{2ia}=\frac{e^{-a}}2.
+$$
+大弧消失后，整条实轴的指数积分为 $2\pi i(e^{-a}/2)=\pi i e^{-a}$。在实轴上展开分子：$xe^{ix}=x\cos x+ix\sin x$，所以这条等式的虚部正是
+$$
+\int_{-\infty}^{\infty}\frac{x\sin x}{x^2+a^2}dx=\pi e^{-a}.
+$$
+$x$ 与 $\sin x$ 都是奇函数，乘积为偶函数；分母也为偶函数，因此整轴积分是正半轴的2倍，原题结果为 $\pi e^{-a}/2$。调用Jordan引理的条件见前节。</p>
+<!-- STEPWISE-END -->
+
+
 <p>原例 $a&gt;0$，求 $\int_0^\infty x\sin x/(x^2+a^2)dx$。考虑 $ze^{iz}/(z^2+a^2)$，上半平面极点 $ia$ 的留数是 $e^{-a}/2$，Jordan引理适用，所以
 $$
 \int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+a^2}dx=\pi i e^{-a}.
@@ -465,6 +972,62 @@ $$
 
 <p>上部是Jordan引理与上半圆条件，下部是例6.7的构造。P.V.是principal value，即主值；要结合原实积分的尾部收敛性，分清最终是否也为普通积分。</p>
 </details>
+
+<!-- BANK-6:START -->
+<h4>教材第六章·题6：无穷积分</h4>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_{-\infty}^{\infty}x^2/(1+x^4)dx$；(2) $\int_{-\infty}^{\infty}(1+x^2)^{-n-1}dx$，$n$ 为正整数；(3) $\int_{-\infty}^{\infty}x^{2m}/(1+x^{2n})dx$，$n,m$ 为正整数且 $n&gt;m$；(4) $\int_{-\infty}^{\infty}dx/[(1+x^2)\cosh(\pi x/2)]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 有理式先闭上半平面；规则幂次也可用Beta换元交叉检查。</p>
+<p>(1) 上半平面极点为 $a=e^{i\pi/4},b=e^{3i\pi/4}$，$z^2/(1+z^4)$ 的留数分别为 $1/(4a),1/(4b)$，和为 $-i/(2\sqrt2)$；乘 $2\pi i$，得 $\pi/\sqrt2$。</p>
+<p>(2) 只含上极点 $i$，用题2(2)留数即得
+$$
+I=\frac\pi{4^n}\binom{2n}n
+=\frac{\sqrt\pi\Gamma(n+1/2)}{\Gamma(n+1)}.
+$$
+(3) 上半平面根 $a_j=e^{i(2j+1)\pi/(2n)}$，$j=0,\ldots,n-1$。各留数为 $a_j^{2m-2n+1}/(2n)$，相加是有限几何和，化简得
+$$
+I=\frac\pi n\csc\frac{(2m+1)\pi}{2n}.
+$$
+也可因原函数偶，令 $t=x^{2n}$，化成 $n^{-1}\int_0^\infty t^{(2m+1)/(2n)-1}/(1+t)dt$，直接核对结果；$n&gt;m$ 保证该参数在 $(0,1)$。</p>
+<p>(4) 对 $F(z)=[(1+z^2)\cosh(\pi z/2)]^{-1}$ 用上方矩形围道，顶边高度取 $4N$。竖边随左右端走远因双曲余弦而消失；顶边的有理因子为 $O(N^{-2})$，再令 $N\to\infty$，顶边消失。$i$ 为二阶极点，展开 $\cosh[\pi(i+w)/2]=i\pi w/2+O(w^3)$，得到留数 $1/(2\pi i)$。其余上极点 $i(2k+1)$，$k\ge1$，留数为 $(-1)^{k+1}/[2\pi i k(k+1)]$。故
+$$
+I=1+\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k(k+1)}
+=1+(2\ln2-1)=2\ln2.
+$$
+最后用 $1/[k(k+1)]=1/k-1/(k+1)$ 和交错调和和 $\ln2$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-6">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题7：含三角函数的无穷积分</h4>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_0^\infty\cos x/(1+x^4)dx$；(2) $\int_0^\infty\cos x/(1+x^2)^3dx$；(3) $\int_{-\infty}^{\infty}x\sin x/(x^2-2x+2)dx$；(4) $\int_0^\infty[\sin(a+2n)x-\sin ax]/[(1+x^2)\sin x]dx$，$a&gt;-1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 用 $e^{iz}$ 构造上半平面衰减的函数，最后取实部或虚部。</p>
+<p>(1) 对 $e^{iz}/(1+z^4)$，上极点 $a=e^{i\pi/4},b=e^{3i\pi/4}$，留数和 $e^{ia}/(4a^3)+e^{ib}/(4b^3)$。乘 $2\pi i$ 后取实部，再因偶性除以2，得
+$$
+\frac\pi{2\sqrt2}e^{-1/\sqrt2}
+\left(\cos\frac1{\sqrt2}+\sin\frac1{\sqrt2}\right).
+$$
+(2) 在 $i$ 的三阶极点用 $\tfrac12[e^{iz}(z+i)^{-3}]''|_i$。求导得 $\tfrac12e^{iz}[-(z+i)^{-3}-6i(z+i)^{-4}+12(z+i)^{-5}]|_i=-7i/(16e)$。乘 $2\pi i$ 得整轴积分 $7\pi/(8e)$，半轴为 $7\pi/(16e)$。</p>
+<p>(3) 对 $ze^{iz}/[(z-1)^2+1]$，上极点 $1+i$ 的留数是 $(1+i)e^{i-1}/(2i)$。整轴积分为 $\pi(1+i)e^{i-1}$，取虚部得 $\pi e^{-1}(\sin1+\cos1)$。原两尾可由振荡分别收敛。</p>
+<p>(4) 有限三角恒等式给
+$$
+\frac{\sin(a+2n)x-\sin ax}{\sin x}
+=2\sum_{k=1}^n\cos[(a+2k-1)x].
+$$
+各频率 $a+2k-1&gt;0$，使用 $\int_0^\infty\cos(bx)/(1+x^2)dx=\pi e^{-b}/2$，得到
+$$
+\pi\sum_{k=1}^ne^{-(a+2k-1)}
+=\pi e^{-(a+1)}\frac{1-e^{-2n}}{1-e^{-2}}.
+$$
+$\sin x=0$ 处用该恒等式补成连续值。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-7">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
 
 <h3>5. 训练</h3>
 <ol>
@@ -507,6 +1070,23 @@ $$
 
 <p>上岸从小到大，外圆逆时针，下岸从大到小，内圆顺时针；阴影域中只有负实轴上的 $-1$ 为极点。角度在上岸0、下岸 $2\pi$，全程用同一分支。</p>
 <h3>3. 带练：Beta型积分的围道来源</h3>
+<!-- STEPWISE-23:START -->
+<h4>两岸合并和最后的复数化简</h4>
+<p>沿上岸走时 $z=x$、辐角为0，贡献趋于 $I$。沿下岸时仍用正实数 $x$ 记录位置，但辐角是 $2\pi$，函数多乘 $e^{2\pi i(\alpha-1)}=e^{2\pi i\alpha}$；走向从大到小，贡献为 $-e^{2\pi i\alpha}I$。因此两岸合起来是 $(1-e^{2\pi i\alpha})I$。</p>
+<p>圈内 $-1$ 的辐角为 $\pi$，留数为 $e^{i\pi(\alpha-1)}=-e^{i\pi\alpha}$。留数定理给
+$$
+I=\frac{-2\pi i e^{i\pi\alpha}}{1-e^{2\pi i\alpha}}.
+$$
+分母提出 $e^{i\pi\alpha}$：
+$$
+1-e^{2\pi i\alpha}
+=e^{i\pi\alpha}(e^{-i\pi\alpha}-e^{i\pi\alpha})
+=-2ie^{i\pi\alpha}\sin\pi\alpha.
+$$
+约去相同因子，就得到 $I=\pi/\sin\pi\alpha$。原题 $0&lt;\alpha&lt;1$ 保证两端收敛，亦保证内外弧估计趋0。</p>
+<!-- STEPWISE-END -->
+
+
 <p>对 $0&lt;\alpha&lt;1$，令
 $$
 I=\int_0^\infty\frac{x^{\alpha-1}}{1+x}dx.
@@ -529,6 +1109,58 @@ $$
 
 <p>上下岸各差 $2\pi$ 的辐角；红字提示同一割线域内极点只有 $-e^{i\phi}$。完整积分还必须说明内外弧消失，不能只列留数。</p>
 </details>
+
+<!-- BANK-6:START -->
+<h4>教材第六章·题8：实轴奇点与抵消</h4>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\operatorname{v.p.}\int_{-\infty}^{\infty}dx/[x(x-1)(x-2)]$；(2) $\int_0^\infty\sin(x+a)\sin(x-a)/(x^2-a^2)dx$，$a&gt;0$；(3) $\int_0^\infty(x-\sin x)/[x^3(1+x^2)]dx$；(4) $\int_{-\infty}^{\infty}(e^{px}-e^{qx})/(1-e^x)dx$，$0&lt;p&lt;1,0&lt;q&lt;1$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 保留原函数中的抵消；拆成单项时使用配套主值或参数积分。</p>
+<p>(1) 部分分式为 $1/(2x)-1/(x-1)+1/[2(x-2)]$。每个实极点对称取主值，或用上凹口公式，三留数和 $1/2-1+1/2=0$，结果0。普通积分在各极点不收敛。</p>
+<p>(2) 原式在 $x=a$ 可去。用 $\sin(x+a)\sin(x-a)=[\cos2a-\cos2x]/2$；分别取同一主值后，$\operatorname{PV}\int_0^\infty dx/(x^2-a^2)=0$，而上凹口与留数给 $\operatorname{PV}\int_0^\infty\cos(bx)/(x^2-a^2)dx=-\pi\sin(ab)/(2a)$，$b&gt;0$。取 $b=2$，结果为 $\pi\sin2a/(4a)$。拆分的两项需主值，合并后的原积分是普通收敛积分。</p>
+<p>(3) 定义 $F(b)=\int_0^\infty[bx-\sin(bx)]/[x^3(1+x^2)]dx$，$b\ge0$。有 $F(0)=F'(0)=0$，且
+$$
+F''(b)=\int_0^\infty\frac{\sin bx}{x(1+x^2)}dx
+=\frac\pi2(1-e^{-b}).
+$$
+最后一步将分式拆成 $1/x-x/(1+x^2)$，分别调用Dirichlet积分和第22课公式。从0积分两次，得 $F(b)=\frac\pi2[b^2/2-b+1-e^{-b}]$。取 $b=1$，结果为 $\pi/4-\pi/(2e)$。求导后的被积式在有限 $b$ 区间均有可积上界，允许换序。</p>
+<p>(4) 令 $t=e^x$，$dx=dt/t$，变为 $\int_0^\infty(t^{p-1}-t^{q-1})/(1-t)dt$。$t=1$ 的分子抵消保证原积分可去；两项按相同主值拆开，调用题9(1)，得到 $\pi\cot\pi p-\pi\cot\pi q$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-8">本题原页与全章题册</a>。</p>
+<h4>教材第六章·题9：幂与对数积分</h4>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\operatorname{v.p.}\int_0^\infty x^{s-1}/(1-x)dx$，$0&lt;s&lt;1$；(2) $\int_0^\infty x^s/(1+x^2)^2dx$，$-1&lt;s&lt;3$；(3) $\int_0^\infty x^{\alpha-1}\ln x/(1+x)dx$，$0&lt;\alpha&lt;1$；(4) $\int_0^\infty\ln x/[(x+a)(x+b)]dx$，$b&gt;a&gt;0$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 分支幂用钥匙孔围道；出现对数时对幂参数求导。</p>
+<p>(1) 将 $x&gt;1$ 的部分作 $t=1/x$，与 $0&lt;x&lt;1$ 的部分合并，主值成为
+$$
+\int_0^1\frac{t^{s-1}-t^{-s}}{1-t}dt
+=\psi(1-s)-\psi(s)=\pi\cot\pi s.
+$$
+psi差的积分式由展开 $1/(1-t)=\sum t^n$ 后逐项积分得到；反射式见第24课。也可直接用含实轴凹口的钥匙孔围道求得。</p>
+<p>(2) 令 $t=x^2$，得到 $\tfrac12B((s+1)/2,(3-s)/2)$，所以结果
+$$
+\frac12\Gamma\left(\frac{s+1}2\right)\Gamma\left(\frac{3-s}2\right)
+=\frac{\pi(1-s)}{4\cos(\pi s/2)}.
+$$
+当 $s=1$ 用左边或可去极限取 $1/2$。</p>
+<p>(3) 对 $\int_0^\infty x^{\alpha-1}/(1+x)dx=\pi/\sin\pi\alpha$ 求 $\alpha$ 导数，得到 $-\pi^2\cos(\pi\alpha)/\sin^2(\pi\alpha)$。参数固定在 $(0,1)$ 的小闭区间时，带 $|\ln x|$ 的端点估计仍可积，换序成立。</p>
+<p>(4) 先对 $0&lt;s&lt;1$ 写
+$$
+J(s)=\int_0^\infty\frac{x^{s-1}}{(x+a)(x+b)}dx
+=\frac\pi{b-a}\frac{a^{s-1}-b^{s-1}}{\sin\pi s}.
+$$
+原积分在 $s=1$ 附近仍可求导。令 $s=1+h$，分子展开至二次：$h(\ln a-\ln b)+\tfrac12h^2[(\ln a)^2-(\ln b)^2]+\cdots$；分母为 $-\pi h+O(h^3)$。读出一次系数，得
+$$
+J'(1)=\frac{(\ln b)^2-(\ln a)^2}{2(b-a)}.
+$$</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-9">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
 
 <h3>4. 训练与答案</h3>
 <ol>

@@ -1,0 +1,125 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第38课-固定弦自由振动与模态展开 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-38">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先把定解问题完整写出</a><a href="#section-2">2. 分离常数与全部符号分支</a><a href="#section-3">3. 怎样用初值确定所有系数</a><a href="#section-4">4. 同一空间边界换方程后，哪些部分改变</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第38课：固定弦自由振动与模态展开</h1>
+<p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第26、29、33课；教材§13.1及*§13.2。</p>
+<p><a id="route-38"></a></p>
+<h2 id="section-1">1. 先把定解问题完整写出</h2>
+<p>长为 $l$、两端固定的均匀弦，波速 $a&gt;0$，求 $u(x,t)$ 满足
+$$
+u_{tt}=a^2u_{xx},\quad0&lt;x&lt;l,t&gt;0;\qquad
+u(0,t)=u(l,t)=0;\qquad
+u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x).
+$$
+方程说明每点如何变化，边界规定两端怎样运动，初值规定从什么形状和速度出发。分离变量先寻找形状与时间各占一个因子的特殊解 $u=X(x)T(t)$；最终用叠加组合出初始形状。</p>
+<h2 id="section-2">2. 分离常数与全部符号分支</h2>
+<p>代入并在因子非零处整理：$T''/(a^2T)=X''/X$。左边只依赖 $t$，右边只依赖 $x$，在乘积区域中相等就只能同为常数，记为 $-\lambda$。因此
+$$
+X''+\lambda X=0,\quad X(0)=X(l)=0,\qquad
+T''+a^2\lambda T=0.
+$$
+先解空间问题，因为边界决定允许哪些 $\lambda$。</p>
+<ul>
+<li>$\lambda=0$：$X=Ax+B$，两端为0给 $A=B=0$。</li>
+<li>$\lambda=-\sigma^2&lt;0$：$X=A\sinh\sigma x+B\cosh\sigma x$，先得 $B=0$，再由 $\sinh\sigma l\ne0$ 得 $A=0$。</li>
+<li>$\lambda=k^2&gt;0$：$X=A\sin kx+B\cos kx$，先得 $B=0$；要 $A\ne0$，需 $\sin kl=0$，即 $k=n\pi/l,n=1,2,\ldots$。</li>
+</ul>
+<p>允许的数 $\lambda_n=(n\pi/l)^2$ 称本征值，对应形状 $X_n=\sin(n\pi x/l)$ 称本征函数。其时间系数为 $A_n\cos\omega_nt+B_n\sin\omega_nt$，$\omega_n=an\pi/l$。</p>
+<img src="媒体库/逐步38-固定弦模态.png" alt="逐步38-固定弦模态" loading="lazy">
+
+<p>图画前两个空间本征函数，横轴是同一平衡位置x，红色标记是固定端。图中的纵向幅度为归一化示意，实际系数由初值投影给出。</p>
+<h2 id="section-3">3. 怎样用初值确定所有系数</h2>
+<p>将各允许模态叠加：
+$$
+u=\sum_{n=1}^\infty[A_n\cos\omega_nt+B_n\sin\omega_nt]X_n(x).
+$$
+令 $t=0$，得 $\varphi=\sum A_nX_n$；对 $t$ 求导再代0，得 $\psi=\sum\omega_nB_nX_n$。用
+$$
+\int_0^lX_mX_ndx=\begin{cases}0,&amp;m\ne n,\\l/2,&amp;m=n,\end{cases}
+$$
+这里 $n$ 遍历所有模态，$m$ 是我们现在想单独取出的某一项。先对初位移等式两边乘 $X_m$ 并积分：
+$$
+\begin{aligned}
+&amp;\int_0^l\varphi(x)X_m(x)dx\\
+&amp;=\sum_{n=1}^\infty A_n\int_0^lX_nX_mdx\\
+&amp;=A_m\frac l2.
+\end{aligned}
+$$
+当 $n\ne m$，对应积分为0；只有 $n=m$ 的一项留下。两边乘 $2/l$，就解出 $A_m$。对初速度等式同样处理，留下的是 $\omega_m B_m l/2$，所以还要多除以 $\omega_m$。把任意选定的下标 $m$ 改记为 $n$，得到
+$$
+A_n=\frac2l\int_0^l\varphi(x)\sin\frac{n\pi x}l\,dx,
+$$
+$$
+B_n=\frac2{l\omega_n}\int_0^l\psi(x)\sin\frac{n\pi x}l\,dx.
+$$
+正交公式可由 $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ 积分验证。初速度系数多除一个频率，来自时间求导，做题须保留。</p>
+<!-- BANK-13:START -->
+<h3>教材第十三章·题1：阻尼弦与回复力弦</h3>
+<p><strong>原题。</strong> 求解第十一章习题第1题。</p>
+<details class="answer"><summary>解析：给出带初边数据的通用解</summary>
+
+<p class="method"><strong>关键方法：</strong> 空间仍用与端点对应的本征函数，每个系数解一个阻尼振子方程。</p>
+<p>第十一章题1只要求建立方程，未另给弦长、端点和初值。按本章两端固定弦的情形，设长度 $l$、初位移 $\varphi$、初速度 $\psi$；其他边界须更换相应本征函数，不能凭原题唯一确定一个数值解。</p>
+<p>写 $u_{tt}+2\beta u_t+\omega_0^2u-a^2u_{xx}=0$，其中 $a^2=T/\mu,2\beta=\alpha/\mu$，仅阻尼时 $\omega_0=0$，同时有回复力时 $\omega_0^2=k/\mu$。取 $u=\sum q_n(t)\sin(k_nx)$，投影后
+$$
+q_n''+2\beta q_n'+(a^2k_n^2+\omega_0^2)q_n=0,\quad
+q_n(0)=\varphi_n,\ q_n'(0)=\psi_n.
+$$
+令 $\Omega_n^2=a^2k_n^2+\omega_0^2-\beta^2$，则
+$$
+u=\sum_{n=1}^\infty e^{-\beta t}
+\left[\varphi_n\cos\Omega_nt+(\psi_n+\beta\varphi_n)\frac{\sin\Omega_nt}{\Omega_n}\right]\sin(k_nx).
+$$
+$\Omega_n=0$ 时取 $\sin(\Omega_nt)/\Omega_n=t$；$\Omega_n^2&lt;0$ 时换为双曲函数。该形式逐项满足方程、固定端及给定两初值。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-1">本题原页与全章题册</a>。</p>
+<h3>教材第十三章·题2：三角形初位移</h3>
+<p><strong>原题。</strong> 长为 $l$、两端固定的均匀弦，初始时弦被拉开如图13.1，达到平衡后突然放手。求解此问题。</p>
+<img src="媒体库/第十三章习题2-原图13.1.png" alt="第十三章习题2-原图13.1" loading="lazy">
+
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先照原图写分段初位移，再计算一个正弦投影系数。</p>
+<p>原图顶点在 $(c,h)$，$0&lt;c&lt;l$。初位移为 $\varphi(x)=hx/c$（$0\le x\le c$）及 $h(l-x)/(l-c)$（$c\le x\le l$），放手时初速度0。方程 $u_{tt}=a^2u_{xx}$、两端位移0，故每模态只留余弦时间项。
+$$
+\varphi_n=\frac2l\left[\int_0^c\frac{hx}c\sin(k_nx)dx+
+\int_c^l\frac{h(l-x)}{l-c}\sin(k_nx)dx\right]
+=\frac{2hl^2\sin(n\pi c/l)}{n^2\pi^2c(l-c)}.
+$$
+分部积分后两段在 $c$ 的余弦边界项相消，只剩上式。因此
+$$
+u=\sum_{n=1}^\infty\frac{2hl^2\sin(n\pi c/l)}{n^2\pi^2c(l-c)}
+\cos\frac{an\pi t}l\sin\frac{n\pi x}l.
+$$
+$c=l/2$ 时偶数模态为0，与初形关于中点对称一致。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-2">本题原页与全章题册</a>。</p>
+<h3>教材第十三章·题3：抛物线初温</h3>
+<p><strong>原题。</strong> 求解细杆的导热问题。杆长 $l$，两端（$x=0,l$）均保持为零度，初始温度分布为 $u|_{t=0}=hx(l-x)/l^2$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 与固定弦使用相同空间正弦，时间因子改为衰减指数。</p>
+<p>设热扩散率为 $\kappa&gt;0$。投影初温，分部积分两次得
+$$
+\int_0^lx(l-x)\sin(k_nx)dx=\frac{2[1-(-1)^n]}{k_n^3},\qquad
+\varphi_n=\frac{4h[1-(-1)^n]}{n^3\pi^3}.
+$$
+时间方程 $q_n'+\kappa k_n^2q_n=0$，所以
+$$
+u=\sum_{n=1}^\infty\frac{4h[1-(-1)^n]}{n^3\pi^3}
+e^{-\kappa n^2\pi^2t/l^2}\sin\frac{n\pi x}l.
+$$
+偶数项为0，各项随时间衰减，最终温度趋0。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-3">本题原页与全章题册</a>。</p>
+<!-- BANK-13:END -->
+
+<h2 id="section-4">4. 同一空间边界换方程后，哪些部分改变</h2>
+<p>热方程 $u_t=\kappa u_{xx}$、两端0，仍用相同 $X_n$；时间方程改为 $T_n'=-\kappa\lambda_nT_n$，所以 $u=\sum\varphi_ne^{-\kappa\lambda_nt}X_n$，只需一个初始条件。</p>
+<p>左固定、右自由时，空间条件为 $X(0)=X'(l)=0$。从 $X=\sin kx$ 得 $\cos kl=0$，允许 $k=(n+1/2)\pi/l,n\ge0$。两端自由时还出现常数零模态，必须保留，不能沿用两固定端的 $n\ge1$。</p>
+<p><strong>模态的物理含义：</strong> 每个 $X_n$ 是一个可独立振动的空间形状，初始形状是这些形状的叠加。资料中写出无限和后，还要按初值光滑性检查收敛和逐项求导；分段光滑的折角形状可按相应展开意义理解，不能要求它在所有角点都有经典二阶导数。</p>
+<h2 id="section-5">本课回想</h2>
+<p>写方程与条件→设乘积→空间本征问题分正负零→边界筛波数→时间方程→初位移和初速度分别投影→代回检查。教材第十三章题1—3随对应考点。</p>
+<h2 id="section-6">来源依据</h2>
+<p>教材§13.1及*§13.2书页202—208；第十三章原题见完整题册。第17章正交展开不作本课前置，所需正交关系已在正文证明并说明其用途。</p>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-38-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 38 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-38-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第22课-反常积分、主值与Jordan引理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-22">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先问：算普通积分还是对称主值</a><a href="#section-2">2. 有理函数：先用衰减次数判断大弧</a><a href="#section-3">3. 振荡因子怎样帮助，怎样选上/下半平面</a><a href="#section-4">4. 教师例6.7：先算指数积分再取虚部</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第22课：反常积分、主值与Jordan引理</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第22课-反常积分、主值与Jordan引理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-22">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先问：算普通积分还是对称主值</a><a href="#section-2">2. 有理函数：先用衰减次数判断大弧</a><a href="#section-3">3. 振荡因子怎样帮助，怎样选上/下半平面</a><a href="#section-4">4. 教师例6.7：先算指数积分再取虚部</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第22课：反常积分、主值与Jordan引理</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第12、20课。核心：<a href="知识点/实轴积分与Jordan引理.html">实轴积分与Jordan引理</a>。</p>
 <p><a id="route-22"></a></p>
 <h2 id="section-1">1. 先问：算普通积分还是对称主值</h2>
@@ -17,6 +17,22 @@ $$
 
 <p>两图实轴都从左向右。上闭弧逆时针，下闭弧顺时针；指数在被选半平面衰减。不要用 $\sin(bz)$ 本身直接闭合，因为它还包含增长的另一个指数。</p>
 <h2 id="section-4">4. 教师例6.7：先算指数积分再取虚部</h2>
+<!-- STEPWISE-22:START -->
+<h3>教师例6.7：留数、虚部和半轴因子逐项计算</h3>
+<p>取 $F(z)=ze^{iz}/[(z-ia)(z+ia)]$，其中 $a&gt;0$。上半平面内只有 $ia$。它是简单极点，先消掉对应因子，再代入：
+$$
+\operatorname{Res}_{ia}F
+=\left.\frac{ze^{iz}}{z+ia}\right|_{z=ia}
+=\frac{ia\,e^{-a}}{2ia}=\frac{e^{-a}}2.
+$$
+大弧消失后，整条实轴的指数积分为 $2\pi i(e^{-a}/2)=\pi i e^{-a}$。在实轴上展开分子：$xe^{ix}=x\cos x+ix\sin x$，所以这条等式的虚部正是
+$$
+\int_{-\infty}^{\infty}\frac{x\sin x}{x^2+a^2}dx=\pi e^{-a}.
+$$
+$x$ 与 $\sin x$ 都是奇函数，乘积为偶函数；分母也为偶函数，因此整轴积分是正半轴的2倍，原题结果为 $\pi e^{-a}/2$。调用Jordan引理的条件见前节。</p>
+<!-- STEPWISE-END -->
+
+
 <p>原例 $a&gt;0$，求 $\int_0^\infty x\sin x/(x^2+a^2)dx$。考虑 $ze^{iz}/(z^2+a^2)$，上半平面极点 $ia$ 的留数是 $e^{-a}/2$，Jordan引理适用，所以
 $$
 \int_{-\infty}^{\infty}\frac{xe^{ix}}{x^2+a^2}dx=\pi i e^{-a}.
@@ -28,6 +44,62 @@ $$
 
 <p>上部是Jordan引理与上半圆条件，下部是例6.7的构造。P.V.是principal value，即主值；要结合原实积分的尾部收敛性，分清最终是否也为普通积分。</p>
 </details>
+
+<!-- BANK-6:START -->
+<h3>教材第六章·题6：无穷积分</h3>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_{-\infty}^{\infty}x^2/(1+x^4)dx$；(2) $\int_{-\infty}^{\infty}(1+x^2)^{-n-1}dx$，$n$ 为正整数；(3) $\int_{-\infty}^{\infty}x^{2m}/(1+x^{2n})dx$，$n,m$ 为正整数且 $n&gt;m$；(4) $\int_{-\infty}^{\infty}dx/[(1+x^2)\cosh(\pi x/2)]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 有理式先闭上半平面；规则幂次也可用Beta换元交叉检查。</p>
+<p>(1) 上半平面极点为 $a=e^{i\pi/4},b=e^{3i\pi/4}$，$z^2/(1+z^4)$ 的留数分别为 $1/(4a),1/(4b)$，和为 $-i/(2\sqrt2)$；乘 $2\pi i$，得 $\pi/\sqrt2$。</p>
+<p>(2) 只含上极点 $i$，用题2(2)留数即得
+$$
+I=\frac\pi{4^n}\binom{2n}n
+=\frac{\sqrt\pi\Gamma(n+1/2)}{\Gamma(n+1)}.
+$$
+(3) 上半平面根 $a_j=e^{i(2j+1)\pi/(2n)}$，$j=0,\ldots,n-1$。各留数为 $a_j^{2m-2n+1}/(2n)$，相加是有限几何和，化简得
+$$
+I=\frac\pi n\csc\frac{(2m+1)\pi}{2n}.
+$$
+也可因原函数偶，令 $t=x^{2n}$，化成 $n^{-1}\int_0^\infty t^{(2m+1)/(2n)-1}/(1+t)dt$，直接核对结果；$n&gt;m$ 保证该参数在 $(0,1)$。</p>
+<p>(4) 对 $F(z)=[(1+z^2)\cosh(\pi z/2)]^{-1}$ 用上方矩形围道，顶边高度取 $4N$。竖边随左右端走远因双曲余弦而消失；顶边的有理因子为 $O(N^{-2})$，再令 $N\to\infty$，顶边消失。$i$ 为二阶极点，展开 $\cosh[\pi(i+w)/2]=i\pi w/2+O(w^3)$，得到留数 $1/(2\pi i)$。其余上极点 $i(2k+1)$，$k\ge1$，留数为 $(-1)^{k+1}/[2\pi i k(k+1)]$。故
+$$
+I=1+\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k(k+1)}
+=1+(2\ln2-1)=2\ln2.
+$$
+最后用 $1/[k(k+1)]=1/k-1/(k+1)$ 和交错调和和 $\ln2$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-6">本题原页与全章题册</a>。</p>
+<h3>教材第六章·题7：含三角函数的无穷积分</h3>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_0^\infty\cos x/(1+x^4)dx$；(2) $\int_0^\infty\cos x/(1+x^2)^3dx$；(3) $\int_{-\infty}^{\infty}x\sin x/(x^2-2x+2)dx$；(4) $\int_0^\infty[\sin(a+2n)x-\sin ax]/[(1+x^2)\sin x]dx$，$a&gt;-1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 用 $e^{iz}$ 构造上半平面衰减的函数，最后取实部或虚部。</p>
+<p>(1) 对 $e^{iz}/(1+z^4)$，上极点 $a=e^{i\pi/4},b=e^{3i\pi/4}$，留数和 $e^{ia}/(4a^3)+e^{ib}/(4b^3)$。乘 $2\pi i$ 后取实部，再因偶性除以2，得
+$$
+\frac\pi{2\sqrt2}e^{-1/\sqrt2}
+\left(\cos\frac1{\sqrt2}+\sin\frac1{\sqrt2}\right).
+$$
+(2) 在 $i$ 的三阶极点用 $\tfrac12[e^{iz}(z+i)^{-3}]''|_i$。求导得 $\tfrac12e^{iz}[-(z+i)^{-3}-6i(z+i)^{-4}+12(z+i)^{-5}]|_i=-7i/(16e)$。乘 $2\pi i$ 得整轴积分 $7\pi/(8e)$，半轴为 $7\pi/(16e)$。</p>
+<p>(3) 对 $ze^{iz}/[(z-1)^2+1]$，上极点 $1+i$ 的留数是 $(1+i)e^{i-1}/(2i)$。整轴积分为 $\pi(1+i)e^{i-1}$，取虚部得 $\pi e^{-1}(\sin1+\cos1)$。原两尾可由振荡分别收敛。</p>
+<p>(4) 有限三角恒等式给
+$$
+\frac{\sin(a+2n)x-\sin ax}{\sin x}
+=2\sum_{k=1}^n\cos[(a+2k-1)x].
+$$
+各频率 $a+2k-1&gt;0$，使用 $\int_0^\infty\cos(bx)/(1+x^2)dx=\pi e^{-b}/2$，得到
+$$
+\pi\sum_{k=1}^ne^{-(a+2k-1)}
+=\pi e^{-(a+1)}\frac{1-e^{-2n}}{1-e^{-2}}.
+$$
+$\sin x=0$ 处用该恒等式补成连续值。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-7">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
 
 <h2 id="section-5">5. 训练</h2>
 <ol>

@@ -1,0 +1,156 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十一章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">习题1：阻尼与回复力</a><a href="#section-2">习题2：撤去拉力后的杆振动</a><a href="#section-3">习题3：通电细杆与两端Newton冷却</a><a href="#section-4">原页核对</a><a href="#section-5">习题4：中子的扩散、吸收和增殖</a><a href="#section-6">习题5：两端供热的符号</a><a href="#section-7">习题6：球面日照与散热</a></nav></details><h1>第十一章教材习题：原题与完整解答</h1>
+<p>教材书页186（PDF205），题1—6。指定作业仍是题1、3，完整答案沿用已核对版本；题2、4—6补齐建模和边界条件训练。</p>
+<details class="background"><summary>完整原页、图11.6和图11.7</summary>
+
+<img src="媒体库/第十一章教材习题-原页186.png" alt="第十一章教材习题-原页186" loading="lazy">
+
+</details>
+
+<p><a id="ch11-1"></a></p>
+<h2 id="section-1">习题1：阻尼与回复力</h2>
+<p><strong>原题。</strong> 在弦的横振动问题中，若弦受到一与速度成正比（比例系数为 $-\alpha$）的阻尼，试导出弦的有阻尼振动方程。又若除了阻尼力之外，弦还受到与弦的位移成正比（比例系数为 $-k$）的回复力，则此时弦的振动满足的方程是什么？</p>
+<details class="answer"><summary>完整答案：两种情形分别列式</summary>
+
+<p class="method"><strong>关键方法：</strong> 先画弦的微元，把原有张力差、阻尼和回复力都写成单位长度的力；先力平衡，再除质量系数。</p>
+<p>令 $u(x,t)$ 为横向位移，$x$ 是平衡弦上的坐标，$T&gt;0$ 为恒张力，$\mu&gt;0$ 为线密度；按连续介质常规，将题设阻尼、回复力的比例系数理解为<strong>单位长度力</strong>的系数。假设横向小振动，$|u_x|\ll1$，忽略二阶小量。</p>
+<p>长为 $\Delta x$ 的微元质量是 $\mu\Delta x$。右端向上的张力分量减去左端分量，近似为
+$$
+T u_x(x+\Delta x,t)-T u_x(x,t)
+=T u_{xx}\Delta x+o(\Delta x).
+$$
+仅有阻尼时，微元阻尼力为 $-\alpha u_t\Delta x$。牛顿第二定律给
+$$
+\mu\Delta x\,u_{tt}=T u_{xx}\Delta x-\alpha u_t\Delta x+o(\Delta x).
+$$
+除以 $\Delta x$ 并取极限，得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t-\frac T\mu u_{xx}=0.}
+$$
+再加入单位长度回复力 $-ku$，同理得
+$$
+\boxed{\mu u_{tt}=T u_{xx}-\alpha u_t-ku},
+\qquad\boxed{u_{tt}+\frac\alpha\mu u_t+\frac k\mu u-\frac T\mu u_{xx}=0.}
+$$
+若使用波速 $a^2=T/\mu$、阻尼参数 $2\beta=\alpha/\mu$、固有频率平方 $\omega_0^2=k/\mu$，可写 $u_{tt}+2\beta u_t+\omega_0^2u-a^2u_{xx}=0$；必须先定义参数，不能把原力密度系数直接当成已除以质量的系数。</p>
+<p><strong>量纲与物理检查。</strong> $\mu u_{tt},Tu_{xx},\alpha u_t,ku$ 都是力/长度。取 $\alpha=k=0$ 退化回波动方程。对固定端或无能流入的端点、$\alpha,k\ge0$，总能量
+$$
+E(t)=\frac12\int\left(\mu u_t^2+T u_x^2+k u^2\right)dx
+$$
+满足 $E'=-\alpha\int u_t^2dx\le0$，检查阻尼号确实对应耗散；回复项的正势能也检查了 $ku$ 移到左侧后的正号。</p>
+</details>
+
+<p><a id="ch11-2"></a></p>
+<h2 id="section-2">习题2：撤去拉力后的杆振动</h2>
+<p><strong>原题。</strong> 一长为 $l$、横截面积为 $S$ 的均匀弹性杆，已知一端（$x=0$）固定，另一端（$x=l$）在杆轴方向上受拉力 $F$ 的作用而达到平衡（见图11.6）。在 $t=0$ 时，撤去外力 $F$。试列出杆的纵振动所满足的方程、边界条件和初始条件。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 拉伸平衡状态给初位移，撤力后的端部状态给边界。</p>
+<p>设 $u(x,t)$ 为相对于未拉伸平衡杆的轴向位移，向右为正。密度 $\rho$、杨氏模量 $E$ 均匀；截面拉力为 $ESu_x$，微元质量为 $\rho S\Delta x$，得到
+$$
+u_{tt}=\frac E\rho u_{xx},\quad0&lt;x&lt;l,\ t&gt;0.
+$$
+左端一直固定，所以 $u(0,t)=0$。右端在撤力后自由，所以 $ESu_x(l,t)=0$，即 $u_x(l,t)=0$。</p>
+<p>撤力前静止、截面拉力处处等于 $F$，故 $ESu_x=F$。对 $x$ 积分，再用左端位移0，得到平衡拉伸 $u=Fx/(ES)$。于是初值为
+$$
+u(x,0)=\frac{Fx}{ES},\qquad u_t(x,0)=0.
+$$
+撤力瞬间端点应力突然改变，初位移在右端的导数与 $t&gt;0$ 的自由条件不相容。保留原题，按瞬时卸载模型理解；不要求解在该初边角点具有所有连续导数。</p>
+</details>
+
+<p><a id="ch11-3"></a></p>
+<h2 id="section-3">习题3：通电细杆与两端Newton冷却</h2>
+<p><strong>原题。</strong> 一长为 $l$ 的金属细杆（可近似地看成是一维的），通有稳定电流 $I$。如果杆的两端（$x=0$ 和 $x=l$）均按Newton冷却定律与外界交换热量。外界温度为 $u_0$。初始时杆的温度分布为 $u_0(1-2x/l)^2$。试写出杆上温度场所满足的方程、边界条件和初始条件，设金属杆的电阻为 $R$。</p>
+<details class="answer"><summary>完整答案：方程、两端边界、初值</summary>
+
+<p class="method"><strong>关键方法：</strong> 稳定电流不表示温度已稳定；先把全杆的 $I^2R$ 分成单位长度热源，再用两端各自的外法向写散热。</p>
+<p>令温度为 $u(x,t)$。取均匀细杆模型，$S$ 为横截面积，$\rho$ 为质量密度，$c$ 为比热容，$\lambda&gt;0$ 为热导率；$H_0,H_l&gt;0$ 为两端按单位面积定义的Newton换热系数。题未指定这些常数的数值，保留符号；若两端换热相同则令 $H_0=H_l=H$。题只说明两端换热，按侧面绝热的一维模型列式。</p>
+<p>全杆电阻 $R$，焦耳功率为 $I^2R$。均匀分布的单位长度热源为 $I^2R/l$，故长 $\Delta x$ 的微元能量平衡为
+$$
+\rho cS\Delta x\,u_t
+=\lambda S\,[u_x(x+\Delta x)-u_x(x)]
++\frac{I^2R}{l}\Delta x.
+$$
+取极限得
+$$
+\boxed{\rho cS u_t=\lambda S u_{xx}+\frac{I^2R}{l}},\quad0&lt;x&lt;l,\ t&gt;0,
+$$
+或 $\boxed{u_t=\kappa u_{xx}+I^2R/(\rho cSl)}$，其中 $\kappa=\lambda/(\rho c)$。不能把全杆热功率 $I^2R$ 当成每单位体积的源项。</p>
+<p>统一的边界通量式是
+$$
+-\lambda\frac{\partial u}{\partial n}=H(u-u_0).
+$$
+左端外法向为 $-\mathbf e_x$，右端为 $+\mathbf e_x$，所以
+$$
+\boxed{\lambda u_x(0,t)=H_0[u(0,t)-u_0]},\qquad
+\boxed{-\lambda u_x(l,t)=H_l[u(l,t)-u_0]}.
+$$
+等价地左端 $\lambda u_x-H_0u=-H_0u_0$，右端 $\lambda u_x+H_lu=H_lu_0$。两端符号不同来自外法向不同，不是换热规律不同。</p>
+<p>初始条件为
+$$
+\boxed{u(x,0)=u_0\left(1-\frac{2x}{l}\right)^2},\quad0\le x\le l.
+$$
+<strong>检查。</strong> 各项单位均为功率/长度；若 $I=0$ 则无焦耳热源；$H_0=H_l=0$ 退为绝热两端。初值关于 $x=l/2$ 对称，若两端换热参数相同，方程与边界也保持该对称。</p>
+<p><strong>初边角点的相容性。</strong> 初值两端均为 $u_0$，但初始导数为 $-4u_0/l$、$4u_0/l$。若 $u_0\ne0$，它们与把Robin条件也强加在 $t=0$ 且要求导数连续到角点的做法不相容。题目的通常模型是对 $t&gt;0$ 施加换热边界，允许初始端点附近出现快速调整；不能据此擅改原初值，也不能称其为在所有初边角点都光滑的经典解。这里只要求列定解问题，不要求求出温度场。</p>
+</details>
+
+<h2 id="section-4">原页核对</h2>
+<details class="background"><summary>教材原页186：保留题号、符号和原图</summary>
+
+<img src="媒体库/第十一章习题-教材原页186.png" alt="第十一章习题-教材原页186" loading="lazy">
+
+<p>本次指定为1、3；原页还含2、4、5、6及图11.6、11.7，未将这些题算作已指定或已完成。Newton译牛顿，边界换热与温差成正比。</p>
+</details>
+
+<p><a id="ch11-4"></a></p>
+<h2 id="section-5">习题4：中子的扩散、吸收和增殖</h2>
+<p><strong>原题。</strong> 在铀块中，除了中子的扩散运动外，还存在中子的吸收和增殖过程。设在单位时间内、单位体积中吸收和增殖的中子数均正比于该时刻、该处的中子浓度 $u(\mathbf r,t)$，因而净增中子数可表为 $\alpha u(\mathbf r,t)$，$\alpha$ 为比例常数。试导出 $u(\mathbf r,t)$ 所满足的偏微分方程。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 浓度变化＝扩散净流入＋题给净增项。</p>
+<p>设均匀各向同性介质的扩散系数为 $D&gt;0$，通量为 $\mathbf j=-D\nabla u$。任意体积 $V$ 中，中子数每秒变化等于边界净流入加内部净增：
+$$
+\frac d{dt}\int_Vu\,dV
+=-\oint_{\partial V}\mathbf j\cdot\mathbf n\,dS
++\int_V\alpha u\,dV.
+$$
+用散度定理并代入通量，得 $\int_V[u_t-D\nabla^2u-\alpha u]dV=0$。因任意 $V$ 均成立，
+$$
+\boxed{u_t=D\nabla^2u+\alpha u.}
+$$
+$D$ 的单位为长度平方/时间，$\alpha$ 的单位为时间倒数；$\alpha&gt;0$ 表示净增殖，$\alpha&lt;0$ 表示净吸收。若介质非均匀，扩散项保留为 $\nabla\cdot(D\nabla u)$。</p>
+</details>
+
+<p><a id="ch11-5"></a></p>
+<h2 id="section-6">习题5：两端供热的符号</h2>
+<p><strong>原题。</strong> 有长为 $l$ 的均匀细杆，现通过其两端，在单位时间内经单位面积分别供给热量 $q_1$ 与 $q_2$。试写出相应的边界条件。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> “供给”表示流入，先转成外向热流，再代入左右端法向。</p>
+<p>设热导率为 $\lambda&gt;0$，向外热流密度为 $-\lambda\partial_nu$。两端流入分别为 $q_1,q_2$，故向外分别为 $-q_1,-q_2$：
+$$
+-\lambda\partial_nu|_{x=0}=-q_1,\qquad
+-\lambda\partial_nu|_{x=l}=-q_2.
+$$
+左端 $\partial_n=-\partial_x$，右端 $\partial_n=\partial_x$，所以
+$$
+\boxed{u_x(0,t)=-q_1/\lambda,\qquad u_x(l,t)=q_2/\lambda.}
+$$
+若两端都向杆内供热，温度梯度可以在两端取相反符号；这与两端外法向相反一致。</p>
+</details>
+
+<p><a id="ch11-6"></a></p>
+<h2 id="section-7">习题6：球面日照与散热</h2>
+<p><strong>原题。</strong> 有一半径为 $a$、表面涂黑的金属球，曝晒于日光下（见图11.7），在垂直于光线的单位面积上，单位时间内吸收热量 $M$。同时，球面按Newton冷却定律散热（不妨取周围介质的温度为0）。试在适当的坐标系中写出边界条件。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 日照按表面投影面积计算，背光半球吸收项为0。</p>
+<p>以球心为原点，极轴指向太阳；$\theta$ 为外法向与指向太阳方向的夹角。受光面 $0\le\theta&lt;\pi/2$ 的面积元在垂直光线平面的投影为 $dS\cos\theta$，故吸收热流密度为 $M\cos\theta$；背光面为0，合写 $M\max(\cos\theta,0)$。</p>
+<p>设热导率为 $\lambda$，单位面积换热系数为 $H&gt;0$。表面温度为 $u$ 时，向外散热为 $Hu$，扣除吸收的日光，净向外热流为 $Hu-M\max(\cos\theta,0)$。球面外法向即径向，于是
+$$
+\boxed{-\lambda u_r(a,\theta,\phi,t)
+=Hu(a,\theta,\phi,t)-M\max(\cos\theta,0).}
+$$
+等价写成 $\lambda u_r+Hu=M\max(\cos\theta,0)$。无日照时退化回标准第三类散热边界；若极轴改取光传播方向，需同时改变余弦的符号和受光半球范围。</p>
+</details>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch11problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch11problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch11problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

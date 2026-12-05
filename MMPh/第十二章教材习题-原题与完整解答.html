@@ -1,0 +1,81 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十二章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">题1：线性齐次方程通解</a><a href="#section-2">题2：非齐次通解</a><a href="#section-3">题3：识别变系数算子和特解</a><a href="#section-4">题4：半无界弦的行波法</a><a href="#section-5">题5：变系数方程的初值问题</a></nav></details><h1>第十二章教材习题：原题与完整解答</h1>
+<p>教材书页201（PDF220），题1—5。对应第35—37课；本章带星，暂定前13章范围尚未正式确认，保留原题与必要方法。通解先作局部表达，函数满足使相应导数存在的光滑条件；复特征变量中的任意函数须为解析函数。</p>
+<details class="background"><summary>教材完整原页</summary>
+
+<img src="媒体库/第十二章教材习题-原页201.png" alt="第十二章教材习题-原页201" loading="lazy">
+
+</details>
+
+<p><a id="ch12-1"></a></p>
+<h2 id="section-1">题1：线性齐次方程通解</h2>
+<p><strong>原题。</strong> 求下列线性齐次偏微分方程的通解：</p>
+<p>(1) $u_{xx}-2u_{xy}-3u_{yy}=0$；(2) $u_{xx}-2u_{xy}+2u_{yy}=0$；(3) $u_{xx}-u_{xy}=0$；(4) $u_{tt}=(c^2/r^2)\partial_r(r^2u_r),c\ne0$；(5) $(a^2-b^2)u_{xx}+2au_{xt}+u_{tt}=0,b\ne0$；(6) $u_{xxxx}-u_{yyyy}=0$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 常系数算子先分解；重复因子单独处理，球对称式先乘径向变量。</p>
+<p>(1) 左端为 $(\partial_x-3\partial_y)(\partial_x+\partial_y)u$。$F(y+3x)$ 被第一因子消去，$G(y-x)$ 被第二因子消去，所以 $u=F(y+3x)+G(y-x)$。反向用这两个独立坐标将方程化成混合导数为0，证明任意解均有此形式。</p>
+<p>(2) 令 $\xi=x+y,\eta=x$，链式法则给原算子为 $\partial_\xi^2+\partial_\eta^2$。实值通解局部为 $u=\operatorname{Re}F(\xi+i\eta)=\operatorname{Re}F(y+(1+i)x)$，$F$ 解析。复值时写两个解析函数 $F(y+(1+i)x)+G(y+(1-i)x)$。</p>
+<p>(3) 因子为 $\partial_x(\partial_x-\partial_y)$，独立特征坐标为 $y,x+y$，所以 $u=F(y)+G(x+y)$。</p>
+<p>(4) 令 $v=ru$，计算 $r^{-2}(r^2u_r)_r=v_{rr}/r$，且 $u_{tt}=v_{tt}/r$，于是 $v_{tt}=c^2v_{rr}$。故 $u=[F(r-ct)+G(r+ct)]/r$，$r&gt;0$。若区域含原点并要求有界，还需分子在 $r=0$ 为0，不能把有界条件自动略去。</p>
+<p>(5) 分解为 $[\partial_t+(a+b)\partial_x][\partial_t+(a-b)\partial_x]u=0$，两速度不同，所以 $u=F(x-(a+b)t)+G(x-(a-b)t)$。代入每一支的一阶因子即可检查。</p>
+<p>(6) 分解为 $(\partial_x^2-\partial_y^2)(\partial_x^2+\partial_y^2)$。局部实通解可写 $u=F(x+y)+G(x-y)+\operatorname{Re}H(x+iy)$，其中 $H$ 解析；复杂值表达可用 $H_1(x+iy)+H_2(x-iy)$ 替换最后一项。分解为四个不同一次因子说明各项来自不同特征支；这些函数表示可有重复常数项，不影响通解性。</p>
+</details>
+
+<p><a id="ch12-2"></a></p>
+<h2 id="section-2">题2：非齐次通解</h2>
+<p><strong>原题。</strong> 求下列线性非齐次偏微分方程的通解：(1) $u_{xx}+u_{yy}=x^2+xy$；(2) $u_{xx}-u_{yy}=xy-x$；(3) $u_{xx}-2u_{xy}+u_{yy}=x^2+y$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先给一个可直接代回的特解，再加完整齐次通解。</p>
+<p>(1) 取 $u_p=x^4/12+x^3y/6$，对 $x$ 求两次恰给 $x^2+xy$，对 $y$ 求两次为0。因此实通解 $u=u_p+\operatorname{Re}F(x+iy)$。</p>
+<p>(2) 取 $u_p=x^3(y-1)/6$，则 $u_{p,xx}=xy-x,u_{p,yy}=0$。所以 $u=x^3(y-1)/6+F(x+y)+G(x-y)$。</p>
+<p>(3) 令 $\xi=x,\eta=x+y$，则 $\partial_x-\partial_y=\partial_\xi$，方程成为 $u_{\xi\xi}=\xi^2-\xi+\eta$。对 $\xi$ 积分两次，得到
+$$
+u=\frac{\xi^4}{12}-\frac{\xi^3}{6}+\frac{\eta\xi^2}2+\xi F(\eta)+G(\eta).
+$$
+换回原变量，即 $u=x^4/12+x^3/3+x^2y/2+xF(x+y)+G(x+y)$。重复因子带来的 $xF$ 是必要的一支。</p>
+</details>
+
+<p><a id="ch12-3"></a></p>
+<h2 id="section-3">题3：识别变系数算子和特解</h2>
+<p><strong>原题。</strong> 求解偏微分方程：(1) $x^2u_{xx}-2xyu_{xy}+y^2u_{yy}+xu_x+yu_y=0$；(2) $u_{xx}-u_{yy}=(x^2-y^2)\sin xy$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 将变系数最高阶项连同低阶项一起配成算子平方。</p>
+<p>(1) 设 $V=x\partial_x-y\partial_y$。逐项展开 $V(Vu)$，得到题目整个左端。取 $\xi=\ln|x|,\eta=xy$，在 $x\ne0$ 的局部区域有 $V\xi=1,V\eta=0$，故方程化为 $u_{\xi\xi}=0$，通解
+$$
+u=F(xy)\ln|x|+G(xy).
+$$
+若改在 $y\ne0$ 的区域，用 $\xi=-\ln|y|$ 作对应坐标；原点处的光滑延伸另检查。</p>
+<p>(2) 直接求导 $u_p=\sin xy$，得 $u_{p,xx}=-y^2\sin xy,u_{p,yy}=-x^2\sin xy$，差等于右端。因此 $u=\sin xy+F(x+y)+G(x-y)$。</p>
+</details>
+
+<p><a id="ch12-4"></a></p>
+<h2 id="section-4">题4：半无界弦的行波法</h2>
+<p><strong>原题。</strong> 用行波法求解 $u_{tt}-a^2u_{xx}=0,x&gt;0,t&gt;0$，$u(0,t)=0$，$u(x,0)=\varphi(x),u_t(x,0)=\psi(x)$，$x\ge0$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 固定端采用奇延拓，让整线行波公式自动满足边界。</p>
+<p>把 $\varphi,\psi$ 向负轴奇延拓，记作 $\Phi,\Psi$：正轴保留原值，负轴取 $\Phi(-x)=-\varphi(x),\Psi(-x)=-\psi(x)$。然后
+$$
+\boxed{u(x,t)=\frac{\Phi(x-at)+\Phi(x+at)}2+
+\frac1{2a}\int_{x-at}^{x+at}\Psi(s)ds.}
+$$
+当 $x&gt;at$，所有自变量在正轴，可直接用原函数。$x&lt;at$ 时，负轴部分按奇延拓反射。取 $x=0$，两初位移项互消，奇函数在对称区间的积分也为0，所以边界成立。取 $t=0$ 核对两初值。若要求初边角点光滑，需 $\varphi(0)=\psi(0)=0$ 及相应高阶相容条件。</p>
+</details>
+
+<p><a id="ch12-5"></a></p>
+<h2 id="section-5">题5：变系数方程的初值问题</h2>
+<p><strong>原题。</strong> 求解 $\partial_x[(1-x/l)^2u_x]-a^{-2}(1-x/l)^2u_{tt}=0$，$u(x,0)=\varphi(x),u_t(x,0)=\psi(x)$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 令 $v=(1-x/l)u$，把空间算子化为同一因子乘 $v_{xx}$。</p>
+<p>记 $g(x)=1-x/l$，$g''=0$。由 $v=gu$，有 $g^2u_x=gv_x-g'v$，再求导得到 $(g^2u_x)_x=gv_{xx}$；同时 $g^2u_{tt}=gv_{tt}$。在 $g\ne0$ 的区域约去 $g$，得到 $v_{tt}=a^2v_{xx}$。</p>
+<p>新初值为 $v(x,0)=g(x)\varphi(x),v_t(x,0)=g(x)\psi(x)$。代入整线达朗贝尔式再除 $g(x)$：
+$$
+\boxed{u(x,t)=\frac{g(x-at)\varphi(x-at)+g(x+at)\varphi(x+at)}{2g(x)}
++\frac1{2ag(x)}\int_{x-at}^{x+at}g(s)\psi(s)ds.}
+$$
+公式在数据已定义、解足够光滑且 $x\ne l$ 的区域使用。$x=l$ 为退化位置，若要跨越或在该处取有限值，须另核对分子可除性及原问题的定义域，不能直接除零。</p>
+</details>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch12problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch12problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch12problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

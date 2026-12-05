@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第29课-波动方程：弦与杆的建模 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-29">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 建模题第一笔：未知量与微元</a><a href="#section-2">2. 弦的小横振动</a><a href="#section-3">3. 指定作业：第十一章习题1</a><a href="#section-4">4. 弹性杆纵振动：受力形式相似，系数来源不同</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第29课：波动方程——弦与杆的建模</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第29课-波动方程：弦与杆的建模 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-29">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 建模题第一笔：未知量与微元</a><a href="#section-2">2. 弦的小横振动</a><a href="#section-3">3. 指定作业：第十一章习题1</a><a href="#section-4">4. 弹性杆纵振动：受力形式相似，系数来源不同</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第29课：波动方程——弦与杆的建模</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；本课可独立从受力与偏导入门。核心：<a href="知识点/弦与杆的波动建模.html">弦与杆的波动建模</a>。</p>
 <p><a id="route-29"></a></p>
 <h2 id="section-1">1. 建模题第一笔：未知量与微元</h2>
@@ -7,6 +7,19 @@
 
 <p>图中左张力沿弦切线向左，右张力沿切线向右；两个横向分量之差决定微元加速度。两处斜率分别是 $u_x(x,t)$、$u_x(x+\Delta x,t)$，不是同一个角。</p>
 <h2 id="section-2">2. 弦的小横振动</h2>
+<!-- STEPWISE-29:START -->
+<h3>微元受力式怎样变成偏微分方程</h3>
+<p>先取均匀弦的短段 $[x,x+\Delta x]$，质量是线密度 $\mu$ 乘长度 $\Delta x$。小斜率下，右端向上的张力分量为 $Tu_x(x+\Delta x,t)$，左端为 $-Tu_x(x,t)$。单位长度外力为 $q(x,t)$ 时，短段受外力约为 $q\Delta x$。</p>
+<p>牛顿第二定律因此是
+$$
+\mu\Delta x\,u_{tt}
+=T[u_x(x+\Delta x,t)-u_x(x,t)]+q\Delta x.
+$$
+两边除以 $\Delta x$。方括号除以 $\Delta x$ 是 $u_x$ 对 $x$ 的差商，当 $\Delta x\to0$ 时趋于 $u_{xx}$，得到 $\mu u_{tt}=Tu_{xx}+q$。再除以 $\mu$，便有 $u_{tt}=(T/\mu)u_{xx}+q/\mu$。下方较一般的变系数式同样保留右端与左端的力之差。</p>
+<p>教材§11.1和教师微元图所用的推导核心都在这一步；阻尼和回复力只需按题意加入 $q$，随后分别计算。</p>
+<!-- STEPWISE-END -->
+
+
 <p>假设弦柔软、无弯曲刚度，横向小振动满足 $|u_x|\ll1$；线密度为 $\mu(x)$，横向单位长度外力为 $q(x,t)$。近似 $\sin\theta\simeq\tan\theta=u_x$，有
 $$
 \mu(x)u_{tt}=\partial_x[T(x)u_x]+q.
@@ -68,6 +81,27 @@ $$
 \boxed{u_{tt}=a_r^2u_{xx},\qquad a_r=\sqrt{E/\rho}.}
 $$
 不能把弦的 $T/\mu$ 直接替换为杆的恒定端拉力除线密度；杆的增量恢复力由弹性模量决定。固定端给 $u=0$，自由端给 $ESu_x=0$；有指定端力或弹簧则见第33课。</p>
+<!-- BANK-11:START -->
+<h3>教材第十一章·习题2：撤去拉力后的杆振动</h3>
+<p><strong>原题。</strong> 一长为 $l$、横截面积为 $S$ 的均匀弹性杆，已知一端（$x=0$）固定，另一端（$x=l$）在杆轴方向上受拉力 $F$ 的作用而达到平衡（见图11.6）。在 $t=0$ 时，撤去外力 $F$。试列出杆的纵振动所满足的方程、边界条件和初始条件。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 拉伸平衡状态给初位移，撤力后的端部状态给边界。</p>
+<p>设 $u(x,t)$ 为相对于未拉伸平衡杆的轴向位移，向右为正。密度 $\rho$、杨氏模量 $E$ 均匀；截面拉力为 $ESu_x$，微元质量为 $\rho S\Delta x$，得到
+$$
+u_{tt}=\frac E\rho u_{xx},\quad0&lt;x&lt;l,\ t&gt;0.
+$$
+左端一直固定，所以 $u(0,t)=0$。右端在撤力后自由，所以 $ESu_x(l,t)=0$，即 $u_x(l,t)=0$。</p>
+<p>撤力前静止、截面拉力处处等于 $F$，故 $ESu_x=F$。对 $x$ 积分，再用左端位移0，得到平衡拉伸 $u=Fx/(ES)$。于是初值为
+$$
+u(x,0)=\frac{Fx}{ES},\qquad u_t(x,0)=0.
+$$
+撤力瞬间端点应力突然改变，初位移在右端的导数与 $t&gt;0$ 的自由条件不相容。保留原题，按瞬时卸载模型理解；不要求解在该初边角点具有所有连续导数。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch11-2">本题原页与全章题册</a>。</p>
+<!-- BANK-11:END -->
+
 <h2 id="section-5">5. 训练</h2>
 <ol>
 <li>张力变为原来的4倍、线密度不变，弦波速怎样变？</li>

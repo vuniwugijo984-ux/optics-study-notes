@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第八章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">题1：正变换</a><a href="#section-2">题2：周期函数的变换</a><a href="#section-3">题3：绝对正弦与锯齿函数</a><a href="#section-4">题4：反变换</a><a href="#section-5">题5：电路与积分方程</a><a href="#section-6">题6：用变换求实积分</a><a href="#section-7">题7：普遍反演公式</a><a href="#section-8">题8：级数和</a></nav></details><h1>第八章教材习题：原题与完整解答</h1>
+<p>教材书页133—134（PDF152—153），题1—8，对应第25课。沿用教材的像变量 $p$ 和阶跃记号 $\eta(t)$；所有原函数均按因果函数理解，即乘 $\eta(t)$。以下公式先在充分靠右的收敛半平面使用；反演所得跳点值可取左右平均，单点赋值不影响变换。</p>
+<details class="background"><summary>教材完整原页与原电路图</summary>
+
+<img src="媒体库/第八章教材习题-原页133.png" alt="第八章教材习题-原页133" loading="lazy">
+<img src="媒体库/第八章教材习题-原页134.png" alt="第八章教材习题-原页134" loading="lazy">
+
+</details>
+
+<p><a id="ch8-1"></a></p>
+<h2 id="section-1">题1：正变换</h2>
+<p><strong>原题。</strong> 求下列函数的Laplace换式：</p>
+<p>(1) $t^n,n=0,1,2,\ldots$；(2) $t^\alpha,\operatorname{Re}\alpha&gt;-1$；(3) $e^{\lambda t}\sin\omega t,\lambda&gt;0,\omega&gt;0$；(4) $\sin\omega t/t,\omega&gt;0$；(5) $(1-\cos\omega t)/t^2,\omega&gt;0$；(6) $\int_t^\infty(\cos\tau/\tau)d\tau$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 幂函数用Gamma换元；含除以 $t$ 的式子可对频率参数求导后积分回来。</p>
+<p>(1)(2) 在定义积分中令 $u=pt$，或先对正实 $p$ 换元再解析延拓，得
+$$
+\mathcal L[t^n]=\frac{n!}{p^{n+1}},\qquad
+\mathcal L[t^\alpha]=\frac{\Gamma(\alpha+1)}{p^{\alpha+1}},\quad\operatorname{Re}p&gt;0.
+$$
+复幂在右半平面固定对数分支。</p>
+<p>(3) 指数平移给 $\omega/[(p-\lambda)^2+\omega^2]$，$\operatorname{Re}p&gt;\lambda$。</p>
+<p>(4) 记像函数 $F(p,\omega)$。对 $\omega$ 求导，原函数变成 $\cos\omega t$，所以 $F_\omega=p/(p^2+\omega^2)$；又 $F(p,0)=0$，从0积分得 $F=\arctan(\omega/p)$。右半平面选取随 $\omega$ 连续、在0为0的分支。</p>
+<p>(5) 对 $\omega$ 求导后为题(4)，且0频率时为0，故
+$$
+F=\int_0^\omega\arctan(v/p)dv
+=\omega\arctan(\omega/p)-\frac p2\log(1+\omega^2/p^2).
+$$
+(6) 先交换截断积分，再按极限处理尾部，可写
+$$
+pF=\int_0^\infty\frac{1-e^{-p\tau}}\tau\cos\tau\,d\tau.
+$$
+对 $p$ 求导得 $\partial_p(pF)=\int_0^\infty e^{-p\tau}\cos\tau d\tau=p/(p^2+1)$。在正实 $p\downarrow0$ 时该积分表达式趋0，积分常数为0，所以 $F=\log(1+p^2)/(2p)$，再延拓到右半平面。对数选该域中的连续分支。</p>
+</details>
+
+<p><a id="ch8-2"></a></p>
+<h2 id="section-2">题2：周期函数的变换</h2>
+<p><strong>原题。</strong> 若 $f(t)$ 为周期函数，周期为 $a$，即 $f(t+a)=f(t)$，如果 $f(t)\eta(t)$ 的Laplace变换存在，证明像函数为 $F(p)=[1-e^{-ap}]^{-1}\int_0^ae^{-pt}f(t)dt$。</p>
+<details class="answer"><summary>证明</summary>
+
+<p class="method"><strong>关键方法：</strong> 把半轴分成一段段周期，每段移回 $[0,a]$。</p>
+<p>在绝对收敛半平面，
+$$
+F=\sum_{n=0}^\infty\int_{na}^{(n+1)a}e^{-pt}f(t)dt.
+$$
+每段令 $u=t-na$，周期性给 $f(u+na)=f(u)$，故第 $n$ 段等于 $e^{-nap}\int_0^ae^{-pu}f(u)du$。几何因子求和为 $1/(1-e^{-ap})$，得到所证公式。</p>
+</details>
+
+<p><a id="ch8-3"></a></p>
+<h2 id="section-3">题3：绝对正弦与锯齿函数</h2>
+<p><strong>原题。</strong> 求下列函数的Laplace换式：(1) $|\sin\omega t|,\omega&gt;0$；(2) $t-a[t/a],a&gt;0$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先确定一周期内的表达式，再使用题2。</p>
+<p>(1) 周期 $T=\pi/\omega$，在 $[0,T]$ 内就是 $\sin\omega t$。积分得 $\int_0^Te^{-pt}\sin\omega tdt=\omega(1+e^{-pT})/(p^2+\omega^2)$，所以
+$$
+F=\frac\omega{p^2+\omega^2}\coth\frac{\pi p}{2\omega}.
+$$
+(2) $[t/a]$ 为向下取整，一周期 $0\le t&lt;a$ 内函数为 $t$。分部积分得 $\int_0^ate^{-pt}dt=[1-(1+ap)e^{-ap}]/p^2$。除 $1-e^{-ap}$，得到
+$$
+F=\frac1{p^2}-\frac a{p(e^{ap}-1)}.
+$$</p>
+</details>
+
+<p><a id="ch8-4"></a></p>
+<h2 id="section-4">题4：反变换</h2>
+<p><strong>原题。</strong> 求下列Laplace换式的原函数：</p>
+<p>(1) $a^3/[p(p+a)^3]$；(2) $\omega/[p(p^2+\omega^2)],\omega&gt;0$；(3) $(4p-1)/[(p^2+p)(4p^2-1)]$；(4) $(p^2+\omega^2)/(p^2-\omega^2)^2,\omega&gt;0$；(5) $e^{-p\tau}/p^2,\tau&gt;0$；(6) $e^{-ap}/[p(1-e^{-ap})],a&gt;0$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 有理式先分式；指数 $e^{-ap}$ 单独处理延迟。</p>
+<p>(1) 拆为 $1/p-1/(p+a)-a/(p+a)^2-a^2/(p+a)^3$，所以 $f=1-e^{-at}(1+at+a^2t^2/2)$。</p>
+<p>(2) 写成 $\omega^{-1}[1/p-p/(p^2+\omega^2)]$，得到 $(1-\cos\omega t)/\omega$。</p>
+<p>(3) 拆为 $1/p+5/[3(p+1)]+1/[3(p-1/2)]-3/(p+1/2)$，得到 $1+\tfrac53e^{-t}+\tfrac13e^{t/2}-3e^{-t/2}$。分式系数可分别乘去对应简单因子后代根，通分可检查。</p>
+<p>(4) 因 $\mathcal L[\cosh\omega t]=p/(p^2-\omega^2)$，对 $p$ 求导再取负号，得到题给式，所以原函数为 $t\cosh\omega t$。</p>
+<p>(5) 原函数为 $(t-\tau)\eta(t-\tau)$。</p>
+<p>(6) 先展开 $e^{-ap}/(1-e^{-ap})=\sum_{n=1}^\infty e^{-nap}$，每项除 $p$ 对应 $\eta(t-na)$。因此 $f=\sum_{n\ge1}\eta(t-na)$，即非跳点处为 $[t/a]$。正 $t$ 处只有有限项非零。</p>
+</details>
+
+<p><a id="ch8-5"></a></p>
+<h2 id="section-5">题5：电路与积分方程</h2>
+<p><strong>原题。</strong> 利用Laplace变换求解下列微分方程（组）或积分方程：(1) 如图8.8所示，已知 $i(0)=0,q(0)=0$，求 $i(t)$；(2) 如图8.9所示，已知 $i(0)=0,q(0)=0$，求 $i(t)$；(3) $y(t)=a\sin t-2\int_0^ty(\tau)\cos(t-\tau)d\tau$；(4) $f(t)+2\int_0^tf(\tau)\cos(t-\tau)d\tau=9e^{2t}$。</p>
+<img src="媒体库/第八章习题5-原电路图.png" alt="第八章习题5-原电路图" loading="lazy">
+
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先按原图写电路方程；积分中的卷积变成像函数乘积。</p>
+<p>(1) 图8.8为串联LC。电荷满足 $q'=i$，回路方程 $Li'+q/C=E_0\sin\omega t$。零初值变换后 $LpI+I/(Cp)=E_0\omega/(p^2+\omega^2)$。设 $\Omega^2=1/(LC)$，得到
+$$
+I=\frac{E_0\omega p}{L(p^2+\omega^2)(p^2+\Omega^2)}.
+$$
+当 $\omega\ne\Omega$，拆成两个余弦母式：
+$$
+i=\frac{E_0\omega}{L(\Omega^2-\omega^2)}(\cos\omega t-\cos\Omega t).
+$$
+共振 $\omega=\Omega$ 时取极限，得 $i=E_0t\sin\Omega t/(2L)$。初电流为0，初电流导数也为0，与原回路在0的电压一致。</p>
+<p>(2) 图8.9为电感串联并联RC。$v=q/C$ 是并联支路电压，$i=Cv'+v/R$，$Li'+v=E$。零初值变换给 $I=(Cp+1/R)V$、$LpI+V=E/p$，所以
+$$
+I=\frac{E(Cp+1/R)}{p[LCp^2+(L/R)p+1]}.
+$$
+记 $\beta=1/(2RC),\Omega^2=1/(LC),d^2=\Omega^2-\beta^2$。当 $d^2&gt;0$，分式反演得
+$$
+i=\frac ER+e^{-\beta t}\left[-\frac ER\cos dt+E\left(\frac1L-\frac\beta R\right)\frac{\sin dt}{d}\right].
+$$
+$d=0$ 时用 $\sin(dt)/d\to t$；$d^2&lt;0$ 时令 $h=\sqrt{\beta^2-\Omega^2}$，将 $\cos dt,\sin(dt)/d$ 换为 $\cosh ht,\sinh(ht)/h$。检查 $i(0)=0,i'(0)=E/L,i(\infty)=E/R$。</p>
+<p>(3) 卷积变换得 $Y=a/(p^2+1)-2Yp/(p^2+1)$，所以 $Y=a/(p+1)^2$，$y=at e^{-t}$。</p>
+<p>(4) 同理 $F[1+2p/(p^2+1)]=9/(p-2)$，故 $F=9(p^2+1)/[(p-2)(p+1)^2]=5/(p-2)+4/(p+1)-6/(p+1)^2$，原函数 $f=5e^{2t}+4e^{-t}-6te^{-t}$。</p>
+</details>
+
+<p><a id="ch8-6"></a></p>
+<h2 id="section-6">题6：用变换求实积分</h2>
+<p><strong>原题。</strong> 利用Laplace变换计算：(1) $\int_0^\infty(e^{-ax}-e^{-bx})\cos(cx)/x\,dx,a,b,c&gt;0$；(2) $\int_0^\infty(1-\cos bx)/x^2dx,b&gt;0$；(3) $\int_0^\infty\sin(xt)/[x(x^2+1)]dx$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 对参数求导使积分变成基本变换，再用零参数值定常数。</p>
+<p>(1) 对 $b$ 求导，得到 $\int_0^\infty e^{-bx}\cos cx\,dx=b/(b^2+c^2)$。在 $b=a$ 时原积分0，从 $a$ 积到 $b$，结果为 $\tfrac12\log[(b^2+c^2)/(a^2+c^2)]$。</p>
+<p>(2) 对 $b$ 求导后为 $\int_0^\infty\sin bx/x\,dx=\pi/2$，而 $b=0$ 时为0，得 $\pi b/2$。可先加指数衰减再取极限，保证求导步骤的端点处理合法。</p>
+<p>(3) 记 $I(t)$。当 $t\ge0$，$I'(t)=\int_0^\infty\cos xt/(1+x^2)dx=\pi e^{-t}/2$，且 $I(0)=0$，所以 $I(t)=\pi(1-e^{-t})/2$。负 $t$ 时用奇性延伸为 $\tfrac\pi2\operatorname{sgn}(t)(1-e^{-|t|})$。</p>
+</details>
+
+<p><a id="ch8-7"></a></p>
+<h2 id="section-7">题7：普遍反演公式</h2>
+<p><strong>原题。</strong> 用普遍反演公式求下列Laplace换式的原函数：(1) $p/(p^2-\omega^2),\omega&gt;0$；(2) $e^{-p\tau}/(p^4+4\omega^4),\tau&gt;0,\omega&gt;0$；(3) $e^{-ap}/p,a&gt;0$；(4) $\cosh[(l-x)\sqrt p]/[p\cosh(l\sqrt p)],0&lt;x&lt;l$。</p>
+<details class="answer"><summary>逐分问反演</summary>
+
+<p class="method"><strong>关键方法：</strong> 对 $e^{pt}F(p)$ 求留数；延迟先判断 $t$ 与延迟时间的大小。</p>
+<p>(1) 在 $\pm\omega$ 的留数各为 $e^{\pm\omega t}/2$，和为 $\cosh\omega t$。</p>
+<p>(2) 先将指数合成 $e^{p(t-\tau)}$。$t&lt;\tau$ 向右闭合，无极点，结果0；$t&gt;\tau$ 向左闭合，四个简单极点 $p=\pm\omega\pm i\omega$ 各贡献 $e^{p(t-\tau)}/(4p^3)$。配对共轭项，得到
+$$
+f=\eta(t-\tau)\frac{\sin[\omega(t-\tau)]\cosh[\omega(t-\tau)]-\cos[\omega(t-\tau)]\sinh[\omega(t-\tau)]}{4\omega^3}.
+$$
+分子在小时间的首项为 $\tfrac23\omega^3(t-\tau)^3$，故原函数从 $(t-\tau)^3/6$ 开始，与像函数 $p^{-4}$ 对应。</p>
+<p>(3) 同样按 $t-a$ 选闭合方向；$t&gt;a$ 包住0，留数1，$t&lt;a$ 为0，所以原函数为 $\eta(t-a)$。</p>
+<p>(4) 根号在分子分母的偶函数中消去，像函数是 $p$ 的单值亚纯函数。极点为0和 $p=-k_n^2$，$k_n=(n+1/2)\pi/l$。0处留数1；其余留数由分母求导得 $-2\sin(k_nx)/(lk_n)$。因此
+$$
+f(x,t)=1-\frac2l\sum_{n=0}^\infty\frac{\sin(k_nx)}{k_n}e^{-k_n^2t},\quad t&gt;0.
+$$
+这也满足 $f_t=f_{xx}$、$f(0,t)=1,f_x(l,t)=0$，内部初值0，提供独立检查。对每个 $t&gt;0$ 级数绝对收敛。</p>
+</details>
+
+<p><a id="ch8-8"></a></p>
+<h2 id="section-8">题8：级数和</h2>
+<p><strong>原题。</strong> 求下列无穷级数之和：</p>
+<p>(1) $\sum_{n=0}^\infty(-1)^n/(3n+1)$；(2) $\sum_{n=0}^\infty(-1)^n/(4n+1)$；(3) $\sum_{n=0}^\infty(-1)^n/[(3n+1)(3n+2)(3n+3)]$；(4) $\sum_{n=0}^\infty1/[(3n+1)(3n+2)(3n+3)]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 把分母写成 $[0,1]$ 上的幂积分，求和后只剩有理积分。</p>
+<p>(1) $1/(3n+1)=\int_0^1x^{3n}dx$，先在 $r&lt;1$ 对 $(-r)^n$ 求和，再由Abel极限到1，得 $\int_0^1dx/(1+x^3)=\ln2/3+\pi/(3\sqrt3)$。</p>
+<p>(2) 同样得到 $\int_0^1dx/(1+x^4)=\pi/(4\sqrt2)+\ln(1+\sqrt2)/(2\sqrt2)$。可分解 $1+x^4=(x^2+\sqrt2x+1)(x^2-\sqrt2x+1)$ 后积分。</p>
+<p>(3) $1/[(3n+1)(3n+2)(3n+3)]=\tfrac12\int_0^1x^{3n}(1-x)^2dx$。故和为 $\tfrac12\int_0^1(1-x)^2/(1+x^3)dx$。分别用
+$$
+\int_0^1\frac{dx}{1+x^3}=\frac{\ln2}3+\frac\pi{3\sqrt3},\quad
+\int_0^1\frac{x\,dx}{1+x^3}=-\frac{\ln2}3+\frac\pi{3\sqrt3},\quad
+\int_0^1\frac{x^2dx}{1+x^3}=\frac{\ln2}3,
+$$
+合并得到 $2\ln2/3-\pi/(6\sqrt3)$。</p>
+<p>(4) 本题原分子为1。非负项换序后，和为 $\tfrac12\int_0^1(1-x)^2/(1-x^3)dx=\tfrac12\int_0^1(1-x)/(1+x+x^2)dx$。写 $1-x=-\tfrac12(2x+1)+\tfrac32$，积分得 $\pi/(4\sqrt3)-\tfrac14\ln3$。</p>
+</details>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>第7题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第7题：作答与不确定处" aria-label="第7题：作答与不确定处的回答与不确定处"></textarea></label><label>第8题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第8题：作答与不确定处" aria-label="第8题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch8problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch8problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch8problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

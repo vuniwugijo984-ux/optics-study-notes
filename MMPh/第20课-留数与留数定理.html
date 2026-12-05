@@ -1,7 +1,18 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第20课-留数与留数定理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-20">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 为什么只有一个系数留下来</a><a href="#section-2">2. 三种算法，按计算量选</a><a href="#section-3">3. 留数定理：先列点、画域、判方向</a><a href="#section-4">4. 无穷远留数：负号不能丢</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第20课：留数与留数定理</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第20课-留数与留数定理 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-20">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 为什么只有一个系数留下来</a><a href="#section-2">2. 三种算法，按计算量选</a><a href="#section-3">3. 留数定理：先列点、画域、判方向</a><a href="#section-4">4. 无穷远留数：负号不能丢</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第20课：留数与留数定理</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第11、18—19课。核心：<a href="知识点/留数计算与定理.html">留数计算与定理</a>。</p>
 <p><a id="route-20"></a></p>
 <h2 id="section-1">1. 为什么只有一个系数留下来</h2>
+<!-- STEPWISE-20:START -->
+<h3>把“只有负一次幂留下来”算一遍</h3>
+<p>在以 $a$ 为心、半径 $r$ 的逆时针小圆上，令 $z-a=re^{it}$，$0\le t\le2\pi$。对整数 $n$，
+$$
+\oint(z-a)^n dz=ir^{n+1}\int_0^{2\pi}e^{i(n+1)t}dt.
+$$
+若 $n=-1$，指数为0，右边是 $i\int_0^{2\pi}dt=2\pi i$。若 $n\ne-1$，积分后含 $e^{2\pi i(n+1)}-1=0$，结果为0。因此一个Laurent展开沿小圆积分时，只有 $c_{-1}/(z-a)$ 贡献 $2\pi i c_{-1}$。</p>
+<p>例如上一课的 $\sin z/z^4=z^{-3}-(1/6)z^{-1}+\cdots$，留数是 $-1/6$；三阶极点说明最负幂的次数，留数则专取负一次幂的系数。这两个量分别用于判奇点、算积分。</p>
+<!-- STEPWISE-END -->
+
+
 <p>在 $a$ 附近将 $f=\sum c_n(z-a)^n$ 沿小圆积分，除 $n=-1$ 外各项积分均为0，而 $\oint dz/(z-a)=2\pi i$。因此定义
 $$
 \operatorname{Res}_{z=a}f=c_{-1}.
@@ -39,6 +50,12 @@ $$
 </tbody></table></div>
 <p>高阶公式来自：$(z-a)^mf$ 的第 $m-1$ 项恰对应原来的 $(z-a)^{-1}$ 项。实际计算若Taylor乘积只需一两项，就不用长求导。</p>
 <p><strong>带练（自编）。</strong> 求 $e^z/z^3$ 在0的留数。展开为 $z^{-3}+z^{-2}+\tfrac12z^{-1}+\cdots$，得 $1/2$；也可 $\tfrac1{2!}(e^z)''|_0=1/2$。求 $e^{1/z}$ 的留数则直接取 $z^{-1}$ 项，结果1，不能对本性点套有限阶极点公式。</p>
+<h3>高阶极点公式中为什么求m−1次导数</h3>
+<p>若 $a$ 为 $m$ 阶极点，令 $g(z)=(z-a)^mf(z)$，则 $g$ 在 $a$ 解析。将其Taylor展开除回 $(z-a)^m$：
+$$
+f(z)=\sum_{k=0}^\infty\frac{g^{(k)}(a)}{k!}(z-a)^{k-m}.
+$$
+留数专取负一次幂，因此解 $k-m=-1$，得到 $k=m-1$。对应的系数就是 $g^{(m-1)}(a)/(m-1)!$。实际求导前，先检查分子是否也在 $a$ 为0，以确定实际极点阶数。</p>
 <h2 id="section-3">3. 留数定理：先列点、画域、判方向</h2>
 <p>若 $f$ 在分段光滑简单闭曲线 $C$ 及其内部开邻域内除有限个孤立奇点 $a_j$ 外解析，奇点不在 $C$ 上，$C$ 逆时针，则
 $$
@@ -64,6 +81,114 @@ $$
 \operatorname{Res}_{\infty}f=-\operatorname{Res}_{w=0}\frac{f(1/w)}{w^2}.
 $$
 若全扩充平面仅有有限个孤立奇点，有限点留数之和加无穷远留数为0。对 $1/z$，有限点留数1，无穷远为 $-1$。这是微元坐标变化的结论，不能用“函数在无穷远为0”直接断言其无穷远留数也为0。</p>
+<!-- BANK-6:START -->
+<h3>教材第六章·题1：指定点的留数</h3>
+<p><strong>原题。</strong> 求下列函数在指定点 $z_0$ 处的留数：</p>
+<p>(1) $e^{z^2}/(z-1),z_0=1$；(2) $e^{z^2}/(z-1)^2,z_0=1$；(3) $[z/(1-\cos z)]^2,z_0=0$；(4) $1/(z^2\sin z),z_0=0$；(5) $e^z/(z^2-1)^2,z_0=1$；(6) $1/\cosh^2\sqrt z,z_0=-[(2n+1)\pi/2]^2,n=0,1,2,\ldots$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 简单极点消因子，二阶极点求一次导数，偶函数优先看幂次。</p>
+<p>(1) 简单极点，乘 $z-1$ 再代1，得 $e$。</p>
+<p>(2) 二阶极点，求 $(e^{z^2})'|_1=2ze^{z^2}|_1=2e$。</p>
+<p>(3) $z/(1-\cos z)=2/z+z/6+O(z^3)$，平方是 $4/z^2+2/3+O(z^2)$，没有 $z^{-1}$，留数0。</p>
+<p>(4) $1/\sin z=z^{-1}+z/6+O(z^3)$，再除 $z^2$，留数为 $1/6$。</p>
+<p>(5) 消去 $(z-1)^2$，求 $[e^z/(z+1)^2]'|_1=e/4-2e/8=0$。该点仍是二阶极点，留数可以为0。</p>
+<p>(6) 记 $a=z_0,r=\sqrt a=i(2n+1)\pi/2,h(z)=\cosh\sqrt z$。在 $a$，$h=0$、$h'=\sinh r/(2r)\ne0$，$h''=-\sinh r/(4r^3)$。展开 $h=h'(a)(z-a)+h''(a)(z-a)^2/2+\cdots$ 后，$1/h^2$ 的负一次系数为 $-h''(a)/h'(a)^3=2/\sinh^2r=-2$。换平方根的符号不改变结果。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-1">本题原页与全章题册</a>。</p>
+<h3>教材第六章·题2：全部有限孤立奇点的留数</h3>
+<p><strong>原题。</strong> 求下列函数在复平面 $\mathbb C$ 内每一个孤立奇点处的留数：</p>
+<p>(1) $1/(z^3-z^5)$；(2) $(1+z^2)^{-m-1}$，$m$ 为正整数；(3) $z/(1-\cos z)$；(4) $\sqrt z/\sinh\sqrt z$；(5) $\exp[\tfrac12(z-1/z)]$；(6) $\cos(1/\sqrt z)$；(7) $1/[(z-1)\ln z]$；(8) $\frac1z[1+\frac1{z+1}+\cdots+\frac1{(z+1)^n}]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先列尽实际孤立点，再逐点选最短的系数计算。</p>
+<p>(1) $f=z^{-3}(1-z^2)^{-1}=z^{-3}+z^{-1}+\cdots$，所以0处留数1。在 $\pm1$ 为简单极点，分母导数 $3z^2-5z^4$ 在两点均为 $-2$，留数各 $-1/2$。</p>
+<p>(2) 在 $i,-i$ 均为 $m+1$ 阶极点。在 $i$ 消去 $(z-i)^{m+1}$，对 $(z+i)^{-m-1}$ 求 $m$ 次导数、除以 $m!$：
+$$
+\operatorname{Res}_{i}f
+=\frac{(-1)^m(2m)!}{(m!)^2(2i)^{2m+1}}
+=-\frac{i}{2^{2m+1}}\binom{2m}m.
+$$
+$-i$ 处为相反数。</p>
+<p>(3) 0处展开从 $2/z$ 起，留数2。在 $a=2k\pi\ne0$，令 $w=z-a$，$1-\cos z=w^2/2+O(w^4)$，故 $f=2a/w^2+2/w+O(1)$，留数仍为2，$k$ 为非零整数。</p>
+<p>(4) 将它看作 $(\sinh\sqrt z/\sqrt z)^{-1}$，0可去、留数0。其他奇点为 $a=-n^2\pi^2,n\ge1$，均简单。用 $\sinh\sqrt a=0,\cosh\sqrt a=(-1)^n$，得
+$$
+\operatorname{Res}_{a}f
+=\frac{\sqrt a}{\cosh\sqrt a/(2\sqrt a)}
+=2(-1)^{n+1}n^2\pi^2.
+$$
+(5) 仅0为本性奇点。将 $e^{z/2}$ 与 $e^{-1/(2z)}$ 相乘，选出幂次满足 $k-l=-1$ 的项：
+$$
+\operatorname{Res}_0f
+=-\frac12\sum_{k=0}^\infty\frac{(-1)^k}{4^k k!(k+1)!}=-J_1(1).
+$$
+最后一个符号可待第27课再用，前面的显式收敛级数已给出答案。</p>
+<p>(6) $\cos(1/\sqrt z)=1-1/(2!z)+1/(4!z^2)-\cdots$，仅0为本性奇点，留数 $-1/2$。</p>
+<p>(7) 在1附近取 $\ln1=0$ 的分支，$1/[w\ln(1+w)]=w^{-2}+\tfrac12w^{-1}+O(1)$，留数 $1/2$。0是分支点，不能使用孤立奇点留数。若另取 $\ln1=2k\pi i\ne0$ 的局部分支，1的留数为 $1/(2k\pi i)$。</p>
+<p>(8) 0为简单极点，乘 $z$ 后代0，得 $n+1$。在 $-1$ 令 $w=z+1$，$1/z=-\sum_{j\ge0}w^j$；对每个 $w^{-k}$，$k=1,\ldots,n$，负一次项各贡献 $-1$，共得留数 $-n$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-2">本题原页与全章题册</a>。</p>
+<h3>教材第六章·题3：无穷远留数</h3>
+<p><strong>原题。</strong> 求下列函数在 $\infty$ 点处的留数：</p>
+<p>(1) $1/z$；(2) $\cos z/z$；(3) $z/\cos z$；(4) $(z^2+1)e^z$；(5) $\exp(-1/z^2)$；(6) $\sqrt{(z-1)(z-2)}$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 外部Laurent展开的 $z^{-1}$ 系数再加负号，且先确认∞是孤立点。</p>
+<p>(1) 负一次系数1，故留数 $-1$。</p>
+<p>(2) $\cos z/z=z^{-1}-z/2!+z^3/4!-\cdots$，负一次系数1，故 $-1$。</p>
+<p>(3) 有无限多个趋于∞的极点，∞非孤立，无穷远留数不按本章定义存在。</p>
+<p>(4) 函数整，其任何大圆积分为0，故∞留数0；也可看展开没有负一次项。</p>
+<p>(5) $1-z^{-2}+z^{-4}/2!-\cdots$，留数0。</p>
+<p>(6) 选择∞附近的一支，令 $f(z)/z\to\sigma$，$\sigma=\pm1$。由二项展开，
+$$
+f(z)=\sigma z\sqrt{1-3/z+2/z^2}
+=\sigma\left(z-\frac32-\frac1{8z}+O(z^{-2})\right).
+$$
+故∞留数为 $\sigma/8$；题未指定分支时，两种符号都应说明。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-3">本题原页与全章题册</a>。</p>
+<h3>教材第六章·题4：闭路积分</h3>
+<p><strong>原题。</strong> 计算下列积分值：</p>
+<p>(1) $\oint_{|z-1|=1}dz/(1+z^4)$；(2) $\oint_{|z-1|=2}dz/(1+z^4)$；(3) $\oint_{|z-1|=1}\sin(\pi z/4)/(z^2-1)dz$；(4) $\oint_{|z|=3}\sin(\pi z/4)/(z^2-1)dz$；(5) $\oint_{|z|=n}\tan(\pi z)dz$，$n$ 为正整数；(6) $\oint_{|z|=2}dz/[z^3(z^{10}-2)]$；(7) $\oint_{|z|=1}e^z/z^3dz$；(8) $\oint_{|z|=R}z^2/(e^{2\pi iz^3}-1)dz$，$n&lt;R^3&lt;n+1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先用实际围道筛极点，再乘 $2\pi i$；圆内外的根数量需要算清。</p>
+<p>(1) 四根 $e^{i(\pi/4+k\pi/2)}$ 中，距1小于1的只有 $e^{\pm i\pi/4}$，留数为 $1/(4a^3)$，两者和为 $-\sqrt2/4$，积分为 $-\pi i/\sqrt2$。</p>
+<p>(2) 四根距1均小于2，全部在内。四个留数之和0，故积分0。</p>
+<p>(3) 仅1在内，留数 $\sin(\pi/4)/2=\sqrt2/4$，积分 $\pi i/\sqrt2$。</p>
+<p>(4) $\pm1$ 都在内，两处留数均为 $\sqrt2/4$，积分 $\sqrt2\pi i$。</p>
+<p>(5) 极点为半整数，$|z|&lt;n$ 内有 $2n$ 个，每个留数为 $-1/\pi$，积分 $-4ni$。</p>
+<p>(6) 所有有限奇点都在内。也可在 $|z|=2$ 写 $f=z^{-13}(1-2z^{-10})^{-1}=\sum_{k\ge0}2^kz^{-13-10k}$，无负一次项，所以积分0。</p>
+<p>(7) 负一次系数为 $1/2!$，积分 $\pi i$。</p>
+<p>(8) $z^3=k\in\mathbb Z$。0处留数 $1/(2\pi i)$；每个非零根的留数为 $z^2/(6\pi iz^2)=1/(6\pi i)$。圆内有 $k=\pm1,\ldots,\pm n$ 对应的 $6n$ 个非零根，总留数为 $(2n+1)/(2\pi i)$，积分 $2n+1$。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-4">本题原页与全章题册</a>。</p>
+<h3>教材第六章·题海拾贝：系数平方和</h3>
+<p><strong>原题。</strong> 已知 $1/(1+bx+ax^2)=\sum_{n=0}^\infty p_nx^n$，求 $\sum_{n=0}^\infty p_n^2x^{2n}$，其中 $a,b$ 为已知实数，$x$ 为足够小的正数。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先将二次母式分解，得到系数通式，再分别求三个几何和。</p>
+<p>令 $\alpha+\beta=-b,\alpha\beta=a$，则 $1+bx+ax^2=(1-\alpha x)(1-\beta x)$。当 $\alpha\ne\beta$，部分分式给 $p_n=(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$。令 $t=x^2$，平方后求和：
+$$
+\sum p_n^2t^n
+=\frac1{(\alpha-\beta)^2}
+\left(\frac{\alpha^2}{1-\alpha^2t}+\frac{\beta^2}{1-\beta^2t}-\frac{2\alpha\beta}{1-\alpha\beta t}\right).
+$$
+通分，再用两根和与积消去根，得到
+$$
+\boxed{\sum_{n=0}^\infty p_n^2x^{2n}
+=\frac{1+ax^2}{(1-ax^2)[(1+ax^2)^2-b^2x^2]}.}
+$$
+足够小的 $x$ 保证三个几何和均收敛；重根时取连续极限，公式仍成立。首项为1、$x^2$ 系数为 $b^2$，与 $p_0=1,p_1=-b$ 一致。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-extra">本题原页与全章题册</a>。</p>
+<!-- BANK-6:END -->
+
 <h2 id="section-5">5. 训练</h2>
 <ol>
 <li>求 $1/[z(z-1)]$ 在0与1的留数。</li>

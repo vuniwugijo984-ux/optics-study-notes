@@ -1,0 +1,229 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第六章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">题1：指定点的留数</a><a href="#section-2">题2：全部有限孤立奇点的留数</a><a href="#section-3">题3：无穷远留数</a><a href="#section-4">题4：闭路积分</a><a href="#section-5">题5：有理三角积分</a><a href="#section-6">题6：无穷积分</a><a href="#section-7">题7：含三角函数的无穷积分</a><a href="#section-8">题8：实轴奇点与抵消</a><a href="#section-9">题9：幂与对数积分</a><a href="#section-10">题海拾贝：系数平方和</a></nav></details><h1>第六章教材习题：原题与完整解答</h1>
+<p>教材书页103—104（PDF122—123），题1—9及“题海拾贝”。题1—4对应第20课，题5对应第21课，题6—7对应第22课，题8—9对应第23课；综合题联用第17—20课。围道默认按教材取正向，主值按各实轴奇点对称挖去后取极限。</p>
+<details class="background"><summary>教材原页，含全部原题、条件与题号</summary>
+
+<img src="媒体库/第六章教材习题-原页103.png" alt="第六章教材习题-原页103" loading="lazy">
+<img src="媒体库/第六章教材习题-原页104.png" alt="第六章教材习题-原页104" loading="lazy">
+
+</details>
+
+<p><a id="ch6-1"></a></p>
+<h2 id="section-1">题1：指定点的留数</h2>
+<p><strong>原题。</strong> 求下列函数在指定点 $z_0$ 处的留数：</p>
+<p>(1) $e^{z^2}/(z-1),z_0=1$；(2) $e^{z^2}/(z-1)^2,z_0=1$；(3) $[z/(1-\cos z)]^2,z_0=0$；(4) $1/(z^2\sin z),z_0=0$；(5) $e^z/(z^2-1)^2,z_0=1$；(6) $1/\cosh^2\sqrt z,z_0=-[(2n+1)\pi/2]^2,n=0,1,2,\ldots$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 简单极点消因子，二阶极点求一次导数，偶函数优先看幂次。</p>
+<p>(1) 简单极点，乘 $z-1$ 再代1，得 $e$。</p>
+<p>(2) 二阶极点，求 $(e^{z^2})'|_1=2ze^{z^2}|_1=2e$。</p>
+<p>(3) $z/(1-\cos z)=2/z+z/6+O(z^3)$，平方是 $4/z^2+2/3+O(z^2)$，没有 $z^{-1}$，留数0。</p>
+<p>(4) $1/\sin z=z^{-1}+z/6+O(z^3)$，再除 $z^2$，留数为 $1/6$。</p>
+<p>(5) 消去 $(z-1)^2$，求 $[e^z/(z+1)^2]'|_1=e/4-2e/8=0$。该点仍是二阶极点，留数可以为0。</p>
+<p>(6) 记 $a=z_0,r=\sqrt a=i(2n+1)\pi/2,h(z)=\cosh\sqrt z$。在 $a$，$h=0$、$h'=\sinh r/(2r)\ne0$，$h''=-\sinh r/(4r^3)$。展开 $h=h'(a)(z-a)+h''(a)(z-a)^2/2+\cdots$ 后，$1/h^2$ 的负一次系数为 $-h''(a)/h'(a)^3=2/\sinh^2r=-2$。换平方根的符号不改变结果。</p>
+</details>
+
+<p><a id="ch6-2"></a></p>
+<h2 id="section-2">题2：全部有限孤立奇点的留数</h2>
+<p><strong>原题。</strong> 求下列函数在复平面 $\mathbb C$ 内每一个孤立奇点处的留数：</p>
+<p>(1) $1/(z^3-z^5)$；(2) $(1+z^2)^{-m-1}$，$m$ 为正整数；(3) $z/(1-\cos z)$；(4) $\sqrt z/\sinh\sqrt z$；(5) $\exp[\tfrac12(z-1/z)]$；(6) $\cos(1/\sqrt z)$；(7) $1/[(z-1)\ln z]$；(8) $\frac1z[1+\frac1{z+1}+\cdots+\frac1{(z+1)^n}]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先列尽实际孤立点，再逐点选最短的系数计算。</p>
+<p>(1) $f=z^{-3}(1-z^2)^{-1}=z^{-3}+z^{-1}+\cdots$，所以0处留数1。在 $\pm1$ 为简单极点，分母导数 $3z^2-5z^4$ 在两点均为 $-2$，留数各 $-1/2$。</p>
+<p>(2) 在 $i,-i$ 均为 $m+1$ 阶极点。在 $i$ 消去 $(z-i)^{m+1}$，对 $(z+i)^{-m-1}$ 求 $m$ 次导数、除以 $m!$：
+$$
+\operatorname{Res}_{i}f
+=\frac{(-1)^m(2m)!}{(m!)^2(2i)^{2m+1}}
+=-\frac{i}{2^{2m+1}}\binom{2m}m.
+$$
+$-i$ 处为相反数。</p>
+<p>(3) 0处展开从 $2/z$ 起，留数2。在 $a=2k\pi\ne0$，令 $w=z-a$，$1-\cos z=w^2/2+O(w^4)$，故 $f=2a/w^2+2/w+O(1)$，留数仍为2，$k$ 为非零整数。</p>
+<p>(4) 将它看作 $(\sinh\sqrt z/\sqrt z)^{-1}$，0可去、留数0。其他奇点为 $a=-n^2\pi^2,n\ge1$，均简单。用 $\sinh\sqrt a=0,\cosh\sqrt a=(-1)^n$，得
+$$
+\operatorname{Res}_{a}f
+=\frac{\sqrt a}{\cosh\sqrt a/(2\sqrt a)}
+=2(-1)^{n+1}n^2\pi^2.
+$$
+(5) 仅0为本性奇点。将 $e^{z/2}$ 与 $e^{-1/(2z)}$ 相乘，选出幂次满足 $k-l=-1$ 的项：
+$$
+\operatorname{Res}_0f
+=-\frac12\sum_{k=0}^\infty\frac{(-1)^k}{4^k k!(k+1)!}=-J_1(1).
+$$
+最后一个符号可待第27课再用，前面的显式收敛级数已给出答案。</p>
+<p>(6) $\cos(1/\sqrt z)=1-1/(2!z)+1/(4!z^2)-\cdots$，仅0为本性奇点，留数 $-1/2$。</p>
+<p>(7) 在1附近取 $\ln1=0$ 的分支，$1/[w\ln(1+w)]=w^{-2}+\tfrac12w^{-1}+O(1)$，留数 $1/2$。0是分支点，不能使用孤立奇点留数。若另取 $\ln1=2k\pi i\ne0$ 的局部分支，1的留数为 $1/(2k\pi i)$。</p>
+<p>(8) 0为简单极点，乘 $z$ 后代0，得 $n+1$。在 $-1$ 令 $w=z+1$，$1/z=-\sum_{j\ge0}w^j$；对每个 $w^{-k}$，$k=1,\ldots,n$，负一次项各贡献 $-1$，共得留数 $-n$。</p>
+</details>
+
+<p><a id="ch6-3"></a></p>
+<h2 id="section-3">题3：无穷远留数</h2>
+<p><strong>原题。</strong> 求下列函数在 $\infty$ 点处的留数：</p>
+<p>(1) $1/z$；(2) $\cos z/z$；(3) $z/\cos z$；(4) $(z^2+1)e^z$；(5) $\exp(-1/z^2)$；(6) $\sqrt{(z-1)(z-2)}$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 外部Laurent展开的 $z^{-1}$ 系数再加负号，且先确认∞是孤立点。</p>
+<p>(1) 负一次系数1，故留数 $-1$。</p>
+<p>(2) $\cos z/z=z^{-1}-z/2!+z^3/4!-\cdots$，负一次系数1，故 $-1$。</p>
+<p>(3) 有无限多个趋于∞的极点，∞非孤立，无穷远留数不按本章定义存在。</p>
+<p>(4) 函数整，其任何大圆积分为0，故∞留数0；也可看展开没有负一次项。</p>
+<p>(5) $1-z^{-2}+z^{-4}/2!-\cdots$，留数0。</p>
+<p>(6) 选择∞附近的一支，令 $f(z)/z\to\sigma$，$\sigma=\pm1$。由二项展开，
+$$
+f(z)=\sigma z\sqrt{1-3/z+2/z^2}
+=\sigma\left(z-\frac32-\frac1{8z}+O(z^{-2})\right).
+$$
+故∞留数为 $\sigma/8$；题未指定分支时，两种符号都应说明。</p>
+</details>
+
+<p><a id="ch6-4"></a></p>
+<h2 id="section-4">题4：闭路积分</h2>
+<p><strong>原题。</strong> 计算下列积分值：</p>
+<p>(1) $\oint_{|z-1|=1}dz/(1+z^4)$；(2) $\oint_{|z-1|=2}dz/(1+z^4)$；(3) $\oint_{|z-1|=1}\sin(\pi z/4)/(z^2-1)dz$；(4) $\oint_{|z|=3}\sin(\pi z/4)/(z^2-1)dz$；(5) $\oint_{|z|=n}\tan(\pi z)dz$，$n$ 为正整数；(6) $\oint_{|z|=2}dz/[z^3(z^{10}-2)]$；(7) $\oint_{|z|=1}e^z/z^3dz$；(8) $\oint_{|z|=R}z^2/(e^{2\pi iz^3}-1)dz$，$n&lt;R^3&lt;n+1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先用实际围道筛极点，再乘 $2\pi i$；圆内外的根数量需要算清。</p>
+<p>(1) 四根 $e^{i(\pi/4+k\pi/2)}$ 中，距1小于1的只有 $e^{\pm i\pi/4}$，留数为 $1/(4a^3)$，两者和为 $-\sqrt2/4$，积分为 $-\pi i/\sqrt2$。</p>
+<p>(2) 四根距1均小于2，全部在内。四个留数之和0，故积分0。</p>
+<p>(3) 仅1在内，留数 $\sin(\pi/4)/2=\sqrt2/4$，积分 $\pi i/\sqrt2$。</p>
+<p>(4) $\pm1$ 都在内，两处留数均为 $\sqrt2/4$，积分 $\sqrt2\pi i$。</p>
+<p>(5) 极点为半整数，$|z|&lt;n$ 内有 $2n$ 个，每个留数为 $-1/\pi$，积分 $-4ni$。</p>
+<p>(6) 所有有限奇点都在内。也可在 $|z|=2$ 写 $f=z^{-13}(1-2z^{-10})^{-1}=\sum_{k\ge0}2^kz^{-13-10k}$，无负一次项，所以积分0。</p>
+<p>(7) 负一次系数为 $1/2!$，积分 $\pi i$。</p>
+<p>(8) $z^3=k\in\mathbb Z$。0处留数 $1/(2\pi i)$；每个非零根的留数为 $z^2/(6\pi iz^2)=1/(6\pi i)$。圆内有 $k=\pm1,\ldots,\pm n$ 对应的 $6n$ 个非零根，总留数为 $(2n+1)/(2\pi i)$，积分 $2n+1$。</p>
+</details>
+
+<p><a id="ch6-5"></a></p>
+<h2 id="section-5">题5：有理三角积分</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_0^{2\pi}\cos^{2n}\theta\,d\theta$，$n$ 为正整数；(2) $\int_0^{2\pi}dx/(a+b\cos x)^2$，$a&gt;b&gt;0$；(3) $\int_0^\pi d\theta/(1+\sin^2\theta)$；(4) $\int_0^\pi d\theta/(1+\sin^2\theta)^2$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 整周期积分只留下指数展开的常数项；平方分母可对参数求导。</p>
+<p>(1) $\cos^{2n}\theta=2^{-2n}(e^{i\theta}+e^{-i\theta})^{2n}$。展开后仅选择 $n$ 个正指数与 $n$ 个负指数时总指数为0，其他项整周期积分0，所以结果为 $2\pi\binom{2n}n/4^n$。</p>
+<p>(2) 对 $\int_0^{2\pi}(a+b\cos x)^{-1}dx=2\pi/\sqrt{a^2-b^2}$ 求 $a$ 导数再乘负号，得 $2\pi a/(a^2-b^2)^{3/2}$。$a&gt;b$ 保证参数邻域内分母统一不为0，换序合法。</p>
+<p>(3) $1+\sin^2\theta=3/2-(1/2)\cos2\theta$。令 $t=2\theta$，原积分为半个整周期，结果 $\pi/\sqrt2$。</p>
+<p>(4) 使用同一代换和(2)，得 $\tfrac12\cdot2\pi(3/2)/[(3/2)^2-(1/2)^2]^{3/2}=3\pi/(4\sqrt2)$。</p>
+</details>
+
+<p><a id="ch6-6"></a></p>
+<h2 id="section-6">题6：无穷积分</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_{-\infty}^{\infty}x^2/(1+x^4)dx$；(2) $\int_{-\infty}^{\infty}(1+x^2)^{-n-1}dx$，$n$ 为正整数；(3) $\int_{-\infty}^{\infty}x^{2m}/(1+x^{2n})dx$，$n,m$ 为正整数且 $n&gt;m$；(4) $\int_{-\infty}^{\infty}dx/[(1+x^2)\cosh(\pi x/2)]$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 有理式先闭上半平面；规则幂次也可用Beta换元交叉检查。</p>
+<p>(1) 上半平面极点为 $a=e^{i\pi/4},b=e^{3i\pi/4}$，$z^2/(1+z^4)$ 的留数分别为 $1/(4a),1/(4b)$，和为 $-i/(2\sqrt2)$；乘 $2\pi i$，得 $\pi/\sqrt2$。</p>
+<p>(2) 只含上极点 $i$，用题2(2)留数即得
+$$
+I=\frac\pi{4^n}\binom{2n}n
+=\frac{\sqrt\pi\Gamma(n+1/2)}{\Gamma(n+1)}.
+$$
+(3) 上半平面根 $a_j=e^{i(2j+1)\pi/(2n)}$，$j=0,\ldots,n-1$。各留数为 $a_j^{2m-2n+1}/(2n)$，相加是有限几何和，化简得
+$$
+I=\frac\pi n\csc\frac{(2m+1)\pi}{2n}.
+$$
+也可因原函数偶，令 $t=x^{2n}$，化成 $n^{-1}\int_0^\infty t^{(2m+1)/(2n)-1}/(1+t)dt$，直接核对结果；$n&gt;m$ 保证该参数在 $(0,1)$。</p>
+<p>(4) 对 $F(z)=[(1+z^2)\cosh(\pi z/2)]^{-1}$ 用上方矩形围道，顶边高度取 $4N$。竖边随左右端走远因双曲余弦而消失；顶边的有理因子为 $O(N^{-2})$，再令 $N\to\infty$，顶边消失。$i$ 为二阶极点，展开 $\cosh[\pi(i+w)/2]=i\pi w/2+O(w^3)$，得到留数 $1/(2\pi i)$。其余上极点 $i(2k+1)$，$k\ge1$，留数为 $(-1)^{k+1}/[2\pi i k(k+1)]$。故
+$$
+I=1+\sum_{k=1}^\infty\frac{(-1)^{k+1}}{k(k+1)}
+=1+(2\ln2-1)=2\ln2.
+$$
+最后用 $1/[k(k+1)]=1/k-1/(k+1)$ 和交错调和和 $\ln2$。</p>
+</details>
+
+<p><a id="ch6-7"></a></p>
+<h2 id="section-7">题7：含三角函数的无穷积分</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\int_0^\infty\cos x/(1+x^4)dx$；(2) $\int_0^\infty\cos x/(1+x^2)^3dx$；(3) $\int_{-\infty}^{\infty}x\sin x/(x^2-2x+2)dx$；(4) $\int_0^\infty[\sin(a+2n)x-\sin ax]/[(1+x^2)\sin x]dx$，$a&gt;-1$，$n$ 为正整数。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 用 $e^{iz}$ 构造上半平面衰减的函数，最后取实部或虚部。</p>
+<p>(1) 对 $e^{iz}/(1+z^4)$，上极点 $a=e^{i\pi/4},b=e^{3i\pi/4}$，留数和 $e^{ia}/(4a^3)+e^{ib}/(4b^3)$。乘 $2\pi i$ 后取实部，再因偶性除以2，得
+$$
+\frac\pi{2\sqrt2}e^{-1/\sqrt2}
+\left(\cos\frac1{\sqrt2}+\sin\frac1{\sqrt2}\right).
+$$
+(2) 在 $i$ 的三阶极点用 $\tfrac12[e^{iz}(z+i)^{-3}]''|_i$。求导得 $\tfrac12e^{iz}[-(z+i)^{-3}-6i(z+i)^{-4}+12(z+i)^{-5}]|_i=-7i/(16e)$。乘 $2\pi i$ 得整轴积分 $7\pi/(8e)$，半轴为 $7\pi/(16e)$。</p>
+<p>(3) 对 $ze^{iz}/[(z-1)^2+1]$，上极点 $1+i$ 的留数是 $(1+i)e^{i-1}/(2i)$。整轴积分为 $\pi(1+i)e^{i-1}$，取虚部得 $\pi e^{-1}(\sin1+\cos1)$。原两尾可由振荡分别收敛。</p>
+<p>(4) 有限三角恒等式给
+$$
+\frac{\sin(a+2n)x-\sin ax}{\sin x}
+=2\sum_{k=1}^n\cos[(a+2k-1)x].
+$$
+各频率 $a+2k-1&gt;0$，使用 $\int_0^\infty\cos(bx)/(1+x^2)dx=\pi e^{-b}/2$，得到
+$$
+\pi\sum_{k=1}^ne^{-(a+2k-1)}
+=\pi e^{-(a+1)}\frac{1-e^{-2n}}{1-e^{-2}}.
+$$
+$\sin x=0$ 处用该恒等式补成连续值。</p>
+</details>
+
+<p><a id="ch6-8"></a></p>
+<h2 id="section-8">题8：实轴奇点与抵消</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\operatorname{v.p.}\int_{-\infty}^{\infty}dx/[x(x-1)(x-2)]$；(2) $\int_0^\infty\sin(x+a)\sin(x-a)/(x^2-a^2)dx$，$a&gt;0$；(3) $\int_0^\infty(x-\sin x)/[x^3(1+x^2)]dx$；(4) $\int_{-\infty}^{\infty}(e^{px}-e^{qx})/(1-e^x)dx$，$0&lt;p&lt;1,0&lt;q&lt;1$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 保留原函数中的抵消；拆成单项时使用配套主值或参数积分。</p>
+<p>(1) 部分分式为 $1/(2x)-1/(x-1)+1/[2(x-2)]$。每个实极点对称取主值，或用上凹口公式，三留数和 $1/2-1+1/2=0$，结果0。普通积分在各极点不收敛。</p>
+<p>(2) 原式在 $x=a$ 可去。用 $\sin(x+a)\sin(x-a)=[\cos2a-\cos2x]/2$；分别取同一主值后，$\operatorname{PV}\int_0^\infty dx/(x^2-a^2)=0$，而上凹口与留数给 $\operatorname{PV}\int_0^\infty\cos(bx)/(x^2-a^2)dx=-\pi\sin(ab)/(2a)$，$b&gt;0$。取 $b=2$，结果为 $\pi\sin2a/(4a)$。拆分的两项需主值，合并后的原积分是普通收敛积分。</p>
+<p>(3) 定义 $F(b)=\int_0^\infty[bx-\sin(bx)]/[x^3(1+x^2)]dx$，$b\ge0$。有 $F(0)=F'(0)=0$，且
+$$
+F''(b)=\int_0^\infty\frac{\sin bx}{x(1+x^2)}dx
+=\frac\pi2(1-e^{-b}).
+$$
+最后一步将分式拆成 $1/x-x/(1+x^2)$，分别调用Dirichlet积分和第22课公式。从0积分两次，得 $F(b)=\frac\pi2[b^2/2-b+1-e^{-b}]$。取 $b=1$，结果为 $\pi/4-\pi/(2e)$。求导后的被积式在有限 $b$ 区间均有可积上界，允许换序。</p>
+<p>(4) 令 $t=e^x$，$dx=dt/t$，变为 $\int_0^\infty(t^{p-1}-t^{q-1})/(1-t)dt$。$t=1$ 的分子抵消保证原积分可去；两项按相同主值拆开，调用题9(1)，得到 $\pi\cot\pi p-\pi\cot\pi q$。</p>
+</details>
+
+<p><a id="ch6-9"></a></p>
+<h2 id="section-9">题9：幂与对数积分</h2>
+<p><strong>原题。</strong> 计算下列积分：</p>
+<p>(1) $\operatorname{v.p.}\int_0^\infty x^{s-1}/(1-x)dx$，$0&lt;s&lt;1$；(2) $\int_0^\infty x^s/(1+x^2)^2dx$，$-1&lt;s&lt;3$；(3) $\int_0^\infty x^{\alpha-1}\ln x/(1+x)dx$，$0&lt;\alpha&lt;1$；(4) $\int_0^\infty\ln x/[(x+a)(x+b)]dx$，$b&gt;a&gt;0$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 分支幂用钥匙孔围道；出现对数时对幂参数求导。</p>
+<p>(1) 将 $x&gt;1$ 的部分作 $t=1/x$，与 $0&lt;x&lt;1$ 的部分合并，主值成为
+$$
+\int_0^1\frac{t^{s-1}-t^{-s}}{1-t}dt
+=\psi(1-s)-\psi(s)=\pi\cot\pi s.
+$$
+psi差的积分式由展开 $1/(1-t)=\sum t^n$ 后逐项积分得到；反射式见第24课。也可直接用含实轴凹口的钥匙孔围道求得。</p>
+<p>(2) 令 $t=x^2$，得到 $\tfrac12B((s+1)/2,(3-s)/2)$，所以结果
+$$
+\frac12\Gamma\left(\frac{s+1}2\right)\Gamma\left(\frac{3-s}2\right)
+=\frac{\pi(1-s)}{4\cos(\pi s/2)}.
+$$
+当 $s=1$ 用左边或可去极限取 $1/2$。</p>
+<p>(3) 对 $\int_0^\infty x^{\alpha-1}/(1+x)dx=\pi/\sin\pi\alpha$ 求 $\alpha$ 导数，得到 $-\pi^2\cos(\pi\alpha)/\sin^2(\pi\alpha)$。参数固定在 $(0,1)$ 的小闭区间时，带 $|\ln x|$ 的端点估计仍可积，换序成立。</p>
+<p>(4) 先对 $0&lt;s&lt;1$ 写
+$$
+J(s)=\int_0^\infty\frac{x^{s-1}}{(x+a)(x+b)}dx
+=\frac\pi{b-a}\frac{a^{s-1}-b^{s-1}}{\sin\pi s}.
+$$
+原积分在 $s=1$ 附近仍可求导。令 $s=1+h$，分子展开至二次：$h(\ln a-\ln b)+\tfrac12h^2[(\ln a)^2-(\ln b)^2]+\cdots$；分母为 $-\pi h+O(h^3)$。读出一次系数，得
+$$
+J'(1)=\frac{(\ln b)^2-(\ln a)^2}{2(b-a)}.
+$$</p>
+</details>
+
+<p><a id="ch6-extra"></a></p>
+<h2 id="section-10">题海拾贝：系数平方和</h2>
+<p><strong>原题。</strong> 已知 $1/(1+bx+ax^2)=\sum_{n=0}^\infty p_nx^n$，求 $\sum_{n=0}^\infty p_n^2x^{2n}$，其中 $a,b$ 为已知实数，$x$ 为足够小的正数。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先将二次母式分解，得到系数通式，再分别求三个几何和。</p>
+<p>令 $\alpha+\beta=-b,\alpha\beta=a$，则 $1+bx+ax^2=(1-\alpha x)(1-\beta x)$。当 $\alpha\ne\beta$，部分分式给 $p_n=(\alpha^{n+1}-\beta^{n+1})/(\alpha-\beta)$。令 $t=x^2$，平方后求和：
+$$
+\sum p_n^2t^n
+=\frac1{(\alpha-\beta)^2}
+\left(\frac{\alpha^2}{1-\alpha^2t}+\frac{\beta^2}{1-\beta^2t}-\frac{2\alpha\beta}{1-\alpha\beta t}\right).
+$$
+通分，再用两根和与积消去根，得到
+$$
+\boxed{\sum_{n=0}^\infty p_n^2x^{2n}
+=\frac{1+ax^2}{(1-ax^2)[(1+ax^2)^2-b^2x^2]}.}
+$$
+足够小的 $x$ 保证三个几何和均收敛；重根时取连续极限，公式仍成立。首项为1、$x^2$ 系数为 $b^2$，与 $p_0=1,p_1=-b$ 一致。</p>
+</details>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>第7题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第7题：作答与不确定处" aria-label="第7题：作答与不确定处的回答与不确定处"></textarea></label><label>第8题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第8题：作答与不确定处" aria-label="第8题：作答与不确定处的回答与不确定处"></textarea></label><label>第9题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第9题：作答与不确定处" aria-label="第9题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch6problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch6problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch6problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

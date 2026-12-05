@@ -1,7 +1,23 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第18课-Laurent展开与分域选式 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-18">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 老师例5.6：同一个式子，两个展开</a><a href="#section-2">2. Laurent定理与每个符号</a><a href="#section-3">3. 做题固定四步：中心、距离、分式、小参数</a><a href="#section-4">4. 带分支与三角函数：先确定被展开的函数</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第18课：Laurent展开与分域选式</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第18课-Laurent展开与分域选式 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-18">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 老师例5.6：同一个式子，两个展开</a><a href="#section-2">2. Laurent定理与每个符号</a><a href="#section-3">3. 做题固定四步：中心、距离、分式、小参数</a><a href="#section-4">4. 带分支与三角函数：先确定被展开的函数</a><a href="#section-5">5. 训练</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第18课：Laurent展开与分域选式</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第09、16—17课。核心：<a href="知识点/Laurent展开与环域.html">Laurent展开与环域</a>。</p>
 <p><a id="route-18"></a></p>
 <h2 id="section-1">1. 老师例5.6：同一个式子，两个展开</h2>
+<!-- STEPWISE-18:START -->
+<h3>先把部分分式和两个小参数算出来</h3>
+<p>老师例5.6的分解来自 $1=(z)-(z-1)$，所以
+$$
+\frac1{z(z-1)}=\frac1{z-1}-\frac1z.
+$$
+在 $0&lt;|z|&lt;1$，把第一项写为 $-1/(1-z)$，用几何级数得到 $-1-z-z^2-\cdots$，再减 $1/z$。于是首几项是 $-1/z-1-z-z^2-\cdots$。</p>
+<p>在 $|z|&gt;1$，此时 $|1/z|&lt;1$，需提出分母中的 $z$：
+$$
+\frac1{z-1}=\frac1z\frac1{1-1/z}
+=\frac1z\left(1+\frac1z+\frac1{z^2}+\cdots\right).
+$$
+减去原式中的 $1/z$ 后，剩下 $1/z^2+1/z^3+\cdots$。两次都使用同一个几何级数公式，区别在于要把模小于1的量选作公比。下方给出求和记号的写法。</p>
+<!-- STEPWISE-END -->
+
+
 <p><strong>原例。</strong> 将 $f(z)=1/[z(z-1)]$ 分别在 $0&lt;|z|&lt;1$、$|z|&gt;1$ 展开。</p>
 <p>先拆成 $1/(z-1)-1/z$。内圈中 $z$ 小，应写成 $-(1-z)^{-1}$；外圈中 $1/z$ 小，应先提出 $z$：
 $$
@@ -31,6 +47,17 @@ $\rho$ 是环域内任选的圆半径，围道逆时针；$n$ 可为负整数。
 <p>圆上的1是分域障碍，0是展开中心；下方从部分分式分别展开内域和外域。Laurent译洛朗，指允许整数负幂的展开。</p>
 </details>
 
+<h3>外圈产生正幂，内圈产生负幂</h3>
+<p>在环域中，取两个同心圆，目标点在两圆之间。完整正向边界是外圆逆时针、内圆顺时针。把两个圆都按逆时针记积分时，柯西公式写为“外圆积分减内圆积分”。</p>
+<p>外圆上 $|z-a|&lt;|\zeta-a|$，故
+$$
+\frac1{\zeta-z}=\sum_{k=0}^\infty\frac{(z-a)^k}{(\zeta-a)^{k+1}}.
+$$
+它产生关于 $z-a$ 的非负次幂。内圆上 $|\zeta-a|&lt;|z-a|$，先提出负号，得到
+$$
+\frac1{\zeta-z}=-\sum_{k=0}^\infty\frac{(\zeta-a)^k}{(z-a)^{k+1}}.
+$$
+再与边界公式中的减号相乘，得到正号的负幂部分。两次几何展开各自要求一个半径不等式，合起来就是目标点所在的环域。这也解释了Laurent展开为何必须同时说明内、外半径。</p>
 <h2 id="section-3">3. 做题固定四步：中心、距离、分式、小参数</h2>
 <ol>
 <li>写 $w=z-a$，所有因子改用 $w$。</li>
@@ -53,6 +80,69 @@ $$
 \cot z=\frac1z-\frac z3-\frac{z^3}{45}+O(z^5),\quad 0&lt;|z|&lt;\pi.
 $$
 半径边界来自最近其他极点 $\pm\pi$。首个负幂系数1也可由 $z\cot z\to1$ 检查。</p>
+<!-- CH5-INSERT:START -->
+<h3>教材第五章·题4：指定环域的Laurent展开</h3>
+<p><strong>原题。</strong> 求下列函数的Laurent展开：</p>
+<p>(1) $1/[z^2(z-1)]$，在 $z=1$ 附近展开；(2) $1/[z^2(z-1)]$，展开区域为 $1&lt;|z|&lt;\infty$；(3) $1/(z^2-3z+2)$，展开区域为 $1&lt;|z|&lt;2$；(4) 同一函数，展开区域为 $2&lt;|z|&lt;\infty$；(5) $(z-1)(z-2)/[(z-3)(z-4)]$，展开区域为 $3&lt;|z|&lt;4$；(6) 同一函数，展开区域为 $4&lt;|z|&lt;\infty$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 每个分式按指定环域选择小公比，各项有效范围取交集。</p>
+<p>(1) 令 $w=z-1$，原式为 $1/[w(1+w)^2]$。由 $(1+w)^{-2}=\sum_{n\ge0}(-1)^n(n+1)w^n$，得
+$$
+\frac1{z^2(z-1)}=\sum_{n=0}^\infty(-1)^n(n+1)(z-1)^{n-1},\quad0&lt;|z-1|&lt;1.
+$$
+(2) 提出 $z^3$，得 $z^{-3}/(1-z^{-1})=\sum_{n\ge0}z^{-n-3}$，$|z|&gt;1$。</p>
+<p>(3)(4) 先拆成 $-1/(z-1)+1/(z-2)$。在 $1&lt;|z|&lt;2$，前者用 $1/z$、后者用 $z/2$ 作小参数：
+$$
+-\sum_{n=0}^\infty z^{-n-1}-\sum_{n=0}^\infty\frac{z^n}{2^{n+1}}.
+$$
+在 $|z|&gt;2$，两者都提出 $z$，得
+$$
+\sum_{n=0}^\infty(2^n-1)z^{-n-1}.
+$$
+注意 $n=0$ 项抵消，首项为 $z^{-2}$。</p>
+<p>(5)(6) 先作除法和部分分式：
+$$
+\frac{(z-1)(z-2)}{(z-3)(z-4)}=1-\frac2{z-3}+\frac6{z-4}.
+$$
+在 $3&lt;|z|&lt;4$，得到
+$$
+1-2\sum_{n=0}^\infty3^n z^{-n-1}-\frac32\sum_{n=0}^\infty(z/4)^n.
+$$
+在 $|z|&gt;4$，得到
+$$
+1+\sum_{n=0}^\infty(6\cdot4^n-2\cdot3^n)z^{-n-1}.
+$$
+远处常数项为1，与原有理式最高次项系数比一致。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-4">原页与全章题册</a>。</p>
+<h3>教材第五章·题5：级数相乘</h3>
+<p><strong>原题。</strong> 用级数相乘的方法求下列函数（取主值分支）在 $z=0$ 点附近的级数展开：</p>
+<p>(1) $-\ln(1-z)\ln(1+z)$；(2) $\ln(1+z^2)\arctan z$。</p>
+<details class="answer"><summary>解析：先列出产生同次幂的下标组合</summary>
+
+<p class="method"><strong>关键方法：</strong> 一个目标幂次对应有限个下标组合，把这些系数相加。</p>
+<p>(1) $-\ln(1-z)=\sum_{k\ge1}z^k/k$，$\ln(1+z)=\sum_{l\ge1}(-1)^{l-1}z^l/l$。$z^N$ 的系数为 $\sum_{k=1}^{N-1}(-1)^{N-k-1}/[k(N-k)]$。原函数为偶函数，奇次系数为0；令 $N=2m$，利用 $1/[k(2m-k)]=[1/k+1/(2m-k)]/(2m)$，得
+$$
+-\ln(1-z)\ln(1+z)
+=\sum_{m=1}^\infty\frac{H_{2m-1}-H_{m-1}}m z^{2m}
+=z^2+\frac5{12}z^4+\frac{47}{180}z^6+\cdots.
+$$
+$H_j=\sum_{k=1}^j1/k,H_0=0$，范围 $|z|&lt;1$。</p>
+<p>(2) 将 $\sum_{k\ge1}(-1)^{k-1}z^{2k}/k$ 与 $\sum_{j\ge0}(-1)^jz^{2j+1}/(2j+1)$ 相乘。要得到 $z^{2m+1}$，须有 $j=m-k$，所以
+$$
+\ln(1+z^2)\arctan z
+=\sum_{m=1}^\infty(-1)^{m-1}
+\left[\sum_{k=1}^m\frac1{k(2m-2k+1)}\right]z^{2m+1}
+=z^3-\frac56z^5+\frac7{10}z^7+\cdots,
+$$
+范围 $|z|&lt;1$。两题在该圆盘内均绝对收敛，故可按柯西乘积合并。</p>
+</details>
+
+<p><a href="%E7%AC%AC%E4%BA%94%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch5-5">原页与全章题册</a>。</p>
+<!-- CH5-INSERT:END -->
+
 <h2 id="section-5">5. 训练</h2>
 <ol>
 <li>把原例中心改为1，在 $0&lt;|z-1|&lt;1$ 展开。</li>
@@ -71,5 +161,5 @@ $$
 <h2 id="section-6">最小记忆包与反馈</h2>
 <p>洛朗展开的对象是“函数＋中心＋环域”。系数公式中的 $c_{-1}$ 稍后就是留数。快速检查：主部负幂无穷多时，原点是什么奇点？我的回答：<strong><strong><strong>；不确定处：</strong></strong></strong>。答案见第19课本性奇点。</p>
 <h2 id="section-7">来源依据</h2>
-<p>教师10月21日2—9页、10月23日1—2页；教材§5.4—5.5。教师例5.6保留原式；另一有理式与训练为自编。Bessel生成函数在第27课联系，未将未列章末题记为完成。</p>
+<p>教师10月21日2—9页、10月23日1—2页；教材§5.4—5.5。教师例5.6保留原式；另一有理式与训练为自编。Bessel生成函数在第27课联系，第五章题4—5已随对应考点编入，题1—3与6—10分别见第17、19课。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-18-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 18 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-18-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

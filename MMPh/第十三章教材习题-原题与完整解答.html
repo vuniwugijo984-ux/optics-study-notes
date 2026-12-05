@@ -1,0 +1,232 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第十三章教材习题-原题与完整解答 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html">做题回想册</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">共用的投影公式</a><a href="#section-2">题1：阻尼弦与回复力弦</a><a href="#section-3">题2：三角形初位移</a><a href="#section-4">题3：抛物线初温</a><a href="#section-5">题4：方形膜的横振动</a><a href="#section-6">题5：上下绝热的矩形稳态</a><a href="#section-7">题6：固定弦受恒定分布外力</a><a href="#section-8">题7：矩形Poisson问题</a><a href="#section-9">题8：端部周期拉力</a><a href="#section-10">题9：非齐次端位移与一个混合模态</a><a href="#section-11">题10：端温度作简谐变化</a><a href="#section-12">题11：两端指数衰减温度</a><a href="#section-13">题12：扩散与净增项的临界厚度</a></nav></details><h1>第十三章教材习题：原题与完整解答</h1>
+<p>教材书页225—226（PDF244—245），题1—12。题1—3对应第38课，题4对应第40课，题5、7对应第39课，题6对应第41课，题8—11对应第42课，题12联系第37—38课。所有展开都按题给边界选择本征函数；一般数据在内部按相应收敛意义恢复，初边角点的相容性单列。</p>
+<details class="background"><summary>全部教材原页、原题和图13.1</summary>
+
+<img src="媒体库/第十三章教材习题-原页225.png" alt="第十三章教材习题-原页225" loading="lazy">
+<img src="媒体库/第十三章教材习题-原页226.png" alt="第十三章教材习题-原页226" loading="lazy">
+
+</details>
+
+<h2 id="section-1">共用的投影公式</h2>
+<p>两端零值时用 $X_n=\sin(k_nx),k_n=n\pi/l$，有 $\int_0^lX_mX_ndx=(l/2)\delta_{mn}$，所以 $g_n=(2/l)\int_0^lg(x)X_n(x)dx$。左零值、右零导数时改用 $k_n=(n+1/2)\pi/l,n\ge0$，同样的归一化成立。这里 $\delta_{mn}$ 是Kronecker符号，$m=n$ 为1、否则0。</p>
+<p><a id="ch13-1"></a></p>
+<h2 id="section-2">题1：阻尼弦与回复力弦</h2>
+<p><strong>原题。</strong> 求解第十一章习题第1题。</p>
+<details class="answer"><summary>解析：给出带初边数据的通用解</summary>
+
+<p class="method"><strong>关键方法：</strong> 空间仍用与端点对应的本征函数，每个系数解一个阻尼振子方程。</p>
+<p>第十一章题1只要求建立方程，未另给弦长、端点和初值。按本章两端固定弦的情形，设长度 $l$、初位移 $\varphi$、初速度 $\psi$；其他边界须更换相应本征函数，不能凭原题唯一确定一个数值解。</p>
+<p>写 $u_{tt}+2\beta u_t+\omega_0^2u-a^2u_{xx}=0$，其中 $a^2=T/\mu,2\beta=\alpha/\mu$，仅阻尼时 $\omega_0=0$，同时有回复力时 $\omega_0^2=k/\mu$。取 $u=\sum q_n(t)\sin(k_nx)$，投影后
+$$
+q_n''+2\beta q_n'+(a^2k_n^2+\omega_0^2)q_n=0,\quad
+q_n(0)=\varphi_n,\ q_n'(0)=\psi_n.
+$$
+令 $\Omega_n^2=a^2k_n^2+\omega_0^2-\beta^2$，则
+$$
+u=\sum_{n=1}^\infty e^{-\beta t}
+\left[\varphi_n\cos\Omega_nt+(\psi_n+\beta\varphi_n)\frac{\sin\Omega_nt}{\Omega_n}\right]\sin(k_nx).
+$$
+$\Omega_n=0$ 时取 $\sin(\Omega_nt)/\Omega_n=t$；$\Omega_n^2&lt;0$ 时换为双曲函数。该形式逐项满足方程、固定端及给定两初值。</p>
+</details>
+
+<p><a id="ch13-2"></a></p>
+<h2 id="section-3">题2：三角形初位移</h2>
+<p><strong>原题。</strong> 长为 $l$、两端固定的均匀弦，初始时弦被拉开如图13.1，达到平衡后突然放手。求解此问题。</p>
+<img src="媒体库/第十三章习题2-原图13.1.png" alt="第十三章习题2-原图13.1" loading="lazy">
+
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先照原图写分段初位移，再计算一个正弦投影系数。</p>
+<p>原图顶点在 $(c,h)$，$0&lt;c&lt;l$。初位移为 $\varphi(x)=hx/c$（$0\le x\le c$）及 $h(l-x)/(l-c)$（$c\le x\le l$），放手时初速度0。方程 $u_{tt}=a^2u_{xx}$、两端位移0，故每模态只留余弦时间项。
+$$
+\varphi_n=\frac2l\left[\int_0^c\frac{hx}c\sin(k_nx)dx+
+\int_c^l\frac{h(l-x)}{l-c}\sin(k_nx)dx\right]
+=\frac{2hl^2\sin(n\pi c/l)}{n^2\pi^2c(l-c)}.
+$$
+分部积分后两段在 $c$ 的余弦边界项相消，只剩上式。因此
+$$
+u=\sum_{n=1}^\infty\frac{2hl^2\sin(n\pi c/l)}{n^2\pi^2c(l-c)}
+\cos\frac{an\pi t}l\sin\frac{n\pi x}l.
+$$
+$c=l/2$ 时偶数模态为0，与初形关于中点对称一致。</p>
+</details>
+
+<p><a id="ch13-3"></a></p>
+<h2 id="section-4">题3：抛物线初温</h2>
+<p><strong>原题。</strong> 求解细杆的导热问题。杆长 $l$，两端（$x=0,l$）均保持为零度，初始温度分布为 $u|_{t=0}=hx(l-x)/l^2$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 与固定弦使用相同空间正弦，时间因子改为衰减指数。</p>
+<p>设热扩散率为 $\kappa&gt;0$。投影初温，分部积分两次得
+$$
+\int_0^lx(l-x)\sin(k_nx)dx=\frac{2[1-(-1)^n]}{k_n^3},\qquad
+\varphi_n=\frac{4h[1-(-1)^n]}{n^3\pi^3}.
+$$
+时间方程 $q_n'+\kappa k_n^2q_n=0$，所以
+$$
+u=\sum_{n=1}^\infty\frac{4h[1-(-1)^n]}{n^3\pi^3}
+e^{-\kappa n^2\pi^2t/l^2}\sin\frac{n\pi x}l.
+$$
+偶数项为0，各项随时间衰减，最终温度趋0。</p>
+</details>
+
+<p><a id="ch13-4"></a></p>
+<h2 id="section-5">题4：方形膜的横振动</h2>
+<p><strong>原题。</strong> 一均匀各向同性的弹性薄膜，$0\le x\le l,0\le y\le l$，四周夹紧，初始位移为 $Axy(l-x)(l-y)$，初始速度为0。求解膜的横振动。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 四边零值选择两个正弦的乘积，初始函数可分离，两个投影分别计算。</p>
+<p>设膜波速为 $c$，方程为 $u_{tt}=c^2(u_{xx}+u_{yy})$。本征函数 $\sin(m\pi x/l)\sin(n\pi y/l)$，频率 $\Omega_{mn}=c\pi\sqrt{m^2+n^2}/l$。初速度0，时间因子为 $\cos\Omega_{mn}t$。</p>
+<p>用上一题的积分，初位移系数为
+$$
+A_{mn}=\frac{4A}{l^2}\frac{2l^3[1-(-1)^m]}{m^3\pi^3}
+\frac{2l^3[1-(-1)^n]}{n^3\pi^3}
+=\frac{16Al^4[1-(-1)^m][1-(-1)^n]}{m^3n^3\pi^6}.
+$$
+所以 $u=\sum_{m,n\ge1}A_{mn}\cos(\Omega_{mn}t)\sin(m\pi x/l)\sin(n\pi y/l)$。仅奇 $m$、奇 $n$ 模态出现。</p>
+</details>
+
+<p><a id="ch13-5"></a></p>
+<h2 id="section-6">题5：上下绝热的矩形稳态</h2>
+<p><strong>原题。</strong> 求解 $u_{xx}+u_{yy}=0$，$u(0,y)=u_0$，$u(a,y)=u_0[3(y/b)^2-2(y/b)^3]$，$u_y(x,0)=u_y(x,b)=0$，其中 $b$ 为已知常数。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 零导数边界用余弦，常数模态单独保留。</p>
+<p>记 $g(y)=3(y/b)^2-2(y/b)^3$。余弦展开的常数项为 $\bar g=b^{-1}\int_0^bgdy=1/2$；其余系数
+$$
+g_n=\frac2b\int_0^bg(y)\cos(n\pi y/b)dy
+=-\frac{24[1-(-1)^n]}{(n\pi)^4}.
+$$
+为计算它，令 $s=y/b$，对 $g(s)$ 分部积分两次，$g'(0)=g'(1)=0$，余下 $g''=6-12s$ 的积分，再积分即可得到上式。</p>
+<p>常数模态在 $x$ 上满足 $X''=0$，两端值 $u_0,u_0/2$，给 $u_0(1-x/(2a))$。非零模态左端0、右端 $u_0g_n$，给双曲正弦比值。所以
+$$
+u=u_0\left(1-\frac{x}{2a}\right)
++u_0\sum_{n=1}^\infty g_n
+\frac{\sinh(n\pi x/b)}{\sinh(n\pi a/b)}\cos\frac{n\pi y}b.
+$$
+对 $y$ 求导后上下边界都出现正弦0；逐项对 $x,y$ 求两次，双曲和三角的符号相消。</p>
+</details>
+
+<p><a id="ch13-6"></a></p>
+<h2 id="section-7">题6：固定弦受恒定分布外力</h2>
+<p><strong>原题。</strong> 求解 $u_{tt}-a^2u_{xx}=bx(l-x)$，$u(0,t)=u(l,t)=0$，$u(x,0)=u_t(x,0)=0$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先把外力投影，每个模态解零初值常力振子。</p>
+<p>右端正弦系数 $f_n=4bl^2[1-(-1)^n]/(n^3\pi^3)$。令 $\Omega_n=an\pi/l$，时间方程为 $q_n''+\Omega_n^2q_n=f_n$，零初值给 $q_n=f_n(1-\cos\Omega_nt)/\Omega_n^2$。因此
+$$
+u=\sum_{n=1}^\infty\frac{4bl^4[1-(-1)^n]}{a^2n^5\pi^5}
+\left(1-\cos\frac{an\pi t}l\right)\sin\frac{n\pi x}l.
+$$
+两初值为0；每一项的二阶时间导数与空间项相加恢复原力的投影。</p>
+</details>
+
+<p><a id="ch13-7"></a></p>
+<h2 id="section-8">题7：矩形Poisson问题</h2>
+<p><strong>原题。</strong> 在矩形 $0\le x\le a,-b/2\le y\le b/2$ 中求解：(1) $\nabla^2u=-2$；(2) $\nabla^2u=-x^2y$；两题均有 $u|_{x=0,a}=u|_{y=\pm b/2}=0$。</p>
+<details class="answer"><summary>逐分问解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 把纵坐标平移到 $[0,b]$，双正弦投影后用本征值除源项。</p>
+<p>记 $k_m=m\pi/a,h_n=n\pi/b$，用 $X_{mn}=\sin(k_mx)\sin[h_n(y+b/2)]$，满足 $-\nabla^2X_{mn}=(k_m^2+h_n^2)X_{mn}$。若 $-\nabla^2u=f$，则
+$$
+u=\sum_{m,n\ge1}\frac{f_{mn}}{k_m^2+h_n^2}X_{mn},\qquad
+f_{mn}=\frac4{ab}\int_0^a\int_{-b/2}^{b/2}fX_{mn}\,dy\,dx.
+$$
+(1) $f=2$，两积分分别为 $[1-(-1)^m]/k_m$、$[1-(-1)^n]/h_n$，所以 $f_{mn}=8[1-(-1)^m][1-(-1)^n]/(mn\pi^2)$。代入即为完整解，仅两个下标都奇数时非零。</p>
+<p>(2) $f=x^2y$ 可分离。分部积分得
+$$
+I_m=\int_0^ax^2\sin k_mx\,dx
+=-\frac{a^2(-1)^m}{k_m}+\frac{2[(-1)^m-1]}{k_m^3},
+$$
+$$
+J_n=\int_{-b/2}^{b/2}y\sin[h_n(y+b/2)]dy
+=-\frac{b[1+(-1)^n]}{2h_n}.
+$$
+故 $f_{mn}=4I_mJ_n/(ab)$，代入共用式。只有偶数 $n$ 留下，与源项关于 $y$ 的奇性一致。所有系数均已显式给出，无须再解积分方程。</p>
+</details>
+
+<p><a id="ch13-8"></a></p>
+<h2 id="section-9">题8：端部周期拉力</h2>
+<p><strong>原题。</strong> 一细长杆，$x=0$ 端固定，$x=l$ 端受周期力 $A\sin\omega t$ 作用。设初位移和初速度均为0，求解此杆的纵振动问题。</p>
+<details class="answer"><summary>完整解析，含共振</summary>
+
+<p class="method"><strong>关键方法：</strong> 先构造承接端力的辅助函数，使余下未知量满足齐次边界。</p>
+<p>方程 $u_{tt}=c^2u_{xx},c^2=E/\rho$，边界 $u(0,t)=0,ESu_x(l,t)=A\sin\omega t$。取 $g=Ax\sin\omega t/(ES)$，令 $u=g+w$，则 $w(0,t)=w_x(l,t)=0$。</p>
+<p>新方程 $w_{tt}-c^2w_{xx}=A\omega^2x\sin\omega t/(ES)$，新初值 $w(x,0)=0,w_t(x,0)=-A\omega x/(ES)$。取 $k_n=(n+1/2)\pi/l,\Omega_n=ck_n$，并记
+$$
+B_n=\frac2l\int_0^l\frac{Ax}{ES}\sin k_nx\,dx
+=\frac{2A(-1)^n}{ESl k_n^2}.
+$$
+于是模态方程 $w_n''+\Omega_n^2w_n=B_n\omega^2\sin\omega t$，$w_n(0)=0,w_n'(0)=-B_n\omega$。解得
+$$
+w_n=B_n\frac{\omega^2\sin\omega t-\omega\Omega_n\sin\Omega_nt}{\Omega_n^2-\omega^2},
+\quad u=\frac{Ax}{ES}\sin\omega t+\sum_{n\ge0}w_n\sin k_nx.
+$$
+共振 $\omega=\Omega_n$ 时该模态取极限 $w_n=-\tfrac12B_n[\sin\Omega_nt+\Omega_nt\cos\Omega_nt]$。保留辅助函数，右端拉力由它明确承担，余下级数的右端导数为0。</p>
+</details>
+
+<p><a id="ch13-9"></a></p>
+<h2 id="section-10">题9：非齐次端位移与一个混合模态</h2>
+<p><strong>原题。</strong> 求解 $u_{tt}-a^2u_{xx}=0$，$u(0,t)=\cos(\pi at/l),u_x(l,t)=0$，$u(x,0)=\cos(\pi x/l),u_t(x,0)=\sin(\pi x/(2l))$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先挑出已经满足非齐次边界和初位移的一个已知解。</p>
+<p>取 $g=\cos(\pi x/l)\cos(\pi at/l)$，它满足原方程、两个边界和原初位移，初速度为0。故 $w=u-g$ 满足左端0、右端零导数，初位移0，初速度恰为最低混合模态 $\sin(\pi x/(2l))$。它的频率为 $a\pi/(2l)$，所以
+$$
+\boxed{u=\cos\frac{\pi x}l\cos\frac{\pi at}l
++\frac{2l}{\pi a}\sin\frac{\pi x}{2l}\sin\frac{\pi at}{2l}.}
+$$
+对时间求一次再代0，第二项系数与频率相消，得到题给初速度。</p>
+</details>
+
+<p><a id="ch13-10"></a></p>
+<h2 id="section-11">题10：端温度作简谐变化</h2>
+<p><strong>原题。</strong> 求解 $u_t-\kappa u_{xx}=0$，$u(0,t)=Ae^{i\omega t},u(l,t)=0,u(x,0)=0$。</p>
+<details class="answer"><summary>完整解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 承接边界的线性函数也随时间变，方程右端和初值都要同步改变。</p>
+<p>取 $g=A(1-x/l)e^{i\omega t}$，令 $u=g+w$。则 $w$ 两端为0，满足 $w_t-\kappa w_{xx}=-i\omega g$、$w(x,0)=-A(1-x/l)$。</p>
+<p>记 $k_n=n\pi/l,\lambda_n=\kappa k_n^2,H_n=2A/(n\pi)$。$g$ 的第 $n$ 个系数为 $H_ne^{i\omega t}$；模态方程 $w_n'+\lambda_nw_n=-i\omega H_ne^{i\omega t}$、$w_n(0)=-H_n$。乘积分因子 $e^{\lambda_nt}$ 从0积分，得
+$$
+\boxed{u=A(1-x/l)e^{i\omega t}
+-\sum_{n=1}^\infty H_n\frac{\lambda_ne^{-\lambda_nt}+i\omega e^{i\omega t}}{\lambda_n+i\omega}\sin k_nx.}
+$$
+若取实温度场，最后取实部。初始内部值由线性函数的正弦展开相消；当 $A\ne0$，$x=0,t=0$ 数据不相容，经典解按 $t&gt;0$ 的边界及内部初值理解。</p>
+</details>
+
+<p><a id="ch13-11"></a></p>
+<h2 id="section-12">题11：两端指数衰减温度</h2>
+<p><strong>原题。</strong> 求解 $u_t-\kappa u_{xx}=0$，$u(0,t)=Ae^{-\alpha^2\kappa t},u(l,t)=Be^{-\beta^2\kappa t},u(x,0)=0$。</p>
+<details class="answer"><summary>完整解析，含参数重合</summary>
+
+<p class="method"><strong>关键方法：</strong> 先承接两端值，再用一阶模态方程处理每一个指数输入。</p>
+<p>令 $\nu_1=\alpha^2\kappa,\nu_2=\beta^2\kappa$，取 $g=A(1-x/l)e^{-\nu_1t}+Bx e^{-\nu_2t}/l$。令 $u=g+w$，则 $w$ 两端0，$w_t-\kappa w_{xx}=-g_t$，$w(x,0)=-g(x,0)$。</p>
+<p>记 $\lambda_n=\kappa(n\pi/l)^2$，$H_{n1}=2A/(n\pi),H_{n2}=2B(-1)^{n+1}/(n\pi)$。每个边界指数对第 $n$ 模态的贡献为
+$$
+w_{nj}(t)=H_{nj}\frac{\nu_je^{-\nu_jt}-\lambda_ne^{-\lambda_nt}}{\lambda_n-\nu_j}.
+$$
+这是解 $w_{nj}'+\lambda_nw_{nj}=\nu_jH_{nj}e^{-\nu_jt}$、$w_{nj}(0)=-H_{nj}$ 得到的。若 $\nu_j=\lambda_n$，取极限
+$$
+w_{nj}=H_{nj}(\lambda_nt-1)e^{-\lambda_nt}.
+$$
+完整解为 $u=g+\sum_{n\ge1}(w_{n1}+w_{n2})\sin(n\pi x/l)$。该形式包括 $\alpha,\beta$ 与本征波数重合的情况。与上一题一样，非零端温度在初边角点可能不相容，内部初值与 $t&gt;0$ 边界分别核对。</p>
+</details>
+
+<p><a id="ch13-12"></a></p>
+<h2 id="section-13">题12：扩散与净增项的临界厚度</h2>
+<p><strong>原题。</strong> 当层状铀块的厚度超过一定临界值时，中子浓度将随时间而增高，以致引起铀块爆炸。这就是原子弹爆炸的基本过程。试估计层状铀块的临界厚度。中子浓度满足的偏微分方程见第十一章习题第2题，假定边界条件为齐次的第一类边界条件。</p>
+<details class="answer"><summary>解析与原书题号勘误</summary>
+
+<p class="method"><strong>关键方法：</strong> 展开后逐个比较净增率与扩散衰减率，最低空间模态最先增长。</p>
+<p>原书“第十一章习题第2题”应指该章第4题的扩散与净增模型，第2题实际是弹性杆；原题文字保留。按本题的线性层状模型，设厚度为 $L$，只考虑厚度方向，方程为 $u_t=Du_{xx}+\alpha u$，$u(0,t)=u(L,t)=0$。</p>
+<p>取 $u=\sum q_n(t)\sin(n\pi x/L)$，得
+$$
+q_n'=\left[\alpha-D(n\pi/L)^2\right]q_n.
+$$
+增长率在 $n=1$ 最大。若 $\alpha&gt;0$，第一个模态从衰减转为增长的阈值为 $\alpha-D\pi^2/L^2=0$，故教材理想模型给
+$$
+\boxed{L_c=\pi\sqrt{D/\alpha}.}
+$$
+小于阈值时各模态衰减；等于阈值时第一模态在该线性模型中不增不减；超过阈值且初值含第一模态时出现增长。若 $\alpha\le0$，该模型不存在净增长的正临界厚度。这里只回答原题的线性扩散模型，不把它当作更完整物理过程的定量描述。</p>
+</details>
+<details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第1题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第1题：作答与不确定处" aria-label="第1题：作答与不确定处的回答与不确定处"></textarea></label><label>第2题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第2题：作答与不确定处" aria-label="第2题：作答与不确定处的回答与不确定处"></textarea></label><label>第3题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第3题：作答与不确定处" aria-label="第3题：作答与不确定处的回答与不确定处"></textarea></label><label>第4题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第4题：作答与不确定处" aria-label="第4题：作答与不确定处的回答与不确定处"></textarea></label><label>第5题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第5题：作答与不确定处" aria-label="第5题：作答与不确定处的回答与不确定处"></textarea></label><label>第6题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第6题：作答与不确定处" aria-label="第6题：作答与不确定处的回答与不确定处"></textarea></label><label>第7题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第7题：作答与不确定处" aria-label="第7题：作答与不确定处的回答与不确定处"></textarea></label><label>第8题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第8题：作答与不确定处" aria-label="第8题：作答与不确定处的回答与不确定处"></textarea></label><label>第9题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第9题：作答与不确定处" aria-label="第9题：作答与不确定处的回答与不确定处"></textarea></label><label>第10题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第10题：作答与不确定处" aria-label="第10题：作答与不确定处的回答与不确定处"></textarea></label><label>第11题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第11题：作答与不确定处" aria-label="第11题：作答与不确定处的回答与不确定处"></textarea></label><label>第12题：作答与不确定处 · 我的回答与不确定处<textarea data-note="第12题：作答与不确定处" aria-label="第12题：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-ch13problems-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 ch13problems 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-ch13problems-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

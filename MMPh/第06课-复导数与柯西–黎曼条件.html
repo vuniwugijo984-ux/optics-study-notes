@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06课-复导数与柯西–黎曼条件 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-06">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 从输入、输出和改变量开始</a><a href="#section-2">2. 从差商走到“用一个乘法近似变化”</a><a href="#section-3">3. 偏导与实可微：先学会描述两个方向的变化</a><a href="#section-4">4. C-R条件怎样把两分量近似配成复数乘法</a><a href="#section-5">5. 可导点、导数与解析区域</a><a href="#section-6">6. 极坐标与两种等价记法</a><a href="#section-7">7. C-R的适用条件：一个完整例子</a><a href="#section-8">8. 求导规则与几何量</a><a href="#section-9">本课回想</a><a href="#section-10">来源依据</a></nav></details><h1>第06课：复导数与柯西–黎曼条件</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06课-复导数与柯西–黎曼条件 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-06">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 从输入、输出和改变量开始</a><a href="#section-2">2. 从差商走到“用一个乘法近似变化”</a><a href="#section-3">3. 偏导与实可微：先学会描述两个方向的变化</a><a href="#section-4">4. 柯西–黎曼条件：从两个方向求同一个导数</a><a href="#section-5">5. 可导点、导数与解析区域</a><a href="#section-6">6. 极坐标与两种等价记法</a><a href="#section-7">7. C-R的适用条件：一个完整例子</a><a href="#section-8">8. 求导规则与几何量</a><a href="#section-9">本课回想</a><a href="#section-10">来源依据</a></nav></details><h1>第06课：复导数与柯西–黎曼条件</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第05课-复变函数的极限与连续.html">第05课-复变函数的极限与连续</a> · 复习：<a href="做题回想册.html#recall-06">本课短复习</a>。</p>
 <p><a id="route-06"></a></p>
 <h2 id="section-1">1. 从输入、输出和改变量开始</h2>
@@ -166,52 +166,108 @@ $$
 $$
 复函数还有输出虚部，需同时有 $\Delta v=v_xp+v_yq+o(\rho)$。其中 $p=\Delta x,q=\Delta y$，输入复步长是 $h=p+iq$；$\Delta u,\Delta v$ 是两次输出分量相减的结果。</p>
 <p>四个偏导在邻域存在、在待测点连续，是保证这两条一阶近似成立的常用充分条件。“充分”表示：确认这些条件满足，就能放心使用上述一阶近似。例如多项式的偏导仍是多项式，处处连续，做题时可以直接用这个保证。</p>
-<h2 id="section-4">4. C-R条件怎样把两分量近似配成复数乘法</h2>
-<h3>4.1 把同一个复数乘法完整展开</h3>
-<p>实可微时，合并两个输出分量：
+<h2 id="section-4">4. 柯西–黎曼条件：从两个方向求同一个导数</h2>
+<h3>4.1 先说清我们要检查什么</h3>
+<p>固定输入点 $z=x+iy$，输出为 $f(z)=u(x,y)+iv(x,y)$。$u$ 是输出实部，$v$ 是输出虚部。输入移动时，两部分都可能变化。</p>
+<p>复导数计算的是“输出改变量除以输入改变量”的极限。导数存在，要求输入从各个方向移动时，这个比值都趋向同一个数。下面先取水平、竖直两个方向，推导它必须满足的条件。用 $t$ 表示趋于0的非零实数；以下偏导均在同一个待测点 $(x,y)$ 取值。</p>
+<h3>4.2 水平移动：只改变x</h3>
+<p>原输入是 $x+iy$，新输入为 $(x+t)+iy$，所以输入改变量是 $t$。</p>
+<p>这一步的输出实部改变量记为 $\Delta u=u(x+t,y)-u(x,y)$，虚部改变量记为 $\Delta v=v(x+t,y)-v(x,y)$。“$\Delta$”表示新值减原值。因此输出总改变量为 $\Delta u+i\Delta v$，差商为
 $$
-\Delta f=(u_xp+u_yq)+i(v_xp+v_yq)+o(\rho).
+\frac{f(z+t)-f(z)}t=\frac{\Delta u}t+i\frac{\Delta v}t.
 $$
-为了得到复可微，需要前面的主要部分等于某个 $A$ 乘 $h$。令 $A=\alpha+i\beta$、$h=p+iq$，逐项相乘：
+分别计算两个比值的极限：
+$$
+\frac{\Delta u}t=\frac{u(x+t,y)-u(x,y)}t\longrightarrow u_x,
+$$
+$$
+\frac{\Delta v}t=\frac{v(x+t,y)-v(x,y)}t\longrightarrow v_x.
+$$
+第一项是固定 $y$、求 $u$ 对 $x$ 的变化率，第二项同样是 $v$ 对 $x$ 的变化率。所以水平方向给出
+$$
+\boxed{u_x+iv_x.}
+$$</p>
+<h3>4.3 竖直移动：只改变y</h3>
+<p>新输入为 $x+i(y+t)$。新输入减原输入，得到 $it$，所以这次差商的分母为 $it$。</p>
+<p>现在这一步的实部变化为 $\Delta u=u(x,y+t)-u(x,y)$，虚部变化为 $\Delta v=v(x,y+t)-v(x,y)$。先把输出总变化除以输入变化：
 $$
 \begin{aligned}
-Ah&amp;=(\alpha+i\beta)(p+iq)\\
-&amp;=\alpha p+i\alpha q+i\beta p+i^2\beta q\\
-&amp;=(\alpha p-\beta q)+i(\beta p+\alpha q).
+\frac{f(z+it)-f(z)}{it}
+&amp;=\frac{\Delta u+i\Delta v}{it}\\
+&amp;=\frac1i\left(\frac{\Delta u}t+i\frac{\Delta v}t\right).
 \end{aligned}
 $$
-我们需要这两个主要部分对每一种小步子都相等。先取 $q=0$，比较水平移动时的结果；再取 $p=0$，比较竖直移动时的结果。这样就可以分别比较 $p,q$ 前面的系数。</p>
-<p>比较实部：$p$ 的系数给 $u_x=\alpha$，$q$ 的系数给 $u_y=-\beta$。比较虚部：$p$ 的系数给 $v_x=\beta$，$q$ 的系数给 $v_y=\alpha$。前后两次出现的 $\alpha$ 相等，给 $u_x=v_y$；前后两次出现的 $\beta$ 互为相反数，给 $u_y=-v_x$。于是得到
+括号中的两个比值分别满足
+$$
+\frac{\Delta u}t=\frac{u(x,y+t)-u(x,y)}t\longrightarrow u_y,
+$$
+$$
+\frac{\Delta v}t=\frac{v(x,y+t)-v(x,y)}t\longrightarrow v_y.
+$$
+因此竖直差商趋于 $(u_y+iv_y)/i$。用 $1/i=-i$，逐项相乘：
+$$
+\begin{aligned}
+\frac{u_y+iv_y}i&amp;=-i(u_y+iv_y)\\
+&amp;=-iu_y-i^2v_y\\
+&amp;=v_y-iu_y.
+\end{aligned}
+$$
+所以竖直方向给出
+$$
+\boxed{v_y-iu_y.}
+$$</p>
+<h3>4.4 比较同一个复数的实部、虚部</h3>
+<p>若复导数存在，两种方向应得到相同结果：$u_x+iv_x=v_y-iu_y$。复数相等，实部与虚部分别相等：</p>
+<table class="compact">
+<thead>
+<tr>
+<th>比较对象</th>
+<th>水平方向</th>
+<th>竖直方向</th>
+<th>得到的关系</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>实部</td>
+<td>$u_x$</td>
+<td>$v_y$</td>
+<td>$u_x=v_y$</td>
+</tr>
+<tr>
+<td>虚部</td>
+<td>$v_x$</td>
+<td>$-u_y$</td>
+<td>$v_x=-u_y$</td>
+</tr>
+</tbody></table></div>
+<p>因此得到教材中的<strong>柯西–黎曼条件</strong>，简称C-R：
 $$
 \boxed{u_x=v_y,\qquad u_y=-v_x.}
 $$
-这两条关系就是<strong>柯西–黎曼条件</strong>，简称C-R。满足时，同一个乘数为 $A=\alpha+i\beta=u_x+iv_x$。</p>
-<h3>4.2 做题时怎样使用</h3>
-<p><strong>判定定理：$u,v$ 在该点实可微并满足C-R，恰好等价于复函数在该点可导；导数为 $f'=u_x+iv_x$。</strong></p>
-<p>这提供了一种省计算的方法：能确认实可微时，检查两个等式就可以代替对无数个方向逐一求极限。</p>
-<p>对于偏导连续的光滑表达式，实可微已有保证，接着解两条C-R即可。对于分段定义点，要检查该点能否作前一节的一阶近似，或直接回到差商计算；第7节给完整例子。</p>
-<h3>4.3 从差商再核对一次两条关系</h3>
-<p>如果导数存在，沿水平走 $h=t$，输出实部之差除以 $t$ 趋于 $u_x$，虚部相应趋于 $v_x$，所以差商趋于 $u_x+iv_x$。</p>
-<p>沿竖直走 $h=it$，两个输出分量之差先分别除以 $t$，趋于 $u_y,v_y$；完整分母还多一个 $i$，所以差商趋于
-$$
-\frac{u_y+iv_y}{i}=-iu_y+v_y=v_y-iu_y.
-$$
-导数要求两条路线得到同一个复数，比较实虚部，又得到 $u_x=v_y$、$v_x=-u_y$。这说明C-R是必要条件；实可微的保证则让两条关系足以控制全部方向。</p>
-<details class="background"><summary>连续偏导的证明与教师原页</summary>
+导数存在时，可用水平方向的结果计算：$f'=u_x+iv_x$。</p>
+<h3>4.5 做题还须保留充分性条件</h3>
+<p>上面只检查了两种方向，所以推导得到的是可导的<strong>必要条件</strong>：任何可导函数都必须满足它。要由C-R反推所有方向都有同一导数，需要补充条件。</p>
+<p><strong>常用判定定理：若四个偏导在待测点附近存在，并在该点连续，则该点复可导当且仅当C-R成立，且 $f'=u_x+iv_x$。</strong></p>
+<p>例如 $f=z^2$，先展开为 $u=x^2-y^2,v=2xy$，四个偏导依次是 $u_x=2x,u_y=-2y,v_x=2y,v_y=2x$。它们是连续函数；第一条C-R给 $2x=2x$，第二条给 $-2y=-2y$，处处成立，所以处处可导，$f'=2x+i2y=2z$。</p>
+<p>更一般的准确表述是：$u,v$ 在该点实可微并满足C-R，等价于 $f$ 在该点复可导。连续偏导是做题时保证实可微的常用充分条件；分段定义的特殊点可回到差商检查，第7节给例子。</p>
+<details class="background"><summary>为什么实可微加C-R可以控制全部方向</summary>
 
-<p>将 $u(x+p,y+q)-u(x,y)$ 分成先水平、后竖直两段，对每段用实函数中值定理。偏导连续，使两段系数分别趋于基点的 $u_x,u_y$；误差模至多为趋0系数乘 $|p|+|q|\le\sqrt2\rho$，因此为 $o(\rho)$。$v$ 同理。</p>
+<p>沿用前一节 $h=p+iq$，$p,q$ 分别为水平、竖直输入增量，$\rho=|h|$。实可微给出
+$$
+\Delta f=(u_xp+u_yq)+i(v_xp+v_yq)+o(\rho).
+$$
+代入C-R $u_y=-v_x,v_y=u_x$，主要部分成为
+$$
+\begin{aligned}
+&amp;(u_xp-v_xq)+i(v_xp+u_xq)\\
+&amp;=(u_x+iv_x)(p+iq)=(u_x+iv_x)h.
+\end{aligned}
+$$
+两边除以非零 $h$，得 $\Delta f/h=u_x+iv_x+o(|h|)/h$。最后一项的模趋0，因而无论 $h$ 沿哪个方向缩小，差商都趋于 $u_x+iv_x$。</p>
 <img src="媒体库/第06课-CR条件-讲义07页.png" alt="第06课-CR条件-讲义07页" loading="lazy">
 
-<p>教师9月16日第7页从竖直差商推导条件。Cauchy–Riemann译柯西–黎曼；负号来自 $1/i=-i$。</p>
-</details>
-
-<details class="background"><summary>把两条一阶近似排成矩阵</summary>
-
-<p>矩阵是把系数排成一张表：第一行乘 $p,q$ 后相加给 $\Delta u$，第二行同样给 $\Delta v$。实微分矩阵为
-$$
-J=\begin{pmatrix}u_x&amp;u_y\\v_x&amp;v_y\end{pmatrix}.
-$$
-满足C-R时，它成为 $\begin{pmatrix}\alpha&amp;-\beta\\\beta&amp;\alpha\end{pmatrix}$，正好对应乘 $\alpha+i\beta$。第8节计算面积与练习8时调用这个表示。</p>
+<p>教师9月16日第7页也比较两坐标方向的差商；竖直方向的负号来自除以 $i$。</p>
+<p>实微分矩阵按两输出、两输入排列为 $J=\begin{pmatrix}u_x&amp;u_y\\v_x&amp;v_y\end{pmatrix}$。满足C-R时，令 $\alpha=u_x,\beta=v_x$，它成为 $\begin{pmatrix}\alpha&amp;-\beta\\\beta&amp;\alpha\end{pmatrix}$，对应乘复数 $\alpha+i\beta$。矩阵表示在第8节面积计算时调用。</p>
 </details>
 
 <h2 id="section-5">5. 可导点、导数与解析区域</h2>
@@ -329,6 +385,20 @@ $$
 
 
 <h2 id="section-6">6. 极坐标与两种等价记法</h2>
+<!-- STEPWISE-06:START -->
+<h3>先把直角坐标的偏导换成极坐标偏导</h3>
+<p>教材第二章题2的 $r$ 是到原点的距离，$\theta$ 是辐角；这里 $r&gt;0$。由 $x=r\cos\theta,y=r\sin\theta$：固定 $\theta$ 改变 $r$ 时，$x,y$ 分别按 $\cos\theta,\sin\theta$ 的比例变化；固定 $r$ 改变 $\theta$ 时，分别按 $-r\sin\theta,r\cos\theta$ 的比例变化。链式法则于是给
+$$
+\begin{aligned}
+u_r&amp;=u_x\cos\theta+u_y\sin\theta,\\
+v_\theta/r&amp;=-v_x\sin\theta+v_y\cos\theta.
+\end{aligned}
+$$
+把直角坐标C-R的 $v_x=-u_y,v_y=u_x$ 代入第二行，它成为 $u_y\sin\theta+u_x\cos\theta$，与第一行相等。因此 $u_r=v_\theta/r$。</p>
+<p>另一条同样逐项核对：$v_r=v_x\cos\theta+v_y\sin\theta=-u_y\cos\theta+u_x\sin\theta$；而 $-u_\theta/r=u_x\sin\theta-u_y\cos\theta$，二者相等，得到 $v_r=-u_\theta/r$。这正是原题要求的两式。</p>
+<!-- STEPWISE-END -->
+
+
 <p>极坐标中 $z=re^{i\theta}$，$r&gt;0$；$u_r,v_r$ 描述沿半径方向的变化，$u_\theta,v_\theta$ 描述转角变化。C-R的坐标形式随之改变，其内容仍是同一个复线性近似。</p>
 <h3>教材原题·第二章题2：极坐标C-R与导数</h3>
 <p><strong>原题。</strong> 证明平面极坐标系 $(r,\theta)$ 下的Cauchy–Riemann方程：</p>

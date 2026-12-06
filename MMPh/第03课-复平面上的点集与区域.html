@@ -1,6 +1,13 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03课-复平面上的点集与区域 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-03">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 底层引线：站在地面上，能否迈出一小步</a><a href="#section-3">2. 邻域：用小圆盘精确表达“附近”</a><a href="#section-4">3. 内部、闭包、边界、开集与闭集</a><a href="#section-5">4. 从式子到图形：先找“距离”和“分量”</a><a href="#section-6">5. 连通与区域：先判是否连成一片</a><a href="#section-7">6. 单连通与多连通：能连起来，还要看有没有洞</a><a href="#section-8">7. 边界正向：让区域始终在左手边</a><a href="#section-9">8. 综合例题：区域条件需要同时检查</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第03课：复平面上的点集与区域</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第03课-复平面上的点集与区域 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-03">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 底层引线：站在地面上，能否迈出一小步</a><a href="#section-3">2. 邻域：用小圆盘精确表达“附近”</a><a href="#section-4">3. 内部、闭包、边界、开集与闭集</a><a href="#section-5">4. 从式子到图形：先找“距离”和“分量”</a><a href="#section-6">5. 连通与区域：先判是否连成一片</a><a href="#section-7">6. 单连通怎样判断：先画一个具体区域</a><a href="#section-8">7. 边界正向：让区域始终在左手边</a><a href="#section-9">8. 综合例题：区域条件需要同时检查</a><a href="#section-10">9. 分层练习</a><a href="#section-11">最小记忆包</a><a href="#section-12">来源依据</a></nav></details><h1>第03课：复平面上的点集与区域</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第01课-复数的代数与几何.html">第01课-复数的代数与几何</a></p>
 <p><a id="route-03"></a></p>
+<!-- EXAM-FOCUS-03:START -->
+<h3>本课先学什么，题目会怎样问</h3>
+<p><strong>本课要能完成：</strong> 把集合条件画出来，判断区域、单连通与边界方向。</p>
+<p><strong>教材题目对应：</strong> 第1章题3直接练集合图；连通类型是后续定理的条件。查题见<a href="第一章教材习题-原题与完整解答.html">第1章原题与答案</a>。</p>
+<p>第一遍先练“条件→图形→圈出缺口”的判断，再回看连通性的集合论表述。正式定义与判定证据都要会用于题目。</p>
+<!-- EXAM-FOCUS:END -->
+
 <h2 id="section-1">本课内容</h2>
 <p>核心：<a href="知识点/邻域与点集.html">邻域与点集</a>、<a href="知识点/区域与连通性.html">区域与连通性</a>。辅助：距离、不等式、圆与直线、补集与交并集。</p>
 <p>本课练成一套固定动作：<strong>把式子画成图 → 标边界 → 分内外 → 判断是否连成一片 → 判断是否有洞 → 确定正向。</strong> 后面每条积分定理都要问“函数在哪个区域解析”，区域条件直接决定方法能否用。</p>
@@ -209,8 +216,13 @@ $2\operatorname{Re}[z(\overline b-\overline a)]=|b|^2-|a|^2$ 得到直线方程�
 </details>
 
 <h2 id="section-6">5. 连通与区域：先判是否连成一片</h2>
+<p>先想一件可以实际检查的事：任取集合内两个点，能否沿一条完全在集合中的路，从一个走到另一个？圆环中可以绕过中间缺口，所以连成一片；两个分离圆盘之间没有这样的路。对本课讨论的开集，这个路径判断与连通性等价。</p>
+<details class="background"><summary>连通性的集合论表述与相对开集</summary>
+
 <p>一个集合<strong>连通</strong>，指不能拆为两个互不相交、非空且在该集合中相对开着的部分。直观上不能分成互相隔开的两块。正式地，不存在相对开集 $A,B$ 满足 $S=A\cup B$、$A\cap B=\varnothing$ 且二者都非空。</p>
 <p><strong>相对开</strong>指 $A=S\cap U$，其中 $U$ 在复平面中开；它不要求 $A$ 本身在整个平面中开。例如一条线段在自身上可讨论连通性，却不是复平面开集。</p>
+</details>
+
 <p><strong>区域</strong>是非空、开、连通的点集。对复平面的开集，连通等价于其中任意两点可用一条完全留在集合中的折线相连。这与教材采用的折线刻画一致。两点之间不必能用一条直线相连；那是更强的凸性要求。</p>
 <p><strong>判断顺序固定：开集？连通？两者都过关才叫区域。</strong></p>
 <img src="媒体库/第03课-区域四种形状.png" alt="第03课-区域四种形状" loading="lazy">
@@ -229,16 +241,70 @@ $2\operatorname{Re}[z(\overline b-\overline a)]=|b|^2-|a|^2$ 得到直线方程�
 <p>仍连通，可以沿圆弧绕过原点，再作短径向连接；它也开，故是区域。挖掉一个点不一定使二维集合断开，别套用实轴上删一点就分成两段的直觉。</p>
 </details>
 
-<h2 id="section-7">6. 单连通与多连通：能连起来，还要看有没有洞</h2>
-<p>先确认 $D$ 是区域，再讨论连通类型。对平面区域，若其中每条简单闭曲线所包围的内部也都属于 $D$，则称 $D$ <strong>单连通</strong>；否则称<strong>多连通（复连通）</strong>。简单闭曲线指不自交、首尾闭合的曲线。</p>
-<p>等价图像：区域内的任意闭路都能在区域内连续缩成一点。这里不要求把每条线段都留在区域内，因此单连通不等于凸。</p>
-<ul>
-<li>圆盘、半平面、开条带：单连通，可用凸性直接保证。</li>
-<li>环域：多连通。取 $|z|=3/2$，它在 $1&lt;|z|&lt;2$ 内，但包围的原点不在区域中。</li>
-<li>去心圆盘与 $\mathbb C\setminus\{0\}$：多连通；只有一个缺点，也足以形成洞。</li>
-<li>割平面 $\mathbb C\setminus(-\infty,0]$：单连通。若闭曲线试图包围割线上的某点，沿负实轴向无穷走必须穿过该曲线；但曲线不能碰割线，矛盾。它可以弯曲，却不能完整绕原点一圈。</li>
-</ul>
-<p><strong>辨析：</strong> 不连通的集合应先判“不是区域”，不能直接拿“有好几块”解释“多连通区域”。多连通说的是一个连通区域内部存在洞。</p>
+<h2 id="section-7">6. 单连通怎样判断：先画一个具体区域</h2>
+<p>本节要会的动作是：**拿到定义域，先画图，再判断是否能在区域里画一圈，把缺口围起来。**这个判断会用于后面调和共轭的全局存在、对数分支和积分定理的条件。教材第一章题3直接练的是集合画图；这里继续利用同一张图判断区域性质。</p>
+<h3>6.1 先看圆盘：整个内部都允许进入</h3>
+<p>取 $D=\{z:|z|&lt;2\}$，就是半径2的圆盘内部。在里面画一条闭合线，把它逐渐向圆心缩小，整条线都能留在圆盘内，最后缩成一点。圆盘是单连通区域。</p>
+<p>再看 $D=\{z:0&lt;|z|&lt;2\}$：只多了一个条件 $z\ne0$。取半径1的圆，圆上的点都属于 $D$，所以可以沿它完整走一圈。可是把这个圈向内缩时，原点始终是不能进入的位置；即使允许圈移动、变形，这个绕原点一周的闭路也无法在 $D$ 内缩成一点。这个区域非单连通，原点这个缺点就构成一个洞。</p>
+<h3>6.2 判断时只找一条“绕住缺口的圈”</h3>
+<p>先确认集合是开且连通的区域，然后作如下检查：</p>
+<ol>
+<li>画出所有允许的位置，把删去的点、线、圆盘标清。</li>
+<li>尝试画一条首尾相接、不自交的圈，要求圈上的每个点都允许进入。</li>
+<li>检查圈里面是否包含被删掉的位置。如果有，就找到了非单连通的证据。</li>
+</ol>
+<p><strong>正式判据（平面区域）：若区域内每条简单闭曲线所围的内部也全部属于区域，称区域单连通；否则非单连通，也称多连通或复连通。</strong>“简单闭曲线”就是上面那种不自交的闭合圈。这与“任意闭路都能在区域内连续缩成一点”等价。</p>
+<p>要证明非单连通，给出一条符合要求的圈即可；判断圆盘、半平面、矩形等凸区域，可用“向区域中一个固定点缩小，始终留在区域内”证明单连通。</p>
+<h3>6.3 五个图形逐个判</h3>
+<div class="tablewrap"><table>
+<thead>
+<tr>
+<th>定义域</th>
+<th>圈怎么选或怎么缩</th>
+<th>结论</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>$|z|&lt;2$</td>
+<td>圈内位置都在圆盘中，可向圆心缩</td>
+<td>单连通</td>
+</tr>
+<tr>
+<td>$0&lt;|z|&lt;2$</td>
+<td>取 $|z|=1$，围住被删的0</td>
+<td>非单连通</td>
+</tr>
+<tr>
+<td>$1&lt;|z|&lt;2$</td>
+<td>取 $|z|=3/2$，围住整个内部缺口</td>
+<td>非单连通</td>
+</tr>
+<tr>
+<td>$|z|&gt;1$</td>
+<td>取 $|z|=2$，同样围住不能进入的圆盘</td>
+<td>非单连通</td>
+</tr>
+<tr>
+<td>$\operatorname{Im}z&gt;0$</td>
+<td>圈可以在上半平面内缩成一点</td>
+<td>单连通</td>
+</tr>
+</tbody></table></div>
+<img src="媒体库/初学03-圆盘缺点圆环与割线.png" alt="初学03-圆盘缺点圆环与割线" loading="lazy">
+
+<p>阴影为允许区域，绿色为检验用的闭路，红色为被删部分。第二图只删一个点，也能挡住绕行；第四图的负实轴被整条删去，试图绕原点的圈会碰到红线。第四图只画了平面的一小部分，图窗边缘不是定义域的边界。</p>
+<h3>6.4 为什么整条射线和有限线段的结果不同</h3>
+<p>取 $D=\mathbb C\setminus(-\infty,0]$：原点及整条负实轴都被删去。试着画一个围住原点的圈，这个圈必须跨过从原点伸向左方无穷远的红线，因而无法完全留在 $D$。其他删去点也都沿这条射线与外界相通，无法被域内闭路围住，所以割平面单连通。</p>
+<p>若只删有限线段 $[-1,1]$，则半径2的圆完全允许走，并把整条删去线段围在内部。因此 $\mathbb C\setminus[-1,1]$ 非单连通。判断时要看删去部分是否伸到无穷远或接通原来的内外边界，不能只看它叫“割线”。</p>
+<h3>6.5 题目要求判断时怎样写答案</h3>
+<p><strong>练习（教学补充）。</strong> 判断 $D=\{z:1&lt;|z-1|&lt;2\}$ 的连通类型。</p>
+<details class="answer"><summary>解析</summary>
+
+<p class="method"><strong>关键方法：</strong> 先认出圆心，再给一条完全在域内且围住缺口的闭路。</p>
+<p>$|z-1|$ 是到点1的距离，所以 $D$ 是以1为圆心的开圆环。它开且连通，是区域。取 $|z-1|=3/2$，整条圆周属于 $D$，但它围住的点1不属于 $D$。故 $D$ 非单连通。</p>
+</details>
+
+<p>答题保留“曲线在域内”和“圈内有域外点”两项证据。圆盘内外都只有一条圆周边界，却有不同连通类型，边界条数不能独自决定结论。</p>
 <h2 id="section-8">7. 边界正向：让区域始终在左手边</h2>
 <p>对于边界由分段光滑简单曲线组成的区域，正向规定为：沿边界前进时，区域始终在左侧。</p>
 <ul>

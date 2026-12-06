@@ -1,6 +1,13 @@
 <!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第06课-复导数与柯西–黎曼条件 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-06">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 从输入、输出和改变量开始</a><a href="#section-2">2. 从差商走到“用一个乘法近似变化”</a><a href="#section-3">3. 偏导与实可微：先学会描述两个方向的变化</a><a href="#section-4">4. 柯西–黎曼条件：从两个方向求同一个导数</a><a href="#section-5">5. 可导点、导数与解析区域</a><a href="#section-6">6. 极坐标与两种等价记法</a><a href="#section-7">7. C-R的适用条件：一个完整例子</a><a href="#section-8">8. 求导规则与几何量</a><a href="#section-9">本课回想</a><a href="#section-10">来源依据</a></nav></details><h1>第06课：复导数与柯西–黎曼条件</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第05课-复变函数的极限与连续.html">第05课-复变函数的极限与连续</a> · 复习：<a href="做题回想册.html#recall-06">本课短复习</a>。</p>
 <p><a id="route-06"></a></p>
+<!-- EXAM-FOCUS-06:START -->
+<h3>本课先学什么，题目会怎样问</h3>
+<p><strong>本课要能完成：</strong> 算四个偏导，判可导点、导数、解析区域；特殊点用差商。</p>
+<p><strong>教材题目对应：</strong> 第2章题1；题2是极坐标条件证明。查题见<a href="第二章教材习题-原题与完整解答.html">第2章原题与答案</a>。</p>
+<p>第一遍按第1节差商、第3节偏导、第4节C-R、第5节原题的顺序读；再对照第2节一阶近似理解等价条件，第7节检查特殊点。先把一道题写完整，再归纳抽象关系。</p>
+<!-- EXAM-FOCUS:END -->
+
 <h2 id="section-1">1. 从输入、输出和改变量开始</h2>
 <p>先看 $f(z)=z^2$。这条规则的意思是：输入一个数 $z$，把它平方，得到输出。例如输入1，输出 $1^2=1$；输入2，输出 $2^2=4$。</p>
 <h3>1.1 输入挪一点，输出会改变多少</h3>
@@ -271,6 +278,17 @@ $$
 </details>
 
 <h2 id="section-5">5. 可导点、导数与解析区域</h2>
+<h3>先按教材题1(3)写一份完整答案</h3>
+<p><strong>原题分问。</strong> 判断 $f(z)=z\operatorname{Re}z$ 在何处可导并求导数、在何处解析。这是下方教材题1的第(3)问，先将它逐步算完。</p>
+<p class="method"><strong>关键方法：</strong> 拆实虚部→检查连续偏导→解C-R→求导数→另看解析邻域。</p>
+<p>$\operatorname{Re}z$ 是 $z$ 的实部 $x$，所以
+$$
+f=(x+iy)x=x^2+i(xy),\qquad u=x^2,\quad v=xy.
+$$
+对 $x$ 求偏导时固定 $y$，对 $y$ 求偏导时固定 $x$，依次得 $u_x=2x,u_y=0,v_x=y,v_y=x$。四个偏导都是连续的多项式，因此实可微的保证已满足，可以用C-R判复可导。</p>
+<p>第一条C-R为 $2x=x$，解得 $x=0$；第二条为 $0=-y$，解得 $y=0$。两条同时满足，故只有 $z=0$ 复可导。导数在这一点取值：$f'(0)=u_x(0,0)+iv_x(0,0)=0$。</p>
+<p>再看解析：原点周围任何小圆盘都有其他点，而那些点不可导，所以不存在邻域内处处可导的位置，解析区域为空。</p>
+<p>本题可以按四行答：$u,v$及四个偏导；连续偏导的充分性说明；C-R解出的可导点及导数；解析区域。后面的其他分问沿同一流程，表达式的特殊定义点再按第7节检查差商。</p>
 <p>函数在一个点<strong>解析</strong>，要求这个点周围有一个小圆盘，盘内每一点都可导。求解析区域，就是找能满足这种邻域要求的开区域。孤立点或单条曲线上的可导性，只回答了那些点的差商问题。</p>
 <p><strong>例。</strong> 对 $f(z)=x^2+iy^2$，先读出 $u=x^2,v=y^2$。对 $x$ 求偏导时保持 $y$，对 $y$ 求偏导时保持 $x$，依次得
 $$

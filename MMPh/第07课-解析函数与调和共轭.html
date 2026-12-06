@@ -1,12 +1,20 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第07课-解析函数与调和共轭 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-07">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 底层引线：知道一个面的高度，能不能配出另一张面</a><a href="#section-3">2. 解析性的定义：在一点谈的是一整个邻域</a><a href="#section-4">3. 光滑与解析：老师引入的区别需要保留</a><a href="#section-5">4. 调和函数：先用二阶条件筛选能否成为实部</a><a href="#section-6">5. 构造调和共轭：积分后必须再用另一条方程</a><a href="#section-7">6. 恰当微分与全局存在：有洞时多问一句</a><a href="#section-8">7. 等值线正交：先有非零梯度，才能谈切向</a><a href="#section-9">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</a><a href="#section-10">9. 考点总结与错因回查</a><a href="#section-11">10. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第07课：解析函数与调和共轭</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第07课-解析函数与调和共轭 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-07">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 从一道教材题看本课要做什么</a><a href="#section-3">2. 解析性的定义：在一点谈的是一整个邻域</a><a href="#section-4">3. 光滑与解析：老师引入的区别需要保留</a><a href="#section-5">4. 调和函数：先用二阶条件筛选能否成为实部</a><a href="#section-6">5. 构造调和共轭：积分后必须再用另一条方程</a><a href="#section-7">6. 求共轭时，什么时候还要检查定义域</a><a href="#section-8">7. 等值线正交：先有非零梯度，才能谈切向</a><a href="#section-9">8. 解析函数的刚性：一个分量固定，另一个几乎被锁定</a><a href="#section-10">9. 考点总结与错因回查</a><a href="#section-11">10. 分层练习</a><a href="#section-12">最小记忆包</a><a href="#section-13">来源依据</a></nav></details><h1>第07课：解析函数与调和共轭</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：<a href="第06课-复导数与柯西–黎曼条件.html">第06课-复导数与柯西–黎曼条件</a>、点集与区域</p>
 <p><a id="route-07"></a></p>
+<!-- EXAM-FOCUS-07:START -->
+<h3>本课先学什么，题目会怎样问</h3>
+<p><strong>本课要能完成：</strong> 已知u求v、f或f′；再判断调和性与全局单值性。</p>
+<p><strong>教材题目对应：</strong> 第2章题3、4、5、16；普通求共轭先练题3。查题见<a href="第二章教材习题-原题与完整解答.html">第2章原题与答案</a>。</p>
+<p>先读第2、4节的定义与判断，再做第5节求共轭的原题；第6节解释全局存在，第7节处理等值线。遇到新术语，先看它服务哪一问，再读一般形式。</p>
+<!-- EXAM-FOCUS:END -->
+
 <h2 id="section-1">本课内容</h2>
 <p>核心：<a href="知识点/解析性.html">解析性</a>、<a href="知识点/调和函数.html">调和函数</a>、<a href="知识点/共轭调和函数的构造.html">共轭调和函数的构造</a>。辅助：二阶偏导、恰当微分、曲线积分、等值线。</p>
 <p>本课形成一条主线：<strong>邻域内处处复可导 → 实虚部满足同一组C-R方程 → 二者调和且相互制约 → 已知一个分量，可按条件恢复另一个。</strong> 做题时既要会积分，也要先检查能不能存在、在哪个区域存在。</p>
-<h2 id="section-2">1. 底层引线：知道一个面的高度，能不能配出另一张面</h2>
-<p>把 $u(x,y)$ 看成一张高度图，同一高度的位置连成等值线。希望找到另一张高度图 $v(x,y)$，使两个分量组合成复可导函数 $u+iv$。这不是任意拼两张图：两个面的斜率必须同时满足C-R，水平与竖直变化因此互相锁定。</p>
-<p>例如第一课的平方函数给 $u=x^2-y^2$、$v=2xy$。两族等值线看似形状不同，却在非临界交点处垂直相交；这种约束来自同一个复数局部乘法。以下先明确“在一个点可导”怎样升级为“在一片邻域解析”。</p>
+<h2 id="section-2">1. 从一道教材题看本课要做什么</h2>
+<p>教材第二章题3(1)给出实部 $u=x^2-y^2+x$，要求求解析函数 $f=u+iv$。实部已经给定，接下来要找虚部 $v$，使两者满足C-R。</p>
+<p>先求 $u_x=2x+1,u_y=-2y$，于是虚部必须满足 $v_y=2x+1,v_x=2y$。第5节会从这两式逐步积分，求得 $v=2xy+y+C$，最终写成 $f=z^2+z+iC$。本课最直接的计算任务，就是把这个过程练会。</p>
+<p>为了知道什么条件下可以这样求、求出的函数在哪些位置有效，先在第2、4节认识解析和调和的含义，再做第5节的教材原题。第6节处理全局单值性，第7节处理等值线的几何性质。</p>
 <h2 id="section-3">2. 解析性的定义：在一点谈的是一整个邻域</h2>
 <p>若 $f$ 在区域 $G$ 的每一点都复可导，称 $f$ 在 $G$ <strong>解析</strong>，也称<strong>全纯</strong>（holomorphic）。称 $f$ 在点 $a$ 解析，是说存在 $a$ 的一个开邻域，使 $f$ 在该邻域处处复可导。</p>
 <p>对照三个例子：</p>
@@ -200,7 +208,72 @@ $$
 <p>不能：$u_{xx}+u_{yy}=4\ne0$，任何开区域内都不能成为解析函数的实部。应在积分前停止；有洞区域还须另查全局单值条件。</p>
 </details>
 
-<h2 id="section-7">6. 恰当微分与全局存在：有洞时多问一句</h2>
+<h2 id="section-7">6. 求共轭时，什么时候还要检查定义域</h2>
+<p>本节的做题重点是：**先用C-R求出候选虚部；题目问整个定义域中是否存在单值共轭，或候选含辐角、对数时，再检查全局问题。**第5节的普通积分法仍是起点。全微分、恰当微分和曲线积分，是解释这项检查的数学语言，下面用具体计算引出。</p>
+<h3>6.1 先把一个已经求出的v拿来检查</h3>
+<p>沿用 $u=x^2-y^2$。第5节由C-R已求得 $v=2xy+C$。它在整个平面上都有唯一的值；若限制在圆环 $1&lt;|z|&lt;2$ 上，仍可直接使用同一个式子。因此，区域有洞时，某个具体的 $u$ 仍可能有全局单值共轭。</p>
+<p>“单值”表示固定一个输入位置，函数只给一个确定值。常数 $C$ 需先固定，再沿整个定义域使用同一个值。</p>
+<h3>6.2 全微分是在记录v的一阶变化</h3>
+<p>输入的两坐标分别改变 $dx,dy$ 时，$v$ 的一阶变化记为
+$$
+dv=v_x\,dx+v_y\,dy.
+$$
+这叫 $v$ 的全微分。对 $v=2xy$，$v_x=2y,v_y=2x$，所以 $dv=2y\,dx+2x\,dy$。</p>
+<p>用具体数字检查：原位置为 $(1,2)$，函数值是4；横坐标增加0.01、纵坐标增加0.02，新位置为 $(1.01,2.02)$，新函数值为 $2\times1.01\times2.02=4.0804$，实际增加0.0804。全微分给出的近似变化为 $2\times2\times0.01+2\times1\times0.02=0.08$。相差的0.0004来自两个小改变量相乘的二次项 $2\,dx\,dy$。</p>
+<p>因此 $dv$ 记录每一步的一阶变化。沿路径分得越来越细再累加，在极限中得到精确的总变化。</p>
+<p>例如从 $(0,0)$ 沿直线走到 $(1,1)$，两坐标始终相同，可以写 $x=t,y=t,0\le t\le1$。$t=0$ 在起点，$t=1$ 在终点。由 $dx=dt,dy=dt$，得到
+$$
+dv=2t\,dt+2t\,dt=4t\,dt,
+$$
+$$
+v(1,1)-v(0,0)=\int_0^1 4t\,dt=2.
+$$
+沿路线累加这样的变化，叫曲线积分。参数 $t$ 只是把行走位置按顺序列出来，目的是把计算改成普通一元积分。直接代 $v=2xy$，终点2减起点0，也得到2。</p>
+<h3>6.3 绕一圈为什么必须积成0</h3>
+<p>若 $v$ 在整个区域是单值函数，那么沿任意路线累加 $dv$ 都是“终点值减起点值”。走完一个闭路时，起点和终点是同一个位置，因此总变化为0。闭路积分用带圈的积分号表示：
+$$
+\boxed{\oint dv=0.}
+$$
+所以检验全局共轭时有一个有力办法：**若找到一条域内闭路，使所需变化式积分不为0，就能排除全局单值共轭。**反过来，若所需微分沿域内所有闭路的积分都为0，可用从固定起点到目标点的积分构造全局单值共轭。算出某一条闭路为0只检查了这一条，还需控制其他闭路。</p>
+<h3>6.4 需要检查的变化式从C-R得到</h3>
+<p>C-R给 $v_x=-u_y,v_y=u_x$。代入全微分式，得到
+$$
+dv=-u_y\,dx+u_x\,dy.
+$$
+右边全由已知 $u$ 决定。因此尚未求出 $v$，也能沿选定路线计算它应有的变化。若这一表达式确实等于某个单值函数的全微分，就称它为<strong>恰当微分</strong>。</p>
+<p>教材和其他资料可能把它写成 $P\,dx+Q\,dy$ 或简称 $\omega$。在这里 $P=-u_y,Q=u_x$，$\omega$ 表示整条表达式。做本节计算时，直接代入 $-u_y\,dx+u_x\,dy$ 即可。</p>
+<h3>6.5 完整例子：去心平面上的对数模</h3>
+<p>取 $u=\ln|z|=\tfrac12\ln(x^2+y^2)$，定义域为 $\mathbb C\setminus\{0\}$。先求偏导：
+$$
+u_x=\tfrac12\frac{2x}{x^2+y^2}=\frac{x}{x^2+y^2},
+$$
+$$
+u_y=\tfrac12\frac{2y}{x^2+y^2}=\frac{y}{x^2+y^2}.
+$$
+所需变化式为 $dv=(-y\,dx+x\,dy)/(x^2+y^2)$。选择单位圆逆时针一周：
+$$
+\begin{aligned}
+x&amp;=\cos t,\quad y=\sin t,\\
+&amp;0\le t\le2\pi.
+\end{aligned}
+$$
+它绕住被删掉的0，但圆周本身完全在定义域中。对参数求导得到 $dx=-\sin t\,dt,dy=\cos t\,dt$，于是
+$$
+-y\,dx+x\,dy
+=\sin^2t\,dt+\cos^2t\,dt=dt,
+$$
+分母 $x^2+y^2=1$，故闭路积分为 $\int_0^{2\pi}dt=2\pi$。回到同一位置却要求函数值增加 $2\pi$，因此在整个去心平面上不存在满足要求的单值 $v$。</p>
+<p>这里局部求出的 $v$ 是辐角。连续绕原点一周，角度恰增加 $2\pi$。删去负实轴及原点后，可固定 $-\pi&lt;\arg z&lt;\pi$，在这个割平面上取一个全局单值分支。</p>
+<img src="媒体库/第07课-闭路与割线.png" alt="第07课-闭路与割线" loading="lazy">
+
+<p>左图绿色闭路完整绕原点；右图红色射线被删去，闭路不能跨线。定义域改变后，能否连续选取一个辐角也随之改变。</p>
+<h3>6.6 回到定理与教材题</h3>
+<p><strong>定理：若 $u$ 在单连通区域内有连续二阶偏导，且 $u_{xx}+u_{yy}=0$，则它在整个区域内有单值调和共轭。</strong></p>
+<p>这里“调和”保证小圆盘中的两条C-R方程相容，“单连通”保证这些局部选择能拼成全域单值函数。全局共轭存在时，在连通区域内只差一个实常数。</p>
+<p>做题顺序为：先写定义域→检查调和性→用两条C-R积分求候选→确认候选在全域是否单值。若候选是普通有理式或多项式，可直接在题给域内检查；若出现辐角或分支，写明允许的域。需要排除全局存在时，用一条闭路的非零积分给证据。</p>
+<p>教材第二章题3(2)的实部 $u=x/(x^2+y^2)$，定义域同样去掉原点，却有 $v=-y/(x^2+y^2)+C$，从而 $f=1/z+iC$。这道原题说明：有洞时应继续检查具体函数，不能只凭图形就判不存在。完整原题与答案已列在第5节及<a href="第二章教材习题-原题与完整解答.html#ch2-3">第二章题3</a>。</p>
+<details class="background"><summary>一般曲线积分记法、局部相容性与Green公式证明</summary>
+
 <p>先解释本节要使用的实变量积分工具。$dx,dy$ 表示沿路径前进时两个坐标的微小改变量；$P(x,y)\,dx+Q(x,y)\,dy$ 由两个系数函数与这两种改变量组合而成。沿路径累积它，得到<strong>曲线积分</strong>。</p>
 <p>若路径写成 $\gamma(t)=(x(t),y(t))$，$\alpha\le t\le\beta$，参数 $t$ 只标记行进顺序；假设路径分段连续可微，即可分成有限段，每段坐标有连续导数。按一元换元定义</p>
 <p>$$
@@ -247,6 +320,8 @@ $$</p>
 
 <p>教学补充图。左图黑色小空圈是被排除的原点，绿色箭头沿单位圆逆时针，角度从正实轴的0增加到 $2\pi$，起终点相同；蓝色径向线表示角度的起点。右图红色负实轴连同原点被割去，绿弧的上、下端分别接近 $\pi$ 与 $-\pi$，不允许跨过红线闭合。虚线只提示“跨割线”的禁行段，不属于允许路径。图展示的是同一局部微分在不同定义域上的全局差别。</p>
 <p>在不穿过割线的小区域内，$v$ 可取连续辐角；选定割平面后也能全局取一个分支。绕一圈辐角增加 $2\pi$，正是障碍所在；第09课再系统讨论分支。</p>
+</details>
+
 <h2 id="section-8">7. 等值线正交：先有非零梯度，才能谈切向</h2>
 <p>梯度 $\nabla u=(u_x,u_y)$ 是把两个坐标方向变化率排成的实向量；它给出局部增长最快的方向。沿 $u=c$ 的等值线走，链式法则给 $u_x\,dx+u_y\,dy=0$，所以切向量须与梯度垂直。向量点积按对应分量乘积相加，点积为零且两向量非零，才能用它判断正交。</p>
 <p>对 $u=c$ 的等值线，切向量可取 $T_u=(u_y,-u_x)$；对 $v=d$，可取 $T_v=(v_y,-v_x)$。点积为</p>

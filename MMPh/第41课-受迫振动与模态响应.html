@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第41课-受迫振动与模态响应 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-41">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 右端也用相同的空间模态展开</a><a href="#section-2">2. 一般时间响应保留卷积</a><a href="#section-3">3. 常力、周期力与共振各算一次</a><a href="#section-4">4. 边界外力先转换成齐次边界</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第41课：受迫振动与模态响应</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第41课-受迫振动与模态响应 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-41">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先让外力只推一种形状，看会得到什么</a><a href="#section-2">2. 把未知位移与源投影到同一组形状</a><a href="#section-3">3. 常力与共振：把初值修正也算进去</a><a href="#section-4">4. 教材的另一条路，以及边界外力</a><a href="#section-5">学后短回想</a><a href="#section-6">来源依据</a></nav></details><h1>第41课：受迫振动与模态响应</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第32、38课；教材§13.5。</p>
 <p><a id="route-41"></a></p>
 <!-- EXAM-FOCUS-41:START -->
@@ -7,32 +7,35 @@
 <p><strong>教材题目对应：</strong> 第13章题6，并为题8提供时间响应。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 右端也用相同的空间模态展开</h2>
-<p>两端固定弦满足 $u_{tt}-a^2u_{xx}=f(x,t)$。这里 $f$ 是方程已经除以线密度后的加速度源。若题给单位长度力 $q$，先写 $f=q/\mu$。</p>
-<p>取 $u=\sum q_n(t)\sin(k_nx)$，源项也展开为 $f=\sum f_n(t)\sin(k_nx)$，其中 $k_n=n\pi/l$，$f_n=(2/l)\int_0^lf(x,t)\sin(k_nx)dx$。代入并用正交投影，得到
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 先让外力只推一种形状，看会得到什么</h2>
+<p>两端固定弦受源 $f(x,t)=F(t)\sin(\pi x/l)$，方程 $u_{tt}-a^2u_{xx}=f$。试解 $u=q(t)\sin(\pi x/l)$，代入得
 $$
-q_n''+\Omega_n^2q_n=f_n(t),\qquad \Omega_n=ak_n.
+q''+\Omega_1^2q=F(t),\qquad\Omega_1=a\pi/l.
 $$
-空间问题仍由固定端决定，外力改变每个模态的时间响应。</p>
-<h2 id="section-2">2. 一般时间响应保留卷积</h2>
-<p>若初位移、初速度的投影为 $\varphi_n,\psi_n$，第32课的初值核给
+它是一个受迫振子。一般空间外力可以分解成所有允许正弦，每一份各推自己的振子；这就是本课的方法。</p>
+<h2 id="section-2">2. 把未知位移与源投影到同一组形状</h2>
+<p>取 $X_n=\sin(k_nx)$、$k_n=n\pi/l$，写 $u=\sum q_n(t)X_n$。将源也展开，系数为
 $$
-q_n=\varphi_n\cos\Omega_nt+\frac{\psi_n}{\Omega_n}\sin\Omega_nt
-+\int_0^t\frac{\sin[\Omega_n(t-\tau)]}{\Omega_n}f_n(\tau)d\tau.
+f_n(t)=\frac2l\int_0^lf(x,t)X_n(x)dx.
 $$
-题给任意时间外力时，这个积分表示就是完整解；若给具体常数或正弦，还要把积分算完。</p>
-<h2 id="section-3">3. 常力、周期力与共振各算一次</h2>
-<p>零初值、常力 $f_n=F_n$，积分得到 $q_n=F_n(1-\cos\Omega_nt)/\Omega_n^2$。</p>
-<p>零初值、$f_n=F_n\sin\omega t$，非共振时
+代入方程，$u_{xx}=-\sum k_n^2q_nX_n$，所以每项满足
 $$
-q_n=\frac{F_n}{\Omega_n^2-\omega^2}
-\left(\sin\omega t-\frac\omega{\Omega_n}\sin\Omega_nt\right).
+q_n''+\Omega_n^2q_n=f_n(t),\qquad\Omega_n=ak_n.
 $$
-第一项是同频特解，第二项调整初速度为0。若 $\omega=\Omega_n$，分母为0，要回到卷积或取极限，得到
+初位移和初速度分别投影为 $q_n(0)=\varphi_n,q_n'(0)=\psi_n$。若题给单位长度力 $Q$，先除线密度，令 $f=Q/\mu$ 再投影。</p>
+<p>第32课Green核直接给
 $$
-q_n=\frac{F_n}{2\Omega_n^2}(\sin\Omega_nt-\Omega_nt\cos\Omega_nt).
+\begin{aligned}
+&amp;q_n\\
+&amp;=\varphi_n\cos\Omega_nt+\frac{\psi_n}{\Omega_n}\sin\Omega_nt\\
+&amp;\quad+\int_0^t\frac{\sin\Omega_n(t-\tau)}{\Omega_n}f_n(\tau)d\tau.
+\end{aligned}
 $$
-含 $t$ 的增长项体现无阻尼模型的共振；若外力在该模态的投影 $F_n=0$，即使频率相等也不激发该模态。</p>
+前两项满足初值，积分项是外力的零初值响应。任意时间源可保留此式；具体常力、正弦则继续算。</p>
+<h2 id="section-3">3. 常力与共振：把初值修正也算进去</h2>
+<p>零初值、$f_n=F_n$ 时，积分 $\int_0^t\sin\Omega_n(t-\tau)d\tau/\Omega_n=(1-\cos\Omega_nt)/\Omega_n^2$，故 $q_n=F_n(1-\cos\Omega_nt)/\Omega_n^2$。</p>
 <!-- BANK-13:START -->
 <h3>教材第十三章·题6：固定弦受恒定分布外力</h3>
 <p><strong>原题。</strong> 求解 $u_{tt}-a^2u_{xx}=bx(l-x)$，$u(0,t)=u(l,t)=0$，$u(x,0)=u_t(x,0)=0$。</p>
@@ -50,10 +53,23 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-6">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h2 id="section-4">4. 边界外力先转换成齐次边界</h2>
-<p>本课的正弦基底预设两端固定。若右端直接给端力或端位移，先用下一课的辅助函数承接边界，再对余下未知量投影；原来的初值也需相应改变。端力与体力的单位、施加位置不同，不能直接放进同一个 $f_n$ 而省去边界转换。</p>
-<h2 id="section-5">本课回想</h2>
-<p>源项投影→每模态初值方程→卷积或明确母式→共振单独取极限→检查全部初值与边界。教材第十三章题6为常分布力，题8为端部周期力。</p>
+<p>零初值、$f_n=F_n\sin\omega t$，非共振先取同频特解 $q_p=F_n\sin\omega t/(\Omega_n^2-\omega^2)$。它初位移0，但初速度为 $F_n\omega/(\Omega_n^2-\omega^2)$，所以加齐次正弦项抵消它，得到
+$$
+q_n=\frac{F_n}{\Omega_n^2-\omega^2}
+\left(\sin\omega t-\frac\omega{\Omega_n}\sin\Omega_nt\right).
+$$
+若 $\omega=\Omega_n$，回到卷积积分或取极限，得到
+$$
+q_n=\frac{F_n}{2\Omega_n^2}
+(\sin\Omega_nt-\Omega_nt\cos\Omega_nt).
+$$
+含 $t$ 的增长项表现无阻尼共振。外力对该形状的投影若为0，就不会激发这个模态，频率相同还需同时有非零投影。</p>
+<h2 id="section-4">4. 教材的另一条路，以及边界外力</h2>
+<p>教材也允许先找同时满足非齐次方程和齐次边界的特解 $v$，再令 $w=u-v$：$w$ 满足齐次方程，初位移、初速度改为 $\varphi-v(x,0)$、$\psi-v_t(x,0)$。这与上面的逐模态求特解再调整初值相通。</p>
+<p>若力施加在端点，先按端力写边界条件；本课正弦预设两端固定，需先按第42课齐次化边界，再投影新方程。端力与体分布力分别处理。</p>
+<h2 id="section-5">学后短回想</h2>
+<p>源与解用同一空间基底 → 源投影 → 逐模态受迫振子 → 满足全部初值 → 叠加。正弦特解还要加齐次项调初速度；共振零分母另求极限。端外力先转换边界。</p>
 <h2 id="section-6">来源依据</h2>
 <p>教材§13.5书页214—220，初值Green核按第十章联系；常力与周期力的公式均包含初值修正。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-41-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 41 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-41-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

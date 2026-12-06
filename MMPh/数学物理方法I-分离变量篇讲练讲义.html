@@ -9,55 +9,58 @@
 <p><strong>教材题目对应：</strong> 第13章题1—3。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 先把定解问题完整写出</h3>
-<p>长为 $l$、两端固定的均匀弦，波速 $a&gt;0$，求 $u(x,t)$ 满足
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 先解只有一个初始形状的弦</h3>
+<p>长 $l$ 的弦两端固定，波速为 $a$，初位移 $\varphi(x)=3\sin(\pi x/l)$，初速度为0。试让这个形状只改变幅度，写 $u=q(t)\sin(\pi x/l)$。它自动满足两端为0，代 $u_{tt}=a^2u_{xx}$ 得
 $$
-u_{tt}=a^2u_{xx},\quad0&lt;x&lt;l,t&gt;0;\qquad
-u(0,t)=u(l,t)=0;\qquad
-u(x,0)=\varphi(x),\ u_t(x,0)=\psi(x).
+q''=-a^2(\pi/l)^2q.
 $$
-方程说明每点如何变化，边界规定两端怎样运动，初值规定从什么形状和速度出发。分离变量先寻找形状与时间各占一个因子的特殊解 $u=X(x)T(t)$；最终用叠加组合出初始形状。</p>
-<h3>2. 分离常数与全部符号分支</h3>
-<p>代入并在因子非零处整理：$T''/(a^2T)=X''/X$。左边只依赖 $t$，右边只依赖 $x$，在乘积区域中相等就只能同为常数，记为 $-\lambda$。因此
-$$
-X''+\lambda X=0,\quad X(0)=X(l)=0,\qquad
-T''+a^2\lambda T=0.
-$$
-先解空间问题，因为边界决定允许哪些 $\lambda$。</p>
-<ul>
-<li>$\lambda=0$：$X=Ax+B$，两端为0给 $A=B=0$。</li>
-<li>$\lambda=-\sigma^2&lt;0$：$X=A\sinh\sigma x+B\cosh\sigma x$，先得 $B=0$，再由 $\sinh\sigma l\ne0$ 得 $A=0$。</li>
-<li>$\lambda=k^2&gt;0$：$X=A\sin kx+B\cos kx$，先得 $B=0$；要 $A\ne0$，需 $\sin kl=0$，即 $k=n\pi/l,n=1,2,\ldots$。</li>
-</ul>
-<p>允许的数 $\lambda_n=(n\pi/l)^2$ 称本征值，对应形状 $X_n=\sin(n\pi x/l)$ 称本征函数。其时间系数为 $A_n\cos\omega_nt+B_n\sin\omega_nt$，$\omega_n=an\pi/l$。</p>
+初值为 $q(0)=3,q'(0)=0$，所以 $q=3\cos(a\pi t/l)$。弦的形状始终是这一条正弦，幅度按时间振荡，叫一个模态或驻波。</p>
 <img src="媒体库/逐步38-固定弦模态.png" alt="逐步38-固定弦模态" loading="lazy">
 
-<p>图画前两个空间本征函数，横轴是同一平衡位置x，红色标记是固定端。图中的纵向幅度为归一化示意，实际系数由初值投影给出。</p>
-<h3>3. 怎样用初值确定所有系数</h3>
-<p>将各允许模态叠加：
+<p>图中前两种形状都在端点为0。第一个内部没有节点，第二个在中点还固定为0；实际幅度由初始数据决定。</p>
+<h3>2. 一般形状能用哪些模态：边界逐个筛选</h3>
+<p>设乘积 $u=X(x)T(t)$，代方程得 $XT''=a^2X''T$。在非零处除以 $a^2XT$：$T''/(a^2T)=X''/X$。固定 $x$ 改变 $t$，右边不变；固定 $t$ 改变 $x$，左边不变，所以两边只能为同一常数，记 $-\lambda$。</p>
+<p>得到 $X''+\lambda X=0$，$X(0)=X(l)=0$；时间式 $T''+a^2\lambda T=0$。先解空间边界问题：</p>
+<ul>
+<li>$\lambda=0$ 时 $X=Ax+B$，两端0使 $A=B=0$，只有零解。</li>
+<li>$\lambda=-\sigma^2&lt;0$ 时 $X=A\sinh\sigma x+B\cosh\sigma x$，左端给 $B=0$，右端给 $A\sinh\sigma l=0$，仍只有零解。</li>
+<li>$\lambda=k^2&gt;0$ 时 $X=A\sin kx+B\cos kx$，左端给 $B=0$，右端给 $A\sin kl=0$。取非零形状就需 $kl=n\pi$。</li>
+</ul>
+<p>所以 $k_n=n\pi/l$、$\lambda_n=k_n^2$，$n=1,2,\ldots$。这些允许值叫本征值，$X_n=\sin k_nx$ 叫本征函数。时间频率 $\omega_n=ak_n$；一个模态为 $(A_n\cos\omega_nt+B_n\sin\omega_nt)X_n$。</p>
+<h3>3. 任意初始形状：怎样从一长串中单独取出一项</h3>
+<p>叠加所有模态：
 $$
-u=\sum_{n=1}^\infty[A_n\cos\omega_nt+B_n\sin\omega_nt]X_n(x).
+u=\sum_{n=1}^\infty(A_n\cos\omega_nt+B_n\sin\omega_nt)X_n(x).
 $$
-令 $t=0$，得 $\varphi=\sum A_nX_n$；对 $t$ 求导再代0，得 $\psi=\sum\omega_nB_nX_n$。用
-$$
-\int_0^lX_mX_ndx=\begin{cases}0,&amp;m\ne n,\\l/2,&amp;m=n,\end{cases}
-$$
-这里 $n$ 遍历所有模态，$m$ 是我们现在想单独取出的某一项。先对初位移等式两边乘 $X_m$ 并积分：
+代0得 $\varphi=\sum A_nX_n$。初速度则先求时间导数再代0，得到 $\psi=\sum\omega_nB_nX_n$。</p>
+<p>现在想取出第 $m$ 项，先看正交关系。积化和差公式给
 $$
 \begin{aligned}
-&amp;\int_0^l\varphi(x)X_m(x)dx\\
-&amp;=\sum_{n=1}^\infty A_n\int_0^lX_nX_mdx\\
-&amp;=A_m\frac l2.
+&amp;2\sin k_mx\sin k_nx\\
+&amp;=\cos[(k_m-k_n)x]\\
+&amp;\quad-\cos[(k_m+k_n)x].
 \end{aligned}
 $$
-当 $n\ne m$，对应积分为0；只有 $n=m$ 的一项留下。两边乘 $2/l$，就解出 $A_m$。对初速度等式同样处理，留下的是 $\omega_m B_m l/2$，所以还要多除以 $\omega_m$。把任意选定的下标 $m$ 改记为 $n$，得到
+不同下标时两项积分首尾都为0，所以 $\int_0^lX_mX_ndx=0$。下标相同时，$\sin^2k_nx=(1-\cos2k_nx)/2$，积分为 $l/2$。</p>
+<p>把初位移等式两边乘 $X_m$ 并积分：
 $$
-A_n=\frac2l\int_0^l\varphi(x)\sin\frac{n\pi x}l\,dx,
+\begin{aligned}
+&amp;\int_0^l\varphi X_mdx\\
+&amp;=\sum_{n=1}^\infty A_n\int_0^lX_nX_mdx\\
+&amp;=A_m l/2.
+\end{aligned}
 $$
+所以 $A_m=(2/l)\int\varphi X_mdx$。初速度等式同样处理，留下 $\omega_mB_ml/2$，故还要除一个频率。改下标记法，正式结果为
 $$
-B_n=\frac2{l\omega_n}\int_0^l\psi(x)\sin\frac{n\pi x}l\,dx.
+\begin{aligned}
+A_n&amp;=\frac2l\int_0^l\varphi(x)\sin k_nx\,dx,\\
+B_n&amp;=\frac2{l\omega_n}\int_0^l\psi(x)\sin k_nx\,dx.
+\end{aligned}
 $$
-正交公式可由 $2\sin A\sin B=\cos(A-B)-\cos(A+B)$ 积分验证。初速度系数多除一个频率，来自时间求导，做题须保留。</p>
+这种“乘目标形状再积分，让其他项消失”的方法叫正交投影。一般本征函数的系数分母是模方 $\int|X_n|^2dx$；本题该数为 $l/2$。例如初位移 $3X_1+2X_2$，投影分别取出3和2；若初速度0，两模态都只留余弦时间项。</p>
+<h3>4. 教材题1—3：阻尼弦、三角形初形和热杆</h3>
 <!-- BANK-13:START -->
 <h4>教材第十三章·题1：阻尼弦与回复力弦</h4>
 <p><strong>原题。</strong> 求解第十一章习题第1题。</p>
@@ -122,14 +125,23 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-3">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h3>4. 同一空间边界换方程后，哪些部分改变</h3>
-<p>热方程 $u_t=\kappa u_{xx}$、两端0，仍用相同 $X_n$；时间方程改为 $T_n'=-\kappa\lambda_nT_n$，所以 $u=\sum\varphi_ne^{-\kappa\lambda_nt}X_n$，只需一个初始条件。</p>
-<p>左固定、右自由时，空间条件为 $X(0)=X'(l)=0$。从 $X=\sin kx$ 得 $\cos kl=0$，允许 $k=(n+1/2)\pi/l,n\ge0$。两端自由时还出现常数零模态，必须保留，不能沿用两固定端的 $n\ge1$。</p>
-<p><strong>模态的物理含义：</strong> 每个 $X_n$ 是一个可独立振动的空间形状，初始形状是这些形状的叠加。资料中写出无限和后，还要按初值光滑性检查收敛和逐项求导；分段光滑的折角形状可按相应展开意义理解，不能要求它在所有角点都有经典二阶导数。</p>
-<h3>本课回想</h3>
-<p>写方程与条件→设乘积→空间本征问题分正负零→边界筛波数→时间方程→初位移和初速度分别投影→代回检查。教材第十三章题1—3随对应考点。</p>
+<p>热杆同样两端0，空间仍用 $X_n$；因方程改为时间一阶，$q_n'=-\kappa k_n^2q_n$，时间因子为 $e^{-\kappa k_n^2t}$，只投影一次初温。</p>
+<p>若左固定右自由，空间条件 $X(0)=X'(l)=0$，得到 $\cos kl=0$，故 $k=(n+1/2)\pi/l$，$n\ge0$。两端自由则为余弦，包括常数零模态；边界换了，要重做空间筛选。</p>
+<h3>5. 物理意义和形式解的检查</h3>
+<p>第 $n$ 驻波在 $x=ml/n$（$m=0,\ldots,n$）有 $n+1$ 个节点，节点间各有一个波腹。最低角频率 $\omega_1=a\pi/l$ 为基频，其余为整数倍；初值决定各频率的幅度与相位。奇延拓初值再作 $2l$ 周期延拓，代入行波公式，可得到同一固定端解。</p>
+<p>若级数足够光滑，物理能量 $E=(\mu/2)\int(u_t^2+a^2u_x^2)dx$ 可按正交关系化为 $\mu l\sum\omega_n^2(A_n^2+B_n^2)/4$，与时间无关。两解差的能量为0给唯一性，详见第34课。</p>
+<p>写出级数后还需检查：能否在所需区域逐项求二阶导数、和函数是否满足边界、投影是否允许逐项积分。这由初值的光滑性和收敛性决定；三角初形折角处按相应分段或较弱解意义理解。本征函数的完备性保证合适初值可以展开；正交性负责取出系数，两者分工不同。</p>
+<details class="background"><summary>补充推理：零初值唯一性与Robin本征函数正交</summary>
+
+<p>对 $T''+a^2\lambda T=0,T(0)=T'(0)=0$，任意 $\lambda$ 都只有零解，由常微分方程初值唯一性即可。只有方程和初始条件齐次而边界仍可能非齐次时，不能据此判整个问题零解；上述分离步骤需要边界也齐次。</p>
+<p>若两本征函数满足同组实Robin端条件，将 $X_m''=-\lambda_mX_m$ 乘 $X_n$，再与另一式相减积分，得到 $(\lambda_n-\lambda_m)\int X_mX_ndx=[X_m'X_n-X_mX_n']_0^l$。两端同一Robin关系使括号为0，故不同本征值对应函数正交。该推理对应教材书页207的正交性讨论。</p>
+</details>
+
+<h3>学后短回想</h3>
+<p>方程与全部条件 → 设乘积 → 空间分正负零筛波数 → 时间解 → 初位移投影定 $A_n$，初速度投影再除 $\omega_n$ 定 $B_n$。换边界重筛波数；换热方程改指数时间因子。</p>
 <h3>来源依据</h3>
 <p>教材§13.1及*§13.2书页202—208；第十三章原题见完整题册。第17章正交展开不作本课前置，所需正交关系已在正文证明并说明其用途。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-2">第39课：矩形区域的稳定问题</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第31、38课；教材§13.3。</p>
 <p><a id="route-39"></a></p>
@@ -139,29 +151,36 @@ $$
 <p><strong>教材题目对应：</strong> 第13章题5、7。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 一组边界决定本征函数，另一组决定系数</h3>
-<p>在 $0&lt;x&lt;a,0&lt;y&lt;b$ 解 $u_{xx}+u_{yy}=0$，先取 $u(0,y)=u(a,y)=u(x,0)=0,u(x,b)=g(x)$。设 $u=X(x)Y(y)$，得到 $X''/X=-Y''/Y=-\lambda$。</p>
-<p>把两端齐次的 $x$ 边界用于本征问题：$X''+\lambda X=0,X(0)=X(a)=0$，所以 $X_n=\sin(k_nx),k_n=n\pi/a$。另一个方程为 $Y_n''-k_n^2Y_n=0$，它用双曲函数而非振荡正弦。由 $Y_n(0)=0$，可取 $Y_n=\sinh(k_ny)$。</p>
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 先画四条边，再决定哪个方向用正弦</h3>
+<p>矩形 $0&lt;x&lt;a,0&lt;y&lt;b$ 内求 $u_{xx}+u_{yy}=0$，左、右、下三边为0，顶边为 $g(x)$。</p>
 <img src="媒体库/逐步39-矩形边界与坐标.png" alt="逐步39-矩形边界与坐标" loading="lazy">
 
-<p>坐标原点在左下，顶边y=b给定g(x)，其余三边为0；下面双曲正弦比值承接顶边，正弦承接左右边。</p>
-<h3>2. 把非齐次边界准确投影</h3>
-<p>写
+<p>原点在左下，顶边标 $y=b$。左右两条边都给0，先让 $x$ 方向的每个形状都满足它们；底边与顶边交给另一个因子。</p>
+<p>设 $u=XY$，代入 $X''Y+XY''=0$，除乘积得 $X''/X=-Y''/Y=-\lambda$。于是空间 $X$ 与固定端弦相同，取 $X_n=\sin k_nx$、$k_n=n\pi/a$。另一方向满足
 $$
-u=\sum_{n=1}^\infty g_n\frac{\sinh(k_ny)}{\sinh(k_nb)}\sin(k_nx),\qquad
-g_n=\frac2a\int_0^ag(x)\sin(k_nx)dx.
+Y_n''-k_n^2Y_n=0,
 $$
-当 $y=b$，双曲函数比值为1，所以边界恰还原 $g$。当 $y=0$，分子为0。$x$ 方向求两次给 $-k_n^2$，$y$ 方向给 $+k_n^2$，在方程中相消。</p>
-<p>若四边都有非零数据，可分成若干子问题，使每个子问题只有一组边界非零，再相加。每一份都要检查其余边界为0；角点处两边给的数值若不同，原问题就没有连续到该角点的经典解，不能悄悄修改数据。</p>
-<h3>3. 零法向导数与常数模态</h3>
-<p>若 $y=0,b$ 给 $u_y=0$，本征函数改为 $\cos(n\pi y/b)$，包括 $n=0$ 常数项。对非零 $n$，另一方向仍解 $X''-(n\pi/b)^2X=0$；对 $n=0$，解 $X''=0$，得到线性函数。常数模态承接边界数据的平均值。教材题5就需要这一步。</p>
-<h3>4. Poisson方程的双展开</h3>
-<p>若四边0且 $-\Delta u=f(x,y)$，取两个方向的正弦乘积，记 $k_m=m\pi/a,h_n=n\pi/b$。源项系数为
+所以用 $A\sinh k_ny+B\cosh k_ny$；底边0给 $B=0$。</p>
+<h3>2. 顶边代进去，系数就按正弦投影计算</h3>
+<p>先写 $u=\sum C_n\sinh(k_ny)\sin(k_nx)$。代 $y=b$：$g(x)=\sum C_n\sinh(k_nb)\sin(k_nx)$。与第38课一样乘目标正弦再积分，得到
 $$
-f_{mn}=\frac4{ab}\int_0^a\int_0^bf(x,y)\sin(k_mx)\sin(h_ny)dy\,dx.
+\begin{aligned}
+&amp;g_n\\
+&amp;=\frac2a\int_0^ag(x)\sin k_nx\,dx,\\
+&amp;C_n\\
+&amp;=\frac{g_n}{\sinh k_nb}.
+\end{aligned}
 $$
-因 $-\Delta(X_mY_n)=(k_m^2+h_n^2)X_mY_n$，各模态直接给 $u_{mn}=f_{mn}/(k_m^2+h_n^2)$。这里右端写成 $-\Delta u=f$，若题给 $\Delta u=f$，应先改对应符号。平移矩形的坐标时，源项也同步换元。</p>
-<!-- BANK-13:START -->
+因此
+$$
+u=\sum_{n\ge1}g_n\frac{\sinh k_ny}{\sinh k_nb}\sin k_nx.
+$$
+代顶边比值为1，代底边分子为0；对 $x$ 求两次乘 $-k_n^2$，对 $y$ 求两次乘 $+k_n^2$，在Laplace方程中相消。</p>
+<p>例如 $g(x)=\sin(\pi x/a)$，只有第一项，解就是 $[\sinh(\pi y/a)/\sinh(\pi b/a)]\sin(\pi x/a)$。</p>
+<h3>3. 绝热边界：先保留平均温度这一项</h3>
+<p>若 $y=0,b$ 给 $u_y=0$，$y$ 本征函数用 $\cos(n\pi y/b)$，包括 $n=0$ 的常数。因为 $n=0$ 时 $Y=1$，对应另一方向 $X''=0$，所以承接左右平均值的是直线，而非双曲函数比值。教材题5同时需要这个平均项和 $n\ge1$ 的余弦项。</p>
 <h4>教材第十三章·题5：上下绝热的矩形稳态</h4>
 <p><strong>原题。</strong> 求解 $u_{xx}+u_{yy}=0$，$u(0,y)=u_0$，$u(a,y)=u_0[3(y/b)^2-2(y/b)^3]$，$u_y(x,0)=u_y(x,b)=0$，其中 $b$ 为已知常数。</p>
 <details class="answer"><summary>完整解析</summary>
@@ -183,6 +202,16 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-5">本题原页与全章题册</a>。</p>
+<h3>4. 内部有源且四边0：源也作双正弦展开</h3>
+<p>令 $X_{mn}=\sin(m\pi x/a)\sin(n\pi y/b)$，记 $k_m=m\pi/a,h_n=n\pi/b$。两次求二阶导给
+$$
+-\Delta X_{mn}=(k_m^2+h_n^2)X_{mn}.
+$$
+源写成 $f=\sum f_{mn}X_{mn}$，解写成 $u=\sum U_{mn}X_{mn}$；代入 $-\Delta u=f$，同一形状的系数满足 $(k_m^2+h_n^2)U_{mn}=f_{mn}$。其中
+$$
+f_{mn}=\frac4{ab}\int_0^a\int_0^b f(x,y)X_{mn}\,dy\,dx.
+$$
+分母 $ab/4$ 来自两个正弦模方的乘积。最后 $U_{mn}=f_{mn}/(k_m^2+h_n^2)$。题给 $\Delta u=f$ 时源要先取负；平移坐标时源和边界同步平移。</p>
 <h4>教材第十三章·题7：矩形Poisson问题</h4>
 <p><strong>原题。</strong> 在矩形 $0\le x\le a,-b/2\le y\le b/2$ 中求解：(1) $\nabla^2u=-2$；(2) $\nabla^2u=-x^2y$；两题均有 $u|_{x=0,a}=u|_{y=\pm b/2}=0$。</p>
 <details class="answer"><summary>逐分问解析</summary>
@@ -207,12 +236,13 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-7">本题原页与全章题册</a>。</p>
-<!-- BANK-13:END -->
-
-<h3>本课回想</h3>
-<p>两条齐次边界选正弦或余弦；另一方向解双曲式；非齐次边界投影定系数。Neumann边界保留零模态；Poisson双展开除以本征值之和。</p>
+<h3>5. 四边非零时，分别承担再相加</h3>
+<p>线性性允许分成顶边非零、底边非零、左边非零、右边非零四个子问题。每份只承担自己那条边，其余边0；解完相加。角点两条边给值不同，须说明不能连续到该角点，保持原题数据并在开边、内部讨论。</p>
+<h3>学后短回想</h3>
+<p>画域标四边 → 找一对齐次边界选本征函数 → 另一方向解双曲/线性式 → 非零边界投影。零导数条件带常数模态。有源四边0时，双展开后除本征值之和。</p>
 <h3>来源依据</h3>
 <p>教材§13.3书页208—212，联系§13.6末段四边叠加；教材题5、7原题与完整系数附在相应部分。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-3">第40课：多于两个自变量的分离变量</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第38—39课；教材§13.4。</p>
 <p><a id="route-40"></a></p>
@@ -222,25 +252,41 @@ $$
 <p><strong>教材题目对应：</strong> 第13章题4。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 每个独立方向分别完成一个本征问题</h3>
-<p>矩形膜 $0&lt;x&lt;a,0&lt;y&lt;b$ 的波动方程为 $u_{tt}=c^2(u_{xx}+u_{yy})$，四周固定。设 $u=X(x)Y(y)T(t)$，除以乘积后有 $T''/(c^2T)=X''/X+Y''/Y$。分别取 $X''/X=-\lambda,Y''/Y=-\mu$，得到三个常微分方程：
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 方形膜为什么需要两个下标</h3>
+<p>弦只有一个空间方向；矩形膜有 $x,y$ 两个方向。四周固定时，取一个候选形状 $X_m(x)Y_n(y)=\sin(m\pi x/a)\sin(n\pi y/b)$，代在四边分别有一个正弦因子为0。$m$ 决定横向起伏，$n$ 决定纵向起伏，两者独立选择。</p>
+<img src="媒体库/初学40-矩形膜两方向.png" alt="初学40-矩形膜两方向" loading="lazy">
+
+<p>同一矩形内标出 $(m,n)=(1,1)$ 与 $(2,1)$；红色虚线是第二种形状的内部节点线 $x=a/2$。四条蓝边固定，两方向分别筛选允许波数。</p>
+<h3>2. 代入分离变量，频率中的平方为什么相加</h3>
+<p>矩形膜方程 $u_{tt}=c^2(u_{xx}+u_{yy})$。设 $u=XYT$，除乘积得到
 $$
-X''+\lambda X=0,\quad Y''+\mu Y=0,\quad
-T''+c^2(\lambda+\mu)T=0.
+\frac{T''}{c^2T}=\frac{X''}X+\frac{Y''}Y.
 $$
-边界分别给 $X_m=\sin(m\pi x/a)$、$Y_n=\sin(n\pi y/b)$，所以频率
+让 $x$ 改变而 $y,t$ 固定，$X''/X$ 必为常数，记 $-\lambda$；同理 $Y''/Y=-\mu$。因此
 $$
-\Omega_{mn}=c\sqrt{(m\pi/a)^2+(n\pi/b)^2}.
+\begin{aligned}
+X''+\lambda X&amp;=0,\\
+Y''+\mu Y&amp;=0,\\
+T''+c^2(\lambda+\mu)T&amp;=0.
+\end{aligned}
+$$</p>
+<p>固定边界给 $\lambda_m=(m\pi/a)^2,\mu_n=(n\pi/b)^2$。所以
 $$
-空间模态有两个下标，每个方向各一个；不同下标可能碰巧得到相同频率，仍是不同空间形状。</p>
-<h3>2. 两个方向的正交投影怎样连续进行</h3>
-<p>初位移 $\varphi(x,y)$ 写成 $\sum A_{mn}X_mY_n$。两边乘 $X_rY_s$ 对矩形积分，先用 $x$ 正交关系留下 $m=r$，再用 $y$ 正交关系留下 $n=s$；归一化乘积为 $(a/2)(b/2)=ab/4$，故
+\Omega_{mn}=c\sqrt{\lambda_m+\mu_n}.
+$$
+每对下标都有一个时间振子；不同形状有时频率相同，仍保留不同下标。记时间系数
+$$
+q_{mn}(t)=A_{mn}\cos\Omega_{mn}t+B_{mn}\sin\Omega_{mn}t,
+$$
+一般解为 $u=\sum_{m,n}q_{mn}(t)X_m(x)Y_n(y)$。</p>
+<h3>3. 连做两次正交投影</h3>
+<p>初位移 $\varphi=\sum A_{mn}X_mY_n$。两边乘 $X_rY_s$ 积分，先对 $x$ 用正交关系，只剩 $m=r$；再对 $y$ 用一次，只剩 $n=s$。留下 $A_{rs}(a/2)(b/2)$，所以
 $$
 A_{mn}=\frac4{ab}\int_0^a\int_0^b\varphi(x,y)X_mY_n\,dy\,dx.
 $$
-初速度系数同样投影后除 $\Omega_{mn}$。若 $\varphi=P(x)Q(y)$，二重积分可拆成两个一重积分，能减少运算；若不能分离，保留二重积分计算。</p>
-<h3>3. 三维热方程的对应形式</h3>
-<p>长方体三组对边均为0，取 $\sin(m\pi x/a)\sin(n\pi y/b)\sin(p\pi z/c)$。空间本征值为三项平方之和，热方程的时间因子为 $e^{-\kappa\lambda_{mnp}t}$，初温投影归一化系数是 $8/(abc)$。这来自三次使用一维正交关系，结构与二维一致。</p>
+初速度先投影得到 $\Omega_{mn}B_{mn}$，再除频率。初形若为 $P(x)Q(y)$，二重积分可分成两个一重积分。教材题4正是这种结构。</p>
 <!-- BANK-13:START -->
 <h4>教材第十三章·题4：方形膜的横振动</h4>
 <p><strong>原题。</strong> 一均匀各向同性的弹性薄膜，$0\le x\le l,0\le y\le l$，四周夹紧，初始位移为 $Axy(l-x)(l-y)$，初始速度为0。求解膜的横振动。</p>
@@ -260,10 +306,23 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-4">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h3>本课回想</h3>
-<p>每个方向单独按边界找本征函数→空间本征值相加→时间方程→按全部空间变量投影。波动频率取平方根，热衰减率直接用本征值。教材第十三章题4是方形膜的完整训练。</p>
+<h3>4. 教材§13.4的绝热矩形：零模态也在双重和里</h3>
+<p>热方程 $u_t=\kappa(u_{xx}+u_{yy})$，四边绝热，给 $u_x=0$、$u_y=0$。因此空间基底改为 $\cos(m\pi x/a)\cos(n\pi y/b)$，$m,n=0,1,\ldots$。时间因子为 $e^{-\kappa\lambda_{mn}t}$，其中 $\lambda_{mn}=(m\pi/a)^2+(n\pi/b)^2$。</p>
+<p>投影仍用“积分除模方”。现在记余弦形状为 $\widetilde X_m(x)=\cos(m\pi x/a)$、$\widetilde Y_n(y)=\cos(n\pi y/b)$。$x$ 方向 $m=0$ 的模方为 $a$，$m&gt;0$ 为 $a/2$；$y$ 同理。因此系数
+$$
+\begin{aligned}
+C_{mn}&amp;=\frac{d_md_n}{ab}I_{mn},\\
+I_{mn}&amp;=\int_0^a\int_0^b\varphi(x,y)\\
+&amp;\quad\cdot\widetilde X_m(x)\widetilde Y_n(y)\,dy\,dx.
+\end{aligned}
+$$
+$d_0=1$、$d_j=2$（$j&gt;0$）。$(0,0)$ 项是初温平均值，时间因子为1，其余都衰减；无源绝热介质最后趋向平均温度，符合总热量守恒。</p>
+<p>三维零温边界长方体同理用三个正弦相乘，本征值为三项平方之和，投影系数 $8/(abc)$。热方程直接用本征值作衰减率，波动方程用其平方根乘波速作频率。</p>
+<h3>学后短回想</h3>
+<p>每个空间方向按自己的边界独立选形状 → 本征值相加 → 时间方程 → 各空间方向逐次投影。零值边用正弦，零导数边用余弦并保留0下标；归一化按各因子的实际模方相乘。</p>
 <h3>来源依据</h3>
 <p>教材§13.4书页212—214；本课先解释多重指标与归一化，再附原题投影计算。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-4">第41课：受迫振动与模态响应</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第32、38课；教材§13.5。</p>
 <p><a id="route-41"></a></p>
@@ -273,32 +332,35 @@ $$
 <p><strong>教材题目对应：</strong> 第13章题6，并为题8提供时间响应。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 右端也用相同的空间模态展开</h3>
-<p>两端固定弦满足 $u_{tt}-a^2u_{xx}=f(x,t)$。这里 $f$ 是方程已经除以线密度后的加速度源。若题给单位长度力 $q$，先写 $f=q/\mu$。</p>
-<p>取 $u=\sum q_n(t)\sin(k_nx)$，源项也展开为 $f=\sum f_n(t)\sin(k_nx)$，其中 $k_n=n\pi/l$，$f_n=(2/l)\int_0^lf(x,t)\sin(k_nx)dx$。代入并用正交投影，得到
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 先让外力只推一种形状，看会得到什么</h3>
+<p>两端固定弦受源 $f(x,t)=F(t)\sin(\pi x/l)$，方程 $u_{tt}-a^2u_{xx}=f$。试解 $u=q(t)\sin(\pi x/l)$，代入得
 $$
-q_n''+\Omega_n^2q_n=f_n(t),\qquad \Omega_n=ak_n.
+q''+\Omega_1^2q=F(t),\qquad\Omega_1=a\pi/l.
 $$
-空间问题仍由固定端决定，外力改变每个模态的时间响应。</p>
-<h3>2. 一般时间响应保留卷积</h3>
-<p>若初位移、初速度的投影为 $\varphi_n,\psi_n$，第32课的初值核给
+它是一个受迫振子。一般空间外力可以分解成所有允许正弦，每一份各推自己的振子；这就是本课的方法。</p>
+<h3>2. 把未知位移与源投影到同一组形状</h3>
+<p>取 $X_n=\sin(k_nx)$、$k_n=n\pi/l$，写 $u=\sum q_n(t)X_n$。将源也展开，系数为
 $$
-q_n=\varphi_n\cos\Omega_nt+\frac{\psi_n}{\Omega_n}\sin\Omega_nt
-+\int_0^t\frac{\sin[\Omega_n(t-\tau)]}{\Omega_n}f_n(\tau)d\tau.
+f_n(t)=\frac2l\int_0^lf(x,t)X_n(x)dx.
 $$
-题给任意时间外力时，这个积分表示就是完整解；若给具体常数或正弦，还要把积分算完。</p>
-<h3>3. 常力、周期力与共振各算一次</h3>
-<p>零初值、常力 $f_n=F_n$，积分得到 $q_n=F_n(1-\cos\Omega_nt)/\Omega_n^2$。</p>
-<p>零初值、$f_n=F_n\sin\omega t$，非共振时
+代入方程，$u_{xx}=-\sum k_n^2q_nX_n$，所以每项满足
 $$
-q_n=\frac{F_n}{\Omega_n^2-\omega^2}
-\left(\sin\omega t-\frac\omega{\Omega_n}\sin\Omega_nt\right).
+q_n''+\Omega_n^2q_n=f_n(t),\qquad\Omega_n=ak_n.
 $$
-第一项是同频特解，第二项调整初速度为0。若 $\omega=\Omega_n$，分母为0，要回到卷积或取极限，得到
+初位移和初速度分别投影为 $q_n(0)=\varphi_n,q_n'(0)=\psi_n$。若题给单位长度力 $Q$，先除线密度，令 $f=Q/\mu$ 再投影。</p>
+<p>第32课Green核直接给
 $$
-q_n=\frac{F_n}{2\Omega_n^2}(\sin\Omega_nt-\Omega_nt\cos\Omega_nt).
+\begin{aligned}
+&amp;q_n\\
+&amp;=\varphi_n\cos\Omega_nt+\frac{\psi_n}{\Omega_n}\sin\Omega_nt\\
+&amp;\quad+\int_0^t\frac{\sin\Omega_n(t-\tau)}{\Omega_n}f_n(\tau)d\tau.
+\end{aligned}
 $$
-含 $t$ 的增长项体现无阻尼模型的共振；若外力在该模态的投影 $F_n=0$，即使频率相等也不激发该模态。</p>
+前两项满足初值，积分项是外力的零初值响应。任意时间源可保留此式；具体常力、正弦则继续算。</p>
+<h3>3. 常力与共振：把初值修正也算进去</h3>
+<p>零初值、$f_n=F_n$ 时，积分 $\int_0^t\sin\Omega_n(t-\tau)d\tau/\Omega_n=(1-\cos\Omega_nt)/\Omega_n^2$，故 $q_n=F_n(1-\cos\Omega_nt)/\Omega_n^2$。</p>
 <!-- BANK-13:START -->
 <h4>教材第十三章·题6：固定弦受恒定分布外力</h4>
 <p><strong>原题。</strong> 求解 $u_{tt}-a^2u_{xx}=bx(l-x)$，$u(0,t)=u(l,t)=0$，$u(x,0)=u_t(x,0)=0$。</p>
@@ -316,12 +378,25 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-6">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h3>4. 边界外力先转换成齐次边界</h3>
-<p>本课的正弦基底预设两端固定。若右端直接给端力或端位移，先用下一课的辅助函数承接边界，再对余下未知量投影；原来的初值也需相应改变。端力与体力的单位、施加位置不同，不能直接放进同一个 $f_n$ 而省去边界转换。</p>
-<h3>本课回想</h3>
-<p>源项投影→每模态初值方程→卷积或明确母式→共振单独取极限→检查全部初值与边界。教材第十三章题6为常分布力，题8为端部周期力。</p>
+<p>零初值、$f_n=F_n\sin\omega t$，非共振先取同频特解 $q_p=F_n\sin\omega t/(\Omega_n^2-\omega^2)$。它初位移0，但初速度为 $F_n\omega/(\Omega_n^2-\omega^2)$，所以加齐次正弦项抵消它，得到
+$$
+q_n=\frac{F_n}{\Omega_n^2-\omega^2}
+\left(\sin\omega t-\frac\omega{\Omega_n}\sin\Omega_nt\right).
+$$
+若 $\omega=\Omega_n$，回到卷积积分或取极限，得到
+$$
+q_n=\frac{F_n}{2\Omega_n^2}
+(\sin\Omega_nt-\Omega_nt\cos\Omega_nt).
+$$
+含 $t$ 的增长项表现无阻尼共振。外力对该形状的投影若为0，就不会激发这个模态，频率相同还需同时有非零投影。</p>
+<h3>4. 教材的另一条路，以及边界外力</h3>
+<p>教材也允许先找同时满足非齐次方程和齐次边界的特解 $v$，再令 $w=u-v$：$w$ 满足齐次方程，初位移、初速度改为 $\varphi-v(x,0)$、$\psi-v_t(x,0)$。这与上面的逐模态求特解再调整初值相通。</p>
+<p>若力施加在端点，先按端力写边界条件；本课正弦预设两端固定，需先按第42课齐次化边界，再投影新方程。端力与体分布力分别处理。</p>
+<h3>学后短回想</h3>
+<p>源与解用同一空间基底 → 源投影 → 逐模态受迫振子 → 满足全部初值 → 叠加。正弦特解还要加齐次项调初速度；共振零分母另求极限。端外力先转换边界。</p>
 <h3>来源依据</h3>
 <p>教材§13.5书页214—220，初值Green核按第十章联系；常力与周期力的公式均包含初值修正。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-5">第42课：非齐次边界条件的齐次化</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第33、38—41课；教材§13.6。</p>
 <p><a id="route-42"></a></p>
@@ -331,41 +406,47 @@ $$
 <p><strong>教材题目对应：</strong> 第13章题8—11。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 先让一个简单函数承担端点值</h3>
-<p>若 $u(0,t)=A(t),u(l,t)=B(t)$，选
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 两端温度非零，为什么原来的正弦不能直接承担</h3>
+<p>正弦 $\sin(n\pi x/l)$ 在两端永远为0，它们的和要承担非零端值，需要先做转换。设 $u(0,t)=A(t),u(l,t)=B(t)$，选择连接两端的直线
 $$
-g(x,t)=(1-x/l)A(t)+(x/l)B(t),\qquad u=g+w.
+g(x,t)=(1-x/l)A(t)+(x/l)B(t).
 $$
-代 $x=0,l$，可见 $g$ 恰好承担原端点值，因此 $w(0,t)=w(l,t)=0$。$g$ 选择不唯一，选容易求导且满足边界的形式即可。</p>
-<p>对热方程 $u_t-\kappa u_{xx}=f$，代入后把 $g$ 的项移到右边：
-$$
-w_t-\kappa w_{xx}=f-g_t+\kappa g_{xx},\qquad
-w(x,0)=\varphi(x)-g(x,0).
-$$
-对波动方程则为
-$$
-w_{tt}-a^2w_{xx}=f-g_{tt}+a^2g_{xx},\quad
-w(x,0)=\varphi-g(x,0),\quad w_t(x,0)=\psi-g_t(x,0).
-$$
-边界、方程和初值是同一次变量替换的三个结果，逐项写出后再解。</p>
+代左端得 $A(t)$，代右端得 $B(t)$。令 $u=g+w$，从两个边界等式相减，得到 $w(0,t)=w(l,t)=0$。现在才能对 $w$ 使用零端值基底。</p>
 <img src="媒体库/逐步42-辅助函数与齐次边界.png" alt="逐步42-辅助函数与齐次边界" loading="lazy">
 
-<p>图取一个固定时刻的端值A=1、B=2；灰线g承接两端，橙线w两端为0，绿线为二者相加。纵坐标只示函数值，时间变化仍须在方程和初值中计算。</p>
-<h3>2. 端力边界怎样选辅助函数</h3>
-<p>杆左端固定、右端 $ESu_x(l,t)=F(t)$，可选 $g=xF(t)/(ES)$。它在左端为0，在右端导数为 $F/(ES)$。余下 $w$ 满足 $w(0,t)=w_x(l,t)=0$，因此采用混合本征函数 $\sin[(n+1/2)\pi x/l]$。</p>
-<p>原初速度若为0，$w_t(x,0)=-xF'(0)/(ES)$，即使 $F(0)=0$ 也可能非零。教材题8中的 $F=A\sin\omega t$ 就会产生这个初速度修正。</p>
-<h3>3. 热方程的一个指数输入，先把时间系数算完</h3>
-<p>投影后若有 $w_n'+\lambda_nw_n=\nu H_ne^{-\nu t}$、$w_n(0)=-H_n$，乘 $e^{\lambda_nt}$，得
+<p>灰线 $g$ 负责两端值，橙线 $w$ 两端为0，绿线为它们的和。图是某一固定时刻；时间导数还要回到方程中计算。</p>
+<h3>2. 同一次替换，方程与初值要一起改</h3>
+<p>热方程原式 $u_t-\kappa u_{xx}=f$，把 $g+w$ 全部代入：
 $$
-e^{\lambda_nt}w_n(t)+H_n
-=\nu H_n\int_0^te^{(\lambda_n-\nu)\tau}d\tau.
+g_t+w_t-\kappa(g_{xx}+w_{xx})=f.
 $$
-当 $\lambda_n\ne\nu$，积分为 $[e^{(\lambda_n-\nu)t}-1]/(\lambda_n-\nu)$，整理后
+把已知 $g$ 的项移右边，得
 $$
-w_n=H_n\frac{\nu e^{-\nu t}-\lambda_ne^{-\lambda_nt}}{\lambda_n-\nu}.
+\begin{aligned}
+&amp;w_t-\kappa w_{xx}\\
+&amp;=f-g_t+\kappa g_{xx},\\
+&amp;w(x,0)\\
+&amp;=\varphi(x)-g(x,0).
+\end{aligned}
 $$
-当两者相等，原积分直接为 $t$，得到 $w_n=H_n(\lambda_nt-1)e^{-\lambda_nt}$。原题参数与某模态重合时据此处理，完整解始终是 $u=g+\sum w_nX_n$。</p>
-<!-- BANK-13:START -->
+波动方程完全同样逐项代：
+$$
+w_{tt}-a^2w_{xx}=f-g_{tt}+a^2g_{xx},
+$$
+$$
+\begin{aligned}
+&amp;w(x,0)\\
+&amp;=\varphi-g(x,0),\\
+&amp;w_t(x,0)\\
+&amp;=\psi-g_t(x,0).
+\end{aligned}
+$$
+先写这三类数据，再选基底求 $w$，最后加回 $g$。$g$ 可选得更巧，只需满足原边界且便于求导；若还满足原方程，剩下源项会更简单，教材题9就是这种做法。</p>
+<h3>3. 端力给导数时，辅助函数也按导数来选</h3>
+<p>杆左端固定，右端 $ESu_x(l,t)=F(t)$，选择 $g=xF(t)/(ES)$。它左端0、右端导数恰为 $F/(ES)$，于是 $w$ 左端0、右端导数0。空间形状用混合端的 $\sin[(n+1/2)\pi x/l]$。</p>
+<p>例 $F(t)=A\sin\omega t$，$g_t(x,0)=A\omega x/(ES)$。即使原初速度为0，新初速度仍是 $-A\omega x/(ES)$。新方程右端为 $-g_{tt}=A\omega^2x\sin\omega t/(ES)$，两项都要保留。</p>
 <h4>教材第十三章·题8：端部周期拉力</h4>
 <p><strong>原题。</strong> 一细长杆，$x=0$ 端固定，$x=l$ 端受周期力 $A\sin\omega t$ 作用。设初位移和初速度均为0，求解此杆的纵振动问题。</p>
 <details class="answer"><summary>完整解析，含共振</summary>
@@ -400,6 +481,26 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-9">本题原页与全章题册</a>。</p>
+<h3>4. 热边界时间变化后，每个系数解一阶方程</h3>
+<p>以 $g=H(x)e^{-\nu t}$ 为例，且 $H''=0$、原无热源，则 $w_t-\kappa w_{xx}=\nu H(x)e^{-\nu t}$。若原初温0，新初温为 $-H$。投影 $H$ 的第 $n$ 系数为 $H_n$，$\lambda_n=\kappa(n\pi/l)^2$，得到
+$$
+\begin{aligned}
+&amp;w_n'+\lambda_nw_n\\
+&amp;=\nu H_ne^{-\nu t},\\
+&amp;w_n(0)\\
+&amp;=-H_n.
+\end{aligned}
+$$
+乘积分因子 $e^{\lambda_nt}$ 后，左边成为 $(e^{\lambda_nt}w_n)'$，从0积分：
+$$
+e^{\lambda_nt}w_n+H_n
+=\nu H_n\int_0^te^{(\lambda_n-\nu)\tau}d\tau.
+$$
+参数不同时积分为 $(e^{(\lambda_n-\nu)t}-1)/(\lambda_n-\nu)$，整理得
+$$
+w_n=H_n\frac{\nu e^{-\nu t}-\lambda_ne^{-\lambda_nt}}{\lambda_n-\nu}.
+$$
+相同时原积分就是 $t$，故 $w_n=H_n(\lambda_nt-1)e^{-\lambda_nt}$。两端各有一个指数时，将两份源与初值响应相加。</p>
 <h4>教材第十三章·题10：端温度作简谐变化</h4>
 <p><strong>原题。</strong> 求解 $u_t-\kappa u_{xx}=0$，$u(0,t)=Ae^{i\omega t},u(l,t)=0,u(x,0)=0$。</p>
 <details class="answer"><summary>完整解析</summary>
@@ -433,13 +534,12 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-11">本题原页与全章题册</a>。</p>
-<!-- BANK-13:END -->
-
-<h3>4. 回代检查与初边角点</h3>
-<p>先把 $x$ 代到各边界，检查 $g$ 承担原数据、$w$ 给0；再令 $t=0$，检查辅助函数与新初值相加恢复原初值；最后用新方程核对源项正负。</p>
-<p>若热题同时给内部初温0、端点在 $t=0$ 后立即非零，初边角点数据不相容。可在 $t&gt;0$ 满足边界，并在内部趋回初值；这不等于存在连续到整个闭区域的经典解。保留原题并写明取值范围，避免擅自改动端点数据。</p>
-<h3>本课回想</h3>
-<p>构造 $g$ 满足原边界→令 $w=u-g$→重写方程与全部初值→按齐次边界选基底→模态求解→最后加回 $g$。教材第十三章题8—11附在下方，参数重合已单列。</p>
+<h3>5. 回代逐项检查，角点按原题解释</h3>
+<p>先代边界，$g$ 给原数据、$w$ 给0；再代 $t=0$，看两者之和是否恢复原初温或初位移、初速度；最后把新源项移回，检查原方程。</p>
+<p>初始内部温度0、端点立即给非零温度，角点数据不相容。可以对 $t&gt;0$ 满足边界，并在空间内部趋回初温；此时不能再要求连续到所有初边角点。原题数据保持，适用范围写清。</p>
+<h3>学后短回想</h3>
+<p>选 $g$ 承担边界 → $w=u-g$ → 改方程、全部初值 → 按新齐次边界选基底 → 投影求时间系数 → 加回 $g$。参数相等回原积分，周期端力记得新初速度，共振单列。</p>
 <h3>来源依据</h3>
 <p>教材§13.6书页220—225；杆端力边界同时对应教师12月2日7—8页，原页移项勘误保留在第33课。各原题的系数计算详见题后解析。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第38课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第38课：作答与不确定处" aria-label="第38课：作答与不确定处的回答与不确定处"></textarea></label><label>第39课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第39课：作答与不确定处" aria-label="第39课：作答与不确定处的回答与不确定处"></textarea></label><label>第40课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第40课：作答与不确定处" aria-label="第40课：作答与不确定处的回答与不确定处"></textarea></label><label>第41课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第41课：作答与不确定处" aria-label="第41课：作答与不确定处的回答与不确定处"></textarea></label><label>第42课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第42课：作答与不确定处" aria-label="第42课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-separation-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 separation 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-separation-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

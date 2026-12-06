@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第37课-传导与稳定方程的定性性质 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-37">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 整线热方程的基本解</a><a href="#section-2">2. 模态直接说明正向衰减与反向不稳定</a><a href="#section-3">3. Laplace方程的平均值与最大值</a><a href="#section-4">本课回想</a><a href="#section-5">来源依据</a></nav></details><h1>第37课：传导与稳定方程的定性性质</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第37课-传导与稳定方程的定性性质 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-37">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先看一根正弦温度分布会怎样变</a><a href="#section-2">2. 一般初温怎样组合：热核把附近温度加权平均</a><a href="#section-3">3. 稳定温度的平均值与极值：不用求解也能判断</a><a href="#section-4">学后短回想</a><a href="#section-5">来源依据</a></nav></details><h1>第37课：传导与稳定方程的定性性质</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第30、34、36课；教材*§12.7—12.8。</p>
 <p><a id="route-37"></a></p>
 <!-- EXAM-FOCUS-37:START -->
@@ -7,17 +7,15 @@
 <p><strong>教材题目对应：</strong> 第13章题12；最大值与热核见本课正文。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 整线热方程的基本解</h2>
-<p>对 $u_t=\kappa u_{xx}$、$\kappa&gt;0$，一个集中单位初温分布扩散后的核为
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 先看一根正弦温度分布会怎样变</h2>
+<p>热方程 $u_t=\kappa u_{xx}$，$\kappa&gt;0$。设初形为 $\sin kx$，试 $u=q(t)\sin kx$，则 $u_t=q'\sin kx$、$u_{xx}=-k^2q\sin kx$。方程给 $q'=-\kappa k^2q$，所以
 $$
-K(x,t)=\frac1{\sqrt{4\pi\kappa t}}e^{-x^2/(4\kappa t)},\quad t&gt;0.
+u=e^{-\kappa k^2t}\sin kx.
 $$
-它的宽度随 $\sqrt{\kappa t}$ 增长，高度随 $t^{-1/2}$ 降低。令 $s=x/\sqrt{4\kappa t}$ 并用高斯积分，可得 $\int_{\mathbb R}Kdx=1$，表示总量守恒。</p>
-<p>直接求导，$K_x=-xK/(2\kappa t)$，$K_{xx}=[x^2/(4\kappa^2t^2)-1/(2\kappa t)]K$；$K_t=[x^2/(4\kappa t^2)-1/(2t)]K$，因此 $K_t=\kappa K_{xx}$。</p>
-<p>初值为 $\varphi$ 时，解为 $u(x,t)=\int K(x-\xi,t)\varphi(\xi)d\xi$，在适当连续、有界或可积条件下，核越来越集中使其恢复初值。任意 $t&gt;0$，高斯尾部在整个实轴非零；这与波动方程的有限影响区间不同，是热模型的定性特征。</p>
-<h2 id="section-2">2. 模态直接说明正向衰减与反向不稳定</h2>
-<p>空间取 $\sin kx$，热方程给时间系数 $q'=-\kappa k^2q$，所以 $q(t)=q(0)e^{-\kappa k^2t}$。高频 $|k|$ 越大，正向衰减越快；若反过来从后时刻恢复初值，需乘 $e^{\kappa k^2t}$，高频误差也被放大。这说明正向热问题的稳定性不自动转移到反向问题。</p>
-<p>加入净增项 $\alpha u$ 后，模态增长率改为 $\alpha-\kappa k^2$；其正负决定增长或衰减，见第十三章题12。</p>
+波数越大，空间起伏越细，衰减越快。若由后时刻反推初值，则要乘 $e^{\kappa k^2t}$，细小高频误差也被放大。这说明反向热问题的稳定性需要单独判断。</p>
+<p>若加源 $\alpha u$，时间增长率成为 $\alpha-\kappa k^2$。其正、负、零分别表示增长、衰减、保持；教材题12用边界允许的最低波数来判断阈值。</p>
 <!-- BANK-13:START -->
 <h3>教材第十三章·题12：扩散与净增项的临界厚度</h3>
 <p><strong>原题。</strong> 当层状铀块的厚度超过一定临界值时，中子浓度将随时间而增高，以致引起铀块爆炸。这就是原子弹爆炸的基本过程。试估计层状铀块的临界厚度。中子浓度满足的偏微分方程见第十一章习题第2题，假定边界条件为齐次的第一类边界条件。</p>
@@ -39,15 +37,50 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-12">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h2 id="section-3">3. Laplace方程的平均值与最大值</h2>
-<p>二维 $\Delta u=0$ 的光滑解为调和函数。第13课解析函数平均值公式分别取实虚部，可得圆心值等于圆周平均：
+<h2 id="section-2">2. 一般初温怎样组合：热核把附近温度加权平均</h2>
+<p>整线热核为
 $$
-u(a)=\frac1{2\pi}\int_0^{2\pi}u(a+Re^{it})dt,
+K(x,t)=\frac1{\sqrt{4\pi\kappa t}}e^{-x^2/(4\kappa t)},\quad t&gt;0.
 $$
-圆盘须完整留在调和区域内。如果内部一点达到全域最大值，圆周上各值都不超过它，平均又等于它，连续性使整圈都取同一值；再借重叠小圆盘及连通性传遍区域。故非常数调和函数不能在内部取得最大或最小值。</p>
-<p>对于有界区域、连续到边界的调和解，最大误差由边界控制。两解的差在边界为0，就处处为0，得到Dirichlet问题唯一性。存在性仍由具体区域上的构造另行处理。</p>
-<h2 id="section-4">本课回想</h2>
-<p>热核总量1、宽度 $\sqrt t$；模态按 $e^{-\kappa k^2t}$ 衰减。稳定场用平均值与最大值判断边界影响，增长模型比较净增率与最低本征值。</p>
+它非负，令 $s=x/\sqrt{4\kappa t}$ 并用高斯积分，得 $\int Kdx=1$。因此 $u(x,t)=\int K(x-\xi,t)\varphi(\xi)d\xi$ 是初温的加权平均。$\xi$ 是最初发出影响的位置，$x$ 是现在观察的位置；核的宽度随 $\sqrt{\kappa t}$ 增大，高度随 $t^{-1/2}$ 下降。</p>
+<p>可直接验方程：
+$$
+\begin{aligned}
+&amp;K_x\\
+&amp;=-\frac{x}{2\kappa t}K,\\
+&amp;K_{xx}\\
+&amp;=\left(\frac{x^2}{4\kappa^2t^2}-\frac1{2\kappa t}\right)K,
+\end{aligned}
+$$
+$$
+K_t=\left(\frac{x^2}{4\kappa t^2}-\frac1{2t}\right)K=\kappa K_{xx}.
+$$
+对连续有界初温等适当条件，$t\downarrow0$ 时核集中在 $x=\xi$ 附近，恢复初值。任意 $t&gt;0$ 的高斯尾部在全轴非零，标准热模型具有瞬时远距离影响；这是模型近似本身的性质。</p>
+<p>时空点热源的因果Green函数为 $g(x,t;\xi,\tau)=\eta(t-\tau)K(x-\xi,t-\tau)$。源发生前为0，之后按同一热核扩散。对有限空间区域、有限时段的光滑无源解，最大最小值由初始面和空间边界控制；证明及唯一性调用见第34课。</p>
+<details class="background"><summary>教材对有限传播修正的说明</summary>
+
+<p>教材加入时间二阶修正，写成 $u_{xx}=u_t/\kappa+u_{tt}/a^2$，即阻尼波型方程。其点源响应含 $\eta(t-\tau-|x-\xi|/a)$，表示影响先等待传播时间 $|x-\xi|/a$；完整Bessel核属于较长拓展。通常热方程是忽略这项后的近似。</p>
+</details>
+
+<h2 id="section-3">3. 稳定温度的平均值与极值：不用求解也能判断</h2>
+<p>在二维 $\Delta u=0$ 的区域内，取完整小圆盘，圆心值等于圆周平均：
+$$
+\begin{aligned}
+&amp;u(x_0,y_0)\\
+&amp;=\frac1{2\pi}\int_0^{2\pi} u(x_0+R\cos\theta,y_0+R\sin\theta)d\theta.
+\end{aligned}
+$$
+这可由解析函数平均值公式取实部得到。三维调和函数则是球面平均，系数为球面积的倒数。</p>
+<p>若域内某点达到全域最大值 $M$，周围圆周的值都至多 $M$，平均又恰为 $M$，连续性强迫整圈等于 $M$；再由相邻小圆和连通性，函数全域恒为 $M$。因此非常数调和函数的最大最小值不能在内部取得。</p>
+<p>有界域上连续到边界的调和解，内部最大误差由边界控制；两解差的边值为0，差即处处0，给Dirichlet唯一性。证明有解仍需第39课等构造。</p>
+<details class="background"><summary>三维调和多项式：用逐项求二阶导检验</summary>
+
+<p>常数和 $x,y,z$ 都调和。二次例 $2z^2-x^2-y^2$ 的Laplacian为 $4-2-2=0$；$xz,yz,xy,x^2-y^2$ 也为0。教材进一步给 $l$ 次齐次调和多项式空间维数 $2l+1$，后续球函数章解释。</p>
+</details>
+
+<h2 id="section-4">学后短回想</h2>
+<p>热模态率 $-\kappa k^2$，有净增时加 $\alpha$；正向衰减、反向放大。热核非负、总量1、宽度 $\sqrt t$。调和函数均值等于中心值，非常数内部无极值；相同边值的差结合极值原理给唯一性。</p>
 <h2 id="section-5">来源依据</h2>
 <p>教材*§12.7—12.8书页198—200，联系§11.5；本课保留考试用的核、模态、平均值与唯一性推理，完整的函数空间理论不作前置。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-37-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 37 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-37-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

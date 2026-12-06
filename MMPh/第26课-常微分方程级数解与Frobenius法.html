@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第26课-常微分方程级数解与Frobenius法 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-26">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先选形式，再算系数</a><a href="#section-2">2. 常点：平移下标就是把同次幂对齐</a><a href="#section-3">3. 正则奇点：最低次幂先决定指标</a><a href="#section-4">4. 两个根怎样决定第二个解</a><a href="#section-5">5. 训练与答案</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第26课：常微分方程级数解与Frobenius法</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第26课-常微分方程级数解与Frobenius法 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-26">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先把幂级数当成待定系数：解 $y''+y=0$</a><a href="#section-2">2. 统一下标：让各项都写成 $x^n$</a><a href="#section-3">3. 正则奇点：为什么多乘一个 $x^r$</a><a href="#section-4">4. 第二个解：实际递推决定是否需要对数</a><a href="#section-5">5. 训练与答案</a><a href="#section-6">学后短回想</a><a href="#section-7">来源依据</a></nav></details><h1>第26课：常微分方程级数解与Frobenius法</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第17课与二阶求导。核心：<a href="知识点/Frobenius级数解.html">Frobenius级数解</a>。</p>
 <p><a id="route-26"></a></p>
 <!-- EXAM-FOCUS-26:START -->
@@ -7,27 +7,36 @@
 <p><strong>教材题目对应：</strong> 第9章题1—3。查题见<a href="第九章教材习题-原题与完整解答.html">第9章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 先选形式，再算系数</h2>
-<p>二阶线性齐次方程写成 $y''+P(x)y'+Q(x)y=0$。线性指 $y,y',y''$ 只以一次出现且互不相乘；齐次指右端为0。一般解需两个线性无关解，乘任意常数后相加；两个系数通常由初值决定。</p>
-<p>在展开中心 $x=0$：$P,Q$ 解析为<strong>常点</strong>，尝试 $y=\sum a_nx^n$；若它们不都解析，但 $xP,x^2Q$ 都解析，则为<strong>正则奇点</strong>，尝试 $y=x^r\sum a_nx^n$、$a_0\ne0$。其他奇点称非正则奇点，本课不强套同一模板。不是看原式是否有 $x^2y''$ 就分类，必须先除到首项系数为1。</p>
-<h2 id="section-2">2. 常点：平移下标就是把同次幂对齐</h2>
-<!-- STEPWISE-26:START -->
-<h3>求导后的求和下标怎样改</h3>
-<p>设 $y=a_0+a_1x+a_2x^2+a_3x^3+\cdots$。逐项求导两次，得 $y''=2a_2+6a_3x+12a_4x^2+\cdots$，写成求和是 $\sum_{k=2}^\infty k(k-1)a_kx^{k-2}$。</p>
-<p>原式 $y$ 按 $x^n$ 排列，为了相加，令 $n=k-2$，即 $k=n+2$。原来的起点 $k=2$ 变成 $n=0$，于是
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 先把幂级数当成待定系数：解 $y''+y=0$</h2>
+<p>设 $y=a_0+a_1x+a_2x^2+a_3x^3+\cdots$。逐项求导两次，$y''=2a_2+6a_3x+12a_4x^2+\cdots$。代入方程，同次幂的系数必须相消：
+$$
+\begin{aligned}
+&amp;2a_2+a_0\\
+&amp;=0,\\
+&amp;6a_3+a_1\\
+&amp;=0,\\
+&amp;12a_4+a_2\\
+&amp;=0,\ldots.
+\end{aligned}
+$$
+依次得 $a_2=-a_0/2,a_3=-a_1/6,a_4=a_0/24$，所以
+$$
+\begin{aligned}
+&amp;y\\
+&amp;=a_0(1-x^2/2!+x^4/4!-\cdots)\\
+&amp;\quad+a_1(x-x^3/3!+\cdots).
+\end{aligned}
+$$
+这是 $a_0\cos x+a_1\sin x$，其中 $a_0=y(0),a_1=y'(0)$。本课要把这种逐项配系数的方法，推广到不认识闭式解的方程。</p>
+<h2 id="section-2">2. 统一下标：让各项都写成 $x^n$</h2>
+<p>$y''=\sum_{k=2}^\infty k(k-1)a_kx^{k-2}$。令 $n=k-2$，则 $k=n+2$，起点 $k=2$ 对应 $n=0$，得到
 $$
 y''=\sum_{n=0}^\infty(n+2)(n+1)a_{n+2}x^n.
 $$
-代入 $y''+y=0$，$x^n$ 的系数为 $(n+2)(n+1)a_{n+2}+a_n$，每个系数都应为0。取 $n=0,1,2,3$，依次得到 $a_2=-a_0/2,a_3=-a_1/6,a_4=a_0/24,a_5=a_1/120$。从而 $y=a_0(1-x^2/2!+x^4/4!-\cdots)+a_1(x-x^3/3!+\cdots)$。教材§9.2的下标变换，是让待比较的各项使用相同幂次。</p>
-<!-- STEPWISE-END -->
-
-
-<p><strong>带练（自编）。</strong> 解 $y''+y=0$。设 $y=\sum_{n\ge0}a_nx^n$，则
-$$
-y''=\sum_{n\ge0}(n+2)(n+1)a_{n+2}x^n.
-$$
-逐次比较得 $a_{n+2}=-a_n/[(n+2)(n+1)]$。偶数项由 $a_0$ 决定，奇数项由 $a_1$ 决定，故 $y=a_0\cos x+a_1\sin x$。两个自由系数与二阶方程一致。若递推只留下一个自由系数，要检查是否漏了一支或提前把指标取死。</p>
-<p>常点系数解析可保证每组 $y(0),y'(0)$ 有唯一局部解析解；其级数至少在系数没有奇点的一定圆盘内有效。保证的半径下界与具体解实际半径可不同。</p>
+因此入口题统一递推为 $a_{n+2}=-a_n/[(n+2)(n+1)]$。偶数由 $a_0$ 决定，奇数由 $a_1$ 决定。</p>
+<p>先将一般方程除成 $y''+P(x)y'+Q(x)y=0$。$P,Q$ 在中心解析，叫常点，可设普通幂级数；定理保证初值给唯一局部解析解。可保证的收敛范围受系数奇点限制，具体某支解可能延伸更远。</p>
 <!-- BANK-9:START -->
 <h3>教材第九章·题1：由两解反求方程</h3>
 <p><strong>原题。</strong> 求二阶线性常微分方程，使其解为：</p>
@@ -84,21 +93,28 @@ $$
 <p><a href="%E7%AC%AC%E4%B9%9D%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch9-2">本题原页与全章题册</a>。</p>
 <!-- BANK-9:END -->
 
-<h2 id="section-3">3. 正则奇点：最低次幂先决定指标</h2>
-<p>写成
+<h2 id="section-3">3. 正则奇点：为什么多乘一个 $x^r$</h2>
+<p>例如 $x^2y''+xy'-y=0$，普通幂级数未必装得下 $1/x$ 这种解。若标准式中的 $xP(x),x^2Q(x)$ 在0解析，0叫正则奇点，改设
 $$
-x^2y''+xp(x)y'+q(x)y=0,\quad
-p(x)=\sum p_kx^k,\ q(x)=\sum q_kx^k,
+y=x^r(a_0+a_1x+\cdots),\qquad a_0\ne0.
 $$
-$p,q$ 在0解析。设 $y=x^r\sum_{n\ge0}a_nx^n$，固定 $x^r$ 所需分支；实轴练习可先取 $x&gt;0$。分别求导后，最低次 $x^r$ 的系数给<strong>指标方程</strong>
+先取 $x&gt;0$ 说明步骤；复平面时要固定 $x^r$ 分支。对 $x^2y''+xp(x)y'+q(x)y=0$，$p,q$ 解析，最低幂 $x^r$ 的系数来自
 $$
-I(r)=r(r-1)+p_0r+q_0=0.
+\begin{aligned}
+&amp;x^2y'':r(r-1)a_0,\\
+&amp;xp y':p_0r a_0,\\
+&amp;qy:q_0a_0.
+\end{aligned}
 $$
-剩下各阶给递推
+系数和为0且 $a_0\ne0$，得到指标方程 $I(r)=r(r-1)+p_0r+q_0=0$。先用它定起始幂，再比较更高次幂求递推。</p>
+<p>若 $p=\sum p_kx^k,q=\sum q_kx^k$，配 $x^{r+n}$ 得
 $$
-I(r+n)a_n=-\sum_{k=1}^n[p_k(r+n-k)+q_k]a_{n-k},\quad n\ge1.
+\begin{aligned}
+&amp;I(r+n)a_n\\
+&amp;=-\sum_{k=1}^n[p_k(r+n-k)+q_k]a_{n-k}.
+\end{aligned}
 $$
-不要先除以可能为0的 $I(r+n)$；根差为整数时，恰会在某一步碰到这个问题。</p>
+若某步 $I(r+n)=0$，先查右边能否相容，不能除0。标准式连 $xP,x^2Q$ 都不解析时，是非正则奇点，需其他方法。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第26课-教师2026-11-13原页02.png" alt="第26课-教师2026-11-13原页02" loading="lazy">
@@ -106,22 +122,14 @@ $$
 <p>上方斜线表示把所有幂次统一为同一 $x^{r+n}$，中间框出最低次指标方程，下部讨论 $r+n$ 是否撞上另一指标根。Frobenius译弗罗贝尼乌斯，即正则奇点附近的“幂因子乘幂级数”方法。</p>
 </details>
 
-<h3>指标方程从哪一项产生</h3>
-<p>把所设形式写成 $y=\sum_{n\ge0}a_nx^{r+n}$，$a_0\ne0$。逐项求导后乘回方程中的幂：
+<h2 id="section-4">4. 第二个解：实际递推决定是否需要对数</h2>
+<p>入口例的指标根为 $1,-1$，直接得到 $x,1/x$，虽差整数仍无对数。$x^2y''+xy'=0$ 的指标为重根0，直接积分 $(xy')'=0$ 得 $1,\ln x$ 两支。</p>
+<p>一般根差非整数时可得两支Frobenius解；重根需要对数第二支；正整数根差时，较小根的递推可能受阻，第二支可能含 $y_1\ln x$，是否出现看递推。</p>
+<p>已有一支 $y_1$ 时可降阶：设 $y_2=y_1v$，代入标准方程，已满足方程的 $v$ 项消失，余下 $y_1v''+(2y_1'+Py_1)v'=0$。令 $w=v'$ 解一阶方程，得 $w=Ce^{-\int Pdx}/y_1^2$，所以
 $$
-xy'=\sum_{n\ge0}(r+n)a_nx^{r+n},\qquad
-x^2y''=\sum_{n\ge0}(r+n)(r+n-1)a_nx^{r+n}.
+y_2=y_1\int\frac{e^{-\int Pdx}}{y_1^2}dx.
 $$
-最低次都是 $x^r$。$p(x)$、$q(x)$ 的常数项分别为 $p_0,q_0$，其余含正次幂，因此最低项只能由 $n=0$ 与这两个常数项组成。最低项总系数为 $[r(r-1)+p_0r+q_0]a_0$。方程恒为0且 $a_0\ne0$，便得到指标方程；再把更高各次幂的系数逐个设为0，求后续 $a_n$。</p>
-<h2 id="section-4">4. 两个根怎样决定第二个解</h2>
-<p>若根差非整数，通常可分别按两根得到两支独立Frobenius解。对实根按 $r_1\ge r_2$ 排列：较大根总有一支；根差为正整数时，较小根的递推可能受阻，第二解可能含 $y_1\ln x$，也可能不含。重根时第二独立解需要对数项。</p>
-<p>判断依据是<strong>实际递推是否相容</strong>，不能见整数根差就断言一定有对数。</p>
-<p>例：$x^2y''+xy'-y=0$ 的指标 $r^2-1=0$，虽根差2，但两解直接是 $x,x^{-1}$，无对数。$x^2y''+xy'=0$ 的指标重根0，直接积分 $(xy')'=0$ 得 $y=C_1+C_2\ln x$。</p>
-<p>已有一个解时可用降阶式寻找另一个：
-$$
-y_2=y_1\int\frac{e^{-\int P(x)dx}}{y_1^2}dx,
-$$
-限在 $y_1\ne0$ 的局部区间，所得独立性由Wronskian检查。该式来自设 $y_2=y_1v$ 后消去已满足方程的部分，不是额外猜出的新方程。</p>
+在 $y_1\ne0$ 的局部区间使用，再核对独立性。教材原题要求两幂级数而实际需要对数时，解析中写清这一点。</p>
 <!-- BANK-9:START -->
 <h3>教材第九章·题3：正则奇点与对数第二支</h3>
 <p><strong>原题。</strong> 求下列方程在 $z=0$ 邻域内的两个幂级数解：</p>
@@ -177,8 +185,9 @@ $$
 </ol>
 </details>
 
-<h2 id="section-6">最小记忆包与反馈</h2>
-<p>规范化→判点→设形式→最低次指标→统一下标递推→两支与初值检查。我的指标方程：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-6">学后短回想</h2>
+<p>先除成标准式，判常点/正则奇点；普通幂或 $x^r$乘幂级数 → 求导 → 同次幂对齐 → 最低幂定指标 → 递推定系数。保留两个独立解，整数根差别先猜结论，遇零分母查相容。</p>
 <h2 id="section-7">来源依据</h2>
 <p>教师11月13日1—3页为续讲；教材§9.1—9.3补前段。例9.6原方程题干缺失，未按续算反造题目。本课明确标自编的例题用于补齐可独立学习的递推步骤。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-26-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 26 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-26-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

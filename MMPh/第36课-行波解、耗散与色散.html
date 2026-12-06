@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第36课-行波解、耗散与色散 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-36">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 形状沿什么方向移动</a><a href="#section-2">2. 固定端反射采用奇延拓</a><a href="#section-3">3. 从方程求色散关系</a><a href="#section-4">4. 阻尼如何显示为时间衰减</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第36课：行波解、耗散与色散</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第36课-行波解、耗散与色散 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-36">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 从一个波峰的位置判断传播方向</a><a href="#section-2">2. 半轴固定端怎样让反射自动出现</a><a href="#section-3">3. 耗散与色散，分别看波的幅度和传播速度</a><a href="#section-4">4. 二阶阻尼与另一种色散模型</a><a href="#section-5">学后短回想</a><a href="#section-6">来源依据</a></nav></details><h1>第36课：行波解、耗散与色散</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第33、35课；教材*§12.5—12.6。</p>
 <p><a id="route-36"></a></p>
 <!-- EXAM-FOCUS-36:START -->
@@ -7,14 +7,24 @@
 <p><strong>教材题目对应：</strong> 第12章题4、5；色散按本课平面波代入。查题见<a href="第十二章教材习题-原题与完整解答.html">第12章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 形状沿什么方向移动</h2>
-<p>在 $F(x-at)$ 中，固定一个波形位置，例如令内部自变量等于常数 $c$，得到 $x=at+c$，所以向右移动。$G(x+at)$ 同理向左移动。第33课已逐项推导整线达朗贝尔公式，本课用它处理反射。</p>
-<h2 id="section-2">2. 固定端反射采用奇延拓</h2>
-<p>半轴 $x&gt;0$ 的固定端要求 $u(0,t)=0$。将初位移、初速度都向负轴奇延拓成 $\Phi,\Psi$，再使用
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 从一个波峰的位置判断传播方向</h2>
+<p>设初形在 $x=0$ 有波峰，右行解为 $F(x-at)$。波峰保持内部自变量0，因此 $x-at=0$、$x=at$，时间增大时向右。左行 $G(x+at)$ 的同一位置为 $x=-at$。</p>
+<p>整线达朗贝尔公式在 $(x,t)$ 只使用初始区间 $[x-at,x+at]$ 上的数据，叫依赖区间。初始点 $x_0$ 能影响的地方满足 $|x-x_0|\le at$；这是有限传播速度的具体含义。初始区间两端画出斜率对应 $\pm a$ 的特征线，即可判断影响区和决定区。</p>
+<img src="媒体库/初学36-行波与依赖区间.png" alt="初学36-行波与依赖区间" loading="lazy">
+
+<p>左图记录同一个波形峰随时间右移；右图从目标点往回沿两条特征线落到初始轴，夹住的区间正是公式积分限。</p>
+<h2 id="section-2">2. 半轴固定端怎样让反射自动出现</h2>
+<p>半轴 $x&gt;0$ 的边界要求 $u(0,t)=0$。把初位移、初速度向负轴奇延拓成 $\Phi,\Psi$，即 $\Phi(-x)=-\Phi(x)$、$\Psi(-x)=-\Psi(x)$，再代整线公式
 $$
-u=\frac{\Phi(x-at)+\Phi(x+at)}2+\frac1{2a}\int_{x-at}^{x+at}\Psi(s)ds.
+\begin{aligned}
+&amp;u\\
+&amp;=\tfrac12[\Phi(x-at)+\Phi(x+at)]\\
+&amp;\quad+\tfrac1{2a}\int_{x-at}^{x+at}\Psi(s)ds.
+\end{aligned}
 $$
-$x=0$ 时，两项函数值互消，对称积分也为0，因此自动满足固定端。若采用自由端 $u_x(0,t)=0$，对应地使用偶延拓，求导后是奇函数，从而边界导数为0。有限弦需要继续按两端条件周期延拓或改用模态展开。</p>
+代 $x=0$：奇函数在对称两点的值相消，对称区间的积分也为0，满足固定端。反射波因此反号。自由端 $u_x(0,t)=0$ 用偶延拓，求 $x$ 导数后在0相消。有限弦需兼顾两端，采用相应周期延拓或第38课模态法。</p>
 <!-- BANK-12:START -->
 <h3>教材第十二章·题4：半无界弦的行波法</h3>
 <p><strong>原题。</strong> 用行波法求解 $u_{tt}-a^2u_{xx}=0,x&gt;0,t&gt;0$，$u(0,t)=0$，$u(x,0)=\varphi(x),u_t(x,0)=\psi(x)$，$x\ge0$。</p>
@@ -47,13 +57,38 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch12-5">本题原页与全章题册</a>。</p>
 <!-- BANK-12:END -->
 
-<h2 id="section-3">3. 从方程求色散关系</h2>
-<p>试取平面波 $u=e^{i(kx-\omega t)}$，则 $u_t=-i\omega u,u_{tt}=-\omega^2u,u_{xx}=-k^2u$。代入波动方程得 $\omega^2=a^2k^2$，称色散关系。选正向传播支 $\omega=ak$，相速度 $v_p=\omega/k=a$，波包群速度 $v_g=d\omega/dk=a$。</p>
-<p>若方程为 $u_{tt}-a^2u_{xx}+\omega_0^2u=0$，则 $\omega=\sqrt{a^2k^2+\omega_0^2}$，$v_p=\omega/k,v_g=a^2k/\omega$ 随 $k$ 改变，组成波包的各频率传播情况不同，称为色散。</p>
-<h2 id="section-4">4. 阻尼如何显示为时间衰减</h2>
-<p>对 $u_{tt}+2\beta u_t-a^2u_{xx}=0$，固定空间波数后，时间系数满足 $q''+2\beta q'+a^2k^2q=0$，根为 $-\beta\pm\sqrt{\beta^2-a^2k^2}$。振荡情形带 $e^{-\beta t}$ 包络，体现耗散；当根变为实数时，需用相应两个实指数。用复频率时，先写清时间指数约定，才能判定虚部的衰减方向。</p>
-<h2 id="section-5">本课回想</h2>
-<p>行波方向让自变量保持常数；固定端奇延拓，自由端偶延拓。色散关系由平面波代入方程得到；相速度与群速度分别是 $\omega/k$ 和导数。第十二章题4—5是行波法与变系数换元的原题。</p>
+<h2 id="section-3">3. 耗散与色散，分别看波的幅度和传播速度</h2>
+<p>先把 $u=e^{i(kx-\omega t)}$ 代入方程。空间一次导数乘 $ik$，时间一次乘 $-i\omega$，二次各平方。这给波数 $k$ 与角频率 $\omega$ 的关系，叫色散关系。</p>
+<p>普通波动方程得 $\omega^2=a^2k^2$；选右行支 $\omega=ak$，所有波数相速 $v_p=\omega/k=a$，群速 $v_g=d\omega/dk=a$。</p>
+<p>按教材§12.6的一阶右行方程添加扩散项：$u_t+au_x=\alpha u_{xx}$，$\alpha&gt;0$。代入得 $-i\omega+iak=-\alpha k^2$，即
+$$
+\omega=ak-i\alpha k^2,\qquad
+u=e^{ik(x-at)}e^{-\alpha k^2t}.
+$$
+幅度衰减，且高波数衰减更快，说明耗散并使波形改变。扩散修正还使局部扰动具有空间尾部；普通有限传播区间的结论应留给未加扩散项的波动方程。</p>
+<p>再按教材加三阶项 $u_t+au_x+\beta u_{xxx}=0$。因 $(ik)^3=-ik^3$，得到
+$$
+\begin{aligned}
+&amp;\omega\\
+&amp;=ak-\beta k^3,\\
+&amp;v_p\\
+&amp;=a-\beta k^2,\\
+&amp;v_g\\
+&amp;=a-3\beta k^2.
+\end{aligned}
+$$
+不同波数的相位速度不同，波包随传播改变形状，体现色散。群速度是在相应窄带波包近似下描述包络的速度。</p>
+<h2 id="section-4">4. 二阶阻尼与另一种色散模型</h2>
+<p>对 $u_{tt}+2\gamma u_t-a^2u_{xx}=0$，取空间因子 $e^{ikx}$，时间因子 $q$ 满足 $q''+2\gamma q'+a^2k^2q=0$。特征根 $-\gamma\pm\sqrt{\gamma^2-a^2k^2}$；欠阻尼时为 $e^{-\gamma t}$ 乘振荡，临界时加 $t$ 因子，过阻尼时两实指数。</p>
+<p>对 $u_{tt}-a^2u_{xx}+\omega_0^2u=0$，正频支 $\omega=\sqrt{a^2k^2+\omega_0^2}$，故相速 $\omega/k$、群速 $a^2k/\omega$ 也随波数变。</p>
+<details class="background"><summary>教材非线性补充：幅度也影响传播</summary>
+
+<p>教材还举 $u_t+a(1+\gamma u)u_x=0$。可局部隐式表示为 $u=F(x-a(1+\gamma u)t)$；此时速度随 $u$ 而变，不能任意叠加解。适用到特征线交叉等失去光滑性之前。</p>
+</details>
+
+<h2 id="section-5">学后短回想</h2>
+<p>传播方向固定内部自变量；半轴固定端奇延拓、自由端偶延拓。依赖区间从达朗贝尔公式读。色散关系逐项代指数；幅度衰减看耗散，$\omega/k$ 随波数变化看色散，群速求导。时间指数约定先写清。</p>
 <h2 id="section-6">来源依据</h2>
 <p>教材*§12.5—12.6书页194—198；教师12月2日1—3页支持行波通解，色散与耗散的系统部分由教材补齐。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-36-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 36 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-36-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

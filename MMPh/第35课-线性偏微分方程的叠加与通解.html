@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第35课-线性偏微分方程的叠加与通解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-35">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 线性与叠加先落到一个等式</a><a href="#section-2">2. 一次因子沿哪个方向保持不变</a><a href="#section-3">3. 重复因子为何会多出一个乘子</a><a href="#section-4">4. 椭圆型的复特征变量如何理解</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第35课：线性偏微分方程的叠加与通解</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第35课-线性偏微分方程的叠加与通解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-35">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 叠加为什么能用：先代入两个函数</a><a href="#section-2">2. 用教材题1(1)把通解求出来</a><a href="#section-3">3. 重复因子：一个方向要积分两次</a><a href="#section-4">4. 变系数和椭圆型：先换成会解的形式</a><a href="#section-5">学后短回想</a><a href="#section-6">来源依据</a></nav></details><h1>第35课：线性偏微分方程的叠加与通解</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：偏导与第31课；教材*§12.1—12.4。</p>
 <p><a id="route-35"></a></p>
 <!-- EXAM-FOCUS-35:START -->
@@ -7,12 +7,22 @@
 <p><strong>教材题目对应：</strong> 第12章题1—3。查题见<a href="第十二章教材习题-原题与完整解答.html">第12章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 线性与叠加先落到一个等式</h2>
-<p>记 $L[u]$ 为方程左边的微分运算。若 $L[Au+Bv]=AL[u]+BL[v]$，其中 $A,B$ 为常数，就称它是线性算子。例如 $L[u]=u_{xx}-a^2u_{tt}$ 满足这条等式；$u^2,u_xu_y$ 这类项一般破坏线性。</p>
-<p>若 $L[u]=0$，两个解的线性组合仍为解。若 $L[u]=f$，则通解写为“一个特解＋齐次方程的通解”，因为 $L[u-u_p]=f-f=0$。两个同一非齐次方程的解相加通常给右端 $2f$，所以计算时先明确右端。</p>
-<h2 id="section-2">2. 一次因子沿哪个方向保持不变</h2>
-<p>方程 $(\partial_x-c\partial_y)u=0$，试令 $u=F(y+cx)$。链式法则给 $u_x=cF',u_y=F'$，两项相消。坐标 $\eta=y+cx$ 就沿特征线保持不变。</p>
-<p>对教材题1(1)，算子可分解为 $(\partial_x-3\partial_y)(\partial_x+\partial_y)$，因此分别得到 $F(y+3x),G(y-x)$。更完整地取 $\xi=y+3x,\eta=y-x$，坐标变换可逆，方程化为一个非零常数乘 $u_{\xi\eta}=0$；先对一变量积分，再对另一变量积分，得到 $u=F(\xi)+G(\eta)$。</p>
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 叠加为什么能用：先代入两个函数</h2>
+<p>以 $L[u]=u_{xx}-u_{yy}$ 为例。对 $u=AF+BG$ 求导，常数 $A,B$ 可提出，故 $L[AF+BG]=AL[F]+BL[G]$。具有这一性质的微分运算叫线性算子。若 $F,G$ 都使右边为0，它们的任意线性组合仍是齐次方程的解。</p>
+<p>非齐次方程 $L[u]=f$，先找一个特解 $u_p$，再解 $L[v]=0$，则 $u=u_p+v$。因为相减后右端 $f-f=0$。若两个解对应不同源 $f_1,f_2$，其线性组合的源为 $Af_1+Bf_2$；边界和初值也要按同样组合处理。</p>
+<h2 id="section-2">2. 用教材题1(1)把通解求出来</h2>
+<p>原式 $u_{xx}-2u_{xy}-3u_{yy}=0$。先像分解二次多项式一样写成
+$$
+(\partial_x-3\partial_y)(\partial_x+\partial_y)u=0.
+$$
+对 $F(y+3x)$，链式法则给 $\partial_xF=3F'$、$\partial_yF=F'$，故第一个因子使它为0。对 $G(y-x)$，第二个因子使它为0。这提示取新变量 $\xi=y+3x,\eta=y-x$。</p>
+<p>链式法则完整写为 $\partial_x=3\partial_\xi-\partial_\eta$、$\partial_y=\partial_\xi+\partial_\eta$，两个因子分别成为 $-4\partial_\eta$、$4\partial_\xi$，原方程为 $-16u_{\xi\eta}=0$。先得 $u_\xi=F'(\xi)$，再积分得
+$$
+u=F(\xi)+G(\eta)=F(y+3x)+G(y-x).
+$$
+任意函数需有方程要求的可微性。上面的推导同时说明每个解为何都能这样写。</p>
 <!-- BANK-12:START -->
 <h3>教材第十二章·题1：线性齐次方程通解</h3>
 <p><strong>原题。</strong> 求下列线性齐次偏微分方程的通解：</p>
@@ -31,9 +41,10 @@
 <p><a href="%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch12-1">本题原页与全章题册</a>。</p>
 <!-- BANK-12:END -->
 
-<h2 id="section-3">3. 重复因子为何会多出一个乘子</h2>
-<p>对 $(\partial_x-\partial_y)^2u=0$，令 $\xi=x,\eta=x+y$，则 $\partial_x-\partial_y=\partial_\xi$。方程成为 $u_{\xi\xi}=0$，对 $\xi$ 积两次，得 $u=\xi F(\eta)+G(\eta)$。若只重复写两份 $F(x+y)$，它们合起来仍是一份，会漏解。</p>
-<p>非齐次时也按新坐标积分。例如右端 $x^2+y$ 变成 $\xi^2-\xi+\eta$，积分两次得到 $\xi^4/12-\xi^3/6+\eta\xi^2/2+\xi F+G$。</p>
+<h2 id="section-3">3. 重复因子：一个方向要积分两次</h2>
+<p>若 $(\partial_x-\partial_y)^2u=0$，令 $\xi=x,\eta=x+y$。此时 $\partial_x-\partial_y=\partial_\xi$，所以 $u_{\xi\xi}=0$。对 $\xi$ 积两次：$u_\xi=F(\eta)$，$u=\xi F(\eta)+G(\eta)$。系数可随另一变量变化，所以出现两份任意函数。</p>
+<p>非齐次时仍积分。例如同一算子右端 $x^2+y$，新变量中是 $\xi^2-\xi+\eta$，两次积分得特解 $\xi^4/12-\xi^3/6+\eta\xi^2/2$，再加上面的齐次通解。</p>
+<p>常系数还有两个实用入口：若右端是 $e^{ax+by}$，代入时每个 $\partial_x,\partial_y$ 分别替成 $a,b$，故 $L(a,b)\ne0$ 时特解为 $e^{ax+by}/L(a,b)$；若最高部分是 $n$ 次齐次算子、右端为 $g(ax+by)$，可先对 $g$ 积 $n$ 次，再除 $L(a,b)$。分母为0时回到新坐标积分，不能套此式。</p>
 <!-- BANK-12:START -->
 <h3>教材第十二章·题2：非齐次通解</h3>
 <p><strong>原题。</strong> 求下列线性非齐次偏微分方程的通解：(1) $u_{xx}+u_{yy}=x^2+xy$；(2) $u_{xx}-u_{yy}=xy-x$；(3) $u_{xx}-2u_{xy}+u_{yy}=x^2+y$。</p>
@@ -52,8 +63,9 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch12-2">本题原页与全章题册</a>。</p>
 <!-- BANK-12:END -->
 
-<h2 id="section-4">4. 椭圆型的复特征变量如何理解</h2>
-<p>教材题1(2)取 $\xi=x+y,\eta=x$ 后化为 $u_{\xi\xi}+u_{\eta\eta}=0$。第07课已知二维调和函数局部可作解析函数的实部，所以实解写为 $\operatorname{Re}F(\xi+i\eta)$，其中 $F$ 解析。写复特征变量时保留这个条件，不能把任意不连续的函数代进去。</p>
+<h2 id="section-4">4. 变系数和椭圆型：先换成会解的形式</h2>
+<p>遇到 $x\partial_x$，在 $x&gt;0$ 令 $t=\ln x$。链式法则给 $x u_x=u_t$，继续求导得 $x^2u_{xx}=u_{tt}-u_t$。对 $y&gt;0$ 同理。把所有项连同源项一起改写，可能得到常系数方程；不能将 $x^2\partial_x^2$ 直接当 $\partial_t^2$。</p>
+<p>椭圆型如题1(2)，换坐标后为二维Laplace方程，实值局部解可以写成解析函数的实部 $\operatorname{Re}F(\xi+i\eta)$。$F$ 必须解析；复特征变量带来的条件保留到正式解里。</p>
 <!-- BANK-12:START -->
 <h3>教材第十二章·题3：识别变系数算子和特解</h3>
 <p><strong>原题。</strong> 求解偏微分方程：(1) $x^2u_{xx}-2xyu_{xy}+y^2u_{yy}+xu_x+yu_y=0$；(2) $u_{xx}-u_{yy}=(x^2-y^2)\sin xy$。</p>
@@ -71,8 +83,9 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%BA%8C%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch12-3">本题原页与全章题册</a>。</p>
 <!-- BANK-12:END -->
 
-<h2 id="section-5">本课回想</h2>
-<p>非齐次＝特解＋齐次通解；常系数先因式分解，独立特征坐标化混合导数，重复因子要积分两次。第十二章题1—3全部原题与答案紧随相应考点。</p>
+<h2 id="section-5">学后短回想</h2>
+<p>先看线性和右端。常系数齐次算子试分解、取独立新变量；重复因子多一次积分并带一个乘子。非齐次找特解再加齐次通解。Euler型先换对数坐标；变系数因子不能随意换次序。</p>
 <h2 id="section-6">来源依据</h2>
 <p>教材*§12.1—12.4，书页187—194；本课例子均取第十二章习题1—3中的原式。没有将本节标为教师已完整讲授。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-35-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 35 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-35-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

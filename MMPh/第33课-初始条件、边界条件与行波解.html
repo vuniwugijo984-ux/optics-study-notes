@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第33课-初始条件、边界条件与行波解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-33">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 方程给规律，定解条件确定哪一个过程</a><a href="#section-2">2. 初始条件给几项，先看时间阶数</a><a href="#section-3">3. 三类边界条件，统一用外法向</a><a href="#section-4">4. 力学边界从端力推出，热边界从向外热流推出</a><a href="#section-5">5. 条件最后要互相核对</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第33课：初始条件、边界条件与行波解</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第33课-初始条件、边界条件与行波解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-33">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 方程有许多解，初值选出实际的那个</a><a href="#section-2">2. 初位移、初速度逐个代入，推出达朗贝尔公式</a><a href="#section-3">3. 边界条件先译物理含义，再叫它第几类</a><a href="#section-4">4. 弹簧端逐步列力，端热流逐步列方向</a><a href="#section-5">4. 力学边界从端力推出，热边界从向外热流推出</a><a href="#section-6">5. 条件数目合适，还要查独立与相容</a><a href="#section-7">6. 训练与答案</a><a href="#section-8">学后短回想</a><a href="#section-9">来源依据</a></nav></details><h1>第33课：初始条件、边界条件与行波解</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第29—31课；第32课Green专题后置，不构成本课前置。核心：<a href="知识点/初边值条件与外法向.html">初边值条件与外法向</a>。</p>
 <p><a id="route-33"></a></p>
 <!-- EXAM-FOCUS-33:START -->
@@ -7,43 +7,39 @@
 <p><strong>教材题目对应：</strong> 第11章题5、6；与题2、3的边界配合。查题见<a href="第十一章教材习题-原题与完整解答.html">第11章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 方程给规律，定解条件确定哪一个过程</h2>
-<!-- STEPWISE-33:START -->
-<h3>从初位移、初速度推到达朗贝尔公式</h3>
-<p>已有通解 $u=F(x-at)+G(x+at)$。令 $t=0$，初位移给 $F(x)+G(x)=\varphi(x)$；对时间求导再令 $t=0$，初速度给 $-aF'(x)+aG'(x)=\psi(x)$。把第二式除以 $a$，再将第一式对 $x$ 求导，得到
-$$
-F'+G'=\varphi',\qquad -F'+G'=\psi/a.
-$$
-两式相加后除以2，得 $G'=(\varphi'+\psi/a)/2$；相减后除以2，得 $F'=(\varphi'-\psi/a)/2$。从任意固定点 $x_0$ 积分，并用 $F+G=\varphi$ 调整常数，可写
-$$
-F(x)=\frac{\varphi(x)}2-\frac1{2a}\int_{x_0}^x\psi(s)ds+C,
-\quad
-G(x)=\frac{\varphi(x)}2+\frac1{2a}\int_{x_0}^x\psi(s)ds-C.
-$$
-代回 $F(x-at)+G(x+at)$，常数相消，两段积分相减后合成 $\int_{x-at}^{x+at}\psi(s)ds$，即得下方公式。这里逐步完成了教师12月2日原页中由行波通解接初值的计算。</p>
-<!-- STEPWISE-END -->
+<!-- BEGINNER-REWRITE-20261206 -->
 
-
-<p>在整条无限弦上，$u_{tt}-a^2u_{xx}=0$ 的局部通解含任意函数。令 $\xi=x-at,\eta=x+at$，$a&gt;0$，反变换为 $x=(\xi+\eta)/2$、$t=(\eta-\xi)/(2a)$。链式法则给
+<h2 id="section-1">1. 方程有许多解，初值选出实际的那个</h2>
+<p>整条弦的波动方程有解 $u=F(x-at)+G(x+at)$，其中 $a&gt;0$。$F$ 的一个固定波形点满足 $x-at=c$，故 $x=at+c$ 向右走；$G$ 则向左走。</p>
+<p>为什么这已经给通解？令 $\xi=x-at,\eta=x+at$，链式法则给 $\partial_x=\partial_\xi+\partial_\eta$、$\partial_t=-a\partial_\xi+a\partial_\eta$。展开平方相减，$\partial_t^2-a^2\partial_x^2=-4a^2\partial_{\xi\eta}$。于是 $u_{\xi\eta}=0$，先对一个变量积分，再对另一个积分，得到两份任意单变量函数。</p>
+<h2 id="section-2">2. 初位移、初速度逐个代入，推出达朗贝尔公式</h2>
+<p>给 $u(x,0)=\varphi(x),u_t(x,0)=\psi(x)$。代 $t=0$：
 $$
-\partial_x=\partial_\xi+\partial_\eta,\quad
-\partial_t=-a\partial_\xi+a\partial_\eta,
-\quad\partial_t^2-a^2\partial_x^2=-4a^2\partial_{\xi\eta}.
+\begin{aligned}
+&amp;F(x)+G(x)\\
+&amp;=\varphi(x),\\
+&amp;-aF'(x)+aG'(x)\\
+&amp;=\psi(x).
+\end{aligned}
 $$
-故 $u_{\xi\eta}=0$，先对一变量积分再对另一变量积分，得
+第一式对 $x$ 求导，得 $F'+G'=\varphi'$；与第二式除以 $a$ 后相加减：
 $$
-u(x,t)=F(x-at)+G(x+at).
+\begin{aligned}
+&amp;F'\\
+&amp;=\tfrac12\varphi'-\psi/(2a),\\
+&amp;G'\\
+&amp;=\tfrac12\varphi'+\psi/(2a).
+\end{aligned}
 $$
-$F$ 的固定形状向右传播，$G$ 向左传播，因为令各自自变量恒定分别有 $x=at+\mathrm{常数}$、$x=-at+\mathrm{常数}$。不能从加号直觉猜传播方向。</p>
-<p>给初位移 $u(x,0)=\varphi(x)$、初速度 $u_t(x,0)=\psi(x)$，解两式可得整线d’Alembert达朗贝尔公式
+从固定点 $x_0$ 积分，$F=\varphi/2-(2a)^{-1}\int_{x_0}^x\psi+C$，$G=\varphi/2+(2a)^{-1}\int_{x_0}^x\psi-C$。代回两个移动自变量，常数相消，两段积分相减合为
 $$
-u(x,t)=\frac{\varphi(x-at)+\varphi(x+at)}2
-+\frac1{2a}\int_{x-at}^{x+at}\psi(s)ds.
+\begin{aligned}
+&amp;u(x,t)\\
+&amp;=\frac{\varphi(x-at)+\varphi(x+at)}2\\
+&amp;\quad+\frac1{2a}\int_{x-at}^{x+at}\psi(s)ds.
+\end{aligned}
 $$
-它适用于整线初值问题及相应光滑条件；有限弦还须满足端点边界，不能直接拿整线公式覆盖所有时刻。</p>
-<h2 id="section-2">2. 初始条件给几项，先看时间阶数</h2>
-<p>可解成最高时间导数的常见演化模型中：波动方程时间二阶，通常给初位移与初速度；热方程时间一阶，只给初温度。一般 $k$ 阶演化模型常给至 $k-1$ 阶初始时间导数，仍须满足独立性、相容性和相应正则条件，不能仅按总微分阶数乱配。</p>
-<p>例如 $u_{tt}=a^2u_{xx}$ 的初加速度由方程与初位移决定，通常不是第三个可任意指定的数据。热方程的 $u_t(x,0)$ 也不能和初温度、源项完全独立。</p>
+这是整线初值解；有限弦要另满足端点条件。波动方程时间二阶，给初位移和初速度；热方程时间一阶，只给初温。初加速度等更高数据通常由方程决定。</p>
 <details class="background"><summary>教师原页：行波与初值</summary>
 
 <img src="媒体库/第33课-教师2026-12-02原页01.png" alt="第33课-教师2026-12-02原页01" loading="lazy">
@@ -53,34 +49,12 @@ $$
 <p>依次为变量代换、二阶算子展开、混合导数为0后的通解；最后一页红字标出左右行波，并开始初位移条件。两阶时间导数在新坐标下交叉项的系数为 $-4a^2$，不能漏掉2。</p>
 </details>
 
-<h2 id="section-3">3. 三类边界条件，统一用外法向</h2>
-<p>对边界的外单位法向 $\mathbf n$，定义 $\partial_nu=\nabla u\cdot\mathbf n$。一维区间 $0&lt;x&lt;l$，左端 $\partial_n=-\partial_x$，右端 $\partial_n=+\partial_x$。</p>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>名称</th>
-<th>给定形式</th>
-<th>常见物理情形</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>第一类 Dirichlet 狄利克雷</td>
-<td>$u=g$</td>
-<td>固定端位移、给定表面温度</td>
-</tr>
-<tr>
-<td>第二类 Neumann 诺伊曼</td>
-<td>$\partial_nu=g$</td>
-<td>给定通量或端力；绝热/自由端常为0</td>
-</tr>
-<tr>
-<td>第三类 Robin 罗宾</td>
-<td>$A u+B\partial_nu=g$</td>
-<td>弹簧端、Newton牛顿冷却</td>
-</tr>
-</tbody></table></div>
-<p>第三类的真正混合情况要求函数值项与导数项均参与；若其中一个系数为0，退化到对应一、二类。同一物体不同边界可属于不同类型。无界域还可能给无穷远衰减/有界条件，不能用“无几何边界”理解成完全不需要附加条件。</p>
-<h2 id="section-4">4. 力学边界从端力推出，热边界从向外热流推出</h2>
+<h2 id="section-3">3. 边界条件先译物理含义，再叫它第几类</h2>
+<p>杆端固定在原位置，给 $u=0$，是第一类；端力给定，按 $ESu_x$ 与力的方向对应，是导数型的第二类；弹簧力和端位移有关，便同时含 $u,u_x$，是第三类。</p>
+<p>热边界也按这个顺序：给温度是第一类，给热流是第二类，牛顿冷却把热流与温差联系起来是第三类。正式记法为 $u=g$、$\partial_nu=g$、$Au+B\partial_nu=g$；最后一式某系数为0就退化成前两类。</p>
+<p>外法向导数 $\partial_nu=\nabla u\cdot\vec n$；区间左端向外为负 $x$，故为 $-u_x$，右端为 $u_x$。向外热流为 $-\lambda\partial_nu$，所以两端的 $u_x$ 符号不同。无界域还可能要求无穷远有界或衰减。</p>
+<h2 id="section-4">4. 弹簧端逐步列力，端热流逐步列方向</h2>
+<h2 id="section-5">4. 力学边界从端力推出，热边界从向外热流推出</h2>
 <p><strong>杆端。</strong> 取轴向位移向右为正，截面拉力 $N=ESu_x$。左端固定给 $u(0,t)=0$；右端自由给 $ESu_x(l,t)=0$；右端给向右拉力 $F(t)$ 时 $ESu_x(l,t)=F(t)$。</p>
 <p>若右侧弹簧向右位移后进一步压缩，预压缩量为 $\Delta x$，弹簧对杆的力为 $-k[\Delta x+u(l,t)]$，则
 $$
@@ -133,7 +107,7 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%80%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch11-6">本题原页与全章题册</a>。</p>
 <!-- BANK-11:END -->
 
-<h2 id="section-5">5. 条件最后要互相核对</h2>
+<h2 id="section-6">5. 条件数目合适，还要查独立与相容</h2>
 <h3>教师算例：二阶方程给两个端值，仍可能无解或不唯一</h3>
 <p>新讲义第5—6页讨论 $x''=-\omega^2x$、$\omega&gt;0$，取 $x(0)=x_0,x(b)=x_1$、$b&gt;0$。此处 $x(t)$ 是常微分方程的未知函数，不是杆的空间坐标。通解先由左端条件定为
 $$
@@ -151,7 +125,7 @@ $$
 
 <p>初始函数在边界的值应与初边角点相容；若要求更高阶光滑，还要核对相应导数条件。若题给的理想化初边数据不相容，不能擅改原题，应说明可能只在 $t&gt;0$ 满足边界、或需要较弱解的解释。</p>
 <p>连接界面若无集中源，通常需位移/温度连续，以及相应力/热流连续；两个材料的参数不同，连续的往往是 $T u_x$、$ESu_x$ 或 $\lambda u_x$，不能一概把裸导数设相等。这一补充用于判断题干是否给足条件，完整Green与适定性证明后置。</p>
-<h2 id="section-6">6. 训练与答案</h2>
+<h2 id="section-7">6. 训练与答案</h2>
 <ol>
 <li>$u(x,0)=\cos kx,u_t(x,0)=0$，求整线波动解。</li>
 <li>杆左端固定、右端接无预载弹簧，写两端条件。</li>
@@ -166,8 +140,10 @@ $$
 </ol>
 </details>
 
-<h2 id="section-7">最小记忆包与反馈</h2>
-<p>时间阶数定初值类型；边界从力/通量翻译，最后归类；法向先画；初边数据互相核对。我的正方向与边界式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
-<h2 id="section-8">来源依据</h2>
+<p>接口无集中源时，通常要求位移/温度连续和相应力/热流连续；材料参数不同时，应写 $ESu_x$ 或 $\lambda u_x$ 连续。初边角点的数据也要相容，理想化题有突变时应说明适用的 $t&gt;0$ 区域，保持题给数据。</p>
+<h2 id="section-8">学后短回想</h2>
+<p>整线波动先用初值解两支函数。有限区域再列边界：温度/位移、通量/端力、混合关系。法向先画，条件独立性与初边角点最后检查。达朗贝尔公式的适用域、光滑条件和端点要求一起保留。</p>
+<h2 id="section-9">来源依据</h2>
 <p>新教师PDF2026-12-02第1—8页；教材§11.4及必要的行波补充。达朗贝尔初值公式补齐教师通解到给定初值的调用；第8页移项勘误保留原页并另释。第11章指定题1、3已附相应考点。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-33-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 33 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-33-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

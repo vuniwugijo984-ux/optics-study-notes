@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第11课-柯西定理与原函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-11">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">本课内容</a><a href="#section-2">1. 先看“路能不能缩”，再看“函数有没有问题”</a><a href="#section-3">2. 柯西定理：准确表述与边界方向</a><a href="#section-4">3. 为什么成立：先看格林公式，再去掉多余假设</a><a href="#section-5">4. 围道变形与路径比较</a><a href="#section-6">5. 原函数、路径无关与变上限积分</a><a href="#section-7">6. 保留教师原题：单位圆代换与漏项勘误</a><a href="#section-8">7. 教材例3.4：为什么非恒定多项式必须有复根</a><a href="#section-9">8. 两个不能混淆的边界</a><a href="#section-10">9. 教师拓展：恰当微分、微分形式与Stokes</a><a href="#section-11">最小记忆包</a><a href="#section-12">练习回查与反馈</a><a href="#section-13">快速检查与反馈</a><a href="#section-14">来源依据</a></nav></details><h1>第11课：柯西定理与原函数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第11课-柯西定理与原函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-11">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 两个闭路积分，一个为0，一个为 $2\pi i$</a><a href="#section-2">2. 柯西定理：条件满足后，闭路积分为0</a><a href="#section-3">4. 围道变形与路径比较</a><a href="#section-4">3. 为什么解析会让边界积分相消</a><a href="#section-5">4. 原函数：什么时候可以直接终点减起点</a><a href="#section-6">5. 教材与教师算例：把定理用到真实问题</a><a href="#section-7">7. 教材例3.4：为什么非恒定多项式必须有复根</a><a href="#section-8">6. 两个要单独核对的边界</a><a href="#section-9">学后短回想</a><a href="#section-10">来源依据</a></nav></details><h1>第11课：柯西定理与原函数</h1>
 <p>关联脉络：<a href="课程脉络.html">课程脉络</a> · 前置：第03、07、09、10课</p>
 <p><a id="route-11"></a></p>
 <!-- EXAM-FOCUS-11:START -->
@@ -7,99 +7,28 @@
 <p><strong>教材题目对应：</strong> 先读本课例题；第3章题3的判零条件与后续积分公式配合。查题见<a href="第三章教材习题-原题与完整解答.html">第3章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">本课内容</h2>
-<p>面对一条积分路径，先判断能否不做繁琐参数计算：什么时候闭路积分为0，什么时候能变形，什么时候能用原函数只算端点。核心是 <a href="知识点/柯西定理.html">柯西定理</a>、<a href="知识点/围道变形.html">围道变形</a>、<a href="知识点/原函数与路径无关.html">原函数与路径无关</a>。辅助工具为格林公式、曲线同伦、恰当微分与斯托克斯公式，均在使用处解释。</p>
-<h2 id="section-2">1. 先看“路能不能缩”，再看“函数有没有问题”</h2>
-<p>两条山路起终点相同，并不保证路上累计的量相同。第10课的 $\operatorname{Re}z$ 已经给出反例。复分析出现的特殊结构是：<strong>解析性使小区域上的闭路积分为0；如果整条路能在解析域内收缩，这种局部性质才能推广到整条路。</strong></p>
-<p>“能在域内收缩”不能穿过被删去的点。单位圆上的 $1/z$ 处处解析，但它在圆内的0点没有定义，所以 $\oint dz/z=2\pi i$ 不与柯西定理矛盾。</p>
-<p>本课路径均取分段光滑。简单闭曲线表示除起终点外不自交。沿平面区域的正向边界前进时，区域位于左侧；一个闭路可缩成域内一点的区域称单连通区域。连通与单连通不同，环域连通但有洞。</p>
-<h2 id="section-3">2. 柯西定理：准确表述与边界方向</h2>
-<!-- STEPWISE-11:START -->
-<h3>使用柯西定理前，把函数和区域放在一起看</h3>
-<p>教材§3.2要求围道所包区域中满足解析条件。比较同一函数 $f(z)=1/z$ 的两条逆时针圆周：</p>
-<p>在 $|z-2|=1/2$ 内部，任意点到0的距离至少为 $2-1/2=3/2$，分母始终非零。因此 $1/z$ 在围道及内部解析，闭路积分为0。</p>
-<p>在 $|z|=1$ 内部，0是分母为0的点。此时直接令 $z=e^{it}$，有 $dz=ie^{it}dt$，所以
-$$
-\oint_{|z|=1}\frac{dz}{z}
-=\int_0^{2\pi}\frac{ie^{it}}{e^{it}}dt
-=\int_0^{2\pi}i\,dt=2\pi i.
-$$
-这两次计算说明，题目中的解析区域和围道位置共同决定能否调用定理。遇到分母为0的点，先在图上标出，再检查它与围道的关系。</p>
-<!-- STEPWISE-END -->
+<!-- BEGINNER-REWRITE-20261206 -->
 
-
-<h3>区域边界形式</h3>
-<p>设 $D$ 为有界平面区域，边界由有限条分段光滑简单闭曲线组成，$f$ 在包含 $\overline D$ 的开集中解析，则</p>
-<p>$$
-\boxed{\oint_{\partial D}f(z)dz=0.}
-$$</p>
-<p>$\overline D$ 表示区域加上边界。“在闭区域解析”采用上述开邻域解释，避免在边界点没有完整邻域却说复可导。$\partial D$ 是<strong>完整正向边界</strong>，可能有不止一个连通分支。</p>
+<h2 id="section-1">1. 两个闭路积分，一个为0，一个为 $2\pi i$</h2>
+<p>先看单位圆上的 $\oint z\,dz$。因为 $(z^2/2)'=z$，沿路累计导数，等于终点值减起点值；走完一圈首尾相同，结果为0。上一课又算过 $\oint dz/z=2\pi i$。怎样在计算前区分？</p>
+<p>把圆和内部一起看：$z$ 在里面处处解析；$1/z$ 在圆心0没有定义。<strong>使用柯西定理时，要检查整片区域的解析性。</strong> 本课要会据此判零、比较路径，并判断何时可用原函数端点相减。</p>
+<h2 id="section-2">2. 柯西定理：条件满足后，闭路积分为0</h2>
+<p>正式结论：若 $f$ 在单连通区域 $G$ 内解析，$C$ 是留在 $G$ 内的闭合分段光滑路径，则 $\oint_Cf(z)dz=0$。单连通的判断沿用第03课：域内任意圈能在域内连续缩成一点。</p>
+<p>对一条简单闭曲线，常用检查办法是：曲线连同内部都在一个解析开域中。$\oint_{|z|=1}dz/(z-2)=0$，因为唯一问题点2在外；$\oint_{|z|=1}dz/z$ 的内部含0，就需要另算。</p>
+<p>若区域有洞，教材仍有“完整边界”形式。设有界区域 $D$ 的边界由有限条分段光滑简单闭曲线组成，$f$ 在 $D$ 连边界的开邻域中解析，则
+$$
+\oint_{\partial D}f(z)dz=0.
+$$
+这里 $\partial D$ 包括外圈和每个洞的边圈。方向取成沿路走时区域在左边：外圈逆时针，内圈顺时针。</p>
 <img src="媒体库/第11课-多连通边界方向.png" alt="第11课-多连通边界方向" loading="lazy">
 
-<p>先看阴影 $D$，两个白洞不属于它。外边界 $C_0$ 逆时针，内边界 $C_1,C_2$ 顺时针，沿任何一段走阴影都在左侧。所以</p>
-<p>$$
-\oint_{C_0}f dz+\oint_{C_1}f dz+\oint_{C_2}f dz=0.
-$$</p>
-<p>若把两个内边界都重新规定为逆时针，记为 $\gamma_1,\gamma_2$，则</p>
-<p>$$
-\boxed{\oint_{C_0}f dz=\oint_{\gamma_1}f dz+\oint_{\gamma_2}f dz.}
-$$</p>
-<p>洞里允许有未定义点，因为洞被排除了；定理要求的是阴影及其边界附近解析。不能只保留外边界又宣称其积分为0。</p>
-<p><strong>边界条件的一个减弱版本：</strong> 对有界单连通、边界为分段光滑简单闭曲线（Jordan曲线）的 $D$，若 $f$ 在 $D$ 内解析、在 $\overline D$ 上连续，结论仍成立，不要求在边界外解析。可用域内逼近边界的围道先应用定理，再利用连续性传到边界。教材也给出此版本。做题优先检查较易验证的“闭域有解析邻域”，不足时再核对减弱条件，不能删除边界要求。</p>
-<h3>单连通域形式</h3>
-<p>若 $G\subset\mathbb C$ 是单连通区域，$f$ 在 $G$ 上解析，则对 $G$ 内任一闭合分段光滑路径，</p>
-<p>$$
-\boxed{\oint_C f(z)dz=0.}
-$$</p>
-<p>这里路径可以分段处理，不必都为简单闭曲线。$G$ 本身不必有界，例如全平面也适用；所处理的每条有限路径都在复平面内。教材的有界边界形式不能被误读为“一切无界开域都不能用柯西定理”。真正需要警惕的是把无穷远点当成普通内点、忽略微分 $dz$ 的变换，见第8节。</p>
-<h2 id="section-4">3. 为什么成立：先看格林公式，再去掉多余假设</h2>
-<h3>格林公式与C-R条件的配合</h3>
-<p>平面格林公式把边界上的累计转成内部面积上的累计。若 $P,Q$ 在区域闭包的一个邻域内有连续一阶偏导，区域边界取正向，则</p>
-<p>$$
-\oint_{\partial D}(P\,dx+Q\,dy)
-=\iint_D(Q_x-P_y)\,dx\,dy.
-$$</p>
-<p>$dx\,dy$ 表示面积微元；右边的 $Q_x-P_y$ 描述局部绕行的净贡献。将第10课复积分的两个实部分分别代入：</p>
-<p>$$
-\begin{aligned}
-\operatorname{Re}\oint fdz
-&amp;=\oint(u\,dx-v\,dy)=\iint_D(-v_x-u_y)\,dx\,dy,\\
-\operatorname{Im}\oint fdz
-&amp;=\oint(v\,dx+u\,dy)=\iint_D(u_x-v_y)\,dx\,dy.
-\end{aligned}
-$$</p>
-<p>C-R条件 $u_x=v_y,\ u_y=-v_x$ 使两个面积被积函数均为0。于是闭路积分为0。对于多连通区域，格林公式本就使用完整正向边界；也可切开各洞，利用割线两岸方向相反、单值函数取值相同来相消。</p>
-<p>这一证明直接使用连续偏导，教材先附加 $f'$ 连续。<strong>柯西定理本身不需要预先假设导数连续</strong>；仅从处处复可导出发也能证明，称柯西—古萨定理（Cauchy–Goursat theorem）。不能把简便证明中的较强假设误当成结论的必要条件。</p>
-<h3>教材三个引理与Goursat证明</h3>
-<details class="background"><summary>证明阅读：完整保留，先做计算题时可收起</summary>
-
-<p>以下内容解释“仅处处可导”为什么足够；不考证明时，也要保留它所保证的定理范围。</p>
-<ol>
-<li><strong>套闭集引理：</strong> 非空、有界闭集 $K_1\supset K_2\supset\cdots$ 的交集非空。若直径还趋于0，交集恰有一点。理由是从各集合选一点，在紧集 $K_1$ 中取收敛子列，闭性保证极限留在每个 $K_j$；直径趋0排除两个不同交点。“非空”不可省略。</li>
-<li><strong>仿射函数的三角围道积分为0：</strong> 对复常数 $\alpha,\beta$，$\oint_T(\alpha+\beta z)dz=0$。因为任意路径上 $\int dz$ 是端点差，$\int zdz$ 是 $z^2/2$ 的端点差；闭路两端相同。这可直接由链式法则验证，不依赖柯西定理。</li>
-<li><strong>折线逼近引理：</strong> 连续函数沿可求长曲线的积分，可由域内足够细的内接折线积分逼近。可求长表示弧长有限。曲线紧且不碰域边界，细折线仍在域内；每段先减去一个固定函数值，利用一致连续性，使原弧与弦上的误差总量被“小振幅×总长度”控制。故证明多边形围道积分为0，再取逼近极限，就能处理通常的曲线。</li>
-</ol>
-<p>第三个引理的教材表述用于有界单连通域；将一个简单围道及内部三角剖分时，必须保证剖分留在解析域，不能把洞也用三角形填上。</p>
-<img src="媒体库/第11课-Goursat三角形.png" alt="第11课-Goursat三角形" loading="lazy">
-
-<p>从大三角形边中点连线分成四块，共享边方向相反、积分抵消。若大三角形积分模为 $M$，至少有一块的积分模不小于 $M/4$；否则四块的模相加也不到 $M$。重复选择得到套三角形 $T_n$：</p>
-<p>$$
-\left|\oint_{\partial T_n}f dz\right|\ge\frac M{4^n},
-\qquad L_n=\frac L{2^n},\quad d_n=\frac d{2^n}.
-$$</p>
-<p>$L,d$ 是原三角形周长和直径。图中连续选顶部子块只是示意，实际每次由积分大小选择，不预先指定。套闭集引理给出唯一交点 $z_0$。由 $z_0$ 可导，</p>
-<p>$$
-f(z)=f(z_0)+f'(z_0)(z-z_0)+\eta(z)(z-z_0),\qquad \eta(z)\to0.
-$$</p>
-<p>前两项沿三角形积分为0，只剩误差项。由ML估计，</p>
-<p>$$
-\frac M{4^n}\le\left|\oint_{\partial T_n}f dz\right|
-\le \sup_{T_n}|\eta|\,\frac d{2^n}\frac L{2^n}.
-$$</p>
-<p>约去 $4^{-n}$ 得 $M\le dL\sup_{T_n}|\eta|$。三角形缩到 $z_0$，右边趋0，故 $M=0$。再将多边形分为三角形、抵消共享边，用折线逼近得到一般结论。整个关键只用了可导的线性近似，未使用 $f'$ 连续。</p>
-</details>
-
-<h2 id="section-5">4. 围道变形与路径比较</h2>
+<p>沿蓝色外圈走，阴影在左边；沿两个红色内圈走，阴影也在左边。因此若把内圈改记为逆时针 $\gamma_1,\gamma_2$，公式变为
+$$
+\oint_{C_0}f dz=\oint_{\gamma_1}f dz+\oint_{\gamma_2}f dz.
+$$
+这解释了“把大圈缩到问题点附近的小圈”。变形时经过的区域必须解析；路径不能跨越问题点。</p>
+<p>教材还允许单连通有界Jordan域的减弱条件：内部解析、闭域上连续即可；边界须分段光滑。正式定理无需预先假设 $f'$ 连续。若用格林公式证明，会先用到更强的连续偏导条件。</p>
+<h2 id="section-3">4. 围道变形与路径比较</h2>
 <p>设 $f$ 在域 $G$ 内解析。若两条有向闭路能在 $G$ 内连续变形为彼此，且整个变形不碰奇点、不跨越被删去的区域，则两路积分相同。这种保持在域内的连续变形称<strong>同伦</strong>。对开路径，还须固定两端点。</p>
 <img src="媒体库/第11课-路径比较与变形.png" alt="第11课-路径比较与变形" loading="lazy">
 
@@ -158,36 +87,63 @@ $$</p>
 </details>
 
 <p><a href="%E7%AC%AC%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch3-3">第3题全部8分问与完整答案</a>。</p>
-<h2 id="section-6">5. 原函数、路径无关与变上限积分</h2>
-<h3>三个等价条件</h3>
-<p>在区域 $G$ 上设 $f$ 连续。以下条件等价：</p>
+<h2 id="section-4">3. 为什么解析会让边界积分相消</h2>
+<p>第10课给出实部 $\oint(u\,dx-v\,dy)$、虚部 $\oint(v\,dx+u\,dy)$。格林公式把边界积分换成内部面积积分：
+$$
+\oint(P\,dx+Q\,dy)=\iint(Q_x-P_y)dxdy.
+$$
+代入实部的 $P=u,Q=-v$，面积被积函数是 $-v_x-u_y=0$；代入虚部的 $P=v,Q=u$，得到 $u_x-v_y=0$。两处为0都来自C-R条件，所以整个积分为0。这一证明在一阶偏导连续时直接成立；古萨证明从复可导本身出发去掉额外假设。</p>
+<h3>教材三个引理与Goursat证明</h3>
+<details class="background"><summary>证明阅读：完整保留，先做计算题时可收起</summary>
+
+<p>以下内容解释“仅处处可导”为什么足够；不考证明时，也要保留它所保证的定理范围。</p>
 <ol>
-<li>$f$ 存在全域单值原函数 $F$，即 $F'(z)=f(z)$。</li>
-<li>任意同端点路径的积分相同。</li>
-<li>任意闭合路径上积分为0。</li>
+<li><strong>套闭集引理：</strong> 非空、有界闭集 $K_1\supset K_2\supset\cdots$ 的交集非空。若直径还趋于0，交集恰有一点。理由是从各集合选一点，在紧集 $K_1$ 中取收敛子列，闭性保证极限留在每个 $K_j$；直径趋0排除两个不同交点。“非空”不可省略。</li>
+<li><strong>仿射函数的三角围道积分为0：</strong> 对复常数 $\alpha,\beta$，$\oint_T(\alpha+\beta z)dz=0$。因为任意路径上 $\int dz$ 是端点差，$\int zdz$ 是 $z^2/2$ 的端点差；闭路两端相同。这可直接由链式法则验证，不依赖柯西定理。</li>
+<li><strong>折线逼近引理：</strong> 连续函数沿可求长曲线的积分，可由域内足够细的内接折线积分逼近。可求长表示弧长有限。曲线紧且不碰域边界，细折线仍在域内；每段先减去一个固定函数值，利用一致连续性，使原弧与弦上的误差总量被“小振幅×总长度”控制。故证明多边形围道积分为0，再取逼近极限，就能处理通常的曲线。</li>
 </ol>
-<p>这里“全域”指同一个 $G$。证明链为：有原函数时，由链式法则</p>
+<p>第三个引理的教材表述用于有界单连通域；将一个简单围道及内部三角剖分时，必须保证剖分留在解析域，不能把洞也用三角形填上。</p>
+<img src="媒体库/第11课-Goursat三角形.png" alt="第11课-Goursat三角形" loading="lazy">
+
+<p>从大三角形边中点连线分成四块，共享边方向相反、积分抵消。若大三角形积分模为 $M$，至少有一块的积分模不小于 $M/4$；否则四块的模相加也不到 $M$。重复选择得到套三角形 $T_n$：</p>
 <p>$$
-\int_Cf dz=\int_\alpha^\beta F'(z(t))z'(t)dt=F(B)-F(A),
+\left|\oint_{\partial T_n}f dz\right|\ge\frac M{4^n},
+\qquad L_n=\frac L{2^n},\quad d_n=\frac d{2^n}.
 $$</p>
-<p>于是路径无关，闭路为0。反过来，两条同端点路径相减构成闭路，所以3推出2。固定 $z_0\in G$，若路径无关，就可定义</p>
+<p>$L,d$ 是原三角形周长和直径。图中连续选顶部子块只是示意，实际每次由积分大小选择，不预先指定。套闭集引理给出唯一交点 $z_0$。由 $z_0$ 可导，</p>
 <p>$$
-F(z)=\int_{z_0}^z f(\zeta)d\zeta.
+f(z)=f(z_0)+f'(z_0)(z-z_0)+\eta(z)(z-z_0),\qquad \eta(z)\to0.
 $$</p>
-<p>$\zeta$ 是积分中的运行点，$z$ 是终点。路径无关使 $F$ 为单值函数；下面证明 $F'=f$，完成2推出1。</p>
+<p>前两项沿三角形积分为0，只剩误差项。由ML估计，</p>
+<p>$$
+\frac M{4^n}\le\left|\oint_{\partial T_n}f dz\right|
+\le \sup_{T_n}|\eta|\,\frac d{2^n}\frac L{2^n}.
+$$</p>
+<p>约去 $4^{-n}$ 得 $M\le dL\sup_{T_n}|\eta|$。三角形缩到 $z_0$，右边趋0，故 $M=0$。再将多边形分为三角形、抵消共享边，用折线逼近得到一般结论。整个关键只用了可导的线性近似，未使用 $f'$ 连续。</p>
+</details>
+
+<h2 id="section-5">4. 原函数：什么时候可以直接终点减起点</h2>
+<p>若有一个在全路径所在域单值的函数 $F$，满足 $F'=f$，就称 $F$ 为 $f$ 的原函数。沿 $z(t)$，链式法则给
+$$
+\frac d{dt}F(z(t))=F'(z(t))z'(t)=f(z(t))z'(t).
+$$
+右边正是复积分参数化后的被积式，所以
+$$
+\int_A^B f(z)dz=F(B)-F(A).
+$$
+端点固定时结果便与路线无关；闭路端点相同，结果便为0。</p>
+<p>反过来，若一个域内的积分与路线无关，固定起点 $z_0$，可定义 $F(z)=\int_{z_0}^z f(\zeta)d\zeta$。$\zeta$ 是沿路运行的变量，$z$ 是终点。把终点从 $z$ 移到 $z+h$，只多出末端小直线段。于是
+$$
+\begin{aligned}
+&amp;\frac{F(z+h)-F(z)}h-f(z)\\
+&amp;=\frac1h\int_{[z,z+h]}[f(\zeta)-f(z)]d\zeta.
+\end{aligned}
+$$
+右边的模至多为小线段上 $|f(\zeta)-f(z)|$ 的最大值：线段长 $|h|$ 与分母抵消。$f$ 连续使它趋0，因此 $F'=f$。</p>
 <img src="媒体库/第11课-原函数增量.png" alt="第11课-原函数增量" loading="lazy">
 
-<p>域是开集，所以固定 $z$ 后可取一小圆盘留在域内；当 $h$ 足够小，末端增量用直线段 $[z,z+h]$ 走。图上蓝线为原路径，红线为增量，任意两条到达同一终点的路径可比较。</p>
-<p>$$
-\begin{aligned}
-\frac{F(z+h)-F(z)}h-f(z)
-&amp;=\frac1h\int_{[z,z+h]}[f(\zeta)-f(z)]d\zeta,\\
-\left|\frac{F(z+h)-F(z)}h-f(z)\right|
-&amp;\le\sup_{\zeta\in[z,z+h]}|f(\zeta)-f(z)|\to0.
-\end{aligned}
-$$</p>
-<p>最后一步用连续性，线段长 $|h|$ 与分母 $|h|$ 抵消。故 $F'=f$。</p>
-<p><strong>教材定理3.2：</strong> 单连通域内解析函数的变上限积分也是解析函数，导数等于被积函数。上面的构造给出完整理由：柯西定理先保证路径无关，连续性再保证求导。任意两个原函数在连通域上相差一个复常数；若域不连通，各连通分支可分别取常数。</p>
+<p>蓝线到原终点 $z$，红线是新增小段；路径无关让我们能特意选这条短直线来求导。</p>
+<p>所以对区域上的连续 $f$，三个条件等价：存在全域单值原函数；积分与路径无关；所有闭路积分为0。单连通域内解析函数由柯西定理保证满足它们。原函数在连通域上只差一个常数。</p>
 <h3>单连通是充分条件，不是每个函数的必要条件</h3>
 <p>$1/z^2$ 在 $\mathbb C\setminus\{0\}$ 上有原函数 $-1/z$，虽然域有洞；$1/z$ 在同一域上没有全域单值原函数，因为单位圆积分不为0。一个域有洞，不能决定其上的每个函数是否都有原函数，必须检查具体函数的闭路积分。</p>
 <p><strong>教材例3.5原题：</strong> 计算 $\int_a^b z^n dz$，$n$ 为整数。</p>
@@ -236,7 +192,7 @@ $$</p>
 <p>都取负，分别为 $-2\pi i$ 与0。方向能改变积分符号，不能消除非零闭路带来的原函数障碍。</p>
 </details>
 
-<h2 id="section-7">6. 保留教师原题：单位圆代换与漏项勘误</h2>
+<h2 id="section-6">5. 教材与教师算例：把定理用到真实问题</h2>
 <p><strong>教师例3.3／教材例3.3：</strong></p>
 <p>$$
 I_n=\int_0^{2\pi}\sin^{2n}\theta\,d\theta.
@@ -280,7 +236,7 @@ $$</p>
 </details>
 
 
-<h2 id="section-8">7. 教材例3.4：为什么非恒定多项式必须有复根</h2>
+<h2 id="section-7">7. 教材例3.4：为什么非恒定多项式必须有复根</h2>
 <p><strong>原题：</strong> 证明实系数多项式必有零点，除非该多项式恒为常数（零次多项式）。这里“零点”允许为复数；不是声称实系数多项式一定有实根。</p>
 <details class="answer"><summary>完整证明与复系数推广</summary>
 
@@ -300,7 +256,7 @@ $$</p>
 <p>对复系数 $P$，令 $P^\#(z)=\overline{P(\overline z)}$，即逐项共轭系数后的多项式。$H(z)=P(z)P^\#(z)$ 的系数为实数、次数 $2n$。若 $P$ 无根，则 $P^\#$ 也无根，$H$ 无根，与刚证的实系数结论矛盾。这里不是把 $P(z)\overline{P(z)}$ 当作解析多项式，后者一般含 $\overline z$。</p>
 </details>
 
-<h2 id="section-9">8. 两个不能混淆的边界</h2>
+<h2 id="section-8">6. 两个要单独核对的边界</h2>
 <h3>解析函数的实部、虚部不自动继承闭路积分为0</h3>
 <p>教材思考题问此事。以解析函数 $f(z)=z$ 为例，其实部为 $x$，沿逆时针单位圆</p>
 <p>$$
@@ -313,7 +269,6 @@ $$</p>
 \frac{dz}{z}=-\frac{dw}{w},
 $$</p>
 <p>右边仍有去心积分障碍。因此不能因为“外部区域连同无穷远看起来没有洞”，就说有限大圆上 $\oint dz/z=0$。普通柯西定理在有限复平面中对解析函数及完整边界使用；涉及无穷远的微元变换必须另行检查。</p>
-<h2 id="section-10">9. 教师拓展：恰当微分、微分形式与Stokes</h2>
 <details class="background"><summary>教师背景拓展：微分形式与Stokes，考查尚未确认，默认收起</summary>
 
 <p>本节给出10月9日第3—4页所用语言的必要背景；它把同一个“内部相消、只剩边界”的结构推广到高维。</p>
@@ -365,48 +320,9 @@ $$</p>
 
 </details>
 
-<h2 id="section-11">最小记忆包</h2>
-<div class="tablewrap"><table>
-<thead>
-<tr>
-<th>中文名称 / 英文术语</th>
-<th>正确调用</th>
-<th>不能删的条件</th>
-</tr>
-</thead>
-<tbody><tr>
-<td>柯西—古萨定理 / Cauchy–Goursat</td>
-<td>单连通解析域内闭路积分为0</td>
-<td>路径与变形留在解析域</td>
-</tr>
-<tr>
-<td>多连通域边界形式</td>
-<td>外边界等于各内边界同向积分之和</td>
-<td>内边界同向重写后才是加号</td>
-</tr>
-<tr>
-<td>原函数 / antiderivative</td>
-<td>$\int_A^B fdz=F(B)-F(A)$</td>
-<td>全路径域上同一个单值 $F$</td>
-</tr>
-<tr>
-<td>同伦 / homotopy</td>
-<td>可在解析域内变形则积分相同</td>
-<td>不能穿过奇点，开路固定端点</td>
-</tr>
-<tr>
-<td>恰当形式 / exact form</td>
-<td>$\alpha=dF$</td>
-<td>闭形式只保证局部可能性</td>
-</tr>
-</tbody></table></div>
-<h2 id="section-12">练习回查与反馈</h2>
-<p>本课8道自编题已放到对应考点后：A组练基础，B组练方法，C组练综合；答案可折叠。教材原题另标题号，不能用自编题完成情况替代教材覆盖。</p>
-<h2 id="section-13">快速检查与反馈</h2>
-<blockquote>
-<p>[!todo] 反馈入口
-标出判断解析域、选择分支、变形方向、或教师例3.3中具体卡住的一步。</p>
-</blockquote>
-<h2 id="section-14">来源依据</h2>
+<h2 id="section-9">学后短回想</h2>
+<p>闭路判零：函数在所需域解析，且圈能在其中缩掉。多连通域：完整正向边界外逆内顺。开路求值：先核实全路径有同一个单值原函数。$1/z$ 要连续跟踪角或选合适对数分支；$1/z^2$ 有全域原函数 $-1/z$。</p>
+<h2 id="section-10">来源依据</h2>
 <p>教材第三版§3.2，书页31—38（PDF50—57），逐项核对：定理3.1、边界连续版本、变形定理、Goursat三个引理与证明、例3.2—3.5、实虚部思考题、无穷远警示、原函数唯一到常数。教师10月9日第1—5页：例3.3及余弦代换开头、两路比较、原函数、微分形式/Stokes、闭路幂积分与分支；原页完整保留，漏项另行纠正。说明、教学图、分层题与若干反例为教学补充。第3.4节柯西积分公式不在本课，留待第13课。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>A组：作答与不确定处 · 我的回答与不确定处<textarea data-note="A组：作答与不确定处" aria-label="A组：作答与不确定处的回答与不确定处"></textarea></label><label>B组：作答与不确定处 · 我的回答与不确定处<textarea data-note="B组：作答与不确定处" aria-label="B组：作答与不确定处的回答与不确定处"></textarea></label><label>C组：作答与不确定处 · 我的回答与不确定处<textarea data-note="C组：作答与不确定处" aria-label="C组：作答与不确定处的回答与不确定处"></textarea></label><label>自检1 · 我的回答与不确定处<textarea data-note="自检1" aria-label="自检1的回答与不确定处"></textarea></label><label>自检2 · 我的回答与不确定处<textarea data-note="自检2" aria-label="自检2的回答与不确定处"></textarea></label><label>自检3 · 我的回答与不确定处<textarea data-note="自检3" aria-label="自检3的回答与不确定处"></textarea></label><label>卡点与下一步 · 我的回答与不确定处<textarea data-note="卡点与下一步" aria-label="卡点与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-11-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 11 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-11-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

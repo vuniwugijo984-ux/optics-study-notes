@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第39课-矩形区域的稳定问题 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-39">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 一组边界决定本征函数，另一组决定系数</a><a href="#section-2">2. 把非齐次边界准确投影</a><a href="#section-3">3. 零法向导数与常数模态</a><a href="#section-4">4. Poisson方程的双展开</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第39课：矩形区域的稳定问题</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第39课-矩形区域的稳定问题 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-39">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先画四条边，再决定哪个方向用正弦</a><a href="#section-2">2. 顶边代进去，系数就按正弦投影计算</a><a href="#section-3">3. 绝热边界：先保留平均温度这一项</a><a href="#section-4">4. 内部有源且四边0：源也作双正弦展开</a><a href="#section-5">5. 四边非零时，分别承担再相加</a><a href="#section-6">学后短回想</a><a href="#section-7">来源依据</a></nav></details><h1>第39课：矩形区域的稳定问题</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第31、38课；教材§13.3。</p>
 <p><a id="route-39"></a></p>
 <!-- EXAM-FOCUS-39:START -->
@@ -7,29 +7,36 @@
 <p><strong>教材题目对应：</strong> 第13章题5、7。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 一组边界决定本征函数，另一组决定系数</h2>
-<p>在 $0&lt;x&lt;a,0&lt;y&lt;b$ 解 $u_{xx}+u_{yy}=0$，先取 $u(0,y)=u(a,y)=u(x,0)=0,u(x,b)=g(x)$。设 $u=X(x)Y(y)$，得到 $X''/X=-Y''/Y=-\lambda$。</p>
-<p>把两端齐次的 $x$ 边界用于本征问题：$X''+\lambda X=0,X(0)=X(a)=0$，所以 $X_n=\sin(k_nx),k_n=n\pi/a$。另一个方程为 $Y_n''-k_n^2Y_n=0$，它用双曲函数而非振荡正弦。由 $Y_n(0)=0$，可取 $Y_n=\sinh(k_ny)$。</p>
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 先画四条边，再决定哪个方向用正弦</h2>
+<p>矩形 $0&lt;x&lt;a,0&lt;y&lt;b$ 内求 $u_{xx}+u_{yy}=0$，左、右、下三边为0，顶边为 $g(x)$。</p>
 <img src="媒体库/逐步39-矩形边界与坐标.png" alt="逐步39-矩形边界与坐标" loading="lazy">
 
-<p>坐标原点在左下，顶边y=b给定g(x)，其余三边为0；下面双曲正弦比值承接顶边，正弦承接左右边。</p>
-<h2 id="section-2">2. 把非齐次边界准确投影</h2>
-<p>写
+<p>原点在左下，顶边标 $y=b$。左右两条边都给0，先让 $x$ 方向的每个形状都满足它们；底边与顶边交给另一个因子。</p>
+<p>设 $u=XY$，代入 $X''Y+XY''=0$，除乘积得 $X''/X=-Y''/Y=-\lambda$。于是空间 $X$ 与固定端弦相同，取 $X_n=\sin k_nx$、$k_n=n\pi/a$。另一方向满足
 $$
-u=\sum_{n=1}^\infty g_n\frac{\sinh(k_ny)}{\sinh(k_nb)}\sin(k_nx),\qquad
-g_n=\frac2a\int_0^ag(x)\sin(k_nx)dx.
+Y_n''-k_n^2Y_n=0,
 $$
-当 $y=b$，双曲函数比值为1，所以边界恰还原 $g$。当 $y=0$，分子为0。$x$ 方向求两次给 $-k_n^2$，$y$ 方向给 $+k_n^2$，在方程中相消。</p>
-<p>若四边都有非零数据，可分成若干子问题，使每个子问题只有一组边界非零，再相加。每一份都要检查其余边界为0；角点处两边给的数值若不同，原问题就没有连续到该角点的经典解，不能悄悄修改数据。</p>
-<h2 id="section-3">3. 零法向导数与常数模态</h2>
-<p>若 $y=0,b$ 给 $u_y=0$，本征函数改为 $\cos(n\pi y/b)$，包括 $n=0$ 常数项。对非零 $n$，另一方向仍解 $X''-(n\pi/b)^2X=0$；对 $n=0$，解 $X''=0$，得到线性函数。常数模态承接边界数据的平均值。教材题5就需要这一步。</p>
-<h2 id="section-4">4. Poisson方程的双展开</h2>
-<p>若四边0且 $-\Delta u=f(x,y)$，取两个方向的正弦乘积，记 $k_m=m\pi/a,h_n=n\pi/b$。源项系数为
+所以用 $A\sinh k_ny+B\cosh k_ny$；底边0给 $B=0$。</p>
+<h2 id="section-2">2. 顶边代进去，系数就按正弦投影计算</h2>
+<p>先写 $u=\sum C_n\sinh(k_ny)\sin(k_nx)$。代 $y=b$：$g(x)=\sum C_n\sinh(k_nb)\sin(k_nx)$。与第38课一样乘目标正弦再积分，得到
 $$
-f_{mn}=\frac4{ab}\int_0^a\int_0^bf(x,y)\sin(k_mx)\sin(h_ny)dy\,dx.
+\begin{aligned}
+&amp;g_n\\
+&amp;=\frac2a\int_0^ag(x)\sin k_nx\,dx,\\
+&amp;C_n\\
+&amp;=\frac{g_n}{\sinh k_nb}.
+\end{aligned}
 $$
-因 $-\Delta(X_mY_n)=(k_m^2+h_n^2)X_mY_n$，各模态直接给 $u_{mn}=f_{mn}/(k_m^2+h_n^2)$。这里右端写成 $-\Delta u=f$，若题给 $\Delta u=f$，应先改对应符号。平移矩形的坐标时，源项也同步换元。</p>
-<!-- BANK-13:START -->
+因此
+$$
+u=\sum_{n\ge1}g_n\frac{\sinh k_ny}{\sinh k_nb}\sin k_nx.
+$$
+代顶边比值为1，代底边分子为0；对 $x$ 求两次乘 $-k_n^2$，对 $y$ 求两次乘 $+k_n^2$，在Laplace方程中相消。</p>
+<p>例如 $g(x)=\sin(\pi x/a)$，只有第一项，解就是 $[\sinh(\pi y/a)/\sinh(\pi b/a)]\sin(\pi x/a)$。</p>
+<h2 id="section-3">3. 绝热边界：先保留平均温度这一项</h2>
+<p>若 $y=0,b$ 给 $u_y=0$，$y$ 本征函数用 $\cos(n\pi y/b)$，包括 $n=0$ 的常数。因为 $n=0$ 时 $Y=1$，对应另一方向 $X''=0$，所以承接左右平均值的是直线，而非双曲函数比值。教材题5同时需要这个平均项和 $n\ge1$ 的余弦项。</p>
 <h3>教材第十三章·题5：上下绝热的矩形稳态</h3>
 <p><strong>原题。</strong> 求解 $u_{xx}+u_{yy}=0$，$u(0,y)=u_0$，$u(a,y)=u_0[3(y/b)^2-2(y/b)^3]$，$u_y(x,0)=u_y(x,b)=0$，其中 $b$ 为已知常数。</p>
 <details class="answer"><summary>完整解析</summary>
@@ -51,6 +58,16 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-5">本题原页与全章题册</a>。</p>
+<h2 id="section-4">4. 内部有源且四边0：源也作双正弦展开</h2>
+<p>令 $X_{mn}=\sin(m\pi x/a)\sin(n\pi y/b)$，记 $k_m=m\pi/a,h_n=n\pi/b$。两次求二阶导给
+$$
+-\Delta X_{mn}=(k_m^2+h_n^2)X_{mn}.
+$$
+源写成 $f=\sum f_{mn}X_{mn}$，解写成 $u=\sum U_{mn}X_{mn}$；代入 $-\Delta u=f$，同一形状的系数满足 $(k_m^2+h_n^2)U_{mn}=f_{mn}$。其中
+$$
+f_{mn}=\frac4{ab}\int_0^a\int_0^b f(x,y)X_{mn}\,dy\,dx.
+$$
+分母 $ab/4$ 来自两个正弦模方的乘积。最后 $U_{mn}=f_{mn}/(k_m^2+h_n^2)$。题给 $\Delta u=f$ 时源要先取负；平移坐标时源和边界同步平移。</p>
 <h3>教材第十三章·题7：矩形Poisson问题</h3>
 <p><strong>原题。</strong> 在矩形 $0\le x\le a,-b/2\le y\le b/2$ 中求解：(1) $\nabla^2u=-2$；(2) $\nabla^2u=-x^2y$；两题均有 $u|_{x=0,a}=u|_{y=\pm b/2}=0$。</p>
 <details class="answer"><summary>逐分问解析</summary>
@@ -75,10 +92,11 @@ $$
 </details>
 
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-7">本题原页与全章题册</a>。</p>
-<!-- BANK-13:END -->
-
-<h2 id="section-5">本课回想</h2>
-<p>两条齐次边界选正弦或余弦；另一方向解双曲式；非齐次边界投影定系数。Neumann边界保留零模态；Poisson双展开除以本征值之和。</p>
-<h2 id="section-6">来源依据</h2>
+<h2 id="section-5">5. 四边非零时，分别承担再相加</h2>
+<p>线性性允许分成顶边非零、底边非零、左边非零、右边非零四个子问题。每份只承担自己那条边，其余边0；解完相加。角点两条边给值不同，须说明不能连续到该角点，保持原题数据并在开边、内部讨论。</p>
+<h2 id="section-6">学后短回想</h2>
+<p>画域标四边 → 找一对齐次边界选本征函数 → 另一方向解双曲/线性式 → 非零边界投影。零导数条件带常数模态。有源四边0时，双展开后除本征值之和。</p>
+<h2 id="section-7">来源依据</h2>
 <p>教材§13.3书页208—212，联系§13.6末段四边叠加；教材题5、7原题与完整系数附在相应部分。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-39-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 39 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-39-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

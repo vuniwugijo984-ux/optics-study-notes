@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第40课-多于两个自变量的分离变量 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-40">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 每个独立方向分别完成一个本征问题</a><a href="#section-2">2. 两个方向的正交投影怎样连续进行</a><a href="#section-3">3. 三维热方程的对应形式</a><a href="#section-4">本课回想</a><a href="#section-5">来源依据</a></nav></details><h1>第40课：多于两个自变量的分离变量</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第40课-多于两个自变量的分离变量 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-40">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 方形膜为什么需要两个下标</a><a href="#section-2">2. 代入分离变量，频率中的平方为什么相加</a><a href="#section-3">3. 连做两次正交投影</a><a href="#section-4">4. 教材§13.4的绝热矩形：零模态也在双重和里</a><a href="#section-5">学后短回想</a><a href="#section-6">来源依据</a></nav></details><h1>第40课：多于两个自变量的分离变量</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第38—39课；教材§13.4。</p>
 <p><a id="route-40"></a></p>
 <!-- EXAM-FOCUS-40:START -->
@@ -7,25 +7,41 @@
 <p><strong>教材题目对应：</strong> 第13章题4。查题见<a href="第十三章教材习题-原题与完整解答.html">第13章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 每个独立方向分别完成一个本征问题</h2>
-<p>矩形膜 $0&lt;x&lt;a,0&lt;y&lt;b$ 的波动方程为 $u_{tt}=c^2(u_{xx}+u_{yy})$，四周固定。设 $u=X(x)Y(y)T(t)$，除以乘积后有 $T''/(c^2T)=X''/X+Y''/Y$。分别取 $X''/X=-\lambda,Y''/Y=-\mu$，得到三个常微分方程：
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 方形膜为什么需要两个下标</h2>
+<p>弦只有一个空间方向；矩形膜有 $x,y$ 两个方向。四周固定时，取一个候选形状 $X_m(x)Y_n(y)=\sin(m\pi x/a)\sin(n\pi y/b)$，代在四边分别有一个正弦因子为0。$m$ 决定横向起伏，$n$ 决定纵向起伏，两者独立选择。</p>
+<img src="媒体库/初学40-矩形膜两方向.png" alt="初学40-矩形膜两方向" loading="lazy">
+
+<p>同一矩形内标出 $(m,n)=(1,1)$ 与 $(2,1)$；红色虚线是第二种形状的内部节点线 $x=a/2$。四条蓝边固定，两方向分别筛选允许波数。</p>
+<h2 id="section-2">2. 代入分离变量，频率中的平方为什么相加</h2>
+<p>矩形膜方程 $u_{tt}=c^2(u_{xx}+u_{yy})$。设 $u=XYT$，除乘积得到
 $$
-X''+\lambda X=0,\quad Y''+\mu Y=0,\quad
-T''+c^2(\lambda+\mu)T=0.
+\frac{T''}{c^2T}=\frac{X''}X+\frac{Y''}Y.
 $$
-边界分别给 $X_m=\sin(m\pi x/a)$、$Y_n=\sin(n\pi y/b)$，所以频率
+让 $x$ 改变而 $y,t$ 固定，$X''/X$ 必为常数，记 $-\lambda$；同理 $Y''/Y=-\mu$。因此
 $$
-\Omega_{mn}=c\sqrt{(m\pi/a)^2+(n\pi/b)^2}.
+\begin{aligned}
+X''+\lambda X&amp;=0,\\
+Y''+\mu Y&amp;=0,\\
+T''+c^2(\lambda+\mu)T&amp;=0.
+\end{aligned}
+$$</p>
+<p>固定边界给 $\lambda_m=(m\pi/a)^2,\mu_n=(n\pi/b)^2$。所以
 $$
-空间模态有两个下标，每个方向各一个；不同下标可能碰巧得到相同频率，仍是不同空间形状。</p>
-<h2 id="section-2">2. 两个方向的正交投影怎样连续进行</h2>
-<p>初位移 $\varphi(x,y)$ 写成 $\sum A_{mn}X_mY_n$。两边乘 $X_rY_s$ 对矩形积分，先用 $x$ 正交关系留下 $m=r$，再用 $y$ 正交关系留下 $n=s$；归一化乘积为 $(a/2)(b/2)=ab/4$，故
+\Omega_{mn}=c\sqrt{\lambda_m+\mu_n}.
+$$
+每对下标都有一个时间振子；不同形状有时频率相同，仍保留不同下标。记时间系数
+$$
+q_{mn}(t)=A_{mn}\cos\Omega_{mn}t+B_{mn}\sin\Omega_{mn}t,
+$$
+一般解为 $u=\sum_{m,n}q_{mn}(t)X_m(x)Y_n(y)$。</p>
+<h2 id="section-3">3. 连做两次正交投影</h2>
+<p>初位移 $\varphi=\sum A_{mn}X_mY_n$。两边乘 $X_rY_s$ 积分，先对 $x$ 用正交关系，只剩 $m=r$；再对 $y$ 用一次，只剩 $n=s$。留下 $A_{rs}(a/2)(b/2)$，所以
 $$
 A_{mn}=\frac4{ab}\int_0^a\int_0^b\varphi(x,y)X_mY_n\,dy\,dx.
 $$
-初速度系数同样投影后除 $\Omega_{mn}$。若 $\varphi=P(x)Q(y)$，二重积分可拆成两个一重积分，能减少运算；若不能分离，保留二重积分计算。</p>
-<h2 id="section-3">3. 三维热方程的对应形式</h2>
-<p>长方体三组对边均为0，取 $\sin(m\pi x/a)\sin(n\pi y/b)\sin(p\pi z/c)$。空间本征值为三项平方之和，热方程的时间因子为 $e^{-\kappa\lambda_{mnp}t}$，初温投影归一化系数是 $8/(abc)$。这来自三次使用一维正交关系，结构与二维一致。</p>
+初速度先投影得到 $\Omega_{mn}B_{mn}$，再除频率。初形若为 $P(x)Q(y)$，二重积分可分成两个一重积分。教材题4正是这种结构。</p>
 <!-- BANK-13:START -->
 <h3>教材第十三章·题4：方形膜的横振动</h3>
 <p><strong>原题。</strong> 一均匀各向同性的弹性薄膜，$0\le x\le l,0\le y\le l$，四周夹紧，初始位移为 $Axy(l-x)(l-y)$，初始速度为0。求解膜的横振动。</p>
@@ -45,8 +61,21 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E4%B8%89%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch13-4">本题原页与全章题册</a>。</p>
 <!-- BANK-13:END -->
 
-<h2 id="section-4">本课回想</h2>
-<p>每个方向单独按边界找本征函数→空间本征值相加→时间方程→按全部空间变量投影。波动频率取平方根，热衰减率直接用本征值。教材第十三章题4是方形膜的完整训练。</p>
-<h2 id="section-5">来源依据</h2>
+<h2 id="section-4">4. 教材§13.4的绝热矩形：零模态也在双重和里</h2>
+<p>热方程 $u_t=\kappa(u_{xx}+u_{yy})$，四边绝热，给 $u_x=0$、$u_y=0$。因此空间基底改为 $\cos(m\pi x/a)\cos(n\pi y/b)$，$m,n=0,1,\ldots$。时间因子为 $e^{-\kappa\lambda_{mn}t}$，其中 $\lambda_{mn}=(m\pi/a)^2+(n\pi/b)^2$。</p>
+<p>投影仍用“积分除模方”。现在记余弦形状为 $\widetilde X_m(x)=\cos(m\pi x/a)$、$\widetilde Y_n(y)=\cos(n\pi y/b)$。$x$ 方向 $m=0$ 的模方为 $a$，$m&gt;0$ 为 $a/2$；$y$ 同理。因此系数
+$$
+\begin{aligned}
+C_{mn}&amp;=\frac{d_md_n}{ab}I_{mn},\\
+I_{mn}&amp;=\int_0^a\int_0^b\varphi(x,y)\\
+&amp;\quad\cdot\widetilde X_m(x)\widetilde Y_n(y)\,dy\,dx.
+\end{aligned}
+$$
+$d_0=1$、$d_j=2$（$j&gt;0$）。$(0,0)$ 项是初温平均值，时间因子为1，其余都衰减；无源绝热介质最后趋向平均温度，符合总热量守恒。</p>
+<p>三维零温边界长方体同理用三个正弦相乘，本征值为三项平方之和，投影系数 $8/(abc)$。热方程直接用本征值作衰减率，波动方程用其平方根乘波速作频率。</p>
+<h2 id="section-5">学后短回想</h2>
+<p>每个空间方向按自己的边界独立选形状 → 本征值相加 → 时间方程 → 各空间方向逐次投影。零值边用正弦，零导数边用余弦并保留0下标；归一化按各因子的实际模方相乘。</p>
+<h2 id="section-6">来源依据</h2>
 <p>教材§13.4书页212—214；本课先解释多重指标与归一化，再附原题投影计算。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-40-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 40 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-40-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

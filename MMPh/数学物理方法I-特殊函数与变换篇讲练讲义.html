@@ -39,24 +39,35 @@
 <p><strong>教材题目对应：</strong> 第7章题1—6。查题见<a href="第七章教材习题-原题与完整解答.html">第7章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 题目先认形状：指数尾部、区间两端、分式尾部</h3>
-<p>Gamma（伽马）函数把阶乘延伸到复参数，Beta（贝塔）函数把两端带幂的积分压成Gamma之比；psi（普赛）函数是Gamma的对数导数，常用于调和和。它们不是另背三种互不相关的计算。</p>
-<p>$$
-\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt,\quad\operatorname{Re}s&gt;0.
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 先把一个积分认成“阶乘的延伸”</h3>
+<p>求 $\int_0^\infty t^{3/2}e^{-t}dt$。教材定义
 $$
-这里 $t&gt;0$，用实对数定义 $t^{s-1}=e^{(s-1)\ln t}$。0端要求 $\operatorname{Re}s&gt;0$，无穷远由指数控制；在该半平面解析。若 $t$ 本来有时间等单位，先换成无量纲变量后才套此定义。</p>
-<h3>2. 递推与延拓：先搬到有定义的区域</h3>
-<p>分部积分并核边界项消失，得到
+\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt,
+\qquad\operatorname{Re}s&gt;0.
 $$
-\Gamma(s+1)=s\Gamma(s),\quad \Gamma(1)=1,
-\quad\Gamma(n+1)=n!,\quad\Gamma(1/2)=\sqrt\pi.
+比较幂：$s-1=3/2$，所以题目为 $\Gamma(5/2)$。$t&gt;0$ 时用实对数定义复幂 $t^{s-1}=e^{(s-1)\ln t}$；0端靠 $\operatorname{Re}s&gt;0$ 收敛，∞端靠 $e^{-t}$ 收敛。这些条件也保证右半平面内解析。</p>
+<h4>怎样从 $\Gamma(5/2)$ 算到一个熟悉数</h4>
+<p>对 $\Gamma(s+1)=\int t^se^{-t}dt$ 分部积分：令 $t^s$ 求导、$e^{-t}$ 积分为 $-e^{-t}$，得
 $$
-半整数值可由高斯积分换元得到。用 $\Gamma(s)=\Gamma(s+1)/s$ 向左延拓到除 $0,-1,-2,\ldots$ 外全平面；这些点都是简单极点：
+\begin{aligned}
+&amp;\Gamma(s+1)\\
+&amp;=[-t^se^{-t}]_0^\infty +s\int_0^\infty t^{s-1}e^{-t}dt\\
+&amp;=s\Gamma(s).
+\end{aligned}
 $$
-\operatorname{Res}_{s=-n}\Gamma(s)=\frac{(-1)^n}{n!},\quad n=0,1,\ldots.
+边界项在 $\operatorname{Re}s&gt;0$ 为0。又 $\Gamma(1)=1$，故 $\Gamma(n+1)=n!$。令 $t=x^2$，$\Gamma(1/2)=2\int_0^\infty e^{-x^2}dx=\sqrt\pi$。因此本题
 $$
-推导：连续递推写成 $\Gamma(s+n+1)/[s(s+1)\cdots(s+n)]$，在 $s=-n$ 抽出唯一的零因子，其余乘积为 $(-1)^n n!$。递推式不能直接在极点代成“$0\times\Gamma(0)$”，更不能推出 $\Gamma(0)=0$。</p>
-<p><strong>带练。</strong> $\Gamma(5/2)=\tfrac32\tfrac12\Gamma(1/2)=3\sqrt\pi/4$；$\Gamma(-1/2)=\Gamma(1/2)/(-1/2)=-2\sqrt\pi$。负半整数函数值可为负，不能把正实参数积分的正性直接推广到积分定义域外。</p>
+\Gamma(5/2)=\frac32\Gamma(3/2)
+=\frac32\frac12\Gamma(1/2)=\frac{3\sqrt\pi}{4}.
+$$</p>
+<h3>2. 负参数用递推延拓，避开极点</h3>
+<p>例如 $\Gamma(-1/2)=\Gamma(1/2)/(-1/2)=-2\sqrt\pi$。这里用了递推延拓；原积分在这个参数下0端不收敛。一般写
+$$
+\Gamma(s)=\frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
+$$
+即可把参数移到右半平面。这给除 $0,-1,-2,\ldots$ 外的解析延拓；这些点为简单极点。在 $s=-n$ 乘掉零因子后，其余因子积为 $(-1)^nn!$，分子为 $\Gamma(1)=1$，所以留数为 $(-1)^n/n!$。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第24课-教师2026-11-04原页06.png" alt="第24课-教师2026-11-04原页06" loading="lazy">
@@ -119,47 +130,24 @@ $$
 <p><a href="%E7%AC%AC%E4%B8%83%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch7-2">本题原页与全章题册</a>。</p>
 <!-- BANK-7:END -->
 
-<h4>Gamma递推式的分部积分逐项写出</h4>
-<p>从定义 $\Gamma(s+1)=\int_0^\infty t^se^{-t}dt$ 出发，取幂函数作被微分项、指数作被积分项。由于 $(t^s)'=st^{s-1}$、$\int e^{-t}dt=-e^{-t}$，得到
+<h3>3. 两端都带幂，换用Beta积分</h3>
+<p>教材定义 $B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt$，条件 $\operatorname{Re}p,\operatorname{Re}q&gt;0$。$p$ 管0端，$q$ 管1端。</p>
+<p>例如 $\int_0^1\sqrt{t}/\sqrt{1-t}\,dt$，比较 $p-1=1/2,q-1=-1/2$，故 $p=3/2,q=1/2$。关系式
 $$
-\Gamma(s+1)=[-t^se^{-t}]_0^\infty
-+s\int_0^\infty t^{s-1}e^{-t}dt.
+B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}
 $$
-当 $\operatorname{Re}s&gt;0$，0端的 $t^s$ 模趋0，∞端的指数压过幂函数，因此边界项为0，余下就是 $s\Gamma(s)$。先在积分定义成立的区域证明，再用递推向左延拓，保持这两个步骤的先后。</p>
-<h3>3. Beta把两端幂次与Gamma连接</h3>
-<!-- STEPWISE-24:START -->
-<h4>先匹配幂次，再代Gamma值</h4>
-<p>例如计算 $\int_0^1t^{1/2}(1-t)^{3/2}dt$。Beta定义中的指数是 $p-1,q-1$，所以需要解 $p-1=1/2,q-1=3/2$，得到 $p=3/2,q=5/2$，均为正数，积分收敛。
+给本题 $B(3/2,1/2)=(\sqrt\pi/2)\sqrt\pi/1=\pi/2$。</p>
+<p>关系式的来源：在 $\Gamma(p)\Gamma(q)$ 的二重积分中令 $x=ru,y=r(1-u)$。$r=x+y&gt;0$，$u=x/(x+y)\in(0,1)$，面积元为 $r\,dr\,du$；幂和指数分成 $r^{p+q-1}e^{-r}$ 与 $u^{p-1}(1-u)^{q-1}$，积分就成为 $\Gamma(p+q)B(p,q)$。绝对收敛保证换序合法。</p>
+<p>常用换元各写一遍：$t=x/(1+x)$ 把半轴分式积分变为
 $$
-\begin{aligned}
-I&amp;=B(3/2,5/2)=\frac{\Gamma(3/2)\Gamma(5/2)}{\Gamma(4)},\\
-\Gamma(3/2)&amp;=\tfrac12\Gamma(1/2)=\tfrac12\sqrt\pi,\\
-\Gamma(5/2)&amp;=\tfrac32\Gamma(3/2)=\tfrac34\sqrt\pi,\\
-\Gamma(4)&amp;=3!=6.
-\end{aligned}
+\int_0^\infty\frac{x^{p-1}}{(1+x)^{p+q}}dx=B(p,q);
 $$
-因此 $I=(3\pi/8)/6=\pi/16$。这里按教材§7.4的Beta—Gamma关系计算；若只算Gamma值，直接从递推式逐步减到1或 $1/2$。每次减1，要把当前参数减1后的数乘在前面。</p>
-<!-- STEPWISE-END -->
-
-
-<p>当 $\operatorname{Re}p,\operatorname{Re}q&gt;0$，
+$t=\sin^2\theta$、$dt=2\sin\theta\cos\theta d\theta$ 给
 $$
-B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt
-=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\int_0^{\pi/2}\sin^{p-1}\theta\cos^{q-1}\theta d\theta
+=\tfrac12B(p/2,q/2).
 $$
-在 $\Gamma(p)\Gamma(q)$ 的二重积分中令 $x=ru,y=r(1-u)$，面积微元变成 $dx\,dy=r\,dr\,du$，即换元的Jacobian（面积缩放系数）为 $r$，积分分为 $\Gamma(p+q)$ 与上述 $B$，这解释了两个参数为何相加。绝对收敛保证换序与换元合法。</p>
-<p>再用 $t=x/(1+x)$ 或 $t=\sin^2\theta$，得两个直接调用式：
-$$
-\int_0^\infty\frac{x^{p-1}}{(1+x)^{p+q}}dx=B(p,q),
-\qquad
-\int_0^{\pi/2}\sin^{p-1}\theta\cos^{q-1}\theta\,d\theta
-=\frac12B(p/2,q/2).
-$$
-参数实部为正仍须保留。取 $q=1-p$ 并用第23课钥匙孔积分，得到反射公式
-$$
-\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s},\quad s\notin\mathbb Z,
-$$
-先在 $0&lt;\operatorname{Re}s&lt;1$ 建立，再作亚纯延拓（允许孤立极点，其他点解析）。常用倍乘式为 $\Gamma(s)\Gamma(s+1/2)=2^{1-2s}\sqrt\pi\Gamma(2s)$，先取 $\operatorname{Re}s&gt;0$，其余按延拓理解，不能在极点当有限等式硬代。</p>
+参数条件仍保留。把 $q=1-p$ 与第23课钥匙孔结果相接，得反射公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin\pi s$，先在带内成立，再延拓至非整数参数。倍乘公式为 $\Gamma(s)\Gamma(s+1/2)=2^{1-2s}\sqrt\pi\Gamma(2s)$；先在 $\operatorname{Re}s&gt;0$ 使用，再按延拓理解，极点处不能当有限数硬代。</p>
 <!-- BANK-7:START -->
 <h4>教材第七章·题4：Beta换元</h4>
 <p><strong>原题。</strong> 计算下列积分：</p>
@@ -204,13 +192,12 @@ $$
 <p><a href="%E7%AC%AC%E4%B8%83%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch7-5">本题原页与全章题册</a>。</p>
 <!-- BANK-7:END -->
 
-<h3>4. psi与有限和：递推相减可以望远镜</h3>
-<p>定义 $\psi(s)=\Gamma'(s)/\Gamma(s)$。对递推取对数导数，得
+<h3>4. psi函数：把分式和变成相邻差</h3>
+<p>定义 $\psi(s)=\Gamma'(s)/\Gamma(s)$，即Gamma的对数导数。对递推关系作对数求导，得到
 $$
-\psi(s+1)=\psi(s)+\frac1s,
-\quad \psi(n+1)=-\gamma+\sum_{k=1}^n\frac1k.
+\psi(s+1)-\psi(s)=1/s.
 $$
-$\gamma=\lim_{n\to\infty}(\sum_{k=1}^n1/k-\ln n)$ 是欧拉常数，$\psi(1)=-\gamma$ 为常用初值。给分式和时先把每项改成psi相邻差，不必逐项积分。多Gamma乘积的导数也可先取对数再用psi，适用点须避开极点。</p>
+例如 $1+1/2+\cdots+1/n=\psi(n+1)-\psi(1)$。相邻差加起来，中间项消去；用 $\psi(1)=-\gamma$ 得 $\psi(n+1)=H_n-\gamma$。$H_n$ 是前 $n$ 个倒数和，$\gamma=\lim(H_n-\ln n)$ 为欧拉常数。参数求导题会用到这些式子，适用点应避开极点。</p>
 <!-- BANK-7:START -->
 <h4>教材第七章·题3：psi关系</h4>
 <p><strong>原题。</strong> 设 $\psi(z)=\frac d{dz}\ln\Gamma(z)=\Gamma'(z)/\Gamma(z)$，证明：</p>
@@ -268,10 +255,11 @@ $$
 </ol>
 </details>
 
-<h3>最小记忆包与反馈</h3>
-<p>指数型先缩放成Gamma；有限区间两端幂变Beta；分式无穷积分先认总分母指数；负参数先递推延拓；psi用相邻差。我的识别结果：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>学后短回想</h3>
+<p>指数尾部认Gamma，幂指数加1才是参数；两端幂认Beta，两参数分别加1。先写收敛条件，再换元与递推。负参数使用延拓，整数非正点是极点。分式和或Gamma导数试psi相邻差。</p>
 <h3>来源依据</h3>
 <p>教师11月4日5—7页、11月6日1—2页；教材§7.1—7.4。无穷乘积与大参数渐近后置；第七章题1—6已全部随对应知识列答；乘积/渐近专节仍待单独理论审查。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-2">第25课：Laplace变换与初值问题</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：实积分、线性微分方程；需要的代数与卷积在本课解释。核心：<a href="知识点/Laplace变换与初值方程.html">Laplace变换与初值方程</a>。</p>
 <p><a id="route-25"></a></p>
@@ -281,59 +269,72 @@ $$
 <p><strong>教材题目对应：</strong> 第8章题1—8，电路原图在题5。查题见<a href="第八章教材习题-原题与完整解答.html">第8章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 一条主线：把求导变成代数，再反变换</h3>
-<p>Laplace（拉普拉斯）变换定义为
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 为什么要变换：先看一道带初值的方程</h3>
+<p>求 $y''+y=1$，$y(0)=y'(0)=0$。直接求函数也能做；Laplace法的目的，是把求导变成关于一个新变量的代数式，解出以后再换回时间函数。</p>
+<p>教材定义 $F(p)=\mathcal L[f](p)=\int_0^\infty e^{-pt}f(t)dt$。$t$ 为积分变量，$p$ 为保留下的复参数，$F$ 叫像函数。时间有单位时，$p$ 的单位为时间倒数。常用存在条件是分段连续或局部可积，且充分大时 $|f(t)|\le Me^{\sigma_0t}$；则 $\operatorname{Re}p&gt;\sigma_0$ 内绝对收敛。</p>
+<p>先积 $f=1$：$\int_0^T e^{-pt}dt=(1-e^{-pT})/p$，在 $\operatorname{Re}p&gt;0$ 令 $T\to\infty$，得到 $\mathcal L[1]=1/p$。原积分收敛域要与右边分式的延拓域分开。</p>
+<h3>2. 导数公式：0端边界项就是初值</h3>
+<p>令 $Y=\mathcal L[y]$。分部积分给
 $$
-F(p)=\mathcal L[f](p)=\int_0^\infty e^{-pt}f(t)dt.
+\begin{aligned}
+&amp;\mathcal L[y']\\
+&amp;=[e^{-pt}y(t)]_0^\infty +p\int_0^\infty e^{-pt}y(t)dt\\
+&amp;=pY-y(0+).
+\end{aligned}
 $$
-$t$ 通常为时间，$p$ 是复频率，单位为时间倒数；$F$ 的单位为 $f$ 的单位乘时间。局部可积且具有指数增长上界是常用充分条件，例如 $|f(t)|\le Me^{\sigma_0t}$ 在充分大 $t$ 成立时，对 $\operatorname{Re}p&gt;\sigma_0$ 绝对收敛。积分存在域与积分求得的代数式延拓域须区分。</p>
-<p>例如 $\mathcal L[e^{bt}]=1/(p-b)$ 的积分只对 $\operatorname{Re}p&gt;\operatorname{Re}b$ 存在，不能因右式在其他点也能写就说原积分也收敛。</p>
-<h3>2. 最少母式，配合平移与部分分式</h3>
+取足够靠右的半平面使无穷远边界项消失；0端要减去。再对 $y'$ 用一次，
+$$
+\begin{aligned}
+&amp;\mathcal L[y'']\\
+&amp;=p(pY-y(0+))-y'(0+)\\
+&amp;=p^2Y-py(0+)-y'(0+).
+\end{aligned}
+$$
+函数及相关导数应满足积分存在、分部积分合法的条件。</p>
+<p>因此入口题变成 $(p^2+1)Y=1/p$，即 $Y=1/[p(p^2+1)]$。设
+$$
+Y=\frac A p+\frac{Bp+C}{p^2+1}.
+$$
+同乘分母，$1=A(p^2+1)+p(Bp+C)$，比较系数得 $A=1,B=-1,C=0$，所以 $Y=1/p-p/(p^2+1)$。按下表反变换，$y=1-\cos t$。代回 $y''+y=1$、两初值均满足。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第25课-教师2026-11-06原页07.png" alt="第25课-教师2026-11-06原页07" loading="lazy">
+
+<p>上部正是 $f'\mapsto pF-f(0)$，下部把时域积分对应到像函数除以 $p$。Laplace为拉普拉斯；Heaviside为亥维赛阶跃。教师主段材料缺页，本课定义、反变换与完整解题步骤由教材补齐。</p>
+</details>
+
+<h3>3. 母式与两种平移，各自改变什么</h3>
 <div class="tablewrap"><table>
 <thead>
 <tr>
-<th>时域 $t\ge0$</th>
-<th>像函数</th>
-<th>常用条件</th>
+<th>时间函数</th>
+<th>像函数（足够靠右半平面）</th>
 </tr>
 </thead>
 <tbody><tr>
-<td>$1$</td>
-<td>$1/p$</td>
-<td>$\operatorname{Re}p&gt;0$</td>
-</tr>
-<tr>
-<td>$t^n$</td>
-<td>$n!/p^{n+1}$</td>
-<td>$n=0,1,\ldots$，$\operatorname{Re}p&gt;0$</td>
+<td>$1,t^n$</td>
+<td>$1/p,n!/p^{n+1}$，$n=0,1,\ldots$</td>
 </tr>
 <tr>
 <td>$e^{bt}$</td>
-<td>$1/(p-b)$</td>
-<td>$\operatorname{Re}p&gt;\operatorname{Re}b$</td>
+<td>$1/(p-b)$，$\operatorname{Re}p&gt;\operatorname{Re}b$</td>
 </tr>
 <tr>
-<td>$\cos\omega t$</td>
-<td>$p/(p^2+\omega^2)$</td>
-<td>实 $\omega$，$\operatorname{Re}p&gt;0$</td>
-</tr>
-<tr>
-<td>$\sin\omega t$</td>
-<td>$\omega/(p^2+\omega^2)$</td>
-<td>同上</td>
+<td>$\cos\omega t,\sin\omega t$</td>
+<td>$p/(p^2+\omega^2),\omega/(p^2+\omega^2)$，实 $\omega$</td>
 </tr>
 <tr>
 <td>$t^{\alpha-1}$</td>
-<td>$\Gamma(\alpha)/p^\alpha$</td>
-<td>$\operatorname{Re}\alpha&gt;0$，右半平面取一致对数分支</td>
+<td>$\Gamma(\alpha)/p^\alpha$，$\operatorname{Re}\alpha&gt;0$，右半平面取一致幂支</td>
 </tr>
 </tbody></table></div>
-<p>沿用教材记号，令 $\eta(t-a)$ 为阶跃：$t&lt;a$ 时0，$t&gt;a$ 时1，单点值不影响普通积分。两种平移必须分开：
+<p>第一种：乘 $e^{bt}$ 后，积分核成为 $e^{-(p-b)t}$，所以像函数为 $F(p-b)$。第二种：延迟 $a\ge0$，用教材阶跃 $\eta(t-a)$，在 $t&lt;a$ 为0、$t&gt;a$ 为1。令 $\tau=t-a$，则
 $$
-\mathcal L[e^{bt}f(t)]=F(p-b),\qquad
-\mathcal L[\eta(t-a)f(t-a)]=e^{-ap}F(p),\quad a\ge0.
+\mathcal L[\eta(t-a)f(t-a)]=e^{-ap}F(p).
 $$
-前式改变增长率，后式延迟整段波形。若写 $\eta(t-a)f(t)$，要先将 $f(t)$ 改写成以 $t-a$ 为自变量的表达式，不能直接照抄后式。</p>
+例如 $\eta(t-2)(t-2)$ 的像为 $e^{-2p}/p^2$。若原函数是 $\eta(t-2)t$，先写 $t=(t-2)+2$，像为 $e^{-2p}(1/p^2+2/p)$。整段波形连自变量一起延迟。</p>
 <!-- BANK-8:START -->
 <h4>教材第八章·题1：正变换</h4>
 <p><strong>原题。</strong> 求下列函数的Laplace换式：</p>
@@ -393,59 +394,18 @@ $$</p>
 <p><a href="%E7%AC%AC%E5%85%AB%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch8-3">本题原页与全章题册</a>。</p>
 <!-- BANK-8:END -->
 
-<h3>3. 导数与积分性质为什么带初值</h3>
-<p>分部积分给
+<h3>4. 积分、卷积和实际初值题</h3>
+<p>从0积起对应 $\mathcal L[\int_0^t f(\tau)d\tau]=F(p)/p$。两函数的卷积定义为
 $$
-\mathcal L[f']=pF-f(0+),\qquad
-\mathcal L[f'']=p^2F-pf(0+)-f'(0+).
+(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau.
 $$
-前提是对应函数/导数满足使积分与无穷远边界项合法的条件。减去的项来自0端，不是可省的“常数修正”。对从0起的积分：
+$\tau$ 逐个记录过去时刻，$t-\tau$ 记录其余时间间隔。对 $\tau\ge0,t-\tau\ge0$ 换序，指数拆成两因子，得到 $\mathcal L[f*g]=FG$；使用时需绝对收敛保证换序。</p>
+<p>例如像函数是两个难合并的已知像的乘积时，可直接把反变换写成卷积。方程、初值变换后先解 $Y$，再选部分分式、平移、卷积或下一节的反演。</p>
+<p>教师RL算例 $L i'+Ri=E_0,i(0)=i_0$，变换为 $(Lp+R)I=E_0/p+Li_0$，整理成
 $$
-\mathcal L\left[\int_0^tf(\tau)d\tau\right]=F(p)/p.
+I=\frac{E_0/R}{p}+\frac{i_0-E_0/R}{p+R/L}.
 $$
-对卷积 $(f*g)(t)=\int_0^tf(\tau)g(t-\tau)d\tau$，在绝对收敛半平面换序得 $\mathcal L[f*g]=FG$。它把两个系统连续作用时的“过去累积”化成乘积。</p>
-<details class="background"><summary>教师原页</summary>
-
-<img src="媒体库/第25课-教师2026-11-06原页07.png" alt="第25课-教师2026-11-06原页07" loading="lazy">
-
-<p>上部正是 $f'\mapsto pF-f(0)$，下部把时域积分对应到像函数除以 $p$。Laplace为拉普拉斯；Heaviside为亥维赛阶跃。教师主段材料缺页，本课定义、反变换与完整解题步骤由教材补齐。</p>
-</details>
-
-<h4>导数变换中的初值项来自哪里</h4>
-<p>按教材像变量 $p$，从定义写 $\mathcal L[f']=\int_0^\infty e^{-pt}f'(t)dt$。分部积分时，令 $f'$ 积分回 $f$，而 $(e^{-pt})'=-pe^{-pt}$，所以
-$$
-\mathcal L[f']=[e^{-pt}f(t)]_0^\infty
-+p\int_0^\infty e^{-pt}f(t)dt.
-$$
-在足够靠右的收敛半平面，无穷远边界项为0；0端被减去，给 $-f(0+)$。因此结果为 $pF-f(0+)$。对 $f'$ 再用同一公式：
-$$
-\mathcal L[f'']=p\mathcal L[f']-f'(0+)
-=p^2F-pf(0+)-f'(0+).
-$$
-每次增加一阶导数，都会再出现这一阶对应的0端数据。下方初值题先代入这些数据，再解像函数。</p>
-<h3>4. 完整带练：初值要在第一行代进去</h3>
-<!-- STEPWISE-25:START -->
-<h4>先把带练的代数式单独解出来</h4>
-<p>在 $y''+y=1$ 中，令 $Y(p)=\mathcal L[y](p)$。教材的导数性质给 $\mathcal L[y'']=p^2Y-py(0)-y'(0)$。初值均为0，故变换后的方程为 $(p^2+1)Y=1/p$。除以 $p^2+1$ 得 $Y=1/[p(p^2+1)]$。</p>
-<p>为了反变换，设 $Y=A/p+(Bs+C)/(p^2+1)$。同乘分母，得
-$$
-1=A(p^2+1)+p(Bs+C)=(A+B)p^2+Cs+A.
-$$
-比较常数、一次、二次系数，依次得到 $A=1,C=0,B=-1$，于是 $Y=1/p-p/(p^2+1)$。查本课母式：两项分别对应1和 $\cos t$，所以 $y=1-\cos t$。这一计算保留了“求导带初值→解像函数→部分分式→反变换”的教材解题顺序。</p>
-<!-- STEPWISE-END -->
-
-
-<p><strong>自编。</strong> $y''+y=1$，$y(0)=y'(0)=0$。取变换：
-$$
-(p^2Y-py(0)-y'(0))+Y=\frac1s,
-\quad Y=\frac1{p(p^2+1)}=\frac1s-\frac{p}{p^2+1}.
-$$
-逐项反变换得 $y=1-\cos t$。核验 $y''+y=\cos t+1-\cos t=1$，两个初值都满足。若右端改为 $\eta(t-a)$，用延迟得 $\eta(t-a)[1-\cos(t-a)]$。</p>
-<p><strong>教师RL动机补齐。</strong> 电感 $L&gt;0$、电阻 $R&gt;0$ 串联接恒压 $E_0$，$L i'+Ri=E_0$、$i(0)=i_0$。取变换再部分分式得
-$$
-i(t)=\frac{E_0}{R}+\left(i_0-\frac{E_0}{R}\right)e^{-Rt/L}.
-$$
-检查初值、稳态 $E_0/R$、时间常数 $L/R$，都比单记闭式可靠。</p>
+故 $i=E_0/R+(i_0-E_0/R)e^{-Rt/L}$。初值为 $i_0$，长时间趋 $E_0/R$，衰减时间尺度为 $L/R$。</p>
 <!-- BANK-8:START -->
 <h4>教材第八章·题4：反变换</h4>
 <p><strong>原题。</strong> 求下列Laplace换式的原函数：</p>
@@ -494,12 +454,12 @@ $d=0$ 时用 $\sin(dt)/d\to t$；$d^2&lt;0$ 时令 $h=\sqrt{\beta^2-\Omega^2}$�
 <p><a href="%E7%AC%AC%E5%85%AB%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch8-5">本题原页与全章题册</a>。</p>
 <!-- BANK-8:END -->
 
-<h3>5. 反变换的选法</h3>
-<p>有理式优先部分分式：$(p+a)^{-n}$ 对应 $t^{n-1}e^{-at}/(n-1)!$。出现 $e^{-ap}$ 先取出延迟；乘积可能用卷积。必要时用Bromwich反演
+<h3>5. 普遍反演：积分线要在所有奇性的右边</h3>
+<p>当 $F$ 满足相应反演条件，教材给
 $$
-f(t)=\frac1{2\pi i}\int_{\sigma-i\infty}^{\sigma+i\infty}e^{pt}F(p)dp,
+f(t)=\frac1{2\pi i}\int_{c-i\infty}^{c+i\infty}F(p)e^{pt}dp,
 $$
-$\sigma$ 在所有相关奇性右侧，积分按截断极限理解并需相应反演条件；分段光滑时跳点得到左右平均。对适合闭合且弧积分消失的式子，再由留数计算，不能把任何增长的像函数都机械当成普通函数的变换。</p>
+$c$ 取在收敛半平面内，竖线向上。$t&gt;0$ 时通常向左闭合，前提是补弧贡献能消失；然后算 $F(p)e^{pt}$ 的留数。分支切线仍须分别处理两岸。在跳跃点，标准对称反演给左右极限的平均值；使用阶跃表示时单点约定要注明。</p>
 <!-- BANK-8:START -->
 <h4>教材第八章·题6：用变换求实积分</h4>
 <p><strong>原题。</strong> 利用Laplace变换计算：(1) $\int_0^\infty(e^{-ax}-e^{-bx})\cos(cx)/x\,dx,a,b,c&gt;0$；(2) $\int_0^\infty(1-\cos bx)/x^2dx,b&gt;0$；(3) $\int_0^\infty\sin(xt)/[x(x^2+1)]dx$。</p>
@@ -568,10 +528,11 @@ $$
 </ol>
 </details>
 
-<h3>最小记忆包与反馈</h3>
-<p>写变换定义/存在域→每个导数带初值→解代数式→分式/平移/卷积→验方程和全部初值。我的变换等式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>学后短回想</h3>
+<p>先写 $Y$ 与全部初值项，代数解出，再反变换。$e^{bt}$ 对应像平移，时延对应 $e^{-ap}$；卷积对应像的乘积。反演留数针对 $F(p)e^{pt}$，并查竖线、闭合方向、弧极限。最后代原方程和初值。</p>
 <h3>来源依据</h3>
 <p>教师11月6日2—7页只含引入与部分性质；教材§8.1—8.5及章末题补主线。原电路动机按一般符号整理；本课其余练习自编。第八章原图电路、级数和及题1—8已随对应知识编入。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-3">第26课：常微分方程级数解与Frobenius法</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第17课与二阶求导。核心：<a href="知识点/Frobenius级数解.html">Frobenius级数解</a>。</p>
 <p><a id="route-26"></a></p>
@@ -581,27 +542,36 @@ $$
 <p><strong>教材题目对应：</strong> 第9章题1—3。查题见<a href="第九章教材习题-原题与完整解答.html">第9章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 先选形式，再算系数</h3>
-<p>二阶线性齐次方程写成 $y''+P(x)y'+Q(x)y=0$。线性指 $y,y',y''$ 只以一次出现且互不相乘；齐次指右端为0。一般解需两个线性无关解，乘任意常数后相加；两个系数通常由初值决定。</p>
-<p>在展开中心 $x=0$：$P,Q$ 解析为<strong>常点</strong>，尝试 $y=\sum a_nx^n$；若它们不都解析，但 $xP,x^2Q$ 都解析，则为<strong>正则奇点</strong>，尝试 $y=x^r\sum a_nx^n$、$a_0\ne0$。其他奇点称非正则奇点，本课不强套同一模板。不是看原式是否有 $x^2y''$ 就分类，必须先除到首项系数为1。</p>
-<h3>2. 常点：平移下标就是把同次幂对齐</h3>
-<!-- STEPWISE-26:START -->
-<h4>求导后的求和下标怎样改</h4>
-<p>设 $y=a_0+a_1x+a_2x^2+a_3x^3+\cdots$。逐项求导两次，得 $y''=2a_2+6a_3x+12a_4x^2+\cdots$，写成求和是 $\sum_{k=2}^\infty k(k-1)a_kx^{k-2}$。</p>
-<p>原式 $y$ 按 $x^n$ 排列，为了相加，令 $n=k-2$，即 $k=n+2$。原来的起点 $k=2$ 变成 $n=0$，于是
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 先把幂级数当成待定系数：解 $y''+y=0$</h3>
+<p>设 $y=a_0+a_1x+a_2x^2+a_3x^3+\cdots$。逐项求导两次，$y''=2a_2+6a_3x+12a_4x^2+\cdots$。代入方程，同次幂的系数必须相消：
+$$
+\begin{aligned}
+&amp;2a_2+a_0\\
+&amp;=0,\\
+&amp;6a_3+a_1\\
+&amp;=0,\\
+&amp;12a_4+a_2\\
+&amp;=0,\ldots.
+\end{aligned}
+$$
+依次得 $a_2=-a_0/2,a_3=-a_1/6,a_4=a_0/24$，所以
+$$
+\begin{aligned}
+&amp;y\\
+&amp;=a_0(1-x^2/2!+x^4/4!-\cdots)\\
+&amp;\quad+a_1(x-x^3/3!+\cdots).
+\end{aligned}
+$$
+这是 $a_0\cos x+a_1\sin x$，其中 $a_0=y(0),a_1=y'(0)$。本课要把这种逐项配系数的方法，推广到不认识闭式解的方程。</p>
+<h3>2. 统一下标：让各项都写成 $x^n$</h3>
+<p>$y''=\sum_{k=2}^\infty k(k-1)a_kx^{k-2}$。令 $n=k-2$，则 $k=n+2$，起点 $k=2$ 对应 $n=0$，得到
 $$
 y''=\sum_{n=0}^\infty(n+2)(n+1)a_{n+2}x^n.
 $$
-代入 $y''+y=0$，$x^n$ 的系数为 $(n+2)(n+1)a_{n+2}+a_n$，每个系数都应为0。取 $n=0,1,2,3$，依次得到 $a_2=-a_0/2,a_3=-a_1/6,a_4=a_0/24,a_5=a_1/120$。从而 $y=a_0(1-x^2/2!+x^4/4!-\cdots)+a_1(x-x^3/3!+\cdots)$。教材§9.2的下标变换，是让待比较的各项使用相同幂次。</p>
-<!-- STEPWISE-END -->
-
-
-<p><strong>带练（自编）。</strong> 解 $y''+y=0$。设 $y=\sum_{n\ge0}a_nx^n$，则
-$$
-y''=\sum_{n\ge0}(n+2)(n+1)a_{n+2}x^n.
-$$
-逐次比较得 $a_{n+2}=-a_n/[(n+2)(n+1)]$。偶数项由 $a_0$ 决定，奇数项由 $a_1$ 决定，故 $y=a_0\cos x+a_1\sin x$。两个自由系数与二阶方程一致。若递推只留下一个自由系数，要检查是否漏了一支或提前把指标取死。</p>
-<p>常点系数解析可保证每组 $y(0),y'(0)$ 有唯一局部解析解；其级数至少在系数没有奇点的一定圆盘内有效。保证的半径下界与具体解实际半径可不同。</p>
+因此入口题统一递推为 $a_{n+2}=-a_n/[(n+2)(n+1)]$。偶数由 $a_0$ 决定，奇数由 $a_1$ 决定。</p>
+<p>先将一般方程除成 $y''+P(x)y'+Q(x)y=0$。$P,Q$ 在中心解析，叫常点，可设普通幂级数；定理保证初值给唯一局部解析解。可保证的收敛范围受系数奇点限制，具体某支解可能延伸更远。</p>
 <!-- BANK-9:START -->
 <h4>教材第九章·题1：由两解反求方程</h4>
 <p><strong>原题。</strong> 求二阶线性常微分方程，使其解为：</p>
@@ -658,21 +628,28 @@ $$
 <p><a href="%E7%AC%AC%E4%B9%9D%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch9-2">本题原页与全章题册</a>。</p>
 <!-- BANK-9:END -->
 
-<h3>3. 正则奇点：最低次幂先决定指标</h3>
-<p>写成
+<h3>3. 正则奇点：为什么多乘一个 $x^r$</h3>
+<p>例如 $x^2y''+xy'-y=0$，普通幂级数未必装得下 $1/x$ 这种解。若标准式中的 $xP(x),x^2Q(x)$ 在0解析，0叫正则奇点，改设
 $$
-x^2y''+xp(x)y'+q(x)y=0,\quad
-p(x)=\sum p_kx^k,\ q(x)=\sum q_kx^k,
+y=x^r(a_0+a_1x+\cdots),\qquad a_0\ne0.
 $$
-$p,q$ 在0解析。设 $y=x^r\sum_{n\ge0}a_nx^n$，固定 $x^r$ 所需分支；实轴练习可先取 $x&gt;0$。分别求导后，最低次 $x^r$ 的系数给<strong>指标方程</strong>
+先取 $x&gt;0$ 说明步骤；复平面时要固定 $x^r$ 分支。对 $x^2y''+xp(x)y'+q(x)y=0$，$p,q$ 解析，最低幂 $x^r$ 的系数来自
 $$
-I(r)=r(r-1)+p_0r+q_0=0.
+\begin{aligned}
+&amp;x^2y'':r(r-1)a_0,\\
+&amp;xp y':p_0r a_0,\\
+&amp;qy:q_0a_0.
+\end{aligned}
 $$
-剩下各阶给递推
+系数和为0且 $a_0\ne0$，得到指标方程 $I(r)=r(r-1)+p_0r+q_0=0$。先用它定起始幂，再比较更高次幂求递推。</p>
+<p>若 $p=\sum p_kx^k,q=\sum q_kx^k$，配 $x^{r+n}$ 得
 $$
-I(r+n)a_n=-\sum_{k=1}^n[p_k(r+n-k)+q_k]a_{n-k},\quad n\ge1.
+\begin{aligned}
+&amp;I(r+n)a_n\\
+&amp;=-\sum_{k=1}^n[p_k(r+n-k)+q_k]a_{n-k}.
+\end{aligned}
 $$
-不要先除以可能为0的 $I(r+n)$；根差为整数时，恰会在某一步碰到这个问题。</p>
+若某步 $I(r+n)=0$，先查右边能否相容，不能除0。标准式连 $xP,x^2Q$ 都不解析时，是非正则奇点，需其他方法。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第26课-教师2026-11-13原页02.png" alt="第26课-教师2026-11-13原页02" loading="lazy">
@@ -680,22 +657,14 @@ $$
 <p>上方斜线表示把所有幂次统一为同一 $x^{r+n}$，中间框出最低次指标方程，下部讨论 $r+n$ 是否撞上另一指标根。Frobenius译弗罗贝尼乌斯，即正则奇点附近的“幂因子乘幂级数”方法。</p>
 </details>
 
-<h4>指标方程从哪一项产生</h4>
-<p>把所设形式写成 $y=\sum_{n\ge0}a_nx^{r+n}$，$a_0\ne0$。逐项求导后乘回方程中的幂：
+<h3>4. 第二个解：实际递推决定是否需要对数</h3>
+<p>入口例的指标根为 $1,-1$，直接得到 $x,1/x$，虽差整数仍无对数。$x^2y''+xy'=0$ 的指标为重根0，直接积分 $(xy')'=0$ 得 $1,\ln x$ 两支。</p>
+<p>一般根差非整数时可得两支Frobenius解；重根需要对数第二支；正整数根差时，较小根的递推可能受阻，第二支可能含 $y_1\ln x$，是否出现看递推。</p>
+<p>已有一支 $y_1$ 时可降阶：设 $y_2=y_1v$，代入标准方程，已满足方程的 $v$ 项消失，余下 $y_1v''+(2y_1'+Py_1)v'=0$。令 $w=v'$ 解一阶方程，得 $w=Ce^{-\int Pdx}/y_1^2$，所以
 $$
-xy'=\sum_{n\ge0}(r+n)a_nx^{r+n},\qquad
-x^2y''=\sum_{n\ge0}(r+n)(r+n-1)a_nx^{r+n}.
+y_2=y_1\int\frac{e^{-\int Pdx}}{y_1^2}dx.
 $$
-最低次都是 $x^r$。$p(x)$、$q(x)$ 的常数项分别为 $p_0,q_0$，其余含正次幂，因此最低项只能由 $n=0$ 与这两个常数项组成。最低项总系数为 $[r(r-1)+p_0r+q_0]a_0$。方程恒为0且 $a_0\ne0$，便得到指标方程；再把更高各次幂的系数逐个设为0，求后续 $a_n$。</p>
-<h3>4. 两个根怎样决定第二个解</h3>
-<p>若根差非整数，通常可分别按两根得到两支独立Frobenius解。对实根按 $r_1\ge r_2$ 排列：较大根总有一支；根差为正整数时，较小根的递推可能受阻，第二解可能含 $y_1\ln x$，也可能不含。重根时第二独立解需要对数项。</p>
-<p>判断依据是<strong>实际递推是否相容</strong>，不能见整数根差就断言一定有对数。</p>
-<p>例：$x^2y''+xy'-y=0$ 的指标 $r^2-1=0$，虽根差2，但两解直接是 $x,x^{-1}$，无对数。$x^2y''+xy'=0$ 的指标重根0，直接积分 $(xy')'=0$ 得 $y=C_1+C_2\ln x$。</p>
-<p>已有一个解时可用降阶式寻找另一个：
-$$
-y_2=y_1\int\frac{e^{-\int P(x)dx}}{y_1^2}dx,
-$$
-限在 $y_1\ne0$ 的局部区间，所得独立性由Wronskian检查。该式来自设 $y_2=y_1v$ 后消去已满足方程的部分，不是额外猜出的新方程。</p>
+在 $y_1\ne0$ 的局部区间使用，再核对独立性。教材原题要求两幂级数而实际需要对数时，解析中写清这一点。</p>
 <!-- BANK-9:START -->
 <h4>教材第九章·题3：正则奇点与对数第二支</h4>
 <p><strong>原题。</strong> 求下列方程在 $z=0$ 邻域内的两个幂级数解：</p>
@@ -751,10 +720,11 @@ $$
 </ol>
 </details>
 
-<h3>最小记忆包与反馈</h3>
-<p>规范化→判点→设形式→最低次指标→统一下标递推→两支与初值检查。我的指标方程：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>学后短回想</h3>
+<p>先除成标准式，判常点/正则奇点；普通幂或 $x^r$乘幂级数 → 求导 → 同次幂对齐 → 最低幂定指标 → 递推定系数。保留两个独立解，整数根差别先猜结论，遇零分母查相容。</p>
 <h3>来源依据</h3>
 <p>教师11月13日1—3页为续讲；教材§9.1—9.3补前段。例9.6原方程题干缺失，未按续算反造题目。本课明确标自编的例题用于补齐可独立学习的递推步骤。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-4">第27课：Bessel方程及两类解</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第24、26课。核心：<a href="知识点/Bessel方程与独立解.html">Bessel方程与独立解</a>。</p>
 <p><a id="route-27"></a></p>
@@ -764,51 +734,38 @@ $$
 <p><strong>教材题目对应：</strong> 第9章题4、5与本课Bessel练习。查题见<a href="第九章教材习题-原题与完整解答.html">第9章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 先认标准形式，阶数不等于求导次数</h3>
-<p>Bessel（贝塞尔）方程为
-$$
-x^2y''+xy'+(x^2-\nu^2)y=0.
-$$
-$\nu$ 叫阶数，是方程参数；方程仍是二阶。$x$ 通常为无量纲变量，若原式出现波数 $k$ 和长度 $r$，先令 $x=kr$。0为正则奇点，指标方程是 $r^2-\nu^2=0$。</p>
-<h3>2. 从递推得到第一类函数，理解归一化</h3>
-<!-- STEPWISE-27:START -->
-<h4>从通项实际取出前三个系数</h4>
-<p>按教材§9.4定义，整数0阶时
-$$
-J_0(x)=\sum_{k=0}^\infty\frac{(-1)^k}{k!\Gamma(k+1)}(x/2)^{2k}.
-$$
-$\Gamma(k+1)=k!$。取 $k=0$：分母 $0!0!=1$，得到1；取 $k=1$：得到 $-(x/2)^2=-x^2/4$；取 $k=2$：得到 $(x/2)^4/(2!2!)=x^4/64$。因此 $J_0=1-x^2/4+x^4/64-\cdots$。</p>
-<p>1阶时，幂次换成 $2k+1$，Gamma参数换成 $k+2$。取 $k=0$ 得 $(x/2)/\Gamma(2)=x/2$；取 $k=1$ 得 $-(x/2)^3/\Gamma(3)=-x^3/16$。这说明“阶数”决定从哪次幂开始及系数如何变化。通项中的 $k$ 是求和下标，$\nu$ 是方程的阶数参数，二者分工不同。</p>
-<!-- STEPWISE-END -->
+<!-- BEGINNER-REWRITE-20261206 -->
 
-
-<p>取指标 $r=\nu$，设 $y=x^\nu\sum a_nx^n$。由第26课通式得
+<h3>1. 先认方程，再看解的名字</h3>
+<p>教材Bessel方程为 $x^2y''+xy'+(x^2-\nu^2)y=0$。$\nu$ 是参数，叫阶数；方程的最高导数仍为二阶。遇到 $r^2y_{rr}+ry_r+(k^2r^2-\nu^2)y=0$，先令 $x=kr$，再使用标准解。$x$ 通常无量纲。</p>
+<h3>2. 用第26课真正算出 $J_0$ 的前三项</h3>
+<p>先取 $\nu=0$，设 $y=a_0+a_1x+a_2x^2+\cdots$。代入 $x^2y''+xy'+x^2y=0$，$x^n$ 系数给
 $$
-[(n+\nu)^2-\nu^2]a_n+a_{n-2}=0,
+n^2a_n+a_{n-2}=0,
 $$
-其中负下标系数按0计。对实 $\nu\ge0$，$a_1=0$，偶数递推
+负下标记为0。一次项给 $a_1=0$；二次项给 $4a_2+a_0=0$；四次项给 $16a_4+a_2=0$。选择标准起点 $a_0=1$，得到
+$$
+J_0(x)=1-\frac{x^2}4+\frac{x^4}{64}-\cdots.
+$$
+这个标准化后的解叫第一类0阶Bessel函数。任意倍数仍是解，名称规定了选择哪一个倍数。</p>
+<p>一般用 $y=\sum a_nx^{r+n}$，最低项给 $r^2-\nu^2=0$。取 $r=\nu$ 时递推为 $n(n+2\nu)a_n+a_{n-2}=0$；对实 $\nu\ge0$，奇数项消失，偶数项满足
 $$
 a_{2k}=-\frac{a_{2k-2}}{4k(k+\nu)}.
 $$
-选 $a_0=1/[2^\nu\Gamma(\nu+1)]$，定义第一类函数
+规定 $a_0=1/[2^\nu\Gamma(\nu+1)]$，连续递推就得到
 $$
-J_\nu(x)=\sum_{k=0}^\infty\frac{(-1)^k}{k!\Gamma(k+\nu+1)}\left(\frac x2\right)^{2k+\nu}.
+J_\nu(x)=\sum_{k=0}^\infty
+\frac{(-1)^k(x/2)^{2k+\nu}}{k!\Gamma(k+\nu+1)}.
 $$
-该归一化使不同阶之间有整齐关系；它不由初值强制，而是函数名称的一部分。非整数阶在复平面须固定 $x^\nu$ 分支；正实轴上取实对数。对其他阶数可用同式的延拓或适当极限。</p>
-<h4>将级数代入Bessel方程，递推的两项怎样对齐</h4>
-<p>取 $y=\sum_{n\ge0}a_nx^{r+n}$。由上一课，$x^2y''+xy'-\nu^2y$ 的 $x^{r+n}$ 系数为 $[(r+n)^2-\nu^2]a_n$。余下的 $x^2y$ 是 $\sum_{n\ge0}a_nx^{r+n+2}$；要和前面同次幂，就把它的下标改写为 $n-2$，系数变为 $a_{n-2}$。</p>
-<p>因此最低次给 $r^2-\nu^2=0$，后续给 $[(r+n)^2-\nu^2]a_n+a_{n-2}=0$。取 $r=\nu$ 后，括号化为 $n(n+2\nu)$；再取偶数 $n=2k$，分母就是 $4k(k+\nu)$，得到上方的偶数系数递推。这些系数连乘后分别形成 $k!$ 与Gamma因子，才整理为 $J_\nu$ 的通项。</p>
-<h3>3. 第二支：非整数可用正负阶，整数会退化</h3>
-<p>非整数 $\nu$ 时，$J_\nu,J_{-\nu}$ 独立；整数 $n$ 时却有 $J_{-n}=(-1)^nJ_n$，不能把它们当两个独立解。</p>
-<p>定义第二类函数（Neumann诺伊曼函数，亦记 $Y_\nu$）
+$k$ 是项编号，$\nu$ 是方程参数。非整数幂在复平面固定分支；其他阶数按延拓/极限理解。取 $\nu=1$ 可检验首两项为 $x/2-x^3/16$。</p>
+<h3>3. 为什么还要第二类函数</h3>
+<p>二阶方程需两支独立解。非整数 $\nu$ 时 $J_\nu,J_{-\nu}$ 独立；整数 $n$ 时 $J_{-n}=(-1)^nJ_n$，两者只差倍数，不能给两个自由系数。</p>
+<p>教材定义第二类（Neumann）函数
 $$
-N_\nu(x)=\frac{\cos\pi\nu J_\nu(x)-J_{-\nu}(x)}{\sin\pi\nu},
+N_\nu=\frac{\cos\pi\nu J_\nu-J_{-\nu}}{\sin\pi\nu},
 $$
-整数阶取 $\nu\to n$ 的极限，不能直接除以0。对 $x&gt;0$，一般解可写 $A J_\nu+B N_\nu$。</p>
-<p>判独立用Wronskian（朗斯基行列式）$W[y_1,y_2]=y_1y_2'-y_1'y_2$。对 $y''+Py'+Qy=0$，微分并代回得 $W'=-PW$，所以 $W=Ce^{-\int Pdx}$。本题 $P=1/x$，故 $W=C/x$，标准归一化有
-$$
-W[J_\nu,N_\nu]=\frac2{\pi x}\ne0.
-$$</p>
+整数阶取 $\nu\to n$ 的极限。对 $x&gt;0$，一般解可写 $A J_\nu+B N_\nu$。</p>
+<p>独立性用Wronskian $W=y_1y_2'-y_1'y_2$。求导后 $W'=y_1y_2''-y_1''y_2$，代标准方程消去 $Q$ 项，得 $W'=-PW$；Bessel标准式 $P=1/x$，所以 $W=C/x$。标准两支的 $C=2/\pi$ 非零，故独立。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第27课-教师2026-11-18原页08.png" alt="第27课-教师2026-11-18原页08" loading="lazy">
@@ -816,20 +773,33 @@ $$</p>
 <p>上半部从 $\ln W$ 积分得到 $C/x$，中部利用行列式线性性，下部显示整数阶正负阶退化。Wronskian即朗斯基行列式，Neumann即诺伊曼函数，均不是额外的边界条件。</p>
 </details>
 
-<h3>4. 半整数阶带练：还原熟悉的正弦余弦</h3>
-<p>令 $y=x^{-1/2}v$，代入 $\nu=1/2$ 的方程，可化为 $v''+v=0$。按上述归一化
+<h3>4. 用边界条件选择两支，半整数阶可还原三角函数</h3>
+<p>$\nu=1/2$ 时令 $y=x^{-1/2}v$。逐次求导：
 $$
-J_{1/2}(x)=\sqrt{\frac2{\pi x}}\sin x,
-\quad J_{-1/2}(x)=\sqrt{\frac2{\pi x}}\cos x,
-\quad N_{1/2}(x)=-\sqrt{\frac2{\pi x}}\cos x.
+y'=x^{-1/2}v'-\tfrac12x^{-3/2}v,
 $$
-例如要求 $x\to0+$ 有界，则 $x^{-1/2}\cos x$ 发散，而 $x^{-1/2}\sin x\sim\sqrt x$，应舍去前者。边界选择决定组合系数，不能看见二阶方程就把两系数都取非零。</p>
-<h3>5. 与第18课的生成函数联系</h3>
+$$
+y''=x^{-1/2}v''-x^{-3/2}v'+\tfrac34x^{-5/2}v.
+$$
+代回后 $v'$ 项及额外 $v$ 项相消，剩 $x^{3/2}(v''+v)=0$，故 $v$ 是正弦、余弦组合。标准化给
+$$
+\begin{aligned}
+&amp;J_{1/2}\\
+&amp;=\sqrt{2/(\pi x)}\sin x,\\
+&amp;N_{1/2}\\
+&amp;=-\sqrt{2/(\pi x)}\cos x.
+\end{aligned}
+$$
+$J_{-1/2}=\sqrt{2/(\pi x)}\cos x$。若要求0附近有界，余弦支乘 $x^{-1/2}$ 发散，应将其系数置0；然后用另一端条件定剩余系数。</p>
+<details class="background"><summary>与Laurent章生成函数的联系</summary>
+
 <p>教师10月23日的生成式为
 $$
 \exp\!\left[\frac x2(t-t^{-1})\right]=\sum_{n=-\infty}^{\infty}J_n(x)t^n,\quad t\ne0.
 $$
 将两个指数分别展开后相乘，在紧子环上绝对收敛，可按相同 $t$ 次幂收集；$t^n$ 的系数恰为上面的整数阶 $J_n$。这也解释了Bessel函数为什么提前出现在Laurent展开章节。</p>
+</details>
+
 <!-- BANK-9:START -->
 <h4>教材第九章·题4：球对称型方程</h4>
 <p><strong>原题。</strong> 求方程 $u''+(2/z)u'+m^2u=0$ 在 $z=0$ 附近的两个独立解。</p>
@@ -879,10 +849,11 @@ $$
 </ol>
 </details>
 
-<h3>最小记忆包与反馈</h3>
-<p>认标准式→指标 $\pm\nu$→递推得 $J$→整数查退化→用 $N$ 或半整数初等式→条件定系数。我的第二支选择：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>学后短回想</h3>
+<p>化标准式，认 $\nu^2$ → $J_\nu,N_\nu$ 两支 → 用0附近与端点条件选组合。整数阶正负阶会退化，第二支用 $N_n$。需要级数时按偶数递推算，半整数阶先试 $x^{-1/2}v$。</p>
 <h3>来源依据</h3>
 <p>教师11月13日3—4页、11月18日1—9页、10月23日1—2页；教材§9.4。后续柱函数专章的正交、渐近和边值谱不在本课强行展开。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-5">第28课：delta分布与Fourier联系</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：积分与分部积分，本课先解释分布记号。核心：<a href="知识点/delta分布及其运算.html">delta分布及其运算</a>。</p>
 <p><a id="route-28"></a></p>
@@ -892,53 +863,43 @@ $$
 <p><strong>教材题目对应：</strong> 第10章题1。查题见<a href="第十章教材习题-原题与完整解答.html">第10章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 点源怎样有有限总量</h3>
-<p>矩形脉冲宽度趋0、高度反比增长，总面积仍可为1。极限不能作为某个处处有限的普通函数理解，应该看它对积分的作用。取光滑、在有界区间外为0的测试函数 $\varphi$，定义
-$$
-\langle\delta,\varphi\rangle=\varphi(0),\qquad
-\int\delta(x-a)\varphi(x)dx=\varphi(a).
-$$
-Dirac delta译狄拉克δ分布。测试函数像一个平滑探测窗口，分布给出对每个窗口的读数；$\delta$ 的总权为1，不能把“除0外为0”误读成积分为0。若 $x$ 有长度单位，$\delta(x)$ 的单位是长度的倒数。</p>
-<h3>2. 抽样、缩放、复合：先找根再算权重</h3>
-<!-- STEPWISE-28:START -->
-<h4>缩放系数先用换元核对</h4>
-<p>教材的抽样性质为 $\int\delta(x-a)g(x)dx=g(a)$，前提是积分区间包含抽样点。计算 $\int_{\mathbb R}e^x\delta(2x-4)dx$，令 $y=2x-4$，则 $x=(y+4)/2,dx=dy/2$。代入得到
-$$
-\int_{\mathbb R}e^{(y+4)/2}\delta(y)\frac{dy}{2}
-=\frac12e^{(0+4)/2}=\frac{e^2}{2}.
-$$
-等价地先写 $\delta(2x-4)=\tfrac12\delta(x-2)$，再抽样。若系数为负，换元会把上下限交换，最终权重仍为正，所以一般公式出现 $1/|b|$。</p>
-<p>遇到 $\delta(x^2-a^2)$，先解 $x^2-a^2=0$ 得 $x=\pm a$，再分别除以导数模 $|2x|=2a$；两个抽样点各带自己的权重。</p>
-<!-- STEPWISE-END -->
+<!-- BEGINNER-REWRITE-20261206 -->
 
-
-<p>$$
-g(x)\delta(x-a)=g(a)\delta(x-a),\qquad
-\delta(bx-c)=\frac1{|b|}\delta(x-c/b),\quad b\ne0.
+<h3>1. 一个很窄的脉冲，为什么能在积分中抽出一个值</h3>
+<p>取宽 $\varepsilon$、高 $1/\varepsilon$、中心在 $a$ 的矩形脉冲。它的面积恒为1。乘连续函数 $g(x)$ 再积分，窄区间上的 $g$ 都接近 $g(a)$，结果就趋 $g(a)$。</p>
+<p>教材用 $\delta(x-a)$ 表示这个单位点源的积分作用：
 $$
-更一般，若实光滑 $h$ 的实零点 $x_j$ 均为简单零点，
+\int_{\mathbb R}\delta(x-a)g(x)dx=g(a).
+$$
+严谨定义先让 $g$ 取光滑、在有界区间外为0的“测试函数”，以对所有测试函数的作用来定义分布。做题时，先找抽样位置 $a$，再代入函数值。$x$ 有长度单位时，$\delta$ 有长度倒数单位，才能使积分总量为1。</p>
+<h3>2. 缩放和复合：根的位置与权重分开算</h3>
+<p>计算 $\int e^x\delta(2x-4)dx$。令 $y=2x-4$，$x=(y+4)/2$，$dx=dy/2$，所以
+$$
+\begin{aligned}
+&amp;\int_{\mathbb R}e^x\delta(2x-4)dx\\
+&amp;=\frac12\int_{\mathbb R}e^{(y+4)/2}\delta(y)dy\\
+&amp;=\frac{e^2}{2}.
+\end{aligned}
+$$
+一般 $\delta(bx-c)=|b|^{-1}\delta(x-c/b)$，$b\ne0$；$b&lt;0$ 时积分限也反转，故权重仍正。若实光滑函数 $h$ 的零点 $x_j$ 都简单，局部换元给
 $$
 \delta(h(x))=\sum_j\frac{\delta(x-x_j)}{|h'(x_j)|}.
 $$
-权重的绝对值来自积分换元；重零点时不能使用此式。积分区间只取实际包含的根，落在端点时须说明采用的端点/逼近约定。</p>
-<p><strong>带练（自编）。</strong> 对 $a&gt;0$，
+例如 $a&gt;0$ 时 $\delta(x^2-a^2)=[\delta(x-a)+\delta(x+a)]/(2a)$，乘 $x^2$ 积全轴得 $a$。有限积分区间只取里面的根；根落端点要说明端点约定；重零点不能套简单根式。</p>
+<h3>3. $\delta'$ 怎么积：一次分部积分产生负号</h3>
+<p>分布导数定义为 $\langle T',g\rangle=-\langle T,g'\rangle$，因此
 $$
-\int_{-\infty}^{\infty}x^2\delta(x^2-a^2)dx
-=\frac{a^2}{2a}+\frac{a^2}{2a}=a.
+\int\delta'(x-a)g(x)dx=-g'(a).
 $$
-不能只保留正根，也不能把分母写成带正负号的 $2x_j$ 令两项抵消。</p>
-<h3>3. 分布导数：把导数转交给测试函数</h3>
-<p>定义 $\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$，来自没有边界项的分部积分。因此
+要化简 $x\delta'(x)$，让它作用于 $g$：$-[(xg)']_{x=0}=-g(0)$，所以 $x\delta'=-\delta$。一般乘积律为
 $$
-\int\delta'(x-a)\varphi(x)dx=-\varphi'(a),\qquad
-g(x)\delta'(x-a)=g(a)\delta'(x-a)-g'(a)\delta(x-a).
+\begin{aligned}
+&amp;g(x)\delta'(x-a)\\
+&amp;=g(a)\delta'(x-a)-g'(a)\delta(x-a).
+\end{aligned}
 $$
-第二式对任意测试函数作用，右边得到 $-g(a)\varphi'(a)-g'(a)\varphi(a)=-(g\varphi)'(a)$，与左边一致。</p>
-<p>阶跃 $H$ 的分布导数为 $H'=\delta$。若分段光滑函数 $f$ 在 $a$ 有跳跃 $[f]_a=f(a+)-f(a-)$，则
-$$
-D f=f'_{\mathrm{分段}}+[f]_a\delta(x-a).
-$$
-因此点力问题往往表现为位移连续、斜率跳跃；若函数本身还跳跃，二阶导数会额外出现 $\delta'$。不要把 $\delta'$ 当成普通函数导数在某一点的数值。</p>
+对任意测试函数验算两边，都给 $-(g\varphi)'(a)$。</p>
+<p>阶跃函数 $H(x-a)$ 左边为0、右边为1；积分分部后导数的作用为抽出 $a$ 点值，故 $H'=\delta$。分段光滑函数跳跃 $[f]_a=f(a+)-f(a-)$ 时，分布导数为分段普通导数加 $[f]_a\delta(x-a)$。连续函数的斜率跳跃 $J$，二阶导数就含 $J\delta(x-a)$；这为第32课Green函数的跳跃条件做准备。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第28课-教师2026-11-20原页06.png" alt="第28课-教师2026-11-20原页06" loading="lazy">
@@ -964,24 +925,13 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch10-1">本题原页与全章题册</a>。</p>
 <!-- BANK-10:END -->
 
-<h3>4. Fourier约定与三维点源</h3>
-<p>本讲义固定
+<h3>4. Fourier与三维点源：先写约定再用公式</h3>
+<p>固定 $\widehat f(k)=\int f(x)e^{-ikx}dx$、$f(x)=(2\pi)^{-1}\int\widehat f(k)e^{ikx}dk$。$k$ 为与 $x$ 对应的波数。抽样给 $\widehat\delta=1$，分部积分给 $\widehat{f'}=ik\widehat f$。反变换给 $\delta(x)=(2\pi)^{-1}\int e^{ikx}dk$，按分布意义理解。</p>
+<p>三维 $r=|\vec r|$ 时，$1/r$ 在原点外的Laplacian为0。原点附近还须检查总源强：半径 $r$ 球面上径向导数为 $-1/r^2$，乘面积 $4\pi r^2$，通量为 $-4\pi$，故
 $$
-\widehat f(k)=\int_{-\infty}^{\infty}f(x)e^{-ikx}dx,
-\qquad f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\widehat f(k)e^{ikx}dk.
+\nabla^2(1/r)=-4\pi\delta^{(3)}(\vec r).
 $$
-Fourier译傅里叶；$k$ 是与 $x$ 共轭的波数，单位为长度倒数。在对应普通积分条件下，或在分布意义下，$\widehat\delta=1$、$\widehat{f'}=ik\widehat f$，以及
-$$
-\delta(x)=\frac1{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk
-$$
-只能作为分布恒等式使用，右边不是通常收敛的反常积分。</p>
-<p>对三维 $r=|\mathbf r|$，外部 $r&gt;0$ 有 $\nabla^2(1/r)=0$，但包住原点的球面通量为
-$$
-\oint\nabla(1/r)\cdot\mathbf n\,dS=-4\pi,
-\quad\boxed{\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf r)}.
-$$
-$\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少。教师11月20日第11页红框漏负号，原图保留；不能把球外为0推广到含点源的整个空间。</p>
-<h3>5. 训练与答案</h3>
+教师原页漏负号处在此更正；原图不改。</p>
 <ol>
 <li>算 $\int_{\mathbb R}e^x\delta(2x-4)dx$。</li>
 <li>化简 $x\delta'(x)$。</li>
@@ -996,10 +946,11 @@ $\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少�
 </ol>
 </details>
 
-<h3>最小记忆包与反馈</h3>
-<p>δ先抽样与缩放，δ导数先转交测试函数；复合先查简单根；Fourier先写正反变换约定；点源检查包围面通量。我的作用式：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h3>学后短回想</h3>
+<p>$\delta$ 找根、除导数模、代值；$\delta'$ 把导数移给被乘函数并加负号。乘积先对测试函数验算。函数跳跃产生 $\delta$，斜率跳跃在二阶导数中产生 $\delta$。Fourier系数跟随所写正反变换约定。</p>
 <h3>来源依据</h3>
 <p>教师11月20日1—11页；教材§10.1及与积分有关的必要补充。第十章题1附本课，Green专题与题2—8见第32课；本课只作Fourier与δ联系，不称完整Fourier专题。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <h2 id="section-6">第32课：δ函数与常微分方程的Green函数</h2>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第26—28课。教材*§10.3—10.4；这部分由教材补齐，现有教师材料未见完整专题。</p>
 <p><a id="route-32"></a></p>
@@ -1009,25 +960,29 @@ $\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少�
 <p><strong>教材题目对应：</strong> 第10章题2—8。查题见<a href="第十章教材习题-原题与完整解答.html">第10章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h3>1. 一个单位点源怎样变成一般外力</h3>
-<p>研究 $y''+k^2y=f(t)$。第28课的抽样关系给 $f(t)=\int\delta(t-\tau)f(\tau)d\tau$：可以把外力看成各时刻单位点源的加权叠加。</p>
-<p>先固定源时刻 $\tau$，解 $g_{tt}+k^2g=\delta(t-\tau)$。$t&lt;\tau$ 时尚未受该点源影响，取 $g=0$。$t&gt;\tau$ 时右端为0，解齐次方程。要求 $g$ 在 $\tau$ 连续；把方程从 $\tau-\varepsilon$ 积到 $\tau+\varepsilon$，得
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h3>1. 单位点力到来前为0，到来后怎样动</h3>
+<p>先解 $g_{tt}+k^2g=\delta(t-\tau)$，取 $k&gt;0$；$\tau$ 是点力到来时刻。因果条件要求 $t&lt;\tau$ 时 $g=0$。$t&gt;\tau$ 后右端为0，所以解形如 $A\cos k(t-\tau)+B\sin k(t-\tau)$。</p>
+<p>要求位移连续，则 $g(\tau+)=g(\tau-)=0$，得到 $A=0$。再把方程从 $\tau-\varepsilon$ 积到 $\tau+\varepsilon$：
 $$
-g_t(\tau+;\tau)-g_t(\tau-;\tau)=1.
+g_t(\tau+)-g_t(\tau-)+\lim_{\varepsilon\to0}\int k^2gdt=1.
 $$
-左边来自 $g_{tt}$ 的积分；$k^2g$ 在缩小区间的积分趋0，δ积分为1。因此源点后的解应满足 $g(\tau)=0,g_t(\tau+)=1$，得到
+有限的 $g$ 在越来越短区间上的积分趋0；力前导数为0，力后导数 $Bk$，所以 $Bk=1$、$B=1/k$。得到
 $$
 g(t;\tau)=\eta(t-\tau)\frac{\sin k(t-\tau)}k.
 $$
-它称为此方程的<strong>因果Green函数</strong>。$g$ 连续使二阶导数不产生δ′，导数跳跃1则产生所需δ。</p>
-<h3>2. 加回初值并核对</h3>
-<p>初值 $y(0)=A,y'(0)=B$ 的齐次解是 $A\cos kt+B\sin kt/k$。一般外力的零初值响应由各点源叠加：
+这就是因果Green函数：给出“在 $\tau$ 时刻加一个单位脉冲”的响应。</p>
+<h3>2. 把一般外力拆成各时刻的点力</h3>
+<p>抽样性质让 $f(t)=\int\delta(t-\tau)f(\tau)d\tau$。线性方程可把对应响应相加，因此零初值解为 $\int_0^tg(t;\tau)f(\tau)d\tau$。非零初值 $y(0)=A,y'(0)=B$ 再加齐次解：
 $$
-y=A\cos kt+\frac Bk\sin kt+\int_0^t\frac{\sin k(t-\tau)}k f(\tau)d\tau.
+\begin{aligned}
+&amp;y(t)\\
+&amp;=A\cos kt+\frac Bk\sin kt\\
+&amp;\quad+\int_0^t\frac{\sin k(t-\tau)}k f(\tau)d\tau.
+\end{aligned}
 $$
-对积分求一次导数，上限项含 $\sin0=0$；求第二次时，上限项为 $\cos0\,f(t)=f(t)$，其余积分为原积分乘 $-k^2$。所以它满足方程，且在0值与导数均为0。</p>
-<h4>教材题目</h4>
-<p>第十章题2—4的全部原题及三种方法对照，见<a href="第十章教材习题-原题与完整解答.html#ch10-2">题2—4</a>；题目在下方对应考点后展开。</p>
+检查积分项：一次求导得到 $\int_0^t\cos k(t-\tau)f(\tau)d\tau$，因上限的 $\sin0=0$；再求导得到 $f(t)$ 减原积分的 $k^2$ 倍。两项初值都为0，故整式满足原方程及初值。$k=0$ 取 $\sin k(t-\tau)/k\to t-\tau$。</p>
 <!-- BANK-10:START -->
 <h4>以下原题共用的两支函数</h4>
 <p>对 $y''-x^2y=0$，按第九章题2(1)定义
@@ -1091,27 +1046,28 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch10-4">本题原页与全章题册</a>。</p>
 <!-- BANK-10:END -->
 
-<img src="媒体库/逐步32-Green核连续与跳跃.png" alt="逐步32-Green核连续与跳跃" loading="lazy">
-
-<p>图取算子 d²/dx²、区间(0,1)、源点ξ=0.4。函数值在源点相接，左右斜率差为1，正好产生单位δ。</p>
-<h3>3. 一般二阶算子怎样定跳跃</h3>
-<p>写 $L=a(x)d^2/dx^2+b(x)d/dx+c(x)$，源点处 $a(\xi)\ne0$。Green函数满足 $L_xg=\delta(x-\xi)$。源点两侧都解齐次方程，并令
+<h3>3. 两端边值核：源点左右各解一支，再接起来</h3>
+<p>先算最简单的 $g_{xx}=\delta(x-\xi)$、$g(0;\xi)=g(1;\xi)=0$。固定源点 $0&lt;\xi&lt;1$。源点外二阶导数为0，所以左边是直线 $Ax$，右边是 $B(x-1)$。</p>
+<p>连续给 $A\xi=B(\xi-1)$；导数跳跃1给 $B-A=1$。代入 $B=A+1$，得到 $A=\xi-1,B=\xi$。所以
 $$
-g(\xi+;\xi)=g(\xi-;\xi),\qquad
-g_x(\xi+;\xi)-g_x(\xi-;\xi)=1/a(\xi).
+g(x;\xi)=\begin{cases}x(\xi-1),&amp;x\le\xi,\\\xi(x-1),&amp;x\ge\xi.\end{cases}
 $$
-若左端满足边界的一支为 $u_L$，右端满足边界的一支为 $u_R$，记 $W=u_Lu_R'-u_L'u_R$，就有
+<img src="媒体库/逐步32-Green核连续与跳跃.png" alt="逐步32-Green核连续与跳跃" loading="lazy"></p>
+<p>图取 $\xi=0.4$：左斜率 $-0.6$，右斜率 $0.4$，右减左为1；值在源点接上，端点为0。每个条件都对应刚算的一行。</p>
+<h3>4. 一般二阶算子的统一式，来自这两个接头条件</h3>
+<p>写 $L=a(x)d^2/dx^2+b(x)d/dx+c(x)$，系数适当连续、源点 $a(\xi)\ne0$。核应连续，导数跳跃为 $1/a(\xi)$；连续性排除二阶导数中的 $\delta'$，跳跃产生单位 $\delta$。</p>
+<p>取满足左端条件的齐次支 $u_L$、满足右端条件的支 $u_R$，$W=u_Lu_R'-u_L'u_R$。连续拼接、导数相减可得
 $$
-g(x;\xi)=\frac{u_L(x_&lt;)u_R(x_&gt;)}{a(\xi)W(\xi)}.
+\begin{aligned}
+&amp;g(x;\xi)\\
+&amp;=\frac{u_L(x_&lt;)u_R(x_&gt;)}{a(\xi)W(\xi)},\\
+&amp;x_&lt;\\
+&amp;=\min(x,\xi),\ x_&gt;\\
+&amp;=\max(x,\xi).
+\end{aligned}
 $$
-为什么是这个分母？函数在源点两侧都等于 $u_L(\xi)u_R(\xi)/(aW)$；右导数减左导数的分子是 $u_Lu_R'-u_L'u_R=W$，约去后恰为 $1/a$。</p>
-<h3>4. 初值核与边值核的区别体现在条件</h3>
-<p>边值问题 $y''-k^2y=f(x),0&lt;x&lt;1,y(0)=y(1)=0$，左支可取 $\sinh kx$，右支取 $\sinh k(1-x)$。计算 $W=-k\sinh k$，得
-$$
-g=-\frac{\sinh(kx_&lt;)\sinh[k(1-x_&gt;)]}{k\sinh k},\qquad
-y(x)=\int_0^1g(x;\xi)f(\xi)d\xi.
-$$
-边值核不要求源点前为0，而是要求左右两端同时满足边界。非零边界时先找满足原边界的齐次解 $h$，再写 $y=h+\int gf$。若齐次边值问题存在非零解，Wronskian组合分母可能为0，此时需先讨论相容性与非唯一性。</p>
+核在源点两侧值相同；右导数减左导数的分子恰是 $W$，故约出 $1/a$。边值核的两边通常都非零，因条件在空间两端；因果初值核则让源前为0。</p>
+<p>若齐次边值问题已有非零解，分母可能为0，需先讨论源与边界的相容性。非零端值先加满足端值的齐次解 $h$，再写 $y=h+\int gf$。下面原题逐项处理不同端条件和退化。</p>
 <!-- BANK-10:START -->
 <h4>教材第十章·题5：零端值点源问题</h4>
 <p><strong>原题。</strong> 求下列常微分方程边值问题的解：</p>
@@ -1196,8 +1152,9 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch10-8">本题原页与全章题册</a>。</p>
 <!-- BANK-10:END -->
 
-<h3>本课回想</h3>
-<p>源点外解齐次→函数连续→导数跳跃为 $1/a(\xi)$→左右支各满足自己的条件→用核积分叠加。复习时重做第十章题5(1)，然后比较题2(1)的因果条件。</p>
+<h3>学后短回想</h3>
+<p>固定源点 → 两边解齐次 → 各守自己的端条件 → 函数连续、导数跳 $1/a$ → 积分叠加外力。初值核查因果性，边值核查两个空间端点。分母为0先判相容，勿硬除。</p>
 <h3>来源依据</h3>
 <p>教材*§10.3—10.4，书页160—170；原题逐页见第十章题册。第十章题1在第28课，初值/边值核的完整计算安排于本课。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>第24课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第24课：作答与不确定处" aria-label="第24课：作答与不确定处的回答与不确定处"></textarea></label><label>第25课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第25课：作答与不确定处" aria-label="第25课：作答与不确定处的回答与不确定处"></textarea></label><label>第26课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第26课：作答与不确定处" aria-label="第26课：作答与不确定处的回答与不确定处"></textarea></label><label>第27课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第27课：作答与不确定处" aria-label="第27课：作答与不确定处的回答与不确定处"></textarea></label><label>第28课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第28课：作答与不确定处" aria-label="第28课：作答与不确定处的回答与不确定处"></textarea></label><label>第32课：作答与不确定处 · 我的回答与不确定处<textarea data-note="第32课：作答与不确定处" aria-label="第32课：作答与不确定处的回答与不确定处"></textarea></label><label>错题复盘与下一步 · 我的回答与不确定处<textarea data-note="错题复盘与下一步" aria-label="错题复盘与下一步的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-transforms-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 transforms 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-transforms-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

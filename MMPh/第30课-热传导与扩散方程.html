@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第30课-热传导与扩散方程 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-30">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 区分温度、能量、通量与源项</a><a href="#section-2">2. 守恒的负号来自“流出就减少”</a><a href="#section-3">3. 一维杆：先算单位长度源，最不容易漏横截面积</a><a href="#section-4">4. 指定作业：第十一章习题3</a><a href="#section-5">5. 扩散方程：守恒结构可迁移，物理量要换</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第30课：热传导与扩散方程</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第30课-热传导与扩散方程 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-30">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 热方程先算“每秒多了多少热量”</a><a href="#section-2">2. 左边流入减右边流出，再加内部产热</a><a href="#section-3">4. 指定作业：第十一章习题3</a><a href="#section-4">3. 三维形式：边界净流出决定内部变化</a><a href="#section-5">4. 扩散题：守恒量从热量换成粒子数</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">学后短回想</a><a href="#section-8">来源依据</a></nav></details><h1>第30课：热传导与扩散方程</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；无需先学完复变函数即可从守恒入门。核心：<a href="知识点/热传导与扩散建模.html">热传导与扩散建模</a>。</p>
 <p><a id="route-30"></a></p>
 <!-- EXAM-FOCUS-30:START -->
@@ -7,54 +7,33 @@
 <p><strong>教材题目对应：</strong> 第11章题3、4；题3为指定作业。查题见<a href="第十一章教材习题-原题与完整解答.html">第11章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 区分温度、能量、通量与源项</h2>
-<p>$u(\mathbf r,t)$ 为温度；$\rho$ 为质量密度，$c$ 为比热容，因此 $\rho c u_t$ 是单位体积的内能变化率。热流密度 $\mathbf q$ 的单位是W/m²，其方向表示能量传输方向；热源密度 $Q$ 单位W/m³，是介质内部每单位体积的产热率。</p>
-<p>温度梯度 $\nabla u=(u_x,u_y,u_z)$ 指向升温最快方向。Fourier傅里叶导热定律为 $\mathbf q=-K\nabla u$；$K$ 是热导张量，在各向同性介质中化为正数 $\lambda$ 乘单位矩阵。负号说明热从高温流向低温。</p>
-<h2 id="section-2">2. 守恒的负号来自“流出就减少”</h2>
-<p>对任意小体积 $V$，
-$$
-\int_V\rho c u_t\,dV=-\oint_{\partial V}\mathbf q\cdot\mathbf n\,dS+\int_VQ\,dV.
-$$
-$\mathbf n$ 是外法向；散度 $\nabla\cdot\mathbf q$ 是单位体积净流出率。Gauss高斯公式将边界通量变成体积分。因任意小体积均守恒，得
-$$
-\boxed{\rho c u_t=\nabla\cdot(K\nabla u)+Q.}
-$$
-均匀、各向同性时才可进一步写成
-$$
-u_t=\kappa\nabla^2u+\frac{Q}{\rho c},\quad
-\kappa=\frac\lambda{\rho c},\quad
-\nabla^2u=u_{xx}+u_{yy}+u_{zz}.
-$$
-$\kappa$ 是热扩散率，单位m²/s。若 $\lambda$ 随位置变化，$\nabla\cdot(\lambda\nabla u)$ 包含 $\nabla\lambda\cdot\nabla u$，不能直接写成 $\lambda\nabla^2u$。</p>
-<details class="background"><summary>教师原页</summary>
+<!-- BEGINNER-REWRITE-20261206 -->
 
-<img src="媒体库/第30课-教师2026-11-25原页11.png" alt="第30课-教师2026-11-25原页11" loading="lazy">
-
-<p>从总内能变化、体热源和边界流入，依次转为局部方程。图中的 $K$ 为热导张量，$f$ 为体热源，本讲义分别统一为 $K,Q$，避免与一维加速度源混用。</p>
-</details>
-
-<h2 id="section-3">3. 一维杆：先算单位长度源，最不容易漏横截面积</h2>
-<!-- STEPWISE-30:START -->
-<h3>一维热平衡先逐项写成“每秒多少能量”</h3>
-<p>对短杆段 $[x,x+\Delta x]$，质量为 $\rho S\Delta x$，每秒升温 $u_t$，所以内能每秒增加 $\rho cS\Delta x\,u_t$。以向右为正，穿过截面的热功率是 $P(x,t)=-\lambda S u_x(x,t)$。</p>
-<p>左截面送入的功率为 $P(x,t)$，右截面送出的功率为 $P(x+\Delta x,t)$。两者相减为
+<h2 id="section-1">1. 热方程先算“每秒多了多少热量”</h2>
+<p>教材第11章题3是通电杆：给总电阻、电流、端点散热、初温。第一步求内部热量的收支，第二步翻译两端和初始条件。$u(x,t)$ 表示温度；$\rho$ 是质量密度，$c$ 是比热容，$S$ 是截面积。</p>
+<p>短段 $[x,x+\Delta x]$ 每秒增加的内能为 $\rho S\Delta x\cdot c u_t$。热导率为 $\lambda&gt;0$，傅里叶定律给向右通过截面的热功率
 $$
-P(x,t)-P(x+\Delta x,t)
-=\lambda S[u_x(x+\Delta x,t)-u_x(x,t)].
+P(x,t)=-\lambda S u_x(x,t).
 $$
-若单位长度每秒产生热量 $p_l$，短段还得到 $p_l\Delta x$。把三项放进守恒式，再除以 $\Delta x$、取极限，得到 $\rho cS u_t=\lambda S u_{xx}+p_l$。指定作业中 $p_l=I^2R/l$，按此代入即可；总功率先分配到长度，源项的单位就能与方程相符。</p>
-<!-- STEPWISE-END -->
-
-
-<p>侧面绝热、截面温度近似均匀的杆，设截面积 $S$，单位长度产热率 $p_l$，则
+若温度向右升高，$u_x&gt;0$，公式给 $P&lt;0$，即热向左流，符合从高温流向低温。</p>
+<h2 id="section-2">2. 左边流入减右边流出，再加内部产热</h2>
+<p>单位长度产热功率为 $p_l$，守恒式为
+$$
+\begin{aligned}
+&amp;\rho cS\Delta x\,u_t\\
+&amp;=P(x,t)-P(x+\Delta x,t)+p_l\Delta x.
+\end{aligned}
+$$
+代入 $P$，除以 $\Delta x$ 并取极限，得到
 $$
 \rho cS u_t=\partial_x(\lambda S u_x)+p_l.
 $$
-全杆焦耳功率 $I^2R$ 若均匀分布，$p_l=I^2R/l$。一维指温度只随轴向坐标变化，不表示质量、截面和总功率可以省掉。</p>
+常数截面与热导率时，$u_t=\kappa u_{xx}+p_l/(\rho cS)$，$\kappa=\lambda/(\rho c)$ 是热扩散率，单位m²/s。</p>
+<p>通电杆总焦耳功率为 $I^2R$。均匀分布在长 $l$ 上，$p_l=I^2R/l$；若用体热源则 $Q=I^2R/(Sl)$。这两个密度分别对应每米、每立方米，代入方程时要配套。</p>
 <img src="媒体库/课堂主线30-通电杆与边界.png" alt="课堂主线30-通电杆与边界" loading="lazy">
 
-<p>上图两端箭头只标<strong>外法向</strong>，不是预设热流真实方向。下图是作业的初始温度：两端 $u_0$、中心0；与恒定电流的焦耳热源是不同的已知条件。</p>
-<h2 id="section-4">4. 指定作业：第十一章习题3</h2>
+<p>上图箭头标两端外法向，左为负 $x$、右为正 $x$；下图是题给初始温度，两端 $u_0$、中间0。恒电流决定恒定热源，内部温度仍随时间变化。</p>
+<h2 id="section-3">4. 指定作业：第十一章习题3</h2>
 <p><a id="hw11-3"></a>
 <strong>原题。</strong> 一长为 $l$ 的金属细杆（可近似地看成是一维的），通有稳定电流 $I$。如果杆的两端（$x=0$ 和 $x=l$）均按Newton冷却定律与外界交换热量。外界温度为 $u_0$。初始时杆的温度分布为 $u_0(1-2x/l)^2$。试写出杆上温度场所满足的方程、边界条件和初始条件，设金属杆的电阻为 $R$。</p>
 <details class="answer"><summary>完整答案：方程、两端边界、初值</summary>
@@ -90,12 +69,26 @@ $$
 <p><strong>初边角点的相容性。</strong> 初值两端均为 $u_0$，但初始导数为 $-4u_0/l$、$4u_0/l$。若 $u_0\ne0$，它们与把Robin条件也强加在 $t=0$ 且要求导数连续到角点的做法不相容。题目的通常模型是对 $t&gt;0$ 施加换热边界，允许初始端点附近出现快速调整；不能据此擅改原初值，也不能称其为在所有初边角点都光滑的经典解。这里只要求列定解问题，不要求求出温度场。</p>
 </details>
 
-<h2 id="section-5">5. 扩散方程：守恒结构可迁移，物理量要换</h2>
-<p>令 $n$ 为粒子数浓度，Fick菲克定律为 $\mathbf j=-D\nabla n$，$D$ 为扩散系数，单位m²/s。粒子守恒给
+<h2 id="section-4">3. 三维形式：边界净流出决定内部变化</h2>
+<p>温度写成 $u(\vec r,t)$。$\vec q$ 为热流密度（W/m²），$Q$ 为体热源（W/m³），外法向为 $\vec n$。对任意体积，内能增加＝负的向外热流＋内部产热：
 $$
-n_t=\nabla\cdot(D\nabla n)+s.
+\int_V\rho c u_t dV=-\oint_{\partial V}\vec q\cdot\vec n\,dS+\int_VQdV.
 $$
-常数 $D$ 时为 $n_t=D\nabla^2n+s$。若单位体积净增殖率为 $\alpha n$，则源项为 $s=\alpha n$，方程 $n_t=D\nabla^2n+\alpha n$；$\alpha$ 的单位是s⁻¹。热方程中的 $\rho c$ 来自热容量，粒子数守恒不能无理由再加同一因子。</p>
+导热律 $\vec q=-K\nabla u$，$\nabla u=(u_x,u_y,u_z)$ 指向温度增加方向；$K$ 为热导张量。用散度定理把外流改成体积分，得到
+$$
+\rho c u_t=\nabla\cdot(K\nabla u)+Q.
+$$
+均匀各向同性时 $K$ 化为常数 $\lambda$，得到 $u_t=\kappa\nabla^2u+Q/(\rho c)$，其中 $\nabla^2u=u_{xx}+u_{yy}+u_{zz}$。若 $\lambda$ 随位置变化，要保留散度，展开还含 $\nabla\lambda\cdot\nabla u$。</p>
+<details class="background"><summary>教师原页</summary>
+
+<img src="媒体库/第30课-教师2026-11-25原页11.png" alt="第30课-教师2026-11-25原页11" loading="lazy">
+
+<p>从总内能变化、体热源和边界流入，依次转为局部方程。图中的 $K$ 为热导张量，$f$ 为体热源，本讲义分别统一为 $K,Q$，避免与一维加速度源混用。</p>
+</details>
+
+<h2 id="section-5">4. 扩散题：守恒量从热量换成粒子数</h2>
+<p>浓度 $n$ 是单位体积粒子数，粒子流密度为 $\vec j=-D\nabla n$，$D$ 为扩散系数。相同收支步骤给 $n_t=\nabla\cdot(D\nabla n)+s$，常 $D$ 时为 $n_t=D\nabla^2n+s$。$s$ 是单位体积每秒净增数。</p>
+<p>若吸收与产生的净结果和浓度成比例，写 $s=\alpha n$，其中 $\alpha$ 单位s⁻¹。粒子守恒不含热容量，直接按浓度变化列式。</p>
 <!-- BANK-11:START -->
 <h3>教材第十一章·习题4：中子的扩散、吸收和增殖</h3>
 <p><strong>原题。</strong> 在铀块中，除了中子的扩散运动外，还存在中子的吸收和增殖过程。设在单位时间内、单位体积中吸收和增殖的中子数均正比于该时刻、该处的中子浓度 $u(\mathbf r,t)$，因而净增中子数可表为 $\alpha u(\mathbf r,t)$，$\alpha$ 为比例常数。试导出 $u(\mathbf r,t)$ 所满足的偏微分方程。</p>
@@ -133,8 +126,9 @@ $D$ 的单位为长度平方/时间，$\alpha$ 的单位为时间倒数；$\alph
 </ol>
 </details>
 
-<h2 id="section-7">最小记忆包与反馈</h2>
-<p>单位体积/单位长度先分清→守恒→流出负号→导热/扩散规律→均匀化简→边界外法向。我的源项单位：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-7">学后短回想</h2>
+<p>内能增加＝左入右出＋产热。总功率先换成长度或体积密度。变系数保留散度；边界先写向外热流 $-\lambda\partial_nu$，再按流入/流出和端点法向定符号；初温另列。</p>
 <h2 id="section-8">来源依据</h2>
 <p>教师11月25日8—13页；教材§11.2。第11章题3为指定原题，其他短题自编；未将稳定电流误当成稳定温度。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-30-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 30 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-30-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

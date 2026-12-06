@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第24课-Gamma、psi与Beta函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-24">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 题目先认形状：指数尾部、区间两端、分式尾部</a><a href="#section-2">2. 递推与延拓：先搬到有定义的区域</a><a href="#section-3">3. Beta把两端幂次与Gamma连接</a><a href="#section-4">4. psi与有限和：递推相减可以望远镜</a><a href="#section-5">5. 做题带练与变式</a><a href="#section-6">最小记忆包与反馈</a><a href="#section-7">来源依据</a></nav></details><h1>第24课：Gamma、psi与Beta函数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第24课-Gamma、psi与Beta函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-24">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先把一个积分认成“阶乘的延伸”</a><a href="#section-2">2. 负参数用递推延拓，避开极点</a><a href="#section-3">3. 两端都带幂，换用Beta积分</a><a href="#section-4">4. psi函数：把分式和变成相邻差</a><a href="#section-5">5. 做题带练与变式</a><a href="#section-6">学后短回想</a><a href="#section-7">来源依据</a></nav></details><h1>第24课：Gamma、psi与Beta函数</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第14、19、23课。核心：<a href="知识点/Gamma与Beta积分.html">Gamma与Beta积分</a>。</p>
 <p><a id="route-24"></a></p>
 <!-- EXAM-FOCUS-24:START -->
@@ -7,24 +7,35 @@
 <p><strong>教材题目对应：</strong> 第7章题1—6。查题见<a href="第七章教材习题-原题与完整解答.html">第7章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 题目先认形状：指数尾部、区间两端、分式尾部</h2>
-<p>Gamma（伽马）函数把阶乘延伸到复参数，Beta（贝塔）函数把两端带幂的积分压成Gamma之比；psi（普赛）函数是Gamma的对数导数，常用于调和和。它们不是另背三种互不相关的计算。</p>
-<p>$$
-\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt,\quad\operatorname{Re}s&gt;0.
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 先把一个积分认成“阶乘的延伸”</h2>
+<p>求 $\int_0^\infty t^{3/2}e^{-t}dt$。教材定义
 $$
-这里 $t&gt;0$，用实对数定义 $t^{s-1}=e^{(s-1)\ln t}$。0端要求 $\operatorname{Re}s&gt;0$，无穷远由指数控制；在该半平面解析。若 $t$ 本来有时间等单位，先换成无量纲变量后才套此定义。</p>
-<h2 id="section-2">2. 递推与延拓：先搬到有定义的区域</h2>
-<p>分部积分并核边界项消失，得到
+\Gamma(s)=\int_0^\infty t^{s-1}e^{-t}dt,
+\qquad\operatorname{Re}s&gt;0.
 $$
-\Gamma(s+1)=s\Gamma(s),\quad \Gamma(1)=1,
-\quad\Gamma(n+1)=n!,\quad\Gamma(1/2)=\sqrt\pi.
+比较幂：$s-1=3/2$，所以题目为 $\Gamma(5/2)$。$t&gt;0$ 时用实对数定义复幂 $t^{s-1}=e^{(s-1)\ln t}$；0端靠 $\operatorname{Re}s&gt;0$ 收敛，∞端靠 $e^{-t}$ 收敛。这些条件也保证右半平面内解析。</p>
+<h3>怎样从 $\Gamma(5/2)$ 算到一个熟悉数</h3>
+<p>对 $\Gamma(s+1)=\int t^se^{-t}dt$ 分部积分：令 $t^s$ 求导、$e^{-t}$ 积分为 $-e^{-t}$，得
 $$
-半整数值可由高斯积分换元得到。用 $\Gamma(s)=\Gamma(s+1)/s$ 向左延拓到除 $0,-1,-2,\ldots$ 外全平面；这些点都是简单极点：
+\begin{aligned}
+&amp;\Gamma(s+1)\\
+&amp;=[-t^se^{-t}]_0^\infty +s\int_0^\infty t^{s-1}e^{-t}dt\\
+&amp;=s\Gamma(s).
+\end{aligned}
 $$
-\operatorname{Res}_{s=-n}\Gamma(s)=\frac{(-1)^n}{n!},\quad n=0,1,\ldots.
+边界项在 $\operatorname{Re}s&gt;0$ 为0。又 $\Gamma(1)=1$，故 $\Gamma(n+1)=n!$。令 $t=x^2$，$\Gamma(1/2)=2\int_0^\infty e^{-x^2}dx=\sqrt\pi$。因此本题
 $$
-推导：连续递推写成 $\Gamma(s+n+1)/[s(s+1)\cdots(s+n)]$，在 $s=-n$ 抽出唯一的零因子，其余乘积为 $(-1)^n n!$。递推式不能直接在极点代成“$0\times\Gamma(0)$”，更不能推出 $\Gamma(0)=0$。</p>
-<p><strong>带练。</strong> $\Gamma(5/2)=\tfrac32\tfrac12\Gamma(1/2)=3\sqrt\pi/4$；$\Gamma(-1/2)=\Gamma(1/2)/(-1/2)=-2\sqrt\pi$。负半整数函数值可为负，不能把正实参数积分的正性直接推广到积分定义域外。</p>
+\Gamma(5/2)=\frac32\Gamma(3/2)
+=\frac32\frac12\Gamma(1/2)=\frac{3\sqrt\pi}{4}.
+$$</p>
+<h2 id="section-2">2. 负参数用递推延拓，避开极点</h2>
+<p>例如 $\Gamma(-1/2)=\Gamma(1/2)/(-1/2)=-2\sqrt\pi$。这里用了递推延拓；原积分在这个参数下0端不收敛。一般写
+$$
+\Gamma(s)=\frac{\Gamma(s+n+1)}{s(s+1)\cdots(s+n)}
+$$
+即可把参数移到右半平面。这给除 $0,-1,-2,\ldots$ 外的解析延拓；这些点为简单极点。在 $s=-n$ 乘掉零因子后，其余因子积为 $(-1)^nn!$，分子为 $\Gamma(1)=1$，所以留数为 $(-1)^n/n!$。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第24课-教师2026-11-04原页06.png" alt="第24课-教师2026-11-04原页06" loading="lazy">
@@ -87,47 +98,24 @@ $$
 <p><a href="%E7%AC%AC%E4%B8%83%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch7-2">本题原页与全章题册</a>。</p>
 <!-- BANK-7:END -->
 
-<h3>Gamma递推式的分部积分逐项写出</h3>
-<p>从定义 $\Gamma(s+1)=\int_0^\infty t^se^{-t}dt$ 出发，取幂函数作被微分项、指数作被积分项。由于 $(t^s)'=st^{s-1}$、$\int e^{-t}dt=-e^{-t}$，得到
+<h2 id="section-3">3. 两端都带幂，换用Beta积分</h2>
+<p>教材定义 $B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt$，条件 $\operatorname{Re}p,\operatorname{Re}q&gt;0$。$p$ 管0端，$q$ 管1端。</p>
+<p>例如 $\int_0^1\sqrt{t}/\sqrt{1-t}\,dt$，比较 $p-1=1/2,q-1=-1/2$，故 $p=3/2,q=1/2$。关系式
 $$
-\Gamma(s+1)=[-t^se^{-t}]_0^\infty
-+s\int_0^\infty t^{s-1}e^{-t}dt.
+B(p,q)=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}
 $$
-当 $\operatorname{Re}s&gt;0$，0端的 $t^s$ 模趋0，∞端的指数压过幂函数，因此边界项为0，余下就是 $s\Gamma(s)$。先在积分定义成立的区域证明，再用递推向左延拓，保持这两个步骤的先后。</p>
-<h2 id="section-3">3. Beta把两端幂次与Gamma连接</h2>
-<!-- STEPWISE-24:START -->
-<h3>先匹配幂次，再代Gamma值</h3>
-<p>例如计算 $\int_0^1t^{1/2}(1-t)^{3/2}dt$。Beta定义中的指数是 $p-1,q-1$，所以需要解 $p-1=1/2,q-1=3/2$，得到 $p=3/2,q=5/2$，均为正数，积分收敛。
+给本题 $B(3/2,1/2)=(\sqrt\pi/2)\sqrt\pi/1=\pi/2$。</p>
+<p>关系式的来源：在 $\Gamma(p)\Gamma(q)$ 的二重积分中令 $x=ru,y=r(1-u)$。$r=x+y&gt;0$，$u=x/(x+y)\in(0,1)$，面积元为 $r\,dr\,du$；幂和指数分成 $r^{p+q-1}e^{-r}$ 与 $u^{p-1}(1-u)^{q-1}$，积分就成为 $\Gamma(p+q)B(p,q)$。绝对收敛保证换序合法。</p>
+<p>常用换元各写一遍：$t=x/(1+x)$ 把半轴分式积分变为
 $$
-\begin{aligned}
-I&amp;=B(3/2,5/2)=\frac{\Gamma(3/2)\Gamma(5/2)}{\Gamma(4)},\\
-\Gamma(3/2)&amp;=\tfrac12\Gamma(1/2)=\tfrac12\sqrt\pi,\\
-\Gamma(5/2)&amp;=\tfrac32\Gamma(3/2)=\tfrac34\sqrt\pi,\\
-\Gamma(4)&amp;=3!=6.
-\end{aligned}
+\int_0^\infty\frac{x^{p-1}}{(1+x)^{p+q}}dx=B(p,q);
 $$
-因此 $I=(3\pi/8)/6=\pi/16$。这里按教材§7.4的Beta—Gamma关系计算；若只算Gamma值，直接从递推式逐步减到1或 $1/2$。每次减1，要把当前参数减1后的数乘在前面。</p>
-<!-- STEPWISE-END -->
-
-
-<p>当 $\operatorname{Re}p,\operatorname{Re}q&gt;0$，
+$t=\sin^2\theta$、$dt=2\sin\theta\cos\theta d\theta$ 给
 $$
-B(p,q)=\int_0^1t^{p-1}(1-t)^{q-1}dt
-=\frac{\Gamma(p)\Gamma(q)}{\Gamma(p+q)}.
+\int_0^{\pi/2}\sin^{p-1}\theta\cos^{q-1}\theta d\theta
+=\tfrac12B(p/2,q/2).
 $$
-在 $\Gamma(p)\Gamma(q)$ 的二重积分中令 $x=ru,y=r(1-u)$，面积微元变成 $dx\,dy=r\,dr\,du$，即换元的Jacobian（面积缩放系数）为 $r$，积分分为 $\Gamma(p+q)$ 与上述 $B$，这解释了两个参数为何相加。绝对收敛保证换序与换元合法。</p>
-<p>再用 $t=x/(1+x)$ 或 $t=\sin^2\theta$，得两个直接调用式：
-$$
-\int_0^\infty\frac{x^{p-1}}{(1+x)^{p+q}}dx=B(p,q),
-\qquad
-\int_0^{\pi/2}\sin^{p-1}\theta\cos^{q-1}\theta\,d\theta
-=\frac12B(p/2,q/2).
-$$
-参数实部为正仍须保留。取 $q=1-p$ 并用第23课钥匙孔积分，得到反射公式
-$$
-\Gamma(s)\Gamma(1-s)=\frac\pi{\sin\pi s},\quad s\notin\mathbb Z,
-$$
-先在 $0&lt;\operatorname{Re}s&lt;1$ 建立，再作亚纯延拓（允许孤立极点，其他点解析）。常用倍乘式为 $\Gamma(s)\Gamma(s+1/2)=2^{1-2s}\sqrt\pi\Gamma(2s)$，先取 $\operatorname{Re}s&gt;0$，其余按延拓理解，不能在极点当有限等式硬代。</p>
+参数条件仍保留。把 $q=1-p$ 与第23课钥匙孔结果相接，得反射公式 $\Gamma(s)\Gamma(1-s)=\pi/\sin\pi s$，先在带内成立，再延拓至非整数参数。倍乘公式为 $\Gamma(s)\Gamma(s+1/2)=2^{1-2s}\sqrt\pi\Gamma(2s)$；先在 $\operatorname{Re}s&gt;0$ 使用，再按延拓理解，极点处不能当有限数硬代。</p>
 <!-- BANK-7:START -->
 <h3>教材第七章·题4：Beta换元</h3>
 <p><strong>原题。</strong> 计算下列积分：</p>
@@ -172,13 +160,12 @@ $$
 <p><a href="%E7%AC%AC%E4%B8%83%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch7-5">本题原页与全章题册</a>。</p>
 <!-- BANK-7:END -->
 
-<h2 id="section-4">4. psi与有限和：递推相减可以望远镜</h2>
-<p>定义 $\psi(s)=\Gamma'(s)/\Gamma(s)$。对递推取对数导数，得
+<h2 id="section-4">4. psi函数：把分式和变成相邻差</h2>
+<p>定义 $\psi(s)=\Gamma'(s)/\Gamma(s)$，即Gamma的对数导数。对递推关系作对数求导，得到
 $$
-\psi(s+1)=\psi(s)+\frac1s,
-\quad \psi(n+1)=-\gamma+\sum_{k=1}^n\frac1k.
+\psi(s+1)-\psi(s)=1/s.
 $$
-$\gamma=\lim_{n\to\infty}(\sum_{k=1}^n1/k-\ln n)$ 是欧拉常数，$\psi(1)=-\gamma$ 为常用初值。给分式和时先把每项改成psi相邻差，不必逐项积分。多Gamma乘积的导数也可先取对数再用psi，适用点须避开极点。</p>
+例如 $1+1/2+\cdots+1/n=\psi(n+1)-\psi(1)$。相邻差加起来，中间项消去；用 $\psi(1)=-\gamma$ 得 $\psi(n+1)=H_n-\gamma$。$H_n$ 是前 $n$ 个倒数和，$\gamma=\lim(H_n-\ln n)$ 为欧拉常数。参数求导题会用到这些式子，适用点应避开极点。</p>
 <!-- BANK-7:START -->
 <h3>教材第七章·题3：psi关系</h3>
 <p><strong>原题。</strong> 设 $\psi(z)=\frac d{dz}\ln\Gamma(z)=\Gamma'(z)/\Gamma(z)$，证明：</p>
@@ -236,8 +223,9 @@ $$
 </ol>
 </details>
 
-<h2 id="section-6">最小记忆包与反馈</h2>
-<p>指数型先缩放成Gamma；有限区间两端幂变Beta；分式无穷积分先认总分母指数；负参数先递推延拓；psi用相邻差。我的识别结果：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
+<h2 id="section-6">学后短回想</h2>
+<p>指数尾部认Gamma，幂指数加1才是参数；两端幂认Beta，两参数分别加1。先写收敛条件，再换元与递推。负参数使用延拓，整数非正点是极点。分式和或Gamma导数试psi相邻差。</p>
 <h2 id="section-7">来源依据</h2>
 <p>教师11月4日5—7页、11月6日1—2页；教材§7.1—7.4。无穷乘积与大参数渐近后置；第七章题1—6已全部随对应知识列答；乘积/渐近专节仍待单独理论审查。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-24-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 24 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-24-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

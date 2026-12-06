@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第23课-路径上奇点与多值函数积分 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-23">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 实轴压着极点：先挖小半圆</a><a href="#section-2">2. 多值函数：上下岸不是同一个值</a><a href="#section-3">3. 带练：Beta型积分的围道来源</a><a href="#section-4">4. 训练与答案</a><a href="#section-5">最小记忆包与反馈</a><a href="#section-6">来源依据</a></nav></details><h1>第23课：路径上奇点与多值函数积分</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第23课-路径上奇点与多值函数积分 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-23">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 为什么 $\sin x/x$ 在0正常，计算时仍要绕开0</a><a href="#section-2">2. 分支幂积分：同一条正实轴为何有两种岸值</a><a href="#section-3">3. 留数和两条弧都算完，才解出实积分</a><a href="#section-4">学后短回想</a><a href="#section-5">来源依据</a></nav></details><h1>第23课：路径上奇点与多值函数积分</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第09、12、20—22课。核心：<a href="知识点/凹口主值与钥匙孔围道.html">凹口主值与钥匙孔围道</a>。</p>
 <p><a id="route-23"></a></p>
 <!-- EXAM-FOCUS-23:START -->
@@ -7,52 +7,40 @@
 <p><strong>教材题目对应：</strong> 第6章题8、9。查题见<a href="第六章教材习题-原题与完整解答.html">第6章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 实轴压着极点：先挖小半圆</h2>
-<p>设实轴上有简单极点 $a$，局部 $f(z)=A/(z-a)+O(1)$。为上半平面闭合而在 $a$ 上方挖凹口，实轴从左向右，小半圆从 $a-\varepsilon$ 到 $a+\varepsilon$，其角为 $\pi\to0$，积分趋 $-i\pi A$。其余上半平面奇点仍按整留数计算。</p>
-<p>若大弧消失，则
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 为什么 $\sin x/x$ 在0正常，计算时仍要绕开0</h2>
+<p>要求 $\int_0^\infty\sin x/x\,dx$，构造的复函数是 $e^{iz}/z$；它在0有简单极点。上半平面闭合时，在0上方挖小半圆，从 $-\varepsilon$ 走到 $\varepsilon$，角为 $\pi\to0$。</p>
+<p>第12课小弧引理给系数 $\lim z(e^{iz}/z)=1$，转角 $-\pi$，所以凹口贡献趋 $-i\pi$。圈内没有别的奇点，大弧由Jordan引理消失，于是
 $$
-\operatorname{PV}\int_{-\infty}^{\infty}f(x)dx-i\pi A
-=2\pi i\sum_{\operatorname{Im}a_j&gt;0}\operatorname{Res}_{a_j}f.
+\operatorname{PV}\int_{-\infty}^{\infty}\frac{e^{ix}}x dx-i\pi=0.
 $$
-这不是给路径上的点机械套“半留数”，而是实际小弧角度推出来的。多个实轴奇点分别挖孔；高阶极点可能还留发散项，不能直接照抄此式。</p>
-<p><strong>教师例6.8联系。</strong> 对 $e^{iz}/z$ 上凹口，内部无极点，得 $\operatorname{PV}\int e^{ix}/x\,dx=i\pi$。取虚部，$\sin x/x$ 在0实际可补为1，所以
+取虚部，$\sin x/x$ 在0可补1，尾部由Dirichlet判别收敛；它又为偶函数，故半轴普通积分为 $\pi/2$。</p>
+<p>一般实轴简单极点 $a$ 的系数为 $A=\operatorname{Res}_a f$，上述上凹口贡献为 $-i\pi A$，所以“大弧已消失”时
 $$
-\int_0^\infty\frac{\sin x}{x}dx=\frac\pi2.
+\begin{aligned}
+&amp;\operatorname{PV}\int_{-\infty}^{\infty}f(x)dx-i\pi A\\
+&amp;=2\pi i\sum_{\text{上半平面内部}}\operatorname{Res}f.
+\end{aligned}
 $$
-需挖孔的是构造出来的复函数，不能由原实函数在0可去就省掉凹口。</p>
-<h2 id="section-2">2. 多值函数：上下岸不是同一个值</h2>
-<p>取 $z^{\alpha-1}=\exp((\alpha-1)(\ln|z|+i\arg z))$，选 $0&lt;\arg z&lt;2\pi$，正实轴为割线。上岸角0，下岸角 $2\pi$，故下岸值为上岸的 $e^{2\pi i(\alpha-1)}$ 倍。下岸走向又是从 $R$ 回到 $\varepsilon$，还要一个负号。</p>
+高阶极点要重新算小弧，可能有发散项；多个点逐个处理。符号由实际转角推得。</p>
+<h2 id="section-2">2. 分支幂积分：同一条正实轴为何有两种岸值</h2>
+<p>看 $I=\int_0^\infty x^{\alpha-1}/(1+x)dx$，$0&lt;\alpha&lt;1$。取复函数 $z^{\alpha-1}/(1+z)$，选连续角 $0&lt;\arg z&lt;2\pi$，从正实轴上岸出发绕一周，沿下岸返回。</p>
+<p>上岸的角趋0，幂值为 $x^{\alpha-1}$；下岸的角趋 $2\pi$，幂值为 $e^{2\pi i(\alpha-1)}x^{\alpha-1}=e^{2\pi i\alpha}x^{\alpha-1}$。下岸又从大到小走，故两岸合计为
+$$
+I-e^{2\pi i\alpha}I=(1-e^{2\pi i\alpha})I.
+$$
+先算函数值的相位，再算路线的负号，两者分别记录。</p>
 <img src="媒体库/课堂主线23-钥匙孔.png" alt="课堂主线23-钥匙孔" loading="lazy">
 
-<p>上岸从小到大，外圆逆时针，下岸从大到小，内圆顺时针；阴影域中只有负实轴上的 $-1$ 为极点。角度在上岸0、下岸 $2\pi$，全程用同一分支。</p>
-<h2 id="section-3">3. 带练：Beta型积分的围道来源</h2>
-<!-- STEPWISE-23:START -->
-<h3>两岸合并和最后的复数化简</h3>
-<p>沿上岸走时 $z=x$、辐角为0，贡献趋于 $I$。沿下岸时仍用正实数 $x$ 记录位置，但辐角是 $2\pi$，函数多乘 $e^{2\pi i(\alpha-1)}=e^{2\pi i\alpha}$；走向从大到小，贡献为 $-e^{2\pi i\alpha}I$。因此两岸合起来是 $(1-e^{2\pi i\alpha})I$。</p>
-<p>圈内 $-1$ 的辐角为 $\pi$，留数为 $e^{i\pi(\alpha-1)}=-e^{i\pi\alpha}$。留数定理给
+<p>上岸向右、大圆逆时针、下岸向左、小圆顺时针；这一整条是钥匙孔围道。阴影解析域内的唯一极点为 $-1$，其角为 $\pi$。</p>
+<h2 id="section-3">3. 留数和两条弧都算完，才解出实积分</h2>
+<p>$-1$ 处的留数为 $e^{i\pi(\alpha-1)}=-e^{i\pi\alpha}$。小弧上 $f=O(\varepsilon^{\alpha-1})$，乘弧长 $O(\varepsilon)$ 后趋0；大弧上 $f=O(R^{\alpha-2})$，乘 $O(R)$ 后也趋0。正是 $0&lt;\alpha&lt;1$ 同时保证两端。</p>
+<p>所以留数定理给
 $$
-I=\frac{-2\pi i e^{i\pi\alpha}}{1-e^{2\pi i\alpha}}.
+(1-e^{2\pi i\alpha})I=-2\pi i e^{i\pi\alpha}.
 $$
-分母提出 $e^{i\pi\alpha}$：
-$$
-1-e^{2\pi i\alpha}
-=e^{i\pi\alpha}(e^{-i\pi\alpha}-e^{i\pi\alpha})
-=-2ie^{i\pi\alpha}\sin\pi\alpha.
-$$
-约去相同因子，就得到 $I=\pi/\sin\pi\alpha$。原题 $0&lt;\alpha&lt;1$ 保证两端收敛，亦保证内外弧估计趋0。</p>
-<!-- STEPWISE-END -->
-
-
-<p>对 $0&lt;\alpha&lt;1$，令
-$$
-I=\int_0^\infty\frac{x^{\alpha-1}}{1+x}dx.
-$$
-取同一割线下的 $f(z)=z^{\alpha-1}/(1+z)$。小弧量级 $O(\varepsilon^\alpha)$，大弧量级 $O(R^{\alpha-1})$，恰由 $0&lt;\alpha&lt;1$ 保证都趋0。$-1$ 的角为 $\pi$，留数为 $e^{i\pi(\alpha-1)}$。两岸合并为
-$$
-(1-e^{2\pi i\alpha})I=2\pi i e^{i\pi(\alpha-1)},
-\qquad\boxed{I=\frac\pi{\sin\pi\alpha}}.
-$$
-整理指数时保留 $1-e^{2i\theta}=-2ie^{i\theta}\sin\theta$，可避免符号凭记忆猜。</p>
+分母提出 $e^{i\pi\alpha}$，括号为 $e^{-i\pi\alpha}-e^{i\pi\alpha}=-2i\sin\pi\alpha$，约分得到 $I=\pi/\sin\pi\alpha$。</p>
 <p>教师例6.10把分母改为 $x+e^{i\phi}$，$-\pi&lt;\phi&lt;\pi$，同法得
 $$
 \int_0^\infty\frac{x^{\alpha-1}}{x+e^{i\phi}}dx
@@ -118,7 +106,6 @@ $$</p>
 <p><a href="%E7%AC%AC%E5%85%AD%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch6-9">本题原页与全章题册</a>。</p>
 <!-- BANK-6:END -->
 
-<h2 id="section-4">4. 训练与答案</h2>
 <ol>
 <li>求 $\operatorname{PV}\int_{-\infty}^{\infty}dx/[x(1+x^2)]$。</li>
 <li>求 $\int_0^\infty x^{-1/2}/(1+x)dx$。</li>
@@ -133,8 +120,9 @@ $$</p>
 </ol>
 </details>
 
-<h2 id="section-5">最小记忆包与反馈</h2>
-<p>路径上点先挖弧；多值函数先定角；每段写方向、岸值、弧估计再合并。我的上下岸因子：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
-<h2 id="section-6">来源依据</h2>
+<h2 id="section-4">学后短回想</h2>
+<p>路径上简单极点：画凹口，求系数与有向转角。分支函数：先定割线和角区间，分别算两岸值，再写走向；小弧和大弧的幂次估计都要过关。最后把完整围道恒等式解成所求实积分。</p>
+<h2 id="section-5">来源依据</h2>
 <p>教师10月28日23—27页、11月4日1—5页；教材§6.5—6.6。例6.8与6.10按原式补全；其余带练与变式为教学补充，未覆盖的特殊围道与全部第六章课后题后置。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-23-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 23 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-23-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

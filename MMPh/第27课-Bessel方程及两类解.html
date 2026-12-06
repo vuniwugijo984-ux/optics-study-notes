@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第27课-Bessel方程及两类解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-27">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先认标准形式，阶数不等于求导次数</a><a href="#section-2">2. 从递推得到第一类函数，理解归一化</a><a href="#section-3">3. 第二支：非整数可用正负阶，整数会退化</a><a href="#section-4">4. 半整数阶带练：还原熟悉的正弦余弦</a><a href="#section-5">5. 与第18课的生成函数联系</a><a href="#section-6">6. 训练与答案</a><a href="#section-7">最小记忆包与反馈</a><a href="#section-8">来源依据</a></nav></details><h1>第27课：Bessel方程及两类解</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第27课-Bessel方程及两类解 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-27">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 先认方程，再看解的名字</a><a href="#section-2">2. 用第26课真正算出 $J_0$ 的前三项</a><a href="#section-3">3. 为什么还要第二类函数</a><a href="#section-4">4. 用边界条件选择两支，半整数阶可还原三角函数</a><a href="#section-5">6. 训练与答案</a><a href="#section-6">学后短回想</a><a href="#section-7">来源依据</a></nav></details><h1>第27课：Bessel方程及两类解</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第24、26课。核心：<a href="知识点/Bessel方程与独立解.html">Bessel方程与独立解</a>。</p>
 <p><a id="route-27"></a></p>
 <!-- EXAM-FOCUS-27:START -->
@@ -7,51 +7,38 @@
 <p><strong>教材题目对应：</strong> 第9章题4、5与本课Bessel练习。查题见<a href="第九章教材习题-原题与完整解答.html">第9章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 先认标准形式，阶数不等于求导次数</h2>
-<p>Bessel（贝塞尔）方程为
-$$
-x^2y''+xy'+(x^2-\nu^2)y=0.
-$$
-$\nu$ 叫阶数，是方程参数；方程仍是二阶。$x$ 通常为无量纲变量，若原式出现波数 $k$ 和长度 $r$，先令 $x=kr$。0为正则奇点，指标方程是 $r^2-\nu^2=0$。</p>
-<h2 id="section-2">2. 从递推得到第一类函数，理解归一化</h2>
-<!-- STEPWISE-27:START -->
-<h3>从通项实际取出前三个系数</h3>
-<p>按教材§9.4定义，整数0阶时
-$$
-J_0(x)=\sum_{k=0}^\infty\frac{(-1)^k}{k!\Gamma(k+1)}(x/2)^{2k}.
-$$
-$\Gamma(k+1)=k!$。取 $k=0$：分母 $0!0!=1$，得到1；取 $k=1$：得到 $-(x/2)^2=-x^2/4$；取 $k=2$：得到 $(x/2)^4/(2!2!)=x^4/64$。因此 $J_0=1-x^2/4+x^4/64-\cdots$。</p>
-<p>1阶时，幂次换成 $2k+1$，Gamma参数换成 $k+2$。取 $k=0$ 得 $(x/2)/\Gamma(2)=x/2$；取 $k=1$ 得 $-(x/2)^3/\Gamma(3)=-x^3/16$。这说明“阶数”决定从哪次幂开始及系数如何变化。通项中的 $k$ 是求和下标，$\nu$ 是方程的阶数参数，二者分工不同。</p>
-<!-- STEPWISE-END -->
+<!-- BEGINNER-REWRITE-20261206 -->
 
-
-<p>取指标 $r=\nu$，设 $y=x^\nu\sum a_nx^n$。由第26课通式得
+<h2 id="section-1">1. 先认方程，再看解的名字</h2>
+<p>教材Bessel方程为 $x^2y''+xy'+(x^2-\nu^2)y=0$。$\nu$ 是参数，叫阶数；方程的最高导数仍为二阶。遇到 $r^2y_{rr}+ry_r+(k^2r^2-\nu^2)y=0$，先令 $x=kr$，再使用标准解。$x$ 通常无量纲。</p>
+<h2 id="section-2">2. 用第26课真正算出 $J_0$ 的前三项</h2>
+<p>先取 $\nu=0$，设 $y=a_0+a_1x+a_2x^2+\cdots$。代入 $x^2y''+xy'+x^2y=0$，$x^n$ 系数给
 $$
-[(n+\nu)^2-\nu^2]a_n+a_{n-2}=0,
+n^2a_n+a_{n-2}=0,
 $$
-其中负下标系数按0计。对实 $\nu\ge0$，$a_1=0$，偶数递推
+负下标记为0。一次项给 $a_1=0$；二次项给 $4a_2+a_0=0$；四次项给 $16a_4+a_2=0$。选择标准起点 $a_0=1$，得到
+$$
+J_0(x)=1-\frac{x^2}4+\frac{x^4}{64}-\cdots.
+$$
+这个标准化后的解叫第一类0阶Bessel函数。任意倍数仍是解，名称规定了选择哪一个倍数。</p>
+<p>一般用 $y=\sum a_nx^{r+n}$，最低项给 $r^2-\nu^2=0$。取 $r=\nu$ 时递推为 $n(n+2\nu)a_n+a_{n-2}=0$；对实 $\nu\ge0$，奇数项消失，偶数项满足
 $$
 a_{2k}=-\frac{a_{2k-2}}{4k(k+\nu)}.
 $$
-选 $a_0=1/[2^\nu\Gamma(\nu+1)]$，定义第一类函数
+规定 $a_0=1/[2^\nu\Gamma(\nu+1)]$，连续递推就得到
 $$
-J_\nu(x)=\sum_{k=0}^\infty\frac{(-1)^k}{k!\Gamma(k+\nu+1)}\left(\frac x2\right)^{2k+\nu}.
+J_\nu(x)=\sum_{k=0}^\infty
+\frac{(-1)^k(x/2)^{2k+\nu}}{k!\Gamma(k+\nu+1)}.
 $$
-该归一化使不同阶之间有整齐关系；它不由初值强制，而是函数名称的一部分。非整数阶在复平面须固定 $x^\nu$ 分支；正实轴上取实对数。对其他阶数可用同式的延拓或适当极限。</p>
-<h3>将级数代入Bessel方程，递推的两项怎样对齐</h3>
-<p>取 $y=\sum_{n\ge0}a_nx^{r+n}$。由上一课，$x^2y''+xy'-\nu^2y$ 的 $x^{r+n}$ 系数为 $[(r+n)^2-\nu^2]a_n$。余下的 $x^2y$ 是 $\sum_{n\ge0}a_nx^{r+n+2}$；要和前面同次幂，就把它的下标改写为 $n-2$，系数变为 $a_{n-2}$。</p>
-<p>因此最低次给 $r^2-\nu^2=0$，后续给 $[(r+n)^2-\nu^2]a_n+a_{n-2}=0$。取 $r=\nu$ 后，括号化为 $n(n+2\nu)$；再取偶数 $n=2k$，分母就是 $4k(k+\nu)$，得到上方的偶数系数递推。这些系数连乘后分别形成 $k!$ 与Gamma因子，才整理为 $J_\nu$ 的通项。</p>
-<h2 id="section-3">3. 第二支：非整数可用正负阶，整数会退化</h2>
-<p>非整数 $\nu$ 时，$J_\nu,J_{-\nu}$ 独立；整数 $n$ 时却有 $J_{-n}=(-1)^nJ_n$，不能把它们当两个独立解。</p>
-<p>定义第二类函数（Neumann诺伊曼函数，亦记 $Y_\nu$）
+$k$ 是项编号，$\nu$ 是方程参数。非整数幂在复平面固定分支；其他阶数按延拓/极限理解。取 $\nu=1$ 可检验首两项为 $x/2-x^3/16$。</p>
+<h2 id="section-3">3. 为什么还要第二类函数</h2>
+<p>二阶方程需两支独立解。非整数 $\nu$ 时 $J_\nu,J_{-\nu}$ 独立；整数 $n$ 时 $J_{-n}=(-1)^nJ_n$，两者只差倍数，不能给两个自由系数。</p>
+<p>教材定义第二类（Neumann）函数
 $$
-N_\nu(x)=\frac{\cos\pi\nu J_\nu(x)-J_{-\nu}(x)}{\sin\pi\nu},
+N_\nu=\frac{\cos\pi\nu J_\nu-J_{-\nu}}{\sin\pi\nu},
 $$
-整数阶取 $\nu\to n$ 的极限，不能直接除以0。对 $x&gt;0$，一般解可写 $A J_\nu+B N_\nu$。</p>
-<p>判独立用Wronskian（朗斯基行列式）$W[y_1,y_2]=y_1y_2'-y_1'y_2$。对 $y''+Py'+Qy=0$，微分并代回得 $W'=-PW$，所以 $W=Ce^{-\int Pdx}$。本题 $P=1/x$，故 $W=C/x$，标准归一化有
-$$
-W[J_\nu,N_\nu]=\frac2{\pi x}\ne0.
-$$</p>
+整数阶取 $\nu\to n$ 的极限。对 $x&gt;0$，一般解可写 $A J_\nu+B N_\nu$。</p>
+<p>独立性用Wronskian $W=y_1y_2'-y_1'y_2$。求导后 $W'=y_1y_2''-y_1''y_2$，代标准方程消去 $Q$ 项，得 $W'=-PW$；Bessel标准式 $P=1/x$，所以 $W=C/x$。标准两支的 $C=2/\pi$ 非零，故独立。</p>
 <details class="background"><summary>教师原页</summary>
 
 <img src="媒体库/第27课-教师2026-11-18原页08.png" alt="第27课-教师2026-11-18原页08" loading="lazy">
@@ -59,20 +46,33 @@ $$</p>
 <p>上半部从 $\ln W$ 积分得到 $C/x$，中部利用行列式线性性，下部显示整数阶正负阶退化。Wronskian即朗斯基行列式，Neumann即诺伊曼函数，均不是额外的边界条件。</p>
 </details>
 
-<h2 id="section-4">4. 半整数阶带练：还原熟悉的正弦余弦</h2>
-<p>令 $y=x^{-1/2}v$，代入 $\nu=1/2$ 的方程，可化为 $v''+v=0$。按上述归一化
+<h2 id="section-4">4. 用边界条件选择两支，半整数阶可还原三角函数</h2>
+<p>$\nu=1/2$ 时令 $y=x^{-1/2}v$。逐次求导：
 $$
-J_{1/2}(x)=\sqrt{\frac2{\pi x}}\sin x,
-\quad J_{-1/2}(x)=\sqrt{\frac2{\pi x}}\cos x,
-\quad N_{1/2}(x)=-\sqrt{\frac2{\pi x}}\cos x.
+y'=x^{-1/2}v'-\tfrac12x^{-3/2}v,
 $$
-例如要求 $x\to0+$ 有界，则 $x^{-1/2}\cos x$ 发散，而 $x^{-1/2}\sin x\sim\sqrt x$，应舍去前者。边界选择决定组合系数，不能看见二阶方程就把两系数都取非零。</p>
-<h2 id="section-5">5. 与第18课的生成函数联系</h2>
+$$
+y''=x^{-1/2}v''-x^{-3/2}v'+\tfrac34x^{-5/2}v.
+$$
+代回后 $v'$ 项及额外 $v$ 项相消，剩 $x^{3/2}(v''+v)=0$，故 $v$ 是正弦、余弦组合。标准化给
+$$
+\begin{aligned}
+&amp;J_{1/2}\\
+&amp;=\sqrt{2/(\pi x)}\sin x,\\
+&amp;N_{1/2}\\
+&amp;=-\sqrt{2/(\pi x)}\cos x.
+\end{aligned}
+$$
+$J_{-1/2}=\sqrt{2/(\pi x)}\cos x$。若要求0附近有界，余弦支乘 $x^{-1/2}$ 发散，应将其系数置0；然后用另一端条件定剩余系数。</p>
+<details class="background"><summary>与Laurent章生成函数的联系</summary>
+
 <p>教师10月23日的生成式为
 $$
 \exp\!\left[\frac x2(t-t^{-1})\right]=\sum_{n=-\infty}^{\infty}J_n(x)t^n,\quad t\ne0.
 $$
 将两个指数分别展开后相乘，在紧子环上绝对收敛，可按相同 $t$ 次幂收集；$t^n$ 的系数恰为上面的整数阶 $J_n$。这也解释了Bessel函数为什么提前出现在Laurent展开章节。</p>
+</details>
+
 <!-- BANK-9:START -->
 <h3>教材第九章·题4：球对称型方程</h3>
 <p><strong>原题。</strong> 求方程 $u''+(2/z)u'+m^2u=0$ 在 $z=0$ 附近的两个独立解。</p>
@@ -107,7 +107,7 @@ $$
 <p><a href="%E7%AC%AC%E4%B9%9D%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch9-5">本题原页与全章题册</a>。</p>
 <!-- BANK-9:END -->
 
-<h2 id="section-6">6. 训练与答案</h2>
+<h2 id="section-5">6. 训练与答案</h2>
 <ol>
 <li>求 $J_0(x)$ 至四次项、$J_1(x)$ 至三次项。</li>
 <li>为什么 $J_2,J_{-2}$ 不能构成一般解？</li>
@@ -122,8 +122,9 @@ $$
 </ol>
 </details>
 
-<h2 id="section-7">最小记忆包与反馈</h2>
-<p>认标准式→指标 $\pm\nu$→递推得 $J$→整数查退化→用 $N$ 或半整数初等式→条件定系数。我的第二支选择：<strong><strong><strong>；不确定处：</strong></strong></strong>。</p>
-<h2 id="section-8">来源依据</h2>
+<h2 id="section-6">学后短回想</h2>
+<p>化标准式，认 $\nu^2$ → $J_\nu,N_\nu$ 两支 → 用0附近与端点条件选组合。整数阶正负阶会退化，第二支用 $N_n$。需要级数时按偶数递推算，半整数阶先试 $x^{-1/2}v$。</p>
+<h2 id="section-7">来源依据</h2>
 <p>教师11月13日3—4页、11月18日1—9页、10月23日1—2页；教材§9.4。后续柱函数专章的正交、渐近和边值谱不在本课强行展开。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-27-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 27 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-27-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

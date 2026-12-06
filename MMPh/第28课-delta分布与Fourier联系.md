@@ -12,62 +12,50 @@
 
 <!-- EXAM-FOCUS:END -->
 
-## 1. 点源怎样有有限总量
+<!-- BEGINNER-REWRITE-20261206 -->
 
-矩形脉冲宽度趋0、高度反比增长，总面积仍可为1。极限不能作为某个处处有限的普通函数理解，应该看它对积分的作用。取光滑、在有界区间外为0的测试函数 $\varphi$，定义
+## 1. 一个很窄的脉冲，为什么能在积分中抽出一个值
+
+取宽 $\varepsilon$、高 $1/\varepsilon$、中心在 $a$ 的矩形脉冲。它的面积恒为1。乘连续函数 $g(x)$ 再积分，窄区间上的 $g$ 都接近 $g(a)$，结果就趋 $g(a)$。
+
+教材用 $\delta(x-a)$ 表示这个单位点源的积分作用：
 $$
-\langle\delta,\varphi\rangle=\varphi(0),\qquad
-\int\delta(x-a)\varphi(x)dx=\varphi(a).
+\int_{\mathbb R}\delta(x-a)g(x)dx=g(a).
 $$
-Dirac delta译狄拉克δ分布。测试函数像一个平滑探测窗口，分布给出对每个窗口的读数；$\delta$ 的总权为1，不能把“除0外为0”误读成积分为0。若 $x$ 有长度单位，$\delta(x)$ 的单位是长度的倒数。
+严谨定义先让 $g$ 取光滑、在有界区间外为0的“测试函数”，以对所有测试函数的作用来定义分布。做题时，先找抽样位置 $a$，再代入函数值。$x$ 有长度单位时，$\delta$ 有长度倒数单位，才能使积分总量为1。
 
-## 2. 抽样、缩放、复合：先找根再算权重
+## 2. 缩放和复合：根的位置与权重分开算
 
-<!-- STEPWISE-28:START -->
-### 缩放系数先用换元核对
-
-教材的抽样性质为 $\int\delta(x-a)g(x)dx=g(a)$，前提是积分区间包含抽样点。计算 $\int_{\mathbb R}e^x\delta(2x-4)dx$，令 $y=2x-4$，则 $x=(y+4)/2,dx=dy/2$。代入得到
+计算 $\int e^x\delta(2x-4)dx$。令 $y=2x-4$，$x=(y+4)/2$，$dx=dy/2$，所以
 $$
-\int_{\mathbb R}e^{(y+4)/2}\delta(y)\frac{dy}{2}
-=\frac12e^{(0+4)/2}=\frac{e^2}{2}.
+\begin{aligned}
+&\int_{\mathbb R}e^x\delta(2x-4)dx\\
+&=\frac12\int_{\mathbb R}e^{(y+4)/2}\delta(y)dy\\
+&=\frac{e^2}{2}.
+\end{aligned}
 $$
-等价地先写 $\delta(2x-4)=\tfrac12\delta(x-2)$，再抽样。若系数为负，换元会把上下限交换，最终权重仍为正，所以一般公式出现 $1/|b|$。
-
-遇到 $\delta(x^2-a^2)$，先解 $x^2-a^2=0$ 得 $x=\pm a$，再分别除以导数模 $|2x|=2a$；两个抽样点各带自己的权重。
-<!-- STEPWISE-END -->
-
-
-$$
-g(x)\delta(x-a)=g(a)\delta(x-a),\qquad
-\delta(bx-c)=\frac1{|b|}\delta(x-c/b),\quad b\ne0.
-$$
-更一般，若实光滑 $h$ 的实零点 $x_j$ 均为简单零点，
+一般 $\delta(bx-c)=|b|^{-1}\delta(x-c/b)$，$b\ne0$；$b<0$ 时积分限也反转，故权重仍正。若实光滑函数 $h$ 的零点 $x_j$ 都简单，局部换元给
 $$
 \delta(h(x))=\sum_j\frac{\delta(x-x_j)}{|h'(x_j)|}.
 $$
-权重的绝对值来自积分换元；重零点时不能使用此式。积分区间只取实际包含的根，落在端点时须说明采用的端点/逼近约定。
+例如 $a>0$ 时 $\delta(x^2-a^2)=[\delta(x-a)+\delta(x+a)]/(2a)$，乘 $x^2$ 积全轴得 $a$。有限积分区间只取里面的根；根落端点要说明端点约定；重零点不能套简单根式。
 
-**带练（自编）。** 对 $a>0$，
-$$
-\int_{-\infty}^{\infty}x^2\delta(x^2-a^2)dx
-=\frac{a^2}{2a}+\frac{a^2}{2a}=a.
-$$
-不能只保留正根，也不能把分母写成带正负号的 $2x_j$ 令两项抵消。
+## 3. $\delta'$ 怎么积：一次分部积分产生负号
 
-## 3. 分布导数：把导数转交给测试函数
+分布导数定义为 $\langle T',g\rangle=-\langle T,g'\rangle$，因此
+$$
+\int\delta'(x-a)g(x)dx=-g'(a).
+$$
+要化简 $x\delta'(x)$，让它作用于 $g$：$-[(xg)']_{x=0}=-g(0)$，所以 $x\delta'=-\delta$。一般乘积律为
+$$
+\begin{aligned}
+&g(x)\delta'(x-a)\\
+&=g(a)\delta'(x-a)-g'(a)\delta(x-a).
+\end{aligned}
+$$
+对任意测试函数验算两边，都给 $-(g\varphi)'(a)$。
 
-定义 $\langle T',\varphi\rangle=-\langle T,\varphi'\rangle$，来自没有边界项的分部积分。因此
-$$
-\int\delta'(x-a)\varphi(x)dx=-\varphi'(a),\qquad
-g(x)\delta'(x-a)=g(a)\delta'(x-a)-g'(a)\delta(x-a).
-$$
-第二式对任意测试函数作用，右边得到 $-g(a)\varphi'(a)-g'(a)\varphi(a)=-(g\varphi)'(a)$，与左边一致。
-
-阶跃 $H$ 的分布导数为 $H'=\delta$。若分段光滑函数 $f$ 在 $a$ 有跳跃 $[f]_a=f(a+)-f(a-)$，则
-$$
-D f=f'_{\mathrm{分段}}+[f]_a\delta(x-a).
-$$
-因此点力问题往往表现为位移连续、斜率跳跃；若函数本身还跳跃，二阶导数会额外出现 $\delta'$。不要把 $\delta'$ 当成普通函数导数在某一点的数值。
+阶跃函数 $H(x-a)$ 左边为0、右边为1；积分分部后导数的作用为抽出 $a$ 点值，故 $H'=\delta$。分段光滑函数跳跃 $[f]_a=f(a+)-f(a-)$ 时，分布导数为分段普通导数加 $[f]_a\delta(x-a)$。连续函数的斜率跳跃 $J$，二阶导数就含 $J\delta(x-a)$；这为第32课Green函数的跳跃条件做准备。
 
 <details class="background"><summary>教师原页</summary>
 
@@ -105,27 +93,15 @@ $$
 [本题原页与全章题册](第十章教材习题-原题与完整解答.html#ch10-1)。
 <!-- BANK-10:END -->
 
-## 4. Fourier约定与三维点源
+## 4. Fourier与三维点源：先写约定再用公式
 
-本讲义固定
-$$
-\widehat f(k)=\int_{-\infty}^{\infty}f(x)e^{-ikx}dx,
-\qquad f(x)=\frac1{2\pi}\int_{-\infty}^{\infty}\widehat f(k)e^{ikx}dk.
-$$
-Fourier译傅里叶；$k$ 是与 $x$ 共轭的波数，单位为长度倒数。在对应普通积分条件下，或在分布意义下，$\widehat\delta=1$、$\widehat{f'}=ik\widehat f$，以及
-$$
-\delta(x)=\frac1{2\pi}\int_{-\infty}^{\infty}e^{ikx}dk
-$$
-只能作为分布恒等式使用，右边不是通常收敛的反常积分。
+固定 $\widehat f(k)=\int f(x)e^{-ikx}dx$、$f(x)=(2\pi)^{-1}\int\widehat f(k)e^{ikx}dk$。$k$ 为与 $x$ 对应的波数。抽样给 $\widehat\delta=1$，分部积分给 $\widehat{f'}=ik\widehat f$。反变换给 $\delta(x)=(2\pi)^{-1}\int e^{ikx}dk$，按分布意义理解。
 
-对三维 $r=|\mathbf r|$，外部 $r>0$ 有 $\nabla^2(1/r)=0$，但包住原点的球面通量为
+三维 $r=|\vec r|$ 时，$1/r$ 在原点外的Laplacian为0。原点附近还须检查总源强：半径 $r$ 球面上径向导数为 $-1/r^2$，乘面积 $4\pi r^2$，通量为 $-4\pi$，故
 $$
-\oint\nabla(1/r)\cdot\mathbf n\,dS=-4\pi,
-\quad\boxed{\nabla^2(1/r)=-4\pi\delta^{(3)}(\mathbf r)}.
+\nabla^2(1/r)=-4\pi\delta^{(3)}(\vec r).
 $$
-$\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少。教师11月20日第11页红框漏负号，原图保留；不能把球外为0推广到含点源的整个空间。
-
-## 5. 训练与答案
+教师原页漏负号处在此更正；原图不改。
 
 1. 算 $\int_{\mathbb R}e^x\delta(2x-4)dx$。
 2. 化简 $x\delta'(x)$。
@@ -139,10 +115,12 @@ $\mathbf n$ 为球面外法向，梯度沿径向向内，故负号必不可少�
 
 </details>
 
-## 最小记忆包与反馈
+## 学后短回想
 
-δ先抽样与缩放，δ导数先转交测试函数；复合先查简单根；Fourier先写正反变换约定；点源检查包围面通量。我的作用式：______；不确定处：______。
+$\delta$ 找根、除导数模、代值；$\delta'$ 把导数移给被乘函数并加负号。乘积先对测试函数验算。函数跳跃产生 $\delta$，斜率跳跃在二阶导数中产生 $\delta$。Fourier系数跟随所写正反变换约定。
 
 ## 来源依据
 
 教师11月20日1—11页；教材§10.1及与积分有关的必要补充。第十章题1附本课，Green专题与题2—8见第32课；本课只作Fourier与δ联系，不称完整Fourier专题。
+
+本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。

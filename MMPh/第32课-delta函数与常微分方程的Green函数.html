@@ -1,4 +1,4 @@
-<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第32课-delta函数与常微分方程的Green函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-32">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 一个单位点源怎样变成一般外力</a><a href="#section-2">2. 加回初值并核对</a><a href="#section-3">3. 一般二阶算子怎样定跳跃</a><a href="#section-4">4. 初值核与边值核的区别体现在条件</a><a href="#section-5">本课回想</a><a href="#section-6">来源依据</a></nav></details><h1>第32课：δ函数与常微分方程的Green函数</h1>
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第32课-delta函数与常微分方程的Green函数 · 数学物理方法</title><style>:root{--ink:#213547;--accent:#146c72;--line:#d4e2e4}*{box-sizing:border-box}body{margin:0;color:var(--ink);background:#edf3f4;font:17px/1.95 'Microsoft YaHei','Segoe UI',sans-serif}main{max-width:1040px;background:white;margin:28px auto;padding:40px 58px;border-radius:16px}header{display:flex;justify-content:space-between;gap:20px;color:var(--accent);font-size:14px;border-bottom:1px solid var(--line);padding-bottom:16px}h1{font-size:32px;line-height:1.5}h2{font-size:24px;background:#edf7f7;padding:12px 18px;border-radius:8px;margin-top:40px;scroll-margin-top:20px}h3{font-size:20px;margin-top:28px}p{margin:14px 0}a{color:var(--accent)}img{display:block;max-width:100%;height:auto;max-height:780px;margin:24px auto;border:1px solid var(--line)}table{border-collapse:collapse;width:100%;font-size:15px;line-height:1.8;margin:20px 0}th,td{border:1px solid var(--line);padding:10px 13px;text-align:left;vertical-align:top}th{background:#e9f4f3}tr:nth-child(even){background:#fafcfc}.tablewrap{overflow-x:auto}blockquote{margin:20px 0;padding:10px 20px;background:#f3f7fb;border-left:4px solid #7ca8c0}.method{background:#edf7f3;border-left:3px solid #247260;padding:8px 12px}.recall{font-size:16px;line-height:1.7}.recall p{margin:9px 0}.recall h3{margin-top:24px}.notes{margin-top:28px}details.hint{background:#f4f8fb}details.hint summary{color:#375d83}details{border:1px solid var(--line);border-radius:8px;padding:12px 18px;margin:20px 0}summary{cursor:pointer;font-weight:bold;color:var(--accent)}nav{display:flex;flex-wrap:wrap;gap:8px 20px;padding:12px}nav a{font-size:14px}mjx-container:not([display]){display:inline-block!important;max-width:100%;overflow-x:auto;overflow-y:hidden;vertical-align:middle;padding:2px 0}mjx-container[display=true]{overflow-x:auto;overflow-y:hidden;padding:8px 2px;max-width:100%}.feedback{background:#f3f8f6;border-radius:10px;padding:20px;margin-top:30px}textarea{display:block;width:100%;min-height:90px;font:16px/1.8 "Microsoft YaHei",sans-serif;padding:10px;border:1px solid #a7c4c5;border-radius:6px;margin:6px 0 18px}button{font:inherit;padding:6px 16px;margin:6px 12px 6px 0;border:1px solid #abc9ca;border-radius:6px;background:#edf7f7;color:var(--accent);cursor:pointer}.save-status{font-size:14px}li{margin:6px 0}code,p,li{overflow-wrap:anywhere}@media(max-width:700px){main{margin:0;padding:22px 18px;border-radius:0}body{font-size:16px}h1{font-size:27px}h2{font-size:22px;padding:10px}table{min-width:620px}table.compact{min-width:0;font-size:14px}table.compact td,table.compact th{padding:7px 4px}header{font-size:12px}img{max-height:none}}@media print{main{margin:0;padding:0;max-width:none}body{font-size:11pt;background:white}nav,.feedback,.notes,button,.toolbar{display:none}h2,h3{break-after:avoid}img,tr{break-inside:avoid}details{break-inside:avoid}a{color:inherit}}</style><script>window.MathJax={tex:{inlineMath:[['$','$']],displayMath:[['$$','$$']]},svg:{fontCache:'global'},startup:{ready(){MathJax.startup.defaultReady();MathJax.startup.promise.then(()=>{document.documentElement.dataset.mathReady='true'})}}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><main class="reader"><header><a href="课程首页.html">数学物理方法 I · 课程首页</a><span>公式可离线阅读</span></header><div class="toolbar"><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=false);window.print()">打印练习版</button><button onclick="document.querySelectorAll('.answer').forEach(e=>e.open=true);window.print()">打印含解析版</button></div><nav aria-label="阅读路径"><a href="做题回想册.html#recall-32">本课回想</a><a href="复习安排.html">复习安排</a><a href="做题主线.html">题型索引</a></nav><details><summary>本页目录</summary><nav><a href="#section-1">1. 单位点力到来前为0，到来后怎样动</a><a href="#section-2">2. 把一般外力拆成各时刻的点力</a><a href="#section-3">3. 两端边值核：源点左右各解一支，再接起来</a><a href="#section-4">4. 一般二阶算子的统一式，来自这两个接头条件</a><a href="#section-5">学后短回想</a><a href="#section-6">来源依据</a></nav></details><h1>第32课：δ函数与常微分方程的Green函数</h1>
 <p>关联：<a href="课程脉络.html">课程脉络</a>；前置：第26—28课。教材*§10.3—10.4；这部分由教材补齐，现有教师材料未见完整专题。</p>
 <p><a id="route-32"></a></p>
 <!-- EXAM-FOCUS-32:START -->
@@ -7,25 +7,29 @@
 <p><strong>教材题目对应：</strong> 第10章题2—8。查题见<a href="第十章教材习题-原题与完整解答.html">第10章原题与答案</a>。</p>
 <!-- EXAM-FOCUS:END -->
 
-<h2 id="section-1">1. 一个单位点源怎样变成一般外力</h2>
-<p>研究 $y''+k^2y=f(t)$。第28课的抽样关系给 $f(t)=\int\delta(t-\tau)f(\tau)d\tau$：可以把外力看成各时刻单位点源的加权叠加。</p>
-<p>先固定源时刻 $\tau$，解 $g_{tt}+k^2g=\delta(t-\tau)$。$t&lt;\tau$ 时尚未受该点源影响，取 $g=0$。$t&gt;\tau$ 时右端为0，解齐次方程。要求 $g$ 在 $\tau$ 连续；把方程从 $\tau-\varepsilon$ 积到 $\tau+\varepsilon$，得
+<!-- BEGINNER-REWRITE-20261206 -->
+
+<h2 id="section-1">1. 单位点力到来前为0，到来后怎样动</h2>
+<p>先解 $g_{tt}+k^2g=\delta(t-\tau)$，取 $k&gt;0$；$\tau$ 是点力到来时刻。因果条件要求 $t&lt;\tau$ 时 $g=0$。$t&gt;\tau$ 后右端为0，所以解形如 $A\cos k(t-\tau)+B\sin k(t-\tau)$。</p>
+<p>要求位移连续，则 $g(\tau+)=g(\tau-)=0$，得到 $A=0$。再把方程从 $\tau-\varepsilon$ 积到 $\tau+\varepsilon$：
 $$
-g_t(\tau+;\tau)-g_t(\tau-;\tau)=1.
+g_t(\tau+)-g_t(\tau-)+\lim_{\varepsilon\to0}\int k^2gdt=1.
 $$
-左边来自 $g_{tt}$ 的积分；$k^2g$ 在缩小区间的积分趋0，δ积分为1。因此源点后的解应满足 $g(\tau)=0,g_t(\tau+)=1$，得到
+有限的 $g$ 在越来越短区间上的积分趋0；力前导数为0，力后导数 $Bk$，所以 $Bk=1$、$B=1/k$。得到
 $$
 g(t;\tau)=\eta(t-\tau)\frac{\sin k(t-\tau)}k.
 $$
-它称为此方程的<strong>因果Green函数</strong>。$g$ 连续使二阶导数不产生δ′，导数跳跃1则产生所需δ。</p>
-<h2 id="section-2">2. 加回初值并核对</h2>
-<p>初值 $y(0)=A,y'(0)=B$ 的齐次解是 $A\cos kt+B\sin kt/k$。一般外力的零初值响应由各点源叠加：
+这就是因果Green函数：给出“在 $\tau$ 时刻加一个单位脉冲”的响应。</p>
+<h2 id="section-2">2. 把一般外力拆成各时刻的点力</h2>
+<p>抽样性质让 $f(t)=\int\delta(t-\tau)f(\tau)d\tau$。线性方程可把对应响应相加，因此零初值解为 $\int_0^tg(t;\tau)f(\tau)d\tau$。非零初值 $y(0)=A,y'(0)=B$ 再加齐次解：
 $$
-y=A\cos kt+\frac Bk\sin kt+\int_0^t\frac{\sin k(t-\tau)}k f(\tau)d\tau.
+\begin{aligned}
+&amp;y(t)\\
+&amp;=A\cos kt+\frac Bk\sin kt\\
+&amp;\quad+\int_0^t\frac{\sin k(t-\tau)}k f(\tau)d\tau.
+\end{aligned}
 $$
-对积分求一次导数，上限项含 $\sin0=0$；求第二次时，上限项为 $\cos0\,f(t)=f(t)$，其余积分为原积分乘 $-k^2$。所以它满足方程，且在0值与导数均为0。</p>
-<h3>教材题目</h3>
-<p>第十章题2—4的全部原题及三种方法对照，见<a href="第十章教材习题-原题与完整解答.html#ch10-2">题2—4</a>；题目在下方对应考点后展开。</p>
+检查积分项：一次求导得到 $\int_0^t\cos k(t-\tau)f(\tau)d\tau$，因上限的 $\sin0=0$；再求导得到 $f(t)$ 减原积分的 $k^2$ 倍。两项初值都为0，故整式满足原方程及初值。$k=0$ 取 $\sin k(t-\tau)/k\to t-\tau$。</p>
 <!-- BANK-10:START -->
 <h3>以下原题共用的两支函数</h3>
 <p>对 $y''-x^2y=0$，按第九章题2(1)定义
@@ -89,27 +93,28 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch10-4">本题原页与全章题册</a>。</p>
 <!-- BANK-10:END -->
 
-<img src="媒体库/逐步32-Green核连续与跳跃.png" alt="逐步32-Green核连续与跳跃" loading="lazy">
-
-<p>图取算子 d²/dx²、区间(0,1)、源点ξ=0.4。函数值在源点相接，左右斜率差为1，正好产生单位δ。</p>
-<h2 id="section-3">3. 一般二阶算子怎样定跳跃</h2>
-<p>写 $L=a(x)d^2/dx^2+b(x)d/dx+c(x)$，源点处 $a(\xi)\ne0$。Green函数满足 $L_xg=\delta(x-\xi)$。源点两侧都解齐次方程，并令
+<h2 id="section-3">3. 两端边值核：源点左右各解一支，再接起来</h2>
+<p>先算最简单的 $g_{xx}=\delta(x-\xi)$、$g(0;\xi)=g(1;\xi)=0$。固定源点 $0&lt;\xi&lt;1$。源点外二阶导数为0，所以左边是直线 $Ax$，右边是 $B(x-1)$。</p>
+<p>连续给 $A\xi=B(\xi-1)$；导数跳跃1给 $B-A=1$。代入 $B=A+1$，得到 $A=\xi-1,B=\xi$。所以
 $$
-g(\xi+;\xi)=g(\xi-;\xi),\qquad
-g_x(\xi+;\xi)-g_x(\xi-;\xi)=1/a(\xi).
+g(x;\xi)=\begin{cases}x(\xi-1),&amp;x\le\xi,\\\xi(x-1),&amp;x\ge\xi.\end{cases}
 $$
-若左端满足边界的一支为 $u_L$，右端满足边界的一支为 $u_R$，记 $W=u_Lu_R'-u_L'u_R$，就有
+<img src="媒体库/逐步32-Green核连续与跳跃.png" alt="逐步32-Green核连续与跳跃" loading="lazy"></p>
+<p>图取 $\xi=0.4$：左斜率 $-0.6$，右斜率 $0.4$，右减左为1；值在源点接上，端点为0。每个条件都对应刚算的一行。</p>
+<h2 id="section-4">4. 一般二阶算子的统一式，来自这两个接头条件</h2>
+<p>写 $L=a(x)d^2/dx^2+b(x)d/dx+c(x)$，系数适当连续、源点 $a(\xi)\ne0$。核应连续，导数跳跃为 $1/a(\xi)$；连续性排除二阶导数中的 $\delta'$，跳跃产生单位 $\delta$。</p>
+<p>取满足左端条件的齐次支 $u_L$、满足右端条件的支 $u_R$，$W=u_Lu_R'-u_L'u_R$。连续拼接、导数相减可得
 $$
-g(x;\xi)=\frac{u_L(x_&lt;)u_R(x_&gt;)}{a(\xi)W(\xi)}.
+\begin{aligned}
+&amp;g(x;\xi)\\
+&amp;=\frac{u_L(x_&lt;)u_R(x_&gt;)}{a(\xi)W(\xi)},\\
+&amp;x_&lt;\\
+&amp;=\min(x,\xi),\ x_&gt;\\
+&amp;=\max(x,\xi).
+\end{aligned}
 $$
-为什么是这个分母？函数在源点两侧都等于 $u_L(\xi)u_R(\xi)/(aW)$；右导数减左导数的分子是 $u_Lu_R'-u_L'u_R=W$，约去后恰为 $1/a$。</p>
-<h2 id="section-4">4. 初值核与边值核的区别体现在条件</h2>
-<p>边值问题 $y''-k^2y=f(x),0&lt;x&lt;1,y(0)=y(1)=0$，左支可取 $\sinh kx$，右支取 $\sinh k(1-x)$。计算 $W=-k\sinh k$，得
-$$
-g=-\frac{\sinh(kx_&lt;)\sinh[k(1-x_&gt;)]}{k\sinh k},\qquad
-y(x)=\int_0^1g(x;\xi)f(\xi)d\xi.
-$$
-边值核不要求源点前为0，而是要求左右两端同时满足边界。非零边界时先找满足原边界的齐次解 $h$，再写 $y=h+\int gf$。若齐次边值问题存在非零解，Wronskian组合分母可能为0，此时需先讨论相容性与非唯一性。</p>
+核在源点两侧值相同；右导数减左导数的分子恰是 $W$，故约出 $1/a$。边值核的两边通常都非零，因条件在空间两端；因果初值核则让源前为0。</p>
+<p>若齐次边值问题已有非零解，分母可能为0，需先讨论源与边界的相容性。非零端值先加满足端值的齐次解 $h$，再写 $y=h+\int gf$。下面原题逐项处理不同端条件和退化。</p>
 <!-- BANK-10:START -->
 <h3>教材第十章·题5：零端值点源问题</h3>
 <p><strong>原题。</strong> 求下列常微分方程边值问题的解：</p>
@@ -194,8 +199,9 @@ $$
 <p><a href="%E7%AC%AC%E5%8D%81%E7%AB%A0%E6%95%99%E6%9D%90%E4%B9%A0%E9%A2%98-%E5%8E%9F%E9%A2%98%E4%B8%8E%E5%AE%8C%E6%95%B4%E8%A7%A3%E7%AD%94.html#ch10-8">本题原页与全章题册</a>。</p>
 <!-- BANK-10:END -->
 
-<h2 id="section-5">本课回想</h2>
-<p>源点外解齐次→函数连续→导数跳跃为 $1/a(\xi)$→左右支各满足自己的条件→用核积分叠加。复习时重做第十章题5(1)，然后比较题2(1)的因果条件。</p>
+<h2 id="section-5">学后短回想</h2>
+<p>固定源点 → 两边解齐次 → 各守自己的端条件 → 函数连续、导数跳 $1/a$ → 积分叠加外力。初值核查因果性，边值核查两个空间端点。分母为0先判相容，勿硬除。</p>
 <h2 id="section-6">来源依据</h2>
 <p>教材*§10.3—10.4，书页160—170；原题逐页见第十章题册。第十章题1在第28课，初值/边值核的完整计算安排于本课。</p>
+<p>本课讲解顺序重新编排；用于说明步骤的算例为教学补充，教材原题、教师原页及其勘误分别保留。</p>
 <details class="notes"><summary>作答与笔记</summary><section class="feedback"><h2>我的作答与笔记</h2><p>笔记保存在当前浏览器，可导出备份。</p><label>训练1：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练1：作答与不确定处" aria-label="训练1：作答与不确定处的回答与不确定处"></textarea></label><label>训练2：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练2：作答与不确定处" aria-label="训练2：作答与不确定处的回答与不确定处"></textarea></label><label>训练3：作答与不确定处 · 我的回答与不确定处<textarea data-note="训练3：作答与不确定处" aria-label="训练3：作答与不确定处的回答与不确定处"></textarea></label><label>方法选择与卡点 · 我的回答与不确定处<textarea data-note="方法选择与卡点" aria-label="方法选择与卡点的回答与不确定处"></textarea></label><button id="export">导出学习反馈</button><span class="save-status" id="saved" role="status"></span></section></details></main><script>const key='mmph-v1-32-';document.querySelectorAll('[data-note]').forEach(e=>{try{e.value=localStorage.getItem(key+e.dataset.note)||''}catch{}e.addEventListener('input',()=>{try{localStorage.setItem(key+e.dataset.note,e.value);document.getElementById('saved').textContent='已保存在此浏览器'}catch{document.getElementById('saved').textContent='无法自动保存，请用导出按钮'}})});document.getElementById('export')?.addEventListener('click',()=>{const body='# 数学物理方法 32 学习反馈\n\n'+new Date().toLocaleString('zh-CN')+'\n\n'+Array.from(document.querySelectorAll('[data-note]')).map(e=>'## '+e.dataset.note+'\n'+e.value).join('\n\n');const u=URL.createObjectURL(new Blob([body],{type:'text/markdown;charset=utf-8'}));const a=document.createElement('a');a.href=u;a.download='数学物理方法-32-学习反馈.md';a.click();setTimeout(()=>URL.revokeObjectURL(u),1000)});</script></body></html>

@@ -1,0 +1,160 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>第10课：像差与成像质量</title><style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style><script>window.MathJax={tex:{inlineMath:[['\\(','\\)']],displayMath:[['\\[','\\]']]},svg:{fontCache:'global'},options:{enableMenu:false}}</script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><div class="layout"><aside><h2>课程导航</h2><a href="光学自学讲义.html">返回合册</a><a href="../题库/光学PPT与作业题解.html">PPT与作业题解</a></aside><main><header><h1>像差与成像质量</h1><p>4-9课堂PPT · 从物点、光线到像斑</p></header><section class="new-lesson"><h1>第 10 课：像差与成像质量</h1>
+<blockquote>
+<p>来源：课堂 <code>4-9 像差简介</code> 第1—14页；教材第4章像差部分。这里讨论几何光学中的实际成像。以下光路图沿用课件的示意方向；焦线“先后”、纵向像差的正负都须按题给坐标重新判定，不能由图形死记。</p>
+</blockquote>
+<h2>0. 先用一道识别题进入本课</h2>
+<p>一束单色光从<strong>光轴上的一个物点</strong>发出，照满透镜。靠轴和靠边缘的光线在轴上相交于不同位置；在任意一张平屏上，物点都变成有面积的斑。这是哪一种像差？答：<strong>球差</strong>。先看见三个条件：单色、轴上物点、不同孔径高度。它们比“斑是圆的”更能锁定原因。</p>
+<p>考试可能反过来给图：离轴点出现不对称彗星斑，是彗差；离轴细束沿传播方向先后形成两条方向互相垂直的焦线，是像散；全视场各点的最佳像位置形成曲面，是场曲；点都清楚但方格弯了，是畸变；红蓝聚焦位置或倍率不同，是色差。解题先确定<strong>谁在变化</strong>：孔径位置、物点离轴高度，还是波长。</p>
+<h2>1. 理想像的三条要求</h2>
+<p>课件第1页把理想成像拆成三个可检查的目标。① 一个物点的入射单心束，经系统后仍对应一个像点，即出射束保持单心；② 垂直光轴的物面对应垂直光轴的像面；③ 同一像面上的横向倍率 \(\beta=y'/y\) 不随物点高度 \(y\) 改变，因而图形形状相似。这里的“单心”指光线或其反向延长线会聚到<strong>同一个点</strong>，不是光束只有一条光线。</p>
+<p>这三条是理想模型对整个物面和整个孔径的要求。前面使用的近轴成像公式只保留一阶项，能求近轴共轭像；孔径或视场增大后，略去的项会表现为像差。单色像差即使只用一种颜色也存在；色差另来自 \(n\) 随波长 \(\lambda\) 变化。</p>
+<table>
+<thead>
+<tr>
+<th>题干中的变化</th>
+<th>首先怀疑</th>
+<th>在屏上或像面上看到什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>轴上物点，不同孔径高度 \(h\)</td>
+<td>球差</td>
+<td>边缘线与近轴线轴上交点不同，形成圆斑</td>
+</tr>
+<tr>
+<td>离轴物点，不同孔径区域</td>
+<td>彗差</td>
+<td>不对称彗星形斑</td>
+</tr>
+<tr>
+<td>离轴点、斜入射细束的两个截面</td>
+<td>像散</td>
+<td>两条互相垂直的焦线，中间有最小弥散圆</td>
+</tr>
+<tr>
+<td>不同视场高度 \(y\) 的最佳像距</td>
+<td>像场弯曲</td>
+<td>平屏中心与边缘难以同时清楚</td>
+</tr>
+<tr>
+<td>不同 \(y\) 的横向倍率</td>
+<td>畸变</td>
+<td>点可清楚，直线或方格形状变弯</td>
+</tr>
+<tr>
+<td>不同波长 \(\lambda\)</td>
+<td>色差</td>
+<td>不同颜色像距或像高不一致</td>
+</tr>
+</tbody></table>
+<h2>2. 球差：同一轴上物点，不同孔径光线</h2>
+<p>“轴上物点”只是物点位于系统的光轴上，<strong>不表示</strong>它射出的每条光线都沿光轴走。它可向各方向发光；离光轴较远处穿过透镜的光线叫边缘光线，靠近光轴的是近轴光线。球面折射、反射对这些光线的偏折量不完全符合一阶近轴关系，故两类线在轴上的交点可不同。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-03.png" alt="课件第3页球差的边缘光线和近轴光线"><figcaption>读图：从同一个轴上物点出发，比较穿过透镜不同高度的线。\(P'\) 与 \(P''\) 是不同光线组的轴上交点，不是两个原物点。课件用有向的 \(P'P''\) 描述纵向球差；若另换坐标方向，正负要重判。</figcaption></figure>
+<p>屏移动可以找较小的弥散圆，却不能让所有孔径光线严格落在一点。收小光阑，边缘线被挡掉，球差斑通常缩小；但通光量也减少，衍射斑会增大。因此不能把光阑缩到零当作无限提高分辨率。正负像差组合、合适配曲和按目标设计的非球面也可改善球差。PPT第5页的“凸面朝物”和固定曲率比是特定设计提示，实际最优朝向依入射束、折射率和共轭位置；菲涅耳透镜的分区减厚结构本身也不保证无球差。</p>
+<h2>3. 彗差：离轴点、宽光束</h2>
+<p>把物点稍移离轴，同一物点经过透镜不同区域的光线，在像面上的横向偏差不再呈轴对称，点像可拖成彗星状。PPT第6页写“慧差”，通常规范写作“彗差”。它需要同时问<strong>视场</strong>与<strong>孔径</strong>：轴上点的球差即使校正，离轴点仍可能有彗差；若只把所有轴外模糊都叫球差，就漏掉了物点位置。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-06.png" alt="课件第6页彗差的离轴点成像"><figcaption>看图时分别标出物点偏离光轴的方向和穿过镜头的不同孔径区域。彗星斑不是物体本来有尾巴；它是一个点的光线未落在同一位置。</figcaption></figure>
+<p>课件给出正负彗差组合可补偿。用光阑控制孔径也可减小部分彗差，但会牺牲收光。校正彗差的要求与球差的要求不同，不能由一种消失推出另一种消失。</p>
+<h2>4. 像散：为什么出现两条互相垂直的焦线</h2>
+<p>离轴物点的主光线斜穿过系统。由<strong>主光线与光轴</strong>张成的平面叫子午面；过主光线、与子午面垂直的平面叫弧矢面。物点附近的一束细光线可分别在这两个方向观察：两组线的会聚强弱不同，便在沿光传播方向的两个位置各压缩一个横向方向。此时另一个横向方向仍有宽度，所以得到的是<strong>焦线</strong>，并非同一位置的点像。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-07.png" alt="课件第7页两条焦线和中间光斑"><figcaption>两条焦线位于不同轴向位置，方向相互垂直；在它们之间，斑由一种狭长椭圆逐渐变成近圆，再转成另一方向的椭圆。课件称中间近圆为“最小清晰圆”，它仍是有面积的最小弥散圆。</figcaption></figure>
+<p>判断子午、弧矢要先找到主光线和光轴；不要把屏幕纸面上的“横线、竖线”固定对应名称。PPT第9页说像散可由两焦线轴向间距衡量，其正负依约定及先后顺序确定。物点越离轴，像散往往越显著；但具体大小还由系统设计决定。</p>
+<h2>5. 场曲与畸变：清晰位置变了，还是放大倍数变了</h2>
+<p>若不同离轴高度的物点，其最佳清晰位置连起来是曲面，原来平坦的物面在平屏上就不能全视场同时清楚。这叫<strong>像场弯曲</strong>或场曲。移一张平屏只能选某个视场区域清楚。场曲可在像散被校正后仍存在；判断时问每个物点的最佳像位置，而不只看单一离轴点的两条焦线。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-11.png" alt="课件第11页场曲示意"><figcaption>从轴心到边缘选几个物点，各自找最清晰像的位置，再连线。连成弯曲轨迹，才是场曲的直接判据。</figcaption></figure>
+<p>畸变的判断则先假设点<strong>可以清楚</strong>，再看倍率是否随离轴高度变化。设 \(B(y)=|y'(y)|/|y|=|\beta(y)|\) 表示放大倍数的大小。如果 \(B\) 随 \(|y|\) 增大而增大，边缘被拉得更远，方格呈<strong>枕形</strong>；如果减小，边缘被压近，呈<strong>桶形</strong>。镜头倒立成像时 \(\beta&lt;0\)，因此不能拿 \(\beta\) 的有符号大小直接判断桶形、枕形；比较 \(|\beta|\) 才稳妥。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-12.png" alt="课件第12页枕形和桶形畸变"><figcaption>把方格中心与边缘比较：边缘放大更多为枕形，边缘放大更少为桶形。图里线弯但点仍可能锐利，所以畸变与失焦、球差不同。</figcaption></figure>
+<p>课件第13页的对称镜头、中置光阑，是减小畸变的设计方法；是否完全抵消仍看物像共轭和整体设计。</p>
+<h2>6. 色差：让波长变，比较像距与像高</h2>
+<p>折射镜材料的 \(n=n(\lambda)\)。在正常色散的常见玻璃里，紫光的折射率通常比红光大，单片正透镜对紫光偏折较强，紫光焦距较短。沿光轴看，红紫焦点位置不一样是<strong>纵向色差</strong>；在相同物点、选定像面上看，不同颜色的像高或倍率不一样是<strong>横向色差</strong>。离轴边缘的彩色轮廓可包含横向色差，单靠移动屏幕一般不能同时消除。</p>
+<figure><img src="assets/%E7%AC%AC10%E8%AF%BE/ppt-14.png" alt="课件第14页红紫光不同焦点"><figcaption>看图先认光线颜色，再比较各颜色的轴上交点；图仅说明通常色散的正透镜，不能推广为任意材料、任意负透镜的固定左右顺序。</figcaption></figure>
+<p>两种色散不同的材料组成正负透镜组，可让<strong>选定的两种波长</strong>在一阶近轴条件下有相同总焦度，称消色差双合镜。空气中两片贴合时，若 \(\Phi_j(\lambda)=[n_j(\lambda)-1](1/r_{j1}-1/r_{j2})\)，选蓝、红两波长要求</p>
+<div class="math">\[\Phi_1(\lambda_B)+\Phi_2(\lambda_B)=\Phi_1(\lambda_R)+\Phi_2(\lambda_R).\]</div>
+<p>它同时还要满足所需的总焦度。消去两色的纵向焦差，不等于整个可见光谱全部消色差，也不自动消除前五种单色像差。纯反射镜不靠材料的折射率聚焦，通常不产生这类折射色差，但仍可能有球差、彗差等。</p>
+<h2>7. 作图与答题：按“点—光线—斑”落笔</h2>
+<p>拿到像差图，先画一条光轴，标出物点在轴上还是轴外。再画至少两条<strong>来自同一物点</strong>的光线：球差比较近轴与边缘；彗差比较离轴物点经过镜头不同区域；像散画主光线、子午面和弧矢面的两个焦线位置。实传播线用实线，反向延长线用虚线。接着问屏上是圆斑、彗星斑、两条焦线、不同清晰曲面，还是几何图形拉弯。最后才给像差名和改进方法。</p>
+<p>为记住高阶项的依赖，可用视场高度 \(y\)、孔径高度 \(h\) 表示典型横向像差趋势：球差 \(\propto h^3\)，彗差 \(\propto yh^2\)，像散或场曲 \(\propto y^2h\)，畸变 \(\propto y^3\)。这是阶次线索，不给出镜头设计系数，不能直接算某镜头的斑尺寸。</p>
+<h3>对应练习</h3>
+<ol>
+<li>一个轴上点在大口径球面镜中成圆斑。把物点移到轴外，斑变成彗星形。分别指出两种像差；说明缩光阑后光强与斑形可能怎样变化。</li>
+<li>一个离轴物点沿传播方向先后出现水平细线、近圆斑、竖直细线。写出像差名称；解释为何“近圆斑”不能说成理想像点；画出两焦线的相对位置。</li>
+<li>拍一张方格纸，中心与边缘都锐利，边缘格点向中心挤。判定像差并说明怎样由 \(B(y)\) 判断。若中心锐利、边缘模糊，但边缘换一个屏位置能变清楚，又该优先怀疑什么？</li>
+<li>红蓝两色照射单片正透镜，蓝光比红光更早会聚。指出纵向色差的判据。若把双合镜设计成两色同焦，能否据此断言离轴彩边和球差都消失？</li>
+</ol>
+<details><summary>练习要点</summary>
+
+<ol>
+<li>轴上为球差，轴外彗星形为彗差；缩光阑减少边缘光线，几何像差通常减轻，但收光变少、衍射变明显。2. 像散；两个横向方向在不同轴向位置会聚，近圆斑仍有有限面积。3. 桶形畸变，\(B\) 随 \(|y|\) 增大而减小；后半优先检查场曲，并进一步区别像散。4. 比较两色轴上焦点位置；双合镜的两色一阶同焦不能推出全谱、全视场及单色像差均消失。</li>
+</ol>
+</details>
+
+<p>课堂问答可继续做 <a href="../%E9%A2%98%E5%BA%93/%E5%85%89%E5%AD%A6PPT%E4%B8%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E8%A7%A3.html">A01—A06</a>；题册中的整理题和本课练习不是课件原题，课件原图与此处教学解释分开保留。</p>
+</section></main></div></body></html>

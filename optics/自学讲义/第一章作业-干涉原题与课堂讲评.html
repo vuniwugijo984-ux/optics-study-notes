@@ -1,0 +1,322 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>第一章作业与讲评</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<style id="worked">details.worked{margin:14px 0;padding:12px 16px;border:1px solid #aacbd9;border-radius:10px}details.worked summary{cursor:pointer;font-weight:700;color:#176486}details.worked p{line-height:1.9;overflow-x:auto}details.worked img{max-width:100%;height:auto}details.worked strong{color:#176486}</style></head><body><div class="layout"><aside><h2>本讲目录</h2><a href="#wavework-1">1　两路光从哪里来</a><a href="#wavework-2">2　反射相位、劈尖和牛顿环</a><a href="#wavework-3">3　迈克耳孙干涉仪</a><hr><a href="光学自学讲义.html#wavework">合册中的本讲</a><a href="第一章作业-干涉原题与课堂讲评.html">第一章作业与讲评</a><a href="第二章01-菲涅耳衍射.html">圆孔、波带片与直边</a><a href="第二章02-夫琅和费衍射.html">单缝、圆孔与双孔</a><a href="第二章03-光栅与晶体衍射.html">光栅与晶体衍射</a></aside><main><header><h1>第一章作业与讲评</h1><p>怎样把题目中的装置化成两路光程？</p></header><section class="new-lesson"><h2>第一章作业　从干涉装置到原题</h2>
+<p>按《chapter1-作业题-26年11月》第1页编排，教材原题取自第五版第66—67、162—165页。先画光路、列原式，再展开讲评核对。1.8、1.13、1.15 在讲评文件中仅列题号，这里附教材原题与完整解析。星号沿用作业清单。</p>
+<details><summary>原始清单与杨氏实验回顾 · 第1—3页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw1.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw1.png" alt="清单"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw2.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw2.png" alt="光程差"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw3.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw3.png" alt="条纹间距"></a></figure>
+</details>
+
+<h3 id="wavework-1">1　两路光从哪里来</h3>
+<h4 id="task-1.2">1.2　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-756.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-756.png" alt="教材 1.2 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.2</summary>
+<p><strong>已知条件</strong>　\(\lambda=640\,\mathrm{nm}=0.000640\,\mathrm{mm}\)，\(d=0.4\,\mathrm{mm}\)，\(L=500\,\mathrm{mm}\)，\(|y_P|=0.1\,\mathrm{mm}\)。按两缝等强、同相照明。</p>
+<p><strong>原型公式</strong>　\(\delta\simeq dy/L\)，\(\Delta y=L\lambda/d\)，\(\Delta\phi=2\pi\delta/\lambda\)。等强时 \(I=4I_1\cos^2(\Delta\phi/2)\)。</p>
+<p><strong>代入求解</strong>　（1）一级与中央相隔一个周期，\(\Delta y=500\times0.000640/0.4=0.800\,\mathrm{mm}\)。</p>
+<p>（2）\(P\) 离中心为 \(0.1/0.8=1/8\) 个周期，所以 \(|\Delta\phi|=2\pi/8=\pi/4\)。两侧相位差符号相反。</p>
+<p>（3）\(I(P)/I(0)=\cos^2(\pi/8)=(2+\sqrt2)/4\simeq0.854\)。</p>
+<p><strong>检查</strong>　\(P\) 在中央亮纹与第一暗纹之间，比中央稍暗。若两束不等强，第三问还需要光强比。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第4页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw4.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw4.png" alt="作业讲评第4页"></a></figure>
+</details>
+
+<h4 id="task-1.3">1.3　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-880.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-880.png" alt="教材 1.3 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.3</summary>
+<p><strong>已知条件</strong>　\(n=1.5\)，\(\lambda=600\,\mathrm{nm}\)，原第五级亮纹变成零级，移过 \(N=5\) 个周期。</p>
+<p><strong>原型公式</strong>　玻璃替代同厚空气，新增光程 \(\Delta=(n-1)t\)。原亮纹满足 \(|\delta|=N\lambda\)，新中央纹要求总光程差为零。</p>
+<p><strong>代入求解</strong>　在原第五级的位置，薄片补足较短一路的光程，故 \((n-1)t=5\lambda\)。</p>
+<p>\(t=5\times600/(1.5-1)\,\mathrm{nm}=6000\,\mathrm{nm}=6.00\,\mu\mathrm m\)。</p>
+<p><strong>检查</strong>　验算 \((1.5-1)\times6=3\,\mu\mathrm m\)，正好是五个波长。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第5页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw5.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw5.png" alt="作业讲评第5页"></a></figure>
+</details>
+
+<h4 id="task-1.5">1.5　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-1086.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-1086.png" alt="教材 1.5 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.5</summary>
+<p><strong>已知条件</strong>　\(a=0.20\,\mathrm m\)，\(L=1.80\,\mathrm m\)，\(\lambda=700\,\mathrm{nm}\)，\(\Delta y=1.00\,\mathrm{mm}\)。教材写双镜，课堂清单另标双棱镜。</p>
+<p><strong>原型公式</strong>　两虚源间距 \(d\) 满足 \(\Delta y=\lambda D/d\)。双面镜的小夹角为 \(\theta\) 时，\(d=2a\sin\theta\)，\(D=L+a\cos\theta\)。双棱镜每半顶角为 \(A\)，偏向角 \(\beta\simeq(n-1)A\)，\(d\simeq2a\beta\)。</p>
+<p><strong>代入求解</strong>　小角下 \(D\simeq2.00\,\mathrm m\)，故 \(d=700\times10^{-9}\times2/10^{-3}=1.40\,\mathrm{mm}\)。</p>
+<p>按教材双镜，\(\theta\simeq d/(2a)=0.00350\,\mathrm{rad}=0.2005^\circ\simeq12.0'\)，这是两镜面的小夹角。</p>
+<p>按课堂双棱镜，先得 \(\beta=0.00350\,\mathrm{rad}\)，故 \(A=0.00350/(n-1)\)。若取 \(n=1.50\)，则 \(A=0.00700\,\mathrm{rad}\simeq24.1'\)。</p>
+<p><strong>检查</strong>　题面未给折射率，双棱镜的数值答案依赖附加假设。不要把偏向角直接当成棱镜顶角。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第6,7页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw6.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw6.png" alt="作业讲评第6页"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw7.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw7.png" alt="作业讲评第7页"></a></figure>
+</details>
+
+<h4 id="task-1.6">1.6　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-1168.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-1168.png" alt="教材 1.6 原题或续图"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-96.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-96.png" alt="教材 1.6 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.6</summary>
+<p><strong>已知条件</strong>　\(L=1.50\,\mathrm m\)，光源高 \(h=2\,\mathrm{mm}\)，镜长 \(0.40\,\mathrm m\)，镜居中，\(\lambda=500\,\mathrm{nm}\)。屏上从镜面延长线起向上量 \(y\)。</p>
+<p><strong>原型公式</strong>　虚源与实源相距 \(2h\)，\(\Delta y=\lambda L/(2h)\)。由虚源经过镜上横坐标 \(x\) 的直线，\((y+h)/L=h/x\)。反射多出 \(\pi\) 相移，亮纹在 \(y=(j+1/2)\Delta y\)。</p>
+<p><strong>代入求解</strong>　（1）\(\Delta y=0.0005\times1500/4=0.1875\,\mathrm{mm}\)。</p>
+<p>（2）两端距源 \(x=0.75\pm0.20\,\mathrm m\)。代 \(y=h(L/x-1)\) 得下界 \(1.158\,\mathrm{mm}\)，上界 \(3.455\,\mathrm{mm}\)，宽约 \(2.297\,\mathrm{mm}\)。</p>
+<p>由 \(1.158\le(j+1/2)0.1875\le3.455\) 得 \(j=6,\ldots,17\)，共 \(17-6+1=12\) 条亮纹。</p>
+<p><strong>检查</strong>　只按区宽除以间距得到约 12.25 个周期。逐个检查半整级才能确定亮纹数。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第8,9页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw8.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw8.png" alt="作业讲评第8页"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw9.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw9.png" alt="作业讲评第9页"></a></figure>
+</details>
+
+<h4 id="task-3.20">3.20　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q180-1328.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q180-1328.png" alt="教材 3.20 原题或续图"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q181.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q181.png" alt="教材 3.20 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 3.20</summary>
+<p><strong>已知条件</strong>　左入射，右正上正。\(s=-300\,\mathrm{cm}\)，\(f'=50\,\mathrm{cm}\)，屏距 \(l=450\,\mathrm{cm}\)，两光心间距 \(t=1\,\mathrm{mm}\)，\(\lambda=632.8\,\mathrm{nm}\)。</p>
+<p><strong>原型公式</strong>　\(1/s'-1/s=1/f'\)，\(\beta=s'/s\)。若半片光心高为 \(y_c\)，则 \(y'-y_c=\beta(y-y_c)\)。两像作相干源，\(\Delta y=\lambda(l-s')/d\)。</p>
+<p><strong>代入求解</strong>　\(1/s'=1/50-1/300=1/60\,\mathrm{cm^{-1}}\)，即 \(s'=60\,\mathrm{cm}\)，\(\beta=-0.2\)。</p>
+<p>物在原轴上，\(y=0\)。对上下两片分别代 \(y_c=\pm0.5\,\mathrm{mm}\)，得 \(y'=(1-\beta)y_c=\pm0.60\,\mathrm{mm}\)，故 \(d=1.20\,\mathrm{mm}\)。</p>
+<p>有效屏距 \(450-60=390\,\mathrm{cm}=3900\,\mathrm{mm}\)。\(\Delta y=0.0006328\times3900/1.20=2.057\,\mathrm{mm}\simeq2.06\,\mathrm{mm}\)。</p>
+<p><strong>检查</strong>　两像比两光心分得更开。若只算相对半片轴的像高，会漏掉光心本身的位移。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第10页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw10.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw10.png" alt="作业讲评第10页"></a></figure>
+</details>
+
+<h4 id="task-3.34">3.34*　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q182-1292.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q182-1292.png" alt="教材 3.34* 原题或续图"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q183-122.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q183-122.png" alt="教材 3.34* 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 3.34</summary>
+<p><strong>已知条件</strong>　沿光轴依次为 \(S,O_1,O_2,S_2,S_1\)，两像间距 \(S_1S_2=l\)。在重叠区，第一束正会聚到 \(S_1\)，第二束已经过 \(S_2\)。取第一路减第二路。</p>
+<p><strong>原型公式</strong>　理想点成像满足等光程。到焦点之前用完整光程减余程，焦点之后用完整光程加续程。两片相同，沿两光心的公共玻璃附加光程相消。</p>
+<p><strong>代入求解</strong>　（1）记共同附加量为 \(C\)。到 \(P\) 的两路光程分别是 \(L_1=SS_1+C-S_1P\)，\(L_2=SS_2+C+S_2P\)。</p>
+<p>相减得 \(\delta=(SS_1-SS_2)-S_1P-S_2P=l-(S_1P+S_2P)\)，即所证。</p>
+<p>（2）设屏在两像之间，距 \(S_2\) 为 \(z\)，屏上径向坐标为 \(\rho\)。则 \(\delta=l-\sqrt{z^2+\rho^2}-\sqrt{(l-z)^2+\rho^2}\)。只依赖半径，等相位线是同心圆，在两束实际重叠的半屏上看到半圆弧。</p>
+<p>近轴展开得 \(\delta\simeq-\rho^2l/[2z(l-z)]\)。按题设光程差，亮纹 \(\rho_m^2\simeq2m\lambda z(l-z)/l\)，由内向外间距缩小。</p>
+<p><strong>检查</strong>　轴上 \(\delta=0\)。若有额外固定相移，只平移级次，圆弧形状不变。两段距离相加源于一束会聚、一束发散。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第11页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw11.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw11.png" alt="作业讲评第11页"></a></figure>
+</details>
+
+<h4 id="task-1.4">1.4　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-962.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q84-962.png" alt="教材 1.4 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.4</summary>
+<p><strong>已知条件</strong>　\(\lambda=500\,\mathrm{nm}\)，\(d=0.20\,\mathrm{mm}\)，\(L=500\,\mathrm{mm}\)，\(I_1=2I_2\)，同偏振、相干。</p>
+<p><strong>原型公式</strong>　\(\Delta y=L\lambda/d\)，\(I_{\max,\min}=(\sqrt{I_1}\pm\sqrt{I_2})^2\)，\(V=(I_{\max}-I_{\min})/(I_{\max}+I_{\min})\)。</p>
+<p><strong>代入求解</strong>　\(\Delta y=500\times0.0005/0.20=1.25\,\mathrm{mm}\)。</p>
+<p>令 \(I_2=I\)，则 \(I_{\max}=(3+2\sqrt2)I\)，\(I_{\min}=(3-2\sqrt2)I\)，故 \(V=4\sqrt2/6=0.943\)。</p>
+<p><strong>检查</strong>　两束不等强，暗处仍有光，\(V&lt;1\)。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第12,13页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw12.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw12.png" alt="作业讲评第12页"></a></figure>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw13.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw13.png" alt="作业讲评第13页"></a></figure>
+</details>
+
+<h3 id="wavework-2">2　反射相位、劈尖和牛顿环</h3>
+<h4 id="task-1.7">1.7　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-180.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-180.png" alt="教材 1.7 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.7</summary>
+<p><strong>已知条件</strong>　空气中的肥皂膜，\(n=1.33\)，\(i=30^\circ\)，\(\lambda=700\,\mathrm{nm}\)，反射第二级亮纹。</p>
+<p><strong>原型公式</strong>　\(\sin i=n\sin r\)。上表面反射多一次半波损失，亮纹满足 \(2nh\cos r+\lambda/2=k\lambda\)。</p>
+<p><strong>代入求解</strong>　\(n\cos r=\sqrt{n^2-\sin^2 i}=\sqrt{1.33^2-0.25}\)。取 \(k=2\)，得 \(h=3\lambda/(4n\cos r)=525/\sqrt{1.5189}\,\mathrm{nm}\simeq426\,\mathrm{nm}\)。</p>
+<p><strong>检查</strong>　余弦用膜内角。按第一条亮纹从 1 数起，第二条所需厚度恰为第一条的三倍。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第14页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw14.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw14.png" alt="作业讲评第14页"></a></figure>
+</details>
+
+<h4 id="task-1.8">1.8　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-260.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-260.png" alt="教材 1.8 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.8</summary>
+<p><strong>已知条件</strong>　正入射，\(\lambda=550\,\mathrm{nm}\)，膜折射率 \(n=1.38\)，按普通玻璃折射率大于膜处理。</p>
+<p><strong>原型公式</strong>　两次反射都从低折射率到高折射率，相对反射相移为零。反射极弱条件 \(2nh=(m+1/2)\lambda\)，\(m=0,1,\ldots\)。</p>
+<p><strong>代入求解</strong>　取最小的 \(m=0\)，\(h_{\min}=\lambda/(4n)=550/(4\times1.38)\,\mathrm{nm}=99.6\,\mathrm{nm}\)。</p>
+<p><strong>检查</strong>　膜的光学厚度为四分之一波长。若要完全消反射，还须 \(n^2=n_{\rm air}n_{\rm glass}\)。</p>
+</details>
+<h4 id="task-1.9">1.9　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-380.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-380.png" alt="教材 1.9 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.9</summary>
+<p><strong>已知条件</strong>　空气劈尖长 \(L=100\,\mathrm{mm}\)，末端厚 \(H=0.05\,\mathrm{mm}\)，\(\lambda=0.0005\,\mathrm{mm}\)。近似平行的玻璃外表面和内表面使空气隙中光线与法线夹角也约为 \(60^\circ\)。</p>
+<p><strong>原型公式</strong>　\(h(x)\simeq xH/L\)。相邻同类条纹满足 \(2\Delta h\cos i=\lambda\)，故 \(\Delta x=\lambda L/(2H\cos i)\)。</p>
+<p><strong>代入求解</strong>　\(\Delta x=0.0005\times100/(2\times0.05\times0.5)=1.00\,\mathrm{mm}\)。每厘米有 \(10/1=10\) 条同类纹。</p>
+<p><strong>检查</strong>　固定的反射相移在相邻级相减时消掉。角度增大，条纹变疏。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第15页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw15.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw15.png" alt="作业讲评第15页"></a></figure>
+</details>
+
+<h4 id="task-1.11">1.11　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-580.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-580.png" alt="教材 1.11 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.11</summary>
+<p><strong>已知条件</strong>　玻璃板在空气中，\(h=1200\,\mathrm{nm}\)，\(n=1.5\)，正入射。可见区取 \(400\) 至 \(760\,\mathrm{nm}\)。</p>
+<p><strong>原型公式</strong>　反射光有一次相对半波损失，增强条件 \(2nh=(m+1/2)\lambda\)。</p>
+<p><strong>代入求解</strong>　\(2nh=3600\,\mathrm{nm}\)，故 \(3600/760\le m+1/2\le3600/400\)，取 \(m=5,6,7,8\)。</p>
+<p>依次得 \(\lambda=3600/(m+1/2)\,\mathrm{nm}\)，即 \(654.5,\ 553.8,\ 480.0,\ 423.5\,\mathrm{nm}\)。</p>
+<p><strong>检查</strong>　相邻的 \(m=4,9\) 分别给出 \(800\) 和 \(379\,\mathrm{nm}\)，都在范围外。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第18页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw18.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw18.png" alt="作业讲评第18页"></a></figure>
+</details>
+
+<h4 id="task-1.15">1.15　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1015.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1015.png" alt="教材 1.15 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.15</summary>
+<p><strong>已知条件</strong>　反射亮环直径 \(D_j=3.0\,\mathrm{mm}\)，\(D_{j+5}=4.6\,\mathrm{mm}\)，\(R=1030\,\mathrm{mm}\)。</p>
+<p><strong>原型公式</strong>　空气膜厚 \(h\simeq r^2/(2R)\)，亮环 \(2h=(j-1/2)\lambda\)，故 \(D_j^2=4R(j-1/2)\lambda\)。</p>
+<p><strong>代入求解</strong>　两式相减消去 \(j\)，\(\lambda=(D_{j+5}^2-D_j^2)/(4\times5R)=(4.6^2-3^2)/(20\times1030)\,\mathrm{mm}=590.3\,\mathrm{nm}\)。</p>
+<p><strong>检查</strong>　先平方再相减。把直径当半径会使结果放大四倍。</p>
+</details>
+<h4 id="task-1.16">1.16　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1103.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1103.png" alt="教材 1.16 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.16</summary>
+<p><strong>已知条件</strong>　反射牛顿环，亮环从 \(j=1\) 计，\(r_3-r_2=1\,\mathrm{mm}\)。</p>
+<p><strong>原型公式</strong>　\(r_j=\sqrt{R\lambda}\sqrt{j-1/2}\)，故相邻间距 \(r_{j+1}-r_j=\sqrt{R\lambda}(\sqrt{j+1/2}-\sqrt{j-1/2})\)。</p>
+<p><strong>代入求解</strong>　两段间距相除，消去 \(\sqrt{R\lambda}\)。\(r_{20}-r_{19}=1\,\mathrm{mm}\times(\sqrt{19.5}-\sqrt{18.5})/(\sqrt{2.5}-\sqrt{1.5})\simeq0.322\,\mathrm{mm}\)。</p>
+<p><strong>检查</strong>　越向外半径增长越慢，间距应小于 \(1\,\mathrm{mm}\)。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第16页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw16.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw16.png" alt="作业讲评第16页"></a></figure>
+</details>
+
+<h4 id="task-1.17">1.17*　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1223.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-1223.png" alt="教材 1.17* 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.17</summary>
+<p><strong>已知条件</strong>　\(\lambda=600\,\mathrm{nm}\)，第十暗环半径 \(r_{AB}=4.0\,\mathrm{mm}\)，\(r_{BC}=4.5\,\mathrm{mm}\)，\(r_{AC}=5.0\,\mathrm{mm}\)。各凸面半径取大小，记 \(X_i=1/R_i\)。</p>
+<p><strong>原型公式</strong>　两凸面相对，空气隙是两段矢高之和，\(h\simeq r^2(X_i+X_j)/2\)。反射暗环 \(2h=10\lambda\)，故 \(X_i+X_j=10\lambda/r_{ij}^2\)。</p>
+<p><strong>代入求解</strong>　统一用米，\(10\lambda=6\times10^{-6}\,\mathrm m\)。三组曲率和依次为 \(p=6/4^2=0.375\)，\(q=6/4.5^2=0.296296\)，\(t=6/5^2=0.24\)，单位均为 \(\mathrm{m^{-1}}\)。</p>
+<p>\(p+t-q=2X_A\)，同理 \(p+q-t=2X_B\)，\(q+t-p=2X_C\)。取倒数得 \(R_A=2/(p+t-q)=6.28\,\mathrm m\)，\(R_B=2/(p+q-t)=4.64\,\mathrm m\)，\(R_C=2/(q+t-p)=12.4\,\mathrm m\)。</p>
+<p><strong>检查</strong>　\(A,C\) 的曲率和最小，同一级暗环半径最大，与数据相符。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第17页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw17.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw17.png" alt="作业讲评第17页"></a></figure>
+</details>
+
+<h3 id="wavework-3">3　迈克耳孙干涉仪</h3>
+<h4 id="task-1.12">1.12　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-660.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-660.png" alt="教材 1.12 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.12</summary>
+<p><strong>已知条件</strong>　迈克耳孙干涉仪，镜移 \(|\Delta x|=0.25\,\mathrm{mm}\)，中心移过 \(N=909\) 条纹。</p>
+<p><strong>原型公式</strong>　近正入射，一臂往返光程改变 \(2|\Delta x|=N\lambda\)。</p>
+<p><strong>代入求解</strong>　\(\lambda=2\times0.25/909\,\mathrm{mm}=5.50055\times10^{-4}\,\mathrm{mm}\simeq550\,\mathrm{nm}\)。</p>
+<p><strong>检查</strong>　镜每移半波长，中心经过一条同类纹。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第19页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw19.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw19.png" alt="作业讲评第19页"></a></figure>
+</details>
+
+<h4 id="task-1.13">1.13　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-740.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-740.png" alt="教材 1.13 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.13</summary>
+<p><strong>已知条件</strong>　沿垂直条纹方向取镜边长 \(L=4\,\mathrm{cm}\)，\(N=20\)，\(\lambda=589\,\mathrm{nm}\)。</p>
+<p><strong>原型公式</strong>　两等效镜夹小角 \(\alpha\)，厚度差 \(\Delta h\simeq L\alpha\)，故 \(2L\alpha\simeq N\lambda\)。</p>
+<p><strong>代入求解</strong>　按全宽容纳 20 个周期，\(\alpha\simeq20\times589\times10^{-9}/(2\times0.04)=1.4725\times10^{-4}\,\mathrm{rad}\simeq30.4''\)。</p>
+<p><strong>检查</strong>　若另给首末两条纹中心间距为全宽，20 条才按 19 个间隔算。</p>
+</details>
+<h4 id="task-1.14">1.14　教材原题</h4>
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-820.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/q85-820.png" alt="教材 1.14 原题或续图"></a></figure>
+<details class="worked"><summary>完整解析 · 1.14</summary>
+<p><strong>已知条件</strong>　\(\lambda=500\,\mathrm{nm}\)，中心冒出 \(N=1000\) 个环，末态中心亮。以等效两镜重合为计数起点。</p>
+<p><strong>原型公式</strong>　\(2|\Delta x|=N\lambda\)。等倾纹的光程差为 \(2h\cos i\)。从亮中心到第一暗环减少半波长，\(2h(1-\cos i)=\lambda/2\)。</p>
+<p><strong>代入求解</strong>　（1）\(|\Delta x|=1000\times500/2\,\mathrm{nm}=0.250\,\mathrm{mm}\)。</p>
+<p>（2）取 \(h=|\Delta x|\)，\(\cos i=1-\lambda/(4h)=0.9995\)，故 \(i\simeq0.0316\,\mathrm{rad}=1.81^\circ\)。</p>
+<p><strong>检查</strong>　计数直接给出间距的变化量。若初始间距未知，角半径只能写成 \(i=\arccos[1-\lambda/(4h)]\)，其中 \(h\) 为末态间距。</p>
+</details>
+<details><summary>对照老师的讲评 · PDF 第20页</summary>
+
+<figure><a href="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw20.png"><img src="assets/%E8%A1%8D%E5%B0%84%E4%B8%8E%E4%BD%9C%E4%B8%9A/hw20.png" alt="作业讲评第20页"></a></figure>
+</details></section></main></div></body></html>

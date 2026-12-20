@@ -1,0 +1,179 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>干涉仪与多光束干涉｜光学第一章</title><style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style><script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><div class="layout"><aside><h2>第一章</h2><a href="光学自学讲义.html">返回合册</a><a href="第一章续01-分波面干涉与相干性.html">分波面干涉与相干性</a><a href="第一章续02-菲涅耳公式与薄膜干涉.html">菲涅耳公式与薄膜干涉</a><a href="第一章续03-干涉仪与多光束干涉.html">干涉仪与多光束干涉</a><a href="../题库/光学PPT与作业题解.html">PPT与作业题解</a></aside><main><header><h1>干涉仪与多光束干涉</h1><p>1-10、1-11 PPT，共50页 · 概念、推导、例题与练习</p></header><section class="new-lesson"><h1>第一章续03：迈克耳孙与法布里—珀罗干涉仪</h1>
+<blockquote>
+<p>来源：课堂PPT <code>1-10 麦克尔孙干涉仪</code>27页、<code>1-11 分振幅多光束干涉</code>23页。前讲薄膜干涉中反射率小，可先取两束；这里分别把光路折成<strong>等效空气膜</strong>，以及在反射率高时把<strong>全部透射束相加</strong>。本讲 \(\lambda_0\) 为真空波长。教材作业入口：第1章12、13、14；法布里—珀罗按课件第23页掌握输出强度推导。</p>
+</blockquote>
+<h2>0. 两个装置各先回答一道题</h2>
+<p>迈克耳孙一臂的平面镜移动 \(\lambda_0/2\)，为何条纹移动一条？因为这一路往返，光程差改变 \(2(\lambda_0/2)=\lambda_0\)。法布里—珀罗的两镜反射率 \(R\) 增大，为什么透射亮纹更细？因为后来透出的每束光仍保持较大振幅，参与求和的束数更多；只有接近整数个 \(2\pi\) 相位差时，它们才能充分相长。前者重在<strong>改变两路光程差</strong>，后者重在<strong>多个等差相位的振幅级数</strong>。</p>
+<h2>1. 迈克耳孙：先把折线路径展开</h2>
+<p>分光板 \(G_1\) 把同一入射束分成两臂，分别由可动镜 \(M_1\) 与定镜 \(M_2\) 返回后重合。补偿板 \(G_2\) 使两臂通过分光板基片的玻璃程数相配，尤其在宽谱光下有意义；它不是另一块分束镜。把 \(M_2\) 关于分光板的半反半透平面作镜像得 \(M_2'\)，则两出射束可等效看成由 \(M_1\) 与 \(M_2'\) 反射，二镜之间是虚拟空气膜。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-10-p05.png" alt="迈克耳孙装置与分束、返回路径"></p>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-10-p07.png" alt="分束板镜像后形成的两面镜"><figcaption>先在左图沿每条实际光路数玻璃段、空气段和反射，再到右图用镜像把两臂放到同一方向。\(M_2'\) 是作图虚像，不是可移动的第三块镜。</figcaption></figure>
+<p>若 \(M_1\) 与 \(M_2'\) 平行，等效空气膜厚 \(h\)，入射角 \(i\)，几何光程差 \(\delta_g=2h\cos i\)。分束板导致的相对反射相位和镀膜相位可能再加常量 \(\phi_0\)，故亮暗绝对中心要以实际分束板约定或白光零光程位置判断；<strong>移动一条纹所需镜移</strong>不受常量相位影响。镜面沿法线移动 \(x\)，\(h\) 改变 \(x\)，近法向时 \(|\Delta\delta|=2|x|\)，数过 \(N\) 条则</p>
+<div class="math">\[\boxed{|x|=\frac{N\lambda_0}{2}}.\]</div>
+<p>平行镜的 \(\delta_g\) 随入射倾角变，若入射含多个方向，观察透镜焦面得到同心的等倾圆环；两镜略倾斜则等效劈尖厚度随横向坐标变，近法向平行照明时可见近直线的等厚条纹。不能只凭“迈克耳孙”三个字判圆环，必须先看两等效镜是否平行、入射束和观察面。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-10-p09.png" alt="平行与微倾镜面对条纹形状的影响"></p>
+<h3>两个反求场景</h3>
+<p><strong>插透明样品。</strong> 一臂放厚 \(t\) 的透明片，原空气段变为折射率 \(n\)；往返两次，光程差改变量 \(2(n-1)t\)。若为恢复原相位把镜移 \(x\)，则 \(2|x|=2|(n-1)t|\)；已知 \(t\) 可求 \(n\)。课件第26页把槽液依次换成参照液 \(n_1\)、待测液 \(n_2\)，记对应零光程镜位 \(L_1,L_2\)，空气基线 \(L_0\)，同一槽厚 \(t\) 消去后</p>
+<div class="math">\[\boxed{n_2=1+\frac{L_2-L_0}{L_1-L_0}(n_1-1)}.\]</div>
+<p>长度读数必须沿同一导轨正方向；若 \(n_1=1\)，分母为零，换基准液或直接用已知 \(t\)，不能硬代。</p>
+<p><strong>双线光谱。</strong> 两条相近真空波长 \(\lambda_1,\lambda_2\) 在同一观察点各产生随两臂光程差 \(D\) 振荡的强度；当两组纹相位差逐渐错开半周期，总可见度最低。相邻两次最低的光程差间隔由</p>
+<div class="math">\[\Delta D\left|\frac1{\lambda_1}-\frac1{\lambda_2}\right|=1
+\quad\Longrightarrow\quad
+\boxed{\Delta D=\frac{\lambda_1\lambda_2}{|\lambda_2-\lambda_1|}},\qquad
+\boxed{\Delta x=\frac{\Delta D}{2}}.\]</div>
+<p>镜移 \(\Delta x\) 是两次最模糊之间，不是任意“清晰到模糊”的距离。若在这段镜移中数近似 \(N=2\Delta x/\bar\lambda\) 条纹，则 \(\Delta\lambda\simeq\bar\lambda/N\)。PPT第22页钠黄双线 \(589.0\) 与 \(589.6\) nm 给 \(N\approx982\)，按其自身公式 \(\Delta x\approx N(589\,\mathrm{nm})/2=0.289\,\mathrm{mm}\)；页上“约0.2 mm”是数值笔误。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-10-p20.png" alt="相近双波长形成清晰与模糊交替"></p>
+<p>课件第12—19、23页还讲了迈克耳孙—莫雷实验与长度度量史，属于装置应用背景；课堂已确认物理学史不考时，不把历史年份与人物列为计算公式。装置仍可量微小位移、折射率和谱线间隔，计算共同起点是<strong>往返因子2</strong>。</p>
+<h2>2. 法布里—珀罗：为什么要把所有透射光相加</h2>
+<p>两片内表面高反射率的平行镜 \(G,G'\) 夹出腔长 \(h\)、腔内折射率 \(n_2\)。前透镜把其前焦面一点发出的光变成某方向的平行束；多次透射出的平行束由后透镜聚到其后焦面同一点。所以同方向光束之间有稳定相位差，可以相干叠加。</p>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-11-p03.png" alt="法布里—珀罗两镜与焦平面"><figcaption>课件图中腔内光每次多往返一趟才在同侧再透出一束。画图时至少追出连续三束透射光，并在每束旁标出反射次数0、2、4。</figcaption></figure>
+<p>普通低反射率薄膜的后续束很弱，双光束近似常够用。这里 \(R\) 较大，透射束强度顺序近似为 \(T^2,T^2R^2,T^2R^4,\ldots\)，后续束不能忽略。相邻透射束多走几何光程 \(\delta=2n_2h\cos i_2\)，相位差</p>
+<div class="math">\[\phi=\frac{2\pi\delta}{\lambda_0}=\frac{4\pi n_2h\cos i_2}{\lambda_0}.\]</div>
+<p>令第一束复振幅为 \(U_0=A_0tt'\)；每往返一次，因两次反射多乘 \(r^2\)，因多走一段光程而增加相位 \(\phi\)。沿第00课的时间因子 \(e^{-i\omega t}\)，传播相位写成 \(e^{+i\phi}\)；若反过来定义两束的相位差，也可整体写为 \(e^{-i\phi}\)，最后光强相同。于是逐项写</p>
+<div class="math">\[U=U_0\big[1+r^2e^{i\phi}+r^4e^{2i\phi}+\cdots\big]
+=\frac{A_0tt'}{1-r^2e^{i\phi}},\qquad |r^2|&lt;1.\]</div>
+<p>在两侧介质相同、无吸收、两镜同反射率的理想模型，\(R=r^2\)，斯托克斯关系 \(tt'=1-R\)，\(I_0=|A_0|^2\)。分母模方按 \((1-Re^{i\phi})(1-Re^{-i\phi})\) 展开：</p>
+<div class="math">\[\begin{aligned}
+\frac{I}{I_0}&amp;=\frac{(1-R)^2}{1+R^2-2R\cos\phi}\\
+&amp;=\boxed{\frac1{1+\mathcal C\sin^2(\phi/2)}},
+\qquad \mathcal C=\frac{4R}{(1-R)^2}.
+\end{aligned}\]</div>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-11-p13.png" alt="课件第13页的多束等比求和与强度式"></p>
+<p><em>课件用 \(F=4R/(1-R)^2\)，称“精细度”。严谨区分：这个 \(F\) 是 Airy 公式的*<em>精细度系数</em></em> \(\mathcal C\)；峰的精细度（相邻峰间距与半高全宽之比）在高反射率近似下为 \(\mathscr F\simeq\pi\sqrt R/(1-R)\)。两者不是同一个数。*</p>
+<h2>3. 光强式怎样变成位置、谱线和锐度</h2>
+<p>当 \(\phi=2m\pi\)，分母最小，理想无损时 \(I_{\max}=I_0\)；当 \(\phi=(2m+1)\pi\)，\(I_{\min}=I_0/(1+\mathcal C)\)。与双束干涉一样，极值出现在整数或半整数相位，但亮峰的<strong>形状</strong>不同：\(R\) 增大令 \(\mathcal C\) 迅速增大，只有很小的 \(\phi\) 偏差仍亮，因而窄而锐。</p>
+<p>固定 \(h,\lambda_0\) 而改变角度 \(i_2\)，等相位方向在透镜后焦面形成等倾圆环。固定 \(h,i_2\) 而扫描频率 \(\nu\)，相邻透射极大的自由光谱范围在忽略色散的近似下为</p>
+<div class="math">\[\Delta\nu_{\rm FSR}=\frac{c}{2n_2h\cos i_2},\qquad
+\Delta\lambda_{\rm FSR}\simeq\frac{\lambda_0^2}{2n_2h\cos i_2}.\]</div>
+<p>这里 \(\Delta\lambda\) 是<strong>腔自身相邻透射峰</strong>的波长间距，不是前面迈克耳孙待测双线的谱线差。腔长 \(h\) 增大使峰间距减小；\(R\) 增大主要使峰宽变窄，增强分辨近邻谱线的能力。若光源是宽谱，一个观察点的不同波长透过强弱不同，需再用色散元件分光才能分别看见谱峰；课件第20—22页以此说明滤光、光谱仪与激光谐振腔。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-11-p19.png" alt="不同反射率下的透射峰示意"></p>
+<p>课件推导使用 \(R\) 为两镜相同、无损平面镜的强度反射率。若镜面有吸收、两镜反射率不同、腔内介质色散明显或入射光本身相干长度不足，须换更一般的系数与相位，不能原封不动套 \(I_{\max}=I_0\)。</p>
+<h2>4. 三类装置用一张表选法</h2>
+<table>
+<thead>
+<tr>
+<th>题干给什么</th>
+<th>先画什么</th>
+<th>第一个原型式</th>
+<th>用来求什么</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>双孔间距、屏距</td>
+<td>两孔至屏同一点</td>
+<td>\(\delta\simeq ndy/L\)</td>
+<td>直条纹位置与间距</td>
+</tr>
+<tr>
+<td>平行薄膜厚度、入射角</td>
+<td>上下表面两次反射</td>
+<td>\(\delta_g=2nh\cos i\) 加相位</td>
+<td>等倾圆环</td>
+</tr>
+<tr>
+<td>劈尖或球面空气膜</td>
+<td>膜厚随横向位置变化</td>
+<td>\(\delta_g\simeq2nh(x,y)\) 加相位</td>
+<td>等厚直纹或牛顿环</td>
+</tr>
+<tr>
+<td>迈克耳孙两臂镜移</td>
+<td>分束、返回、镜像 \(M_2'\)</td>
+<td>\(\Delta\delta=2\Delta x\)</td>
+<td>位移、折射率、谱线差</td>
+</tr>
+<tr>
+<td>高反射率平行腔</td>
+<td>连续多束透射</td>
+<td>\(U=U_0/(1-Re^{i\phi})\)</td>
+<td>透射峰与锐度</td>
+</tr>
+</tbody></table>
+<p>先数<strong>参与叠加的实际光束数</strong>，再决定双束还是多束；先看<strong>哪个变量在变</strong>，再判等倾或等厚。两个判断比记装置名称更可靠。</p>
+<h2>5. 对应练习</h2>
+<ol>
+<li><strong>镜移数纹。</strong> 空气中 \(\lambda_0=632.8\) nm，迈克耳孙可动镜移动 \(0.3164\) mm，数过几条纹？若一臂插入 \(t=1.0\) mm、\(n=1.5\) 的片，为恢复原零光程须移镜多远？</li>
+<li><strong>双线反演。</strong> 两次最模糊的镜位相距 \(0.250\) mm，平均波长 \(500\) nm，估算两线波长差；指出这段镜移中近似数过多少条纹。</li>
+<li><strong>腔反射率。</strong> \(R=0.80\)，由原型式求 \(\mathcal C\) 与 \(I_{\min}/I_0\)；若 \(R\) 继续增大，峰宽如何变化？</li>
+<li><strong>作图。</strong> 画出迈克耳孙的实际两臂返回路线与 \(M_2'\) 镜像；分别用平行、微倾的 \(M_1,M_2'\) 解释圆环、直纹出现的条件。图上注明真实路径实线、镜像延长虚线。</li>
+</ol>
+<details><summary>练习解析</summary>
+
+<ol>
+<li>\(N=2x/\lambda_0=2(0.3164\,\mathrm{mm})/(0.0006328\,\mathrm{mm})=1000\)；插片使一臂往返光程多 \(2(n-1)t\)，补偿镜移大小 \(x=(n-1)t=0.50\) mm。2. \(\Delta D=2\Delta x=0.500\) mm，\(\Delta\lambda\simeq\lambda^2/\Delta D=(500\,\mathrm{nm})^2/(5.0\times10^5\,\mathrm{nm})=0.50\) nm；\(N=2\Delta x/\lambda=1000\)。3. \(\mathcal C=4(0.8)/(0.2)^2=80\)，\(I_{\min}/I_0=1/81\)；\(R\) 增大峰更窄。4. 两镜平行且含多角度入射，焦面等倾圆环；两镜微倾且近法向入射，等效劈尖等厚直纹。</li>
+</ol>
+</details><p><a href="第一章作业-干涉原题与课堂讲评.html#task-1.12">对照原题与讲评 · 迈克耳孙干涉仪</a></p></section></main></div></body></html>

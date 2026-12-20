@@ -1,0 +1,146 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>菲涅耳公式与薄膜干涉｜光学第一章</title><style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style><script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><div class="layout"><aside><h2>第一章</h2><a href="光学自学讲义.html">返回合册</a><a href="第一章续01-分波面干涉与相干性.html">分波面干涉与相干性</a><a href="第一章续02-菲涅耳公式与薄膜干涉.html">菲涅耳公式与薄膜干涉</a><a href="第一章续03-干涉仪与多光束干涉.html">干涉仪与多光束干涉</a><a href="../题库/光学PPT与作业题解.html">PPT与作业题解</a></aside><main><header><h1>菲涅耳公式与薄膜干涉</h1><p>1-6至1-9 PPT，共104页 · 概念、推导、例题与练习</p></header><section class="new-lesson"><h1>第一章续02：菲涅耳公式与薄膜干涉</h1>
+<blockquote>
+<p>来源：课堂PPT <code>1-6 菲涅耳公式</code>25页、<code>1-7 等倾干涉</code>29页、<code>1-8 等厚干涉</code>34页、<code>1-9 薄膜色和增透膜</code>16页。承接前讲的“相位差决定明暗”；这里先从界面求<strong>振幅和反射相位</strong>，再把它们用于薄膜。真空波长统一记 \(\lambda_0\)，膜折射率 \(n_2\)、法线厚度 \(h\)、膜内折射角 \(i_2\)。教材作业入口：第1章7、8、9、11、15、16、17*；原题保持在教材/题册，以下带练另编。</p>
+</blockquote>
+<h2>0. 先看一题：两束反射光差了什么</h2>
+<p>空气—薄膜—玻璃，\(n_1=1&lt;n_2=1.38&lt;n_3=1.50\)，正入射，膜厚 \(h\)。问反射光何时最弱。第一束在上表面反射，第二束入膜、在下表面反射、再透出。<strong>两次反射都从低折射率侧看向高折射率侧</strong>，相对反射相位相同；第二束只多走膜内往返光程 \(2n_2h\)。要相消，\(2n_2h=\lambda_0/2\)，最薄 \(h=\lambda_0/(4n_2)\)。若要反射严格为零，还须两束以及后续多束的振幅匹配；这才引出折射率条件 \(n_2^2=n_1n_3\)。先判反射相位，再列厚度条件，最后判振幅，三问不能混成一个公式。</p>
+<h2>1. 菲涅耳系数：先定振动方向，再定正负</h2>
+<p>入射线与界面法线张成<strong>入射面</strong>。电场垂直入射面的分量称 \(s\)，平行入射面的称 \(p\)；两个正交分量在各向同性、平坦界面可分别算。入射角 \(i_1\)、折射角 \(i_2\) 满足 \(n_1\sin i_1=n_2\sin i_2\)。课件分别给入射、反射、透射波的正方向，故<strong>系数符号必须与课件正方向一起用</strong>；单看 \(r_p\) 的正负，不能直接说某个固定实验室方向的电场反相。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-6-p02.png" alt="课件的s、p方向规定"></p>
+<p>无自由面电荷、面电流的普通非磁性透明界面，切向电场与磁场连续。以 \(s\) 分量为例，切向电场给 \(E_i+E_r=E_t\)，切向磁场给 \(n_1\cos i_1(E_i-E_r)=n_2\cos i_2 E_t\)。消去 \(E_t\) 得课件系数</p>
+<div class="math">\[r_s=\frac{n_1\cos i_1-n_2\cos i_2}{n_1\cos i_1+n_2\cos i_2},\qquad t_s=\frac{2n_1\cos i_1}{n_1\cos i_1+n_2\cos i_2}.\]</div>
+<p>\(p\) 分量的课件定向给</p>
+<div class="math">\[r_p=\frac{n_2\cos i_1-n_1\cos i_2}{n_2\cos i_1+n_1\cos i_2},\qquad t_p=\frac{2n_1\cos i_1}{n_2\cos i_1+n_1\cos i_2}.\]</div>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-6-p07.png" alt="课件第7页四个菲涅耳振幅系数"><figcaption>上面 \(r\) 与 \(t\) 是电场*<em>振幅比</em></em>，不是能量比；一些教材把反射 \(p\) 正方向反过来，会得到 \(r_p\) 整体反号，但 \(R_p\) 和可观测干涉不变。写题时先照课件图画入射面，再写所取分量的方向。*</p>
+<p>对无吸收、无全反射的实折射角，\(R_{s,p}=|r_{s,p}|^2\)，\(T_{s,p}=(n_2\cos i_2)/(n_1\cos i_1)|t_{s,p}|^2\)，且 \(R+T=1\)。例如空气正入射玻璃 \(n_2=1.5\)：课件 \(r_s=-0.2,r_p=+0.2,t_s=t_p=0.8\)；\(R=0.04\)，但 \(T=1.5(0.8)^2=0.96\)。这一步直接说明为什么 <strong>\(t^2\) 不等于透射率</strong>。</p>
+<h3>布儒斯特角、全反射与相位</h3>
+<p>\(p\) 反射为零的条件是 \(i_1+i_2=90^\circ\)，与折射定律联立得 \(\tan i_B=n_2/n_1\)。空气到 \(n=1.5\) 玻璃，\(i_B\approx56.3^\circ\)；反向则约 \(33.7^\circ\)。布儒斯特角只有 \(p\) 反射消失，\(s\) 不消失；与由<strong>高折射率到低折射率</strong>且 \(i_1&gt;i_c=\arcsin(n_2/n_1)\) 时的全反射，是两个不同边界。全反射区 \(r_s,r_p\) 一般为单位模的<strong>复数</strong>，两偏振相移不再只可用0或 \(\pi\) 描述。</p>
+<p>课件“半波损失”指反射电场相对参照正方向有 \(\pi\) 相移。两反射光能否相消，要在<strong>同一出射方向、同一偏振基底</strong>比较其相位。正入射的低折射率向高折射率反射，相对于固定横向电场方向有 \(\pi\) 相移；反向没有。斜入射 \(p\) 分量经过布儒斯特角时符号可变，所以薄膜下述“高低折射率判别表”限定普通小角度、非吸收情形。</p>
+<p>把同一界面正、逆方向的振幅系数记为 \(r,t\) 与 \(r',t'\)，课件斯托克斯式为 \(r'=-r\)、\(tt'=1-r^2\)（各自偏振同一约定）。后一式在无损界面对应能流透过率，不可把任意单向 \(t^2\) 当作透过率。薄膜多束求和会用到它。</p>
+<h2>2. 薄膜反射的光程差：路程与反射相位分开写</h2>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-7-p09.png" alt="薄膜的两条实际反射路径和投影点"></p>
+<p><em>课件图中第一束在 \(A\) 直接反射，第二束沿 \(A\to B\to C\) 穿膜往返，再与第一束在公共波面 \(CC'\) 比较。膜厚 \(h=AB\cos i_2\)；\(AC\) 是两反射点在膜面上的横向间隔。投影段 \(AC'\) 必须从第一束的光程中扣除。</figcaption></figure>
+<p>几何光程差从图逐项写为 \(\delta_g=n_2(AB+BC)-n_1AC'\)。由 \(AB=BC=h/\cos i_2\)、\(AC=2h\tan i_2\)、\(AC'=AC\sin i_1\) 和 \(n_1\sin i_1=n_2\sin i_2\)，可化成</p>
+<div class="math">\[\boxed{\delta_g=2n_2h\cos i_2}.\]</div>
+<p>这里的 \(h\) 是<strong>法线厚度</strong>，不能写成斜光路长度；正入射才退化为 \(2n_2h\)。另设两束反射的相对额外相位为 \(q\pi\)，其中 \(q=0\) 或1，便有</p>
+<div class="math">\[\Delta\phi=\frac{2\pi}{\lambda_0}\delta_g+q\pi,\quad
+\begin{cases}
+\text{反射亮：}&amp;\delta_g=(j+q/2)\lambda_0,\\
+\text{反射暗：}&amp;\delta_g=(j+(1-q)/2)\lambda_0.
+\end{cases}\]</div>
+<p>只看 \(\delta_g\) 的<strong>相邻阶差</strong>，永远有 \(\Delta\delta_g=\lambda_0\)；额外相位只决定哪一阶亮暗。课件有时把额外程差写成 \(-\lambda_0/2\)，有时写成 \(+\lambda_0/2\)：两者相差一个整波长，模 \(2\pi\) 完全等价。做题只固定一种表示。</p>
+<p>对于常见小角度的三介质：若膜的 \(n_2\) 比上下两边都大或都小，上下表面反射相位相差 \(\pi\)，\(q=1\)；若 \(n_1&lt;n_2&lt;n_3\) 或 \(n_1&gt;n_2&gt;n_3\)，两次相位相同，\(q=0\)。透射条纹与反射亮暗互补的结论还需无吸收、两路均可观察等条件；先画实际光束，不在文字上硬背“额外程差表”。</p>
+<h2>3. 等倾：固定膜厚，改变入射方向</h2>
+<p>平行膜的 \(h\) 固定、\(n_2\) 固定，\(\delta_g=2n_2h\cos i_2\) 只随倾角 \(i_2\) 变。相同倾角的各光束在透镜后焦面落于距轴相同的半径，故见<strong>同心圆</strong>，条纹定域在焦面；扩展光源中不同点可贡献同角度光束，提高亮度而不改变角位置。</p>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-7-p13.png" alt="等倾干涉的薄膜与透镜焦面"><figcaption>要把“膜上的入射点”和“焦面上同方向光束的会聚点”区分开。画图先取膜上同一个角度的两路反射，再追至透镜焦面；焦面中心对应法向入射。</figcaption></figure>
+<p>若 \(q=1\)，反射亮条件是 \(2n_2h\cos i_2=(j+1/2)\lambda_0\)，暗条件是 \(2n_2h\cos i_2=j\lambda_0\)。\(i_2\) 向外增大，\(\cos i_2\) 减小，故<strong>级次内高外低</strong>。相邻级若角差小，对 \(\cos i\) 作一次差分：\(|\Delta i_2|\simeq\lambda_0/(2n_2h\sin i_2)\)，因此靠中心角间隔较大、向外较密；正中心 \(\sin i_2=0\)，这个线性式失效，要改用 \(\cos i\simeq1-i^2/2\) 求环半径。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-7-p16.png" alt="等倾圆环与级次方向"></p>
+<p>厚度增大，在固定方向的光程差增加，中心可有新环冒出，环整体向外移动且更密；波长增大，相应级次间角差变大，中心环可消失。描述“冒出/吞没”须注明改变的是 \(h\) 还是 \(\lambda_0\)。</p>
+<h2>4. 等厚：固定入射方向，沿膜面找相同厚度</h2>
+<p>若薄膜厚度 \(h=h(x,y)\) 变化，单色近法向平行光入射，\(\delta_g\simeq2n_2h\)。相同厚度的点同级，条纹随膜形走，通常定域在膜附近。劈尖中 \(h(x)\simeq h_0+\alpha x\)，\(\alpha\ll1\) 为弧度；相邻同类条纹的厚度差 \(\Delta h=\lambda_0/(2n_2\cos i_2)\)，因此</p>
+<div class="math">\[\boxed{\Delta x=\frac{\lambda_0}{2n_2\alpha\cos i_2}}\quad\text{（近法向时 }\Delta x\simeq\lambda_0/(2n_2\alpha)\text{）。}\]</div>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-8-p09.png" alt="等厚劈尖的几何与直条纹"></p>
+<p>劈尖的直线纹平行于劈棱、等间距。加大劈角使纹变密；整个膜的基厚 \(h_0\) 同增而坡度不变，间距不变，纹向薄的一侧平移。劈棱 \(h=0\) 处是否暗，须回到 \(q\)：\(q=1\) 时反射暗，\(q=0\) 时反射亮。课件第13页 \(\lambda_0=515\) nm、\(n_2=1.5\)、\(\Delta x=1\) mm，先列原式再代入得 \(\alpha=515\times10^{-9}/(2\cdot1.5\cdot10^{-3})=1.72\times10^{-4}\) rad。</p>
+<p>干涉膨胀仪若某处膜厚变化 \(\Delta h\)，同一位置经过 \(m\) 个条纹，则 \(|\Delta h|=m\lambda_0/(2n_2)\)。平面检测中条纹向哪一侧弯，要结合哪一侧膜更厚，不能单凭一张弯纹断言“凸”或“凹”；深度大小由 \(|\Delta h|=(\delta x/\Delta x)\lambda_0/(2n_2)\) 求。</p>
+<h3>牛顿环：把膜厚 \(h(r)\) 代入等厚式</h3>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-8-p24.png" alt="平凸透镜、空气膜与球面几何"></p>
+<p>球面曲率半径 \(R\)，接触中心膜厚 \(h_0\)；半径 \(r\ll R\) 处球面矢高由 \(R^2=[R-(h-h_0)]^2+r^2\) 得 \(h(r)-h_0\simeq r^2/(2R)\)。所以圆环半径的平方随级次等差增加。以有一次额外反射相移的反射暗环为例，\(2n_2h=j\lambda_0\)，</p>
+<div class="math">\[r_j^2=R\left(\frac{j\lambda_0}{n_2}-2h_0\right),\qquad \boxed{R=\frac{n_2(r_{j+k}^2-r_j^2)}{k\lambda_0}}.\]</div>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-8-p28.png" alt="牛顿环用半径平方差反求曲率半径"><figcaption>在空气膜 \(n_2=1\) 时就是课件 \(r_{j+k}^2-r_j^2=kR\lambda_0\)。用两个环的平方差，可消去未知中心膜厚 \(h_0\)；直接拿 \(r_{j+k}-r_j\) 当常数会错。</figcaption></figure>
+<p>若 \(h_0=0,q=1\)，中心为暗点，暗环 \(r_j^2=jR\lambda_0/n_2\)；亮环 \(r_j^2=(j+1/2)R\lambda_0/n_2\)。半径差向外变小，故<strong>内疏外密</strong>，级次内低外高。若镜片整体上移 \(h_0\) 增大，同一 \(j\) 的 \(r_j\) 变小，环向中心收缩；把旋转水面等其他 \(h(r)\) 代入同一明暗条件，可得到不同圆环疏密。</p>
+<p>PPT第29—33页的旋转水例中，径向受力给 \(\tan\theta=\omega^2r/g\)，小坡度下 \(dh/dr=\omega^2r/g\)，积分得 \(h(r)=h_0+\omega^2r^2/(2g)\)。本题水 \(n=4/3\) 夹在空气与玻璃之间，两个界面折射率单调，\(q=0\)，故中心可以亮。中心外第20条亮环满足 \(2n[h(r_{20})-h_0]=20\lambda_0\)，于是</p>
+<div class="math">\[\omega=\frac1{r_{20}}\sqrt{\frac{20g\lambda_0}{n}}\simeq0.919\,\mathrm{rad/s}\quad(r_{20}=10.5\,\mathrm{mm}).\]</div>
+<p>先由介质顺序判中心明暗，再按“中心外第20条”数级；不能机械套空气牛顿环中心暗。</p>
+<h2>5. 薄膜色与单层增透膜</h2>
+<p>白光各波长在同一膜厚处的反射强度不同，光谱被重新加权，便出现薄膜色。膜厚、折射率和观察方向都会改颜色；结构色还可来自周期微结构的衍射与干涉，不能把所有色彩都说成同一种两束薄膜模型。</p>
+<p>在空气 \(n_0\)—膜 \(n_f\)—玻璃 \(n_g\) 的正入射单层增透膜中，若 \(n_0&lt;n_f&lt;n_g\)，两反射光反射相位相同。选择 \(n_fh=\lambda_0/4\) 使第二束多走半波长而反相；要使反射<strong>严格为零</strong>，还须振幅相等。将上、下界面振幅反射系数的绝对值相等并解得</p>
+<div class="math">\[\boxed{h_{\min}=\frac{\lambda_0}{4n_f}},\qquad\boxed{n_f=\sqrt{n_0n_g}}\quad\text{（正入射、无损、单层、设计波长）。}\]</div>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-9-p12.png" alt="四分之一波光学厚度"><figcaption>课件第13页右侧示意图的 \(n_0&gt;n_1&gt;n_g\) 与正文所设 \(n_0&lt;n_1&lt;n_g\) 相反；本讲按题干和推导的空气—膜—玻璃顺序。厚度条件负责相位，折射率条件负责振幅，缺一不可。</figcaption></figure>
+<p>若 \(n_0=1,n_g=1.52\)，理想 \(n_f\approx1.233\)；常见 MgF\(_2\) 的 \(n_f\approx1.38\) 不完全匹配，仍能显著减反而通常不严格零反射。设计波长外及斜入射时条件会改变，不能说“增透膜对所有颜色都增透相同程度”。</p>
+<h2>6. 随讲练习</h2>
+<ol>
+<li><strong>界面。</strong> 空气向 \(n=1.5\) 玻璃正入射，先写 \(r_s,t_s\) 原式，再求 \(R,T\)；说明 \(t_s^2\) 为什么不能当 \(T\)。</li>
+<li><strong>薄膜。</strong> \(n_1=1,n_2=1.4,n_3=1.6\)，\(\lambda_0=560\) nm 正入射，求最薄反射暗膜厚；若改为 \(n_3=1\)，相位判断怎样改变？</li>
+<li><strong>劈尖。</strong> 空气劈尖反射纹间距 \(0.50\) mm，\(\lambda_0=500\) nm，求小劈角；劈角加倍后纹距多少？</li>
+<li><strong>牛顿环。</strong> 空气膜反射暗环第5与第15级半径平方之差为 \(5.0\,\mathrm{mm^2}\)，\(\lambda_0=500\) nm，求 \(R\)。为什么不需要知道 \(h_0\)？</li>
+</ol>
+<details><summary>练习解析</summary>
+
+<ol>
+<li>\(r_s=(1-1.5)/(1+1.5)=-0.2\)，\(t_s=2/(1+1.5)=0.8\)；\(R=|r_s|^2=0.04\)，\(T=(n_2/n_1)|t_s|^2=1.5(0.64)=0.96\)。2. 折射率单调，\(q=0\)；暗需 \(2n_2h=\lambda_0/2\)，\(h=560/(4\cdot1.4)=100\) nm。改为膜比上下都大，\(q=1\)，接触处为反射暗；最薄非零反射暗满足 \(2n_2h=\lambda_0\)，\(h=200\) nm，\(h=0\) 也暗。3. 原式 \(\Delta x=\lambda_0/(2\alpha)\)，\(\alpha=5.0\times10^{-4}\) rad；加倍后 \(0.25\) mm。4. \(R=(5.0\times10^{-6}\,\mathrm{m^2})/[10(500\times10^{-9}\,\mathrm m)]=1.0\) m；平方差中 \(-2Rh_0\) 消去。</li>
+</ol>
+</details><p><a href="第一章作业-干涉原题与课堂讲评.html#task-1.7">对照原题与讲评 · 薄膜、劈尖与牛顿环</a></p></section></main></div></body></html>

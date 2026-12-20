@@ -1,0 +1,136 @@
+<!doctype html><html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>分波面干涉与相干性｜光学第一章</title><style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style><script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script><script defer src="assets/vendor/mathjax/tex-svg.js"></script></head><body><div class="layout"><aside><h2>第一章</h2><a href="光学自学讲义.html">返回合册</a><a href="第一章续01-分波面干涉与相干性.html">分波面干涉与相干性</a><a href="第一章续02-菲涅耳公式与薄膜干涉.html">菲涅耳公式与薄膜干涉</a><a href="第一章续03-干涉仪与多光束干涉.html">干涉仪与多光束干涉</a><a href="../题库/光学PPT与作业题解.html">PPT与作业题解</a></aside><main><header><h1>分波面干涉与相干性</h1><p>1-4、1-5 PPT，共49页 · 概念、推导、例题与练习</p></header><section class="new-lesson"><h1>第一章续01：分波面干涉与相干性</h1>
+<blockquote>
+<p>来源：课堂PPT <code>1-4 分波振面干涉</code> 29页、<code>1-5 干涉条纹的可见度 光场的相干性</code> 20页。接第00课的复振幅叠加。本讲所有波长 \(\lambda _0\) 均为真空波长，介质折射率为 \(n\) 时 \(\lambda=\lambda_0/n\)。课堂作业入口：教材第1章2、3、4、5（双棱镜）、6（劳埃镜）；原题题图另见教材，以下练习为讲义自编。</p>
+</blockquote>
+<h2>0. 一道题把本讲的四个问题带出来</h2>
+<p>双缝间距 \(d=0.50\,\mathrm{mm}\)，缝到屏 \(L=4.0\,\mathrm m\)，入射真空波长 \(600\,\mathrm{nm}\)，空气中观察。要写出屏上条纹，依次问：两缝是否相干？屏上高度 \(y\) 处光程差多少？相邻明纹距多少？若光源变宽或光谱变宽，条纹还清楚吗？前三问决定<strong>位置与间距</strong>，最后一问决定<strong>可见度</strong>。本题 \(\Delta y=L\lambda_0/d=4.8\,\mathrm{mm}\)。</p>
+<h2>1. 杨氏双缝：从两条真实路程到屏上坐标</h2>
+<p>单个光源 \(S\) 的波面被两个小孔 \(S_1,S_2\) 分取，同一个波列在两孔处有确定的相位关系，这就是<strong>分波面</strong>。若 \(S\) 在两孔的垂直平分线上、两孔至 \(S\) 光程相同，则两次波源初相差为零；偏离中线时须另加光源到两孔的初始光程差。单纯画两个独立灯泡，不保证相干。</p>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-4-p10.png" alt="杨氏双缝的两条光路与坐标"><figcaption>顺图读：\(S_1\) 在上，\(S_2\) 在下，两孔间距 \(d\)；屏上点 \(P\) 高出中心 \(O\) 的距离 \(y\)，孔屏距 \(L\)（原课件记 \(r_0\)）。两条实际路程为 \(r_1=S_1P\) 与 \(r_2=S_2P\)。先比较这两个长度，不能把 \(y\) 直接当光程差。</figcaption></figure>
+<p>令 \(S_1,S_2\) 的竖直坐标分别为 \(d/2,-d/2\)，则</p>
+<div class="math">\[r_1=\sqrt{L^2+(y-d/2)^2},\qquad r_2=\sqrt{L^2+(y+d/2)^2}.\]</div>
+<p>当 \(|y|,d\ll L\) 时，逐项用 \(\sqrt{1+\epsilon}\simeq1+\epsilon/2\)：</p>
+<div class="math">\[r_2-r_1\simeq\frac{(y+d/2)^2-(y-d/2)^2}{2L}=\frac{dy}{L}.\]</div>
+<p>若两孔至屏都在同一介质，\(\delta=n(r_2-r_1)\simeq ndy/L\)，相位差 \(\Delta\phi=2\pi\delta/\lambda_0\)。故</p>
+<div class="math">\[y_j^{\rm 亮}=j\frac{L\lambda_0}{nd},\qquad y_j^{\rm 暗}=\left(j+\frac12\right)\frac{L\lambda_0}{nd},\qquad \boxed{\Delta y=\frac{L\lambda_0}{nd}=\frac{L\lambda}{d}}.\]</div>
+<p>这里 \(j\) 为整数。两束同偏振、等强时 \(I(y)=4I_1\cos^2(\pi ndy/(L\lambda_0))\)；不等强时由第00课的 \(I=I_1+I_2+2\sqrt{I_1I_2}\cos\Delta\phi\) 计算。亮纹宽度若定义为相邻暗纹间距，恰与相邻亮纹中心距相等。<strong>等间距只在近轴近似下成立</strong>；准确等光程差面是以两孔为焦点的双曲面，与屏相交给出曲线。</p>
+<p>白光中每个波长各自形成一套条纹，不同颜色通常按强度相加。\(j=0\) 的位置共同重合而呈白色，离中心越远，各色亮纹分离后又相互重叠，可见彩色级次有限。不能用单一 \(\lambda\) 给整幅白光图统一间距。</p>
+<h3>透明片如何移动零级纹</h3>
+<p>PPT第20页把透明片置于一孔前。若厚 \(t\)、折射率 \(n_g\)，原来空气段变为玻璃，<strong>该路</strong>新增光程 \((n_g-1)t\)。新零级纹位于两路几何光程差恰好抵消此新增量处；条纹向<strong>加片的那一路</strong>移动。用位移大小 \(b\) 写，</p>
+<div class="math">\[\frac{db}{L}=(n_g-1)t,\qquad t=\frac{db}{L(n_g-1)}.\]</div>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-4-p20.png" alt="透明片引起条纹移动的课堂例题"></p>
+<p>代入原题 \(L=50\) cm、\(d=0.5\) mm、\(n_g=1.6\)、\(b=1\) cm，先统一毫米：\(t=(0.5\times10)/(500\times0.6)=0.0167\) mm。加片不会改变两孔间距，因此近轴条纹间距仍为 \(L\lambda/d\)；它改变的是零级纹位置。</p>
+<h2>2. 用虚光源识别菲涅耳装置与劳埃镜</h2>
+<p>两面镜、双棱镜和劳埃镜的外形不同，画完光路后都要做同一件事：在<strong>反向延长线</strong>上找两个同源的虚光源，量其间距 \(d_{\rm eff}\) 及到屏距 \(L_{\rm eff}\)，再用 \(\Delta y=L_{\rm eff}\lambda/d_{\rm eff}\)。虚光源不是实际有灯的位置，作图时用虚线延长反射或折射后的光线。</p>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-4-p22.png" alt="菲涅耳双面镜的两个虚光源"><figcaption>双面镜两镜面夹小角 \(\theta\)，\(S_1,S_2\) 为同一 \(S\) 的镜像。PPT几何给 \(d_{\rm eff}=2r\sin\theta\)、\(L_{\rm eff}=r\cos\theta+L\)，再代杨氏间距。反射波的相位需逐束比较；若两束都经历一次同类反射，公共相移不改明暗条件。</figcaption></figure>
+<p>双棱镜使同一个狭缝光源的两部分波分别向左右偏折。空气中小顶角 \(A\) 的每半棱镜偏向约 \(\alpha=(n_p-1)A\)；虚光源间距要用题给光源棱镜距离 \(a\) 算 \(d_{\rm eff}\simeq2a\alpha\)，棱镜到屏为 \(b\) 时 \(L_{\rm eff}\simeq a+b\)。若题图给的是两半棱镜总角而非每半顶角，要先读清 \(A\) 的定义。只记 \(\alpha\) 算不出条纹，还需两虚源位置。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-4-p23.png" alt="双棱镜装置的原课件图"></p>
+<p>劳埃镜中一束直达屏，另一束经平面镜反射后到屏。反射束的反向延长线来自镜像 \(S'\)，与真实 \(S\) 构成两源；但两束只有反射束多一次反射，须把该反射的相位变化计入。常见掠入射构型有约 \(\pi\) 的相位反转，所以几何光程差为零的镜面边界附近是暗纹，不能直接沿用杨氏中央亮纹。</p>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-4-p25.png" alt="劳埃镜的实光源与镜像"></p>
+<p>教材第1章5、6题分别先画双棱镜与劳埃镜的<strong>两实际路径</strong>，再找虚源；最后检查是否有单独反射造成的明暗翻转。</p>
+<h2>3. 可见度：条纹位置之外的第二个答案</h2>
+<p>条纹最亮、最暗处的光强记为 \(I_{\max},I_{\min}\)。定义</p>
+<div class="math">\[\boxed{V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}},\qquad 0\le V\le1.\]</div>
+<p>若两束相干且光强 \(I_1,I_2\)，偏振方向夹角 \(\theta\)，探测的是同一方向的干涉项，则</p>
+<div class="math">\[I=I_1+I_2+2\sqrt{I_1I_2}\cos\theta\cos\Delta\phi,\qquad V=\frac{2\sqrt{I_1I_2}|\cos\theta|}{I_1+I_2}.\]</div>
+<figure><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-5-p03.png" alt="课件的强度比和偏振对比"><figcaption>图中印作 \(V\propto\cos\theta\)，实际可见度非负；若把夹角允许到钝角，应取绝对值。正交偏振无干涉项，强弱悬殊则背景压低可见度。</figcaption></figure>
+<p>若光源部分相干，以复相干度 \(\gamma_{12}\) 表示在<strong>给定时间延迟与两孔位置</strong>的相关性，完整式为 \(V=2\sqrt{I_1I_2}|\gamma_{12}|/(I_1+I_2)\)，偏振影响包含在相应相关量中。这一式把“等强”“同偏振”“足够相干”三项拆开；仅靠光程差位置公式不能断定条纹清晰。</p>
+<h2>4. 时间相干与空间相干分别限制什么</h2>
+<h3>时间相干：两路到达时差</h3>
+<p>实际光有有限谱宽 \(\Delta\nu\)，不同频率分量沿路积累不同相位。两路的时间延迟 \(\tau_d=|\delta|/c\)，与相干时间 \(\tau_c\) 比较；相干长度 \(L_c=c\tau_c\)。窄谱近似中 \(\Delta\nu\simeq c\Delta\lambda/\lambda_0^2\)，故数量级</p>
+<div class="math">\[\tau_c\sim\frac1{\Delta\nu},\qquad L_c\sim\frac{\lambda_0^2}{\Delta\lambda}.\]</div>
+<p>准确的可见度衰减形状由谱线形决定，符号 \(\sim\) 不是所有光源统一的等号。若 \(|\delta|\) 远大于 \(L_c\)，条纹被平均掉；它不改变单色成分各自的几何条纹位置。课件波列图用长度 \(L\) 给出直观条件，解题先比较光程差与相干长度。</p>
+<h3>空间相干：扩展光源不同点的条纹错位</h3>
+<p><img src="assets/%E7%AC%AC%E4%B8%80%E7%AB%A0/1-5-p16.png" alt="扩展光源、双孔与观察屏的距离"></p>
+<p><em>图中光源到双孔为 \(L_s\)（课件 \(r_0'\)），双孔到屏为 \(L\)（课件 \(r_0\)），光源半宽 \(a\)（课件 \(d'\)）。各源点单独成纹，但彼此独立，最终*<em>强度相加</em></em>。源点在光源面移动 \(a\)，其条纹整体反向平移 \(La/L_s\)。*</p>
+<p>对均匀线光源，可把从 \(-a\) 到 \(a\) 的强度逐点相加，所得可见度因子为</p>
+<div class="math">\[|\gamma_{12}|=\left|\frac{\sin(2\pi ad/(\lambda_0 L_s))}{2\pi ad/(\lambda_0 L_s)}\right|.\]</div>
+<p>第一次完全消失在 \(2a=\lambda_0L_s/d\)；这与课件用两端条纹错开半个周期所得条件一致。缩小光源狭缝宽度可提高空间相干性，却同时减小入射光量。圆形均匀光源须用贝塞尔函数平均，其<strong>半径</strong>的第一个零点约为 \(a=0.61\lambda_0L_s/d\)。课件第18页把 \(0.61\) 直接乘在线光源的直径条件上，未说明形状及半径/直径转换；做题应先确认光源几何，不能把它当普适修正系数。</p>
+<h2>5. 练习与落笔顺序</h2>
+<p>题干先翻译成四栏：源的相位关系、两路光程差、屏上位置、可见度条件。一次只改一个量：\(d\) 增大使间距变小；\(L\) 增大使间距变大；谱宽增大使允许光程差变短；光源横向宽度增大使空间可见度下降。</p>
+<ol>
+<li><strong>双缝反求。</strong> 空气中 \(L=2.0\) m，\(\lambda_0=500\) nm，相邻亮纹相距2.0 mm，求 \(d\)；再令两孔置于 \(n=1.25\) 的均匀介质中，几何不变，求新间距。</li>
+<li><strong>插片。</strong> \(d=0.40\) mm、\(L=1.0\) m，某孔前加 \(n_g=1.50\) 的 \(20\,\mu\)m 薄片，零级移动多少？向哪边？</li>
+<li><strong>可见度。</strong> 同偏振两束光强比 \(I_1:I_2=9:1\)，理想相干时 \(V\) 为多少？若再把两偏振方向转成正交呢？</li>
+<li><strong>两种相干限制。</strong> 说明“光谱很窄但光源面积很大”为什么仍可能看不到双缝纹；写出改善方式及亮度代价。</li>
+</ol>
+<details><summary>练习解析</summary>
+
+<ol>
+<li>原式 \(\Delta y=L\lambda_0/(nd)\)。空气中 \(d=(2.0)(500\times10^{-9})/(2.0\times10^{-3})=0.50\) mm；介质中 \(\Delta y=2.0/1.25=1.6\) mm。2. 原式 \(b=L(n_g-1)t/d\)，代入得 \(b=25\) mm，向加片的孔一侧；位移较大时还要检查屏幕范围与近轴条件。3. \(V=2\sqrt9/(9+1)=0.6\)，正交时 \(V=0\)。4. 时间相干限制可能满足，空间相干限制仍不满足；缩窄光源狭缝，通光量下降。</li>
+</ol>
+</details><p><a href="第一章作业-干涉原题与课堂讲评.html#task-1.2">对照原题与讲评 · 分波面装置、比累对切透镜与可见度</a></p></section></main></div></body></html>

@@ -1,0 +1,400 @@
+<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>第00课：光波的表示、叠加与相干</title><style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style>
+<script>window.MathJax={tex:{inlineMath:[["\\(","\\)"]],displayMath:[["\\[","\\]"]]},svg:{fontCache:"global"},options:{enableMenu:false}};</script>
+<script defer src="assets/vendor/mathjax/tex-svg.js"></script></head>
+<body><div class="layout"><aside><h2>课程导航</h2><a href="光学自学讲义.html">返回合册</a><a href="课程脉络.md">课程脉络</a><a href="../题库/光学PPT与作业题解.html">PPT与作业题解</a><a href="../公式定理手册/光学公式与定理手册.html">公式定理手册</a></aside>
+<main><header><h1>光波的表示、叠加与相干</h1><p>从传播延迟到复振幅，再到干涉光强与光程差</p><span class="tag">第00课</span><span class="tag">PPT 1-1、1-2/1-3</span></header>
+<section class="new-lesson"><h1>第 00 课：光波的表示、叠加与相干</h1>
+<blockquote>
+<p>对应课堂 PPT：<code>1-1 光的电磁理论（二）</code>第 1—23 页，<code>1-2/1-3 波动的独立性、叠加性和相干性</code>第 1—13 页。
+本课统一采用老师的复数约定：时间因子为 \(e^{-i\omega t}\)。换用另一种时间因子时，中间指数符号会整体改变，但可观测的光强不变。</p>
+</blockquote>
+<h2>0. 这两份 PPT 实际在解决什么</h2>
+<p>几何光学只追踪“光线走到哪里”；波动光学还要回答三件事：</p>
+<ol>
+<li>一列光在空间每一点的振幅和相位怎样表示？</li>
+<li>多列光相遇时，先叠加什么，后计算什么？</li>
+<li>什么条件下会出现稳定的明暗分布？</li>
+</ol>
+<p>贯穿全课的计算链只有一条：</p>
+<div class="math">\[\boxed{\text{实电场}\;\mathbf E
+\longrightarrow \text{复振幅}\;\mathbf U
+\longrightarrow \text{复振幅相加}
+\longrightarrow I=\mathbf U\cdot\mathbf U^*}\]</div>
+<p>做题时先数未知量。单色波常见未知量是振幅、相位和传播方向；题目给出的路程、折射率、夹角等条件，最终都要翻译成这三类量。</p>
+<h2>1. 光波的基本参数</h2>
+<p>真空光速、介质光速、折射率、频率和波长满足</p>
+<div class="math">\[c=\frac1{\sqrt{\varepsilon_0\mu_0}},\qquad
+n=\frac cv\approx\sqrt{\varepsilon_r\mu_r},\qquad
+v=\frac cn.\]</div>
+<p>光从一种静止介质进入另一种介质时，界面两侧的振动必须连续，所以<strong>频率 \(\nu\) 不变</strong>；改变的是传播速度和波长：</p>
+<div class="math">\[\lambda_0=\frac c\nu,\qquad
+\lambda=\frac v\nu=\frac{\lambda_0}{n}.\]</div>
+<p>角频率和波数为</p>
+<div class="math">\[\omega=2\pi\nu,\qquad
+k=\frac{\omega}{v}=\frac{2\pi}{\lambda}=\frac{2\pi n}{\lambda_0}.\]</div>
+<p>其中 \(k\) 的单位是 \(\mathrm{m^{-1}}\)，表示每传播单位长度相位改变多少；\(\mathbf k\) 是波矢，大小为 \(k\)，方向为传播方向。</p>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/01-%E5%85%89%E6%B3%A2%E5%9F%BA%E6%9C%AC%E5%8F%82%E6%95%B0.png" alt="课堂第2页：光波的基本参数"><figcaption>课堂 PPT 1-1 第2页。图中把“跨介质不变的频率”和“随介质改变的速度、波长”放在一起，是本节最重要的条件翻译。</figcaption></figure>
+<h2>2. 从延迟写出简谐波</h2>
+<p>设点光源在原点的电场沿某个固定方向振动：</p>
+<div class="math">\[\mathbf E(0,t)=\mathbf A\cos(\omega t+\varphi_0).\]</div>
+<p>传播到距离 \(r\) 处需要时间 \(r/v\)，因此该处看到的是光源较早时刻的状态：</p>
+<div class="math">\[\begin{aligned}
+\mathbf E(r,t)
+&amp;=\mathbf E\left(0,t-\frac rv\right)\\
+&amp;=\mathbf A\cos\left[\omega\left(t-\frac rv\right)+\varphi_0\right]\\
+&amp;=\boxed{\mathbf A\cos(\omega t-kr+\varphi_0)}.
+\end{aligned}\]</div>
+<p>所以负号 \(-kr\) 不是另背的规则，而是由“传播有延迟”直接得到。</p>
+<p>对沿 \(\mathbf k\) 方向传播的平面波，\(r\) 换成位置在传播方向上的投影：</p>
+<div class="math">\[\boxed{\mathbf E(\mathbf r,t)=\mathbf A\cos(\omega t-\mathbf k\cdot\mathbf r+\varphi_0)}.\]</div>
+<p>固定时刻，相位相同的点满足 \(\mathbf k\cdot\mathbf r=\text{常量}\)，构成垂直于 \(\mathbf k\) 的平面，故称平面波。点光源的等相面满足 \(kr=\text{常量}\)，是以光源为中心的球面。</p>
+<p>理想球面波的总功率穿过半径 \(r\) 的球面仍相同。球面积随 \(r^2\) 增大，光强随 \(1/r^2\) 减小，因此振幅随 \(1/r\) 减小：</p>
+<div class="math">\[\boxed{\mathbf E(r,t)=\frac{\mathbf A}{r}\cos(\omega t-kr+\varphi_0)}.\]</div>
+<h2>3. 复数表示：把时间与空间拆开</h2>
+<p>余弦可以看成复指数的实部。老师采用</p>
+<div class="math">\[\widetilde{\mathbf E}(\mathbf r,t)=\mathbf U(\mathbf r)e^{-i\omega t},
+\qquad
+\mathbf E(\mathbf r,t)=\operatorname{Re}\widetilde{\mathbf E}(\mathbf r,t).\]</div>
+<p>对上节的平面波，</p>
+<div class="math">\[\widetilde{\mathbf E}
+=\mathbf A e^{-i(\omega t-\mathbf k\cdot\mathbf r+\varphi_0)}
+=\underbrace{\mathbf A e^{i(\mathbf k\cdot\mathbf r-\varphi_0)}}_{\mathbf U(\mathbf r)}e^{-i\omega t}.\]</div>
+<p>因此</p>
+<div class="math">\[\boxed{\mathbf U_{\rm plane}=\mathbf A e^{i(\mathbf k\cdot\mathbf r-\varphi_0)}}.\]</div>
+<p>发散球面波相应为</p>
+<div class="math">\[\boxed{\mathbf U_{\rm div}=\frac{\mathbf A}{r}e^{i(kr-\varphi_0)}}.\]</div>
+<p>会聚球面波朝着焦点传播，沿传播方向走近焦点时 \(r\) 减小；在同一时间因子约定下，其空间相位取相反号：</p>
+<div class="math">\[\boxed{\mathbf U_{\rm conv}\propto\frac1r e^{-ikr}}.\]</div>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/02-%E5%A4%8D%E6%8C%AF%E5%B9%85%E5%AE%9A%E4%B9%89.png" alt="课堂第9页：复振幅与时间因子分离"><figcaption>课堂 PPT 1-1 第9页。复振幅 \(\mathbf U\) 保存空间中的振幅、偏振方向和相位；\(e^{-i\omega t}\) 是所有同频波共有的时间因子。</figcaption></figure>
+<h3>3.1 为什么复振幅能直接相加</h3>
+<p>若各波同频，</p>
+<div class="math">\[\widetilde{\mathbf E}_j=\mathbf U_j e^{-i\omega t},\]</div>
+<p>则</p>
+<div class="math">\[\sum_j\widetilde{\mathbf E}_j
+=\left(\sum_j\mathbf U_j\right)e^{-i\omega t}.\]</div>
+<p>共同的时间因子可以提出，所以只需做一次复数或矢量相加：</p>
+<div class="math">\[\boxed{\mathbf U=\sum_j\mathbf U_j}.\]</div>
+<p>这只是计算工具；最后的真实电场仍取实部，可观测强度还要由合场计算。</p>
+<h2>4. 近轴球面波为什么出现二次相位</h2>
+<p>设焦点到某平面的轴向距离为 \(f\)，平面上一点距轴的横向距离为 \(\rho=\sqrt{x^2+y^2}\)，实际路程为</p>
+<div class="math">\[r=\sqrt{f^2+\rho^2}
+=|f|\sqrt{1+\frac{\rho^2}{f^2}}.\]</div>
+<p>近轴条件 \(\rho\ll |f|\) 下，使用 \(\sqrt{1+u}\approx1+u/2\)：</p>
+<div class="math">\[r\approx |f|+\frac{\rho^2}{2|f|}.\]</div>
+<p>因此发散球面波在该平面上的复振幅含有</p>
+<div class="math">\[U_{\rm div}(x,y)\propto
+e^{ik|f|}\exp\left[i\frac{k(x^2+y^2)}{2|f|}\right],\]</div>
+<p>会聚球面波则含有相反的二次相位：</p>
+<div class="math">\[U_{\rm conv}(x,y)\propto
+e^{-ik|f|}\exp\left[-i\frac{k(x^2+y^2)}{2|f|}\right].\]</div>
+<p>第一项是全平面共有的常相位，第二项才描述波前弯曲。平面透镜或相位板把前一项二次相位补成后一项，就能把发散波变成会聚波。</p>
+<h2>5. 两个同方向、同频振动怎样合成</h2>
+<p>设</p>
+<div class="math">\[U_1=A_1e^{i\alpha_1},\qquad U_2=A_2e^{i\alpha_2},\]</div>
+<p>合复振幅 \(U=U_1+U_2=Ae^{i\alpha}\)。复平面上两相量首尾相接，由余弦定理得到</p>
+<div class="math">\[\boxed{A^2=A_1^2+A_2^2+2A_1A_2\cos(\alpha_2-\alpha_1)}.\]</div>
+<p>这条式子说明：同频只保证能稳定地用相量相加，结果还由相位差控制。相位相同振幅相加，相位相反振幅相减。</p>
+<h2>6. 等振幅、等相位差的 \(N\) 个振动</h2>
+<p>课堂作业给出</p>
+<div class="math">\[E_m=a\cos[\omega t+(m-1)\delta],\qquad m=1,2,\ldots,N.\]</div>
+<p>用老师的时间约定，把解析信号写成</p>
+<div class="math">\[\widetilde E_m=a e^{-i[\omega t+(m-1)\delta]}.\]</div>
+<p>于是</p>
+<div class="math">\[\begin{aligned}
+\widetilde E
+&amp;=ae^{-i\omega t}\sum_{m=0}^{N-1}e^{-im\delta}\\
+&amp;=ae^{-i\omega t}
+\frac{1-e^{-iN\delta}}{1-e^{-i\delta}}.
+\end{aligned}\]</div>
+<p>利用</p>
+<div class="math">\[1-e^{-i\theta}=2i\,e^{-i\theta/2}\sin\frac\theta2,\]</div>
+<p>可得</p>
+<div class="math">\[\widetilde E
+=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}
+e^{-i[\omega t+(N-1)\delta/2]}.\]</div>
+<p>取实部：</p>
+<div class="math">\[\boxed{
+E=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}
+\cos\left[\omega t+\frac{N-1}{2}\delta\right] }.\]</div>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/03-%E7%AD%89%E7%9B%B8%E4%BD%8D%E5%B7%AE%E6%8C%AF%E5%8A%A8%E5%90%88%E6%88%90.png" alt="课堂第18页：等相位差振动的相量求和"><figcaption>课堂 PPT 1-1 第18页。\(N\) 个相量在复平面上依次转过 \(\delta\)，其和就是几何级数。</figcaption></figure>
+<p>这里有两个必须补齐的细节：</p>
+<ul>
+<li>\(\sin(N\delta/2)/\sin(\delta/2)\) 是<strong>带符号系数</strong>。若只报物理振幅，应取绝对值；系数为负等效于合振动相位再加 \(\pi\)。</li>
+<li>当 \(\delta=2q\pi\) 时原式出现 \(0/0\)，不能说振幅不存在。取极限可得 \(A=Na\)，即所有振动同相。</li>
+</ul>
+<p>三个快速检查：\(N=1\) 应回到 \(a\cos\omega t\)；\(\delta=0\) 应得 \(Na\)；\(N=2\) 应与和差化积一致。</p>
+<h2>7. 光强：场先叠加，能量后平均</h2>
+<p>电磁能流密度用坡印廷矢量描述：</p>
+<div class="math">\[\mathbf S=\mathbf E\times\mathbf H.\]</div>
+<p>在非磁性、各向同性介质中，简谐平面波的时间平均能流密度为</p>
+<div class="math">\[\boxed{
+\langle S\rangle
+=\frac12\sqrt{\frac{\varepsilon_0}{\mu_0}}\,nA^2 }.\]</div>
+<p>课堂为了突出相位与振幅，把共同的介质常数略去，定义归一化光强</p>
+<div class="math">\[\boxed{I=A^2=2\langle\mathbf E\cdot\mathbf E\rangle
+=\mathbf U\cdot\mathbf U^*}.\]</div>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/04-%E5%85%89%E5%BC%BA%E5%AE%9A%E4%B9%89.png" alt="课堂第22页：平均能流与归一化光强"><figcaption>课堂 PPT 1-1 第22页。\(I=A^2\) 是本课使用的归一化定义；跨介质比较真实功率时必须恢复前面的 \(n\) 等介质因子。</figcaption></figure>
+<p>所以“振幅相同”并不自动意味着在不同介质中实际能流相同。另一个常见错误是把强度直接相加：正确顺序是先将电场或复振幅相加，再对合场平方并作时间平均。</p>
+<h2>8. 独立传播、叠加与干涉并不矛盾</h2>
+<ul>
+<li><strong>独立传播</strong>：几列波相遇并离开相遇区后，各自仍按原来的方式传播。</li>
+<li><strong>叠加原理</strong>：在线性介质的相遇区，总电场是各分电场的矢量和。</li>
+<li><strong>干涉</strong>：合场平方后出现交叉项，使空间光强出现稳定的强弱分布。</li>
+</ul>
+<p>独立传播讨论每列波的传播身份；干涉讨论相遇区的总能量分布，两者不是互相否定。</p>
+<h2>9. 两列波的光强公式从哪里来</h2>
+<p>设</p>
+<div class="math">\[\mathbf E_1=\mathbf A_1\cos\alpha_1,\qquad
+\mathbf E_2=\mathbf A_2\cos\alpha_2.\]</div>
+<p>总光强为</p>
+<div class="math">\[I=2\left\langle(\mathbf E_1+\mathbf E_2)\cdot
+(\mathbf E_1+\mathbf E_2)\right\rangle.\]</div>
+<p>展开后，前两项给出 \(I_1=A_1^2\)、\(I_2=A_2^2\)；交叉项给出干涉项。若两振幅方向夹角为 \(\theta\)，相位差为 \(\Delta\varphi\)，且相位差在探测器平均时间内稳定，则</p>
+<div class="math">\[\boxed{
+I=I_1+I_2+2\sqrt{I_1I_2}\cos\theta\cos\Delta\varphi }.\]</div>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/05-%E7%9B%B8%E5%B9%B2%E5%8F%A0%E5%8A%A0%E5%85%89%E5%BC%BA.png" alt="课堂第7页：相干叠加的光强公式"><figcaption>课堂 PPT 1-2/1-3 第7页。偏振方向通过 \(\cos\theta\) 控制干涉项，传播路程与初相位通过 \(\Delta\varphi\) 控制明暗位置。</figcaption></figure>
+<h3>9.1 相干条件的准确说法</h3>
+<p>要观察稳定干涉，交叉项的时间平均不能为零，通常要求：</p>
+<ol>
+<li>两束光在观察区空间重叠；</li>
+<li>偏振方向不正交，即 \(\mathbf A_1\cdot\mathbf A_2\ne0\)；</li>
+<li>频率相同，或频差小到探测器在观测时间内分辨不出拍频；</li>
+<li>初相位差在观测时间内稳定。</li>
+</ol>
+<p>同频意味着同一介质中两束光的<strong>波数大小</strong>相同；两束光完全可以从不同方向入射，所以波矢方向不必相同。</p>
+<p>若任一必要条件破坏，交叉项平均为零：</p>
+<div class="math">\[\boxed{I=I_1+I_2}\]</div>
+<p>称为非相干叠加。不同频率“没有稳定干涉”依赖探测器平均时间；若探测足够快，仍可能观察到拍频。</p>
+<h2>10. 极值、可见度与可调参数</h2>
+<p>令</p>
+<div class="math">\[C=2\sqrt{I_1I_2}\,|\cos\theta|,\]</div>
+<p>则通过改变相位差可以得到</p>
+<div class="math">\[I_{\max}=I_1+I_2+C,\qquad
+I_{\min}=I_1+I_2-C.\]</div>
+<p>条纹可见度为</p>
+<div class="math">\[\boxed{
+V=\frac{I_{\max}-I_{\min}}{I_{\max}+I_{\min}}
+=\frac{2\sqrt{I_1I_2}|\cos\theta|}{I_1+I_2}}.\]</div>
+<p>要得到最清楚的条纹，需要两束光强尽量相等且偏振方向平行。题目若问“如何控制条纹”，可调路径就是：</p>
+<div class="math">\[\text{光程差控制位置}\quad
+\text{光强比控制对比度}\quad
+\text{偏振夹角控制干涉项大小}.\]</div>
+<h2>11. 相位差怎样翻译成光程差</h2>
+<p>在均匀介质中，几何路程 \(r\) 引起的相位积累为</p>
+<div class="math">\[kr=\frac{2\pi n}{\lambda_0}r
+=\frac{2\pi}{\lambda_0}(nr).\]</div>
+<p>定义光程 \(L=nr\)；分段介质中推广为 \(L=\sum_jn_j\ell_j\)，连续介质中为 \(L=\int n\,\mathrm ds\)。两路的光程差</p>
+<div class="math">\[\delta=L_2-L_1\]</div>
+<p>对应的传播相位差为</p>
+<div class="math">\[\boxed{\Delta\varphi_{\rm prop}=\frac{2\pi}{\lambda_0}\delta}.\]</div>
+<p>与课堂 PPT 一致，定义 \(\Delta\varphi=\alpha_1-\alpha_2\)，并令
+\(\Delta\varphi_0=\varphi_{01}-\varphi_{02}\)。若两光源存在初相位差，总相位差应写为</p>
+<div class="math">\[\boxed{\Delta\varphi=\frac{2\pi}{\lambda_0}\delta+\Delta\varphi_0}.\]</div>
+<figure><img src="assets/%E7%AC%AC00%E8%AF%BE/06-%E7%9B%B8%E4%BD%8D%E5%B7%AE%E4%B8%8E%E5%85%89%E7%A8%8B%E5%B7%AE.png" alt="课堂第12页：相位差与光程差"><figcaption>课堂 PPT 1-2/1-3 第12页。课件图中的简式对应两路初相位相同；题目若另给相位突变或初相位差，必须加入总相位差。</figcaption></figure>
+<p>对于同相、同偏振的双光束：</p>
+<div class="math">\[\begin{array}{ll}
+\text{亮纹：}&amp;\Delta\varphi=2m\pi
+\iff \delta=m\lambda_0,\\[2mm]
+\text{暗纹：}&amp;\Delta\varphi=(2m+1)\pi
+\iff \delta=(m+\tfrac12)\lambda_0.
+\end{array}\]</div>
+<p>若有额外相位差，上述光程条件会整体平移；不要只凭“整数波长亮、半整数暗”忽略相位突变。</p>
+<h2>12. 两点光源的等强面</h2>
+<p>在同一均匀介质中，两同相点源到观察点 \(P\) 的路程分别为 \(r_1,r_2\)。若观察区域内振幅变化可忽略，则</p>
+<div class="math">\[\Delta\varphi=k(r_2-r_1).\]</div>
+<p>亮纹满足</p>
+<div class="math">\[r_2-r_1=m\lambda.\]</div>
+<p>到两个定点的距离差为常量的空间曲面是以两点源为焦点的旋转双曲面；与屏相交后才形成屏上看到的条纹。这里“条纹形状”不是背出来的，而是由“相位差固定”的几何轨迹推出。</p>
+<h2>13. 题型选择：由剩余自由度找路径</h2>
+<table>
+<thead>
+<tr>
+<th>题干给法</th>
+<th>未知量</th>
+<th>首选关系</th>
+<th>结果检查</th>
+</tr>
+</thead>
+<tbody><tr>
+<td>给 \(\nu,n\)，求介质中传播参数</td>
+<td>\(v,\lambda,k\)</td>
+<td>\(v=c/n,\lambda=\lambda_0/n,k=2\pi/\lambda\)</td>
+<td>频率不变；\(n\) 越大，\(v,\lambda\) 越小</td>
+</tr>
+<tr>
+<td>给平面波传播方向</td>
+<td>\(\mathbf k\) 或相位</td>
+<td>\(\omega t-\mathbf k\cdot\mathbf r+\varphi_0\)</td>
+<td>等相面垂直 \(\mathbf k\)</td>
+</tr>
+<tr>
+<td>给多列同频波的振幅和相位</td>
+<td>合振幅、合相位</td>
+<td>复振幅矢量相加</td>
+<td>同相取最大，反相可能抵消</td>
+</tr>
+<tr>
+<td>给 \(N\) 个等相位差振动</td>
+<td>合振动</td>
+<td>几何级数</td>
+<td>检查 \(\delta\to0\) 时为 \(Na\)</td>
+</tr>
+<tr>
+<td>给两束光的强度、偏振夹角、相位差</td>
+<td>总光强</td>
+<td>两光束干涉式</td>
+<td>结果应落在 \(I_{\min}\) 与 \(I_{\max}\) 之间</td>
+</tr>
+<tr>
+<td>给各段长度和折射率</td>
+<td>明暗、级次</td>
+<td>先算 \(\delta=\sum n\ell\)，再算相位</td>
+<td>使用真空波长 \(\lambda_0\)</td>
+</tr>
+<tr>
+<td>问怎样使条纹更清楚</td>
+<td>可见度</td>
+<td>调光强比、偏振夹角、相位稳定性</td>
+<td>最优为等强、平行偏振、稳定同频</td>
+</tr>
+</tbody></table>
+<h2>14. 对应练习</h2>
+<h3>练习 1：跨介质参数</h3>
+<p>真空波长为 \(600\,\mathrm{nm}\) 的单色光进入折射率 \(n=1.5\) 的玻璃。求玻璃中的频率、波长和波数。</p>
+<details><summary>答案与检查</summary>
+
+<div class="math">\[\nu=\frac c{\lambda_0}=5.00\times10^{14}\,\mathrm{Hz},\]</div>
+<div class="math">\[\lambda=\frac{\lambda_0}{n}=400\,\mathrm{nm},\qquad
+k=\frac{2\pi}{\lambda}=1.57\times10^7\,\mathrm{m^{-1}}.\]</div>
+<p>频率不变，波长缩短为原来的 \(1/n\)。</p>
+</details>
+
+<h3>练习 2：课堂作业——\(N\) 个振动</h3>
+<p>计算振动方向相同、振幅均为 \(a\)、相邻相位差均为 \(\delta\) 的 \(N\) 个同频简谐振动的合振动，并说明 \(\delta=2q\pi\) 时的结果。</p>
+<details><summary>答案</summary>
+
+<div class="math">\[E=a\frac{\sin(N\delta/2)}{\sin(\delta/2)}
+\cos\left[\omega t+\frac{N-1}{2}\delta\right].\]</div>
+<p>物理振幅为</p>
+<div class="math">\[A=\left|a\frac{\sin(N\delta/2)}{\sin(\delta/2)}\right|.\]</div>
+<p>\(\delta=2q\pi\) 时取极限，\(E=Na\cos\omega t\)。</p>
+</details>
+
+<h3>练习 3：偏振夹角能否忽略</h3>
+<p>两相干光束 \(I_1=4I_0\)、\(I_2=I_0\)，偏振夹角 \(60^\circ\)。求总光强的最大值、最小值和可见度。</p>
+<details><summary>答案</summary>
+
+<div class="math">\[C=2\sqrt{4I_0^2}\cos60^\circ=2I_0,\]</div>
+<div class="math">\[I_{\max}=7I_0,\qquad I_{\min}=3I_0,\]</div>
+<div class="math">\[V=\frac{7-3}{7+3}=0.4.\]</div>
+<p>若误把偏振夹角删掉，会错误得到 \(9I_0\) 与 \(I_0\)。</p>
+</details>
+
+<h3>练习 4：光程与初相位</h3>
+<p>两束同频、同偏振、等强光的光程差为 \(\lambda_0/4\)，且按本课定义的初相位差 \(\Delta\varphi_0=\varphi_{01}-\varphi_{02}=\pi/2\)。判断观察点是亮、暗还是中间强度。</p>
+<details><summary>答案</summary>
+
+<div class="math">\[\Delta\varphi
+=\frac{2\pi}{\lambda_0}\frac{\lambda_0}{4}+\frac\pi2
+=\pi.\]</div>
+<p>两束等强光完全相消，为暗纹。只看光程差会漏掉初相位。</p>
+</details>
+
+<h3>练习 5：辨析</h3>
+<p>判断下列说法：</p>
+<ol>
+<li>两列光波独立传播，所以相遇处总光强必为 \(I_1+I_2\)。</li>
+<li>两束同频光的波矢一定相同。</li>
+<li>两束正交偏振光即使相位差稳定，也不在普通探测器上形成干涉强弱分布。</li>
+</ol>
+<details><summary>答案</summary>
+
+<ol>
+<li>错。独立传播不排除合场中的干涉项。</li>
+<li>错。同一介质中波数大小相同，传播方向可以不同。</li>
+<li>对。\(\mathbf A_1\cdot\mathbf A_2=0\)，干涉交叉项为零；加入偏振投影器后可能重新出现干涉。</li>
+</ol>
+</details>
+
+<h2>15. 一页回想表</h2>
+<ol>
+<li><strong>表示波</strong>：\(\omega t-\mathbf k\cdot\mathbf r+\varphi_0\)；老师的复时间因子是 \(e^{-i\omega t}\)。</li>
+<li><strong>跨介质</strong>：频率不变，\(v=c/n\)，\(\lambda=\lambda_0/n\)，\(k=2\pi n/\lambda_0\)。</li>
+<li><strong>先叠加场</strong>：\(\mathbf U=\sum\mathbf U_j\)；再算 \(I=\mathbf U\cdot\mathbf U^*\)。</li>
+<li><strong>\(N\) 个等差相位</strong>：几何级数，振幅核为 \(\sin(N\delta/2)/\sin(\delta/2)\)，零分母处取极限。</li>
+<li><strong>相干条件</strong>：空间重叠、偏振不正交、同频或近同频、相位差稳定。</li>
+<li><strong>两束光</strong>：\(I=I_1+I_2+2\sqrt{I_1I_2}\cos\theta\cos\Delta\varphi\)。</li>
+<li><strong>相位路径</strong>：\(\Delta\varphi=2\pi\delta/\lambda_0+\Delta\varphi_0\)。</li>
+<li><strong>控制条纹</strong>：光程差管位置，光强比和偏振夹角管可见度，稳定性管能否长期看见。</li>
+</ol>
+</section><footer>第1.0版 · 2026-12-05 · 姚启钧《光学教程》与课堂PPT配套讲义</footer></main></div></body></html>

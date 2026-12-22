@@ -1,0 +1,253 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>助视与分光仪器的分辨本领</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<style id="worked">details.worked{margin:14px 0;padding:12px 16px;border:1px solid #aacbd9;border-radius:10px}details.worked summary{cursor:pointer;font-weight:700;color:#176486}details.worked p{line-height:1.9;overflow-x:auto}details.worked img{max-width:100%;height:auto}details.worked strong{color:#176486}</style><style>.polnew figure{margin:1em 0}.polnew img{display:block;max-width:100%;max-height:610px;height:auto;margin:auto}.polnew details{border:1px solid #accad9;padding:12px;border-radius:9px;margin:12px 0}.polnew summary{color:#165885;cursor:pointer;font-weight:650}.polnew p{overflow-x:auto}.polnew h4{font-size:1.1em;color:#125b71;scroll-margin-top:2em}.polnew strong{color:#145773}</style></head><body><div class="layout"><aside><h2>本讲目录</h2><a href="#resolving-1">从两个光点反求镜头口径</a><a href="#resolving-2">人眼和望远镜要过两道关</a><a href="#resolving-3">显微镜从哪个角算起</a><a href="#resolving-4">分光仪器如何分开两条颜色很近的线</a><hr><a href="光学自学讲义.html#resolving">合册与其他课程</a></aside><main><section class="new-lesson polnew" id="resolving"><h2>第四章续讲　分辨本领</h2>
+<p>课堂 4-10 简化版第 1—32 页，首页题签为 4-11。对应教材 4.15—4.20、4.23、4.24。先看所求量的单位。要分开地上两点，答案是长度。要分开双星，先算弧度。要分开钠双线，比较的是波长差。</p>
+<h3 id="resolving-1">从两个光点反求镜头口径</h3>
+<p>假设一台相机离地 200 km，地面两点相距 1 m。两点在镜头处只张开 \(1/200000=5\times10^{-6}\) rad。增大焦距能把像拉开，也会把每个点的衍射斑一同放大。究竟调什么才有用？</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-6.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-6.png" alt="课件 4-10 第6页"></a></figure>
+<p><em>课件 4-10 第6页　从物面间隔看向圆孔，像面上比较两个斑的中心距与第一暗环半径。</em></p>
+<p>圆孔直径为 \(D\)，空气中波长为 \(\lambda\)。均匀照明、像差可忽略时，一个物点的像是带暗环的亮斑。对两个等强、互不相干的点，强度相加。按瑞利判据，一个峰刚好落在另一个峰的首暗处，称为恰可分辨。</p>
+<p>远物像面两峰距离约为 \(f'\theta\)，首暗半径约为 \(1.22f'\lambda/D\)。相等时约去 \(f'\)，得到最小角距 \(\theta_R=1.22\lambda/D\)。若物面近似垂轴、距镜 \(L=|s|\)，两点间距为 \(x\)，小角下 \(\theta\simeq x/L\)。</p>
+<div class="math">\[x_{\min}=L\theta_R,\qquad D_{\min}=1.22\lambda L/x,\qquad L_{\max}=xD/(1.22\lambda).\]</div>
+<p>因此前面的相机按 550 nm 算，\(D_{\min}=1.22\times550\times10^{-9}/(5\times10^{-6})=0.1342\) m。这里用斑半径。若求整块光斑的直径才乘二。分辨极限越小越好，角分辨本领按课件取其倒数。</p>
+<h4 id="U01">U01　分辨毫米级双点</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-7.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-7.png" alt="课件 4-10 第7页"></a></figure>
+<p>*课件 4-10 第7页　*</p>
+<details class="worked answer"><summary>完整解析 · U01</summary>
+
+<p><strong>已知条件</strong>　\(L=100\,\mathrm m\)，\(x=1\,\mathrm{mm}\)。题干未定波长，按课件可见区 400—760 nm。</p>
+<p><strong>原型公式</strong>　\(D_{\min}=1.22\lambda L/x\)。</p>
+<p><strong>代入求解</strong>　代两端得 \(1.22\times(400,760)\times10^{-9}\times100/10^{-3}\) m，即 4.88 cm 至 9.27 cm。取 550 nm 则为 6.71 cm。</p>
+<p><strong>检查</strong>　要求全波段均满足时，取长波端至少 9.27 cm。</p>
+</details>
+
+<h4 id="U02">U02　高空摄影与教材 4.23</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-8.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-8.png" alt="课件 4-10 第8页"></a></figure>
+<p>*课件 4-10 第8页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t423.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t423.png" alt="教材第210页 · 4.23"></a></figure>
+<p>*教材第210页 · 4.23　*</p>
+<details class="worked answer"><summary>完整解析 · U02</summary>
+
+<p><strong>已知条件</strong>　\(L=200\,\mathrm{km}\)，\(x=1\,\mathrm m\)，\(\lambda=550\,\mathrm{nm}\)。</p>
+<p><strong>原型公式</strong>　\(x/L\ge1.22\lambda/D\)。</p>
+<p><strong>代入求解</strong>　\(D\ge1.22\times550\times10^{-9}\times2\times10^5=0.1342\,\mathrm m\)，即 13.42 cm。</p>
+<p><strong>检查</strong>　原页的 14.3 cm 与所列数据不符。这里只计衍射。</p>
+</details>
+
+<h3 id="resolving-2">人眼和望远镜要过两道关</h3>
+<p>眼睛瞳孔是圆孔。把弧度换成角分用 \(1'=\pi/(180\times60)\) rad。明视距离 \(L_0=25\) cm 是比较视角的参考距离。题给眼睛实际极限就直接用，若只给瞳孔直径，按衍射估算。</p>
+<h4 id="U03">U03　瞳孔、明视距离与视网膜</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-10.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-10.png" alt="课件 4-10 第10页"></a></figure>
+<p>*课件 4-10 第10页　*</p>
+<details class="worked answer"><summary>完整解析 · U03</summary>
+
+<p><strong>已知条件</strong>　瞳孔 \(D_e=2.0\) mm，\(\lambda=555\) nm，眼内 \(n'=1.337\)，瞳孔到视网膜 \(l'=2.2\) cm。</p>
+<p><strong>原型公式</strong>　\(\theta_e=1.22\lambda/D_e\)，\(x_e=L_0\theta_e\)，小角折射后 \(\theta'_e\simeq\theta_e/n'\)。</p>
+<p><strong>代入求解</strong>　\(\theta_e=3.386\times10^{-4}\) rad，约 \(1.16'\)。\(x_e=250\times3.386\times10^{-4}=0.0846\) mm。视网膜半径 \(22\times3.386\times10^{-4}/1.337=0.00557\) mm。</p>
+<p><strong>检查</strong>　0.0846 mm 量在物面，5.57 μm 量在视网膜。</p>
+</details>
+
+<h4 id="U04">U04　双星放大后超过一角分，能看开吗</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-11.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-11.png" alt="课件 4-10 第11页"></a></figure>
+<p>*课件 4-10 第11页　*</p>
+<details class="worked answer"><summary>完整解析 · U04</summary>
+
+<p><strong>已知条件</strong>　双星角距 \(\theta\)，望远镜视角倍率大小 \(\lvert M\rvert\)。</p>
+<p><strong>原型公式</strong>　\(\theta\ge1.22\lambda/D\) 且 \(\lvert M\rvert\theta\ge\theta_e\)。</p>
+<p><strong>代入求解</strong>　不能保证。若物镜产生的两斑已无法分辨，目镜把斑和间隔同时放大，仍无法补回细节。两条件合并为 \(\theta\ge\max(1.22\lambda/D,\theta_e/|M|)\)。</p>
+<p><strong>检查</strong>　一角分是眼的经验值。只给倍率还缺物镜口径。</p>
+</details>
+
+<h4 id="U05">U05　望远镜口径与合适倍率</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-13.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-13.png" alt="课件 4-10 第13页"></a></figure>
+<p>*课件 4-10 第13页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-14.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-14.png" alt="课件 4-10 第14页"></a></figure>
+<p>*课件 4-10 第14页　*</p>
+<details class="worked answer"><summary>完整解析 · U05</summary>
+
+<p><strong>已知条件</strong>　\(D=5,50\) cm，\(\lambda=555\) nm，眼极限取 \(3.39\times10^{-4}\) rad。</p>
+<p><strong>原型公式</strong>　\(\theta_R=1.22\lambda/D\)，\(\lvert M\rvert_{\min}=\theta_e/\theta_R\)。</p>
+<p><strong>代入求解</strong>　代 \(D=0.05,0.50\) m 得 \(1.354\times10^{-5},1.354\times10^{-6}\) rad。眼极限分别除以上述两数，得约 25 倍、250 倍。</p>
+<p><strong>检查</strong>　同波长衍射模型还可直接用 \(D/D_e\)。计算给出充分利用物镜的参考倍率。</p>
+</details>
+
+<h4 id="U06">U06　月面间距与教材 4.24</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-15.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-15.png" alt="课件 4-10 第15页"></a></figure>
+<p>*课件 4-10 第15页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t424.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t424.png" alt="教材第210页 · 4.24"></a></figure>
+<p>*教材第210页 · 4.24　*</p>
+<details class="worked answer"><summary>完整解析 · U06</summary>
+
+<p><strong>已知条件</strong>　\(D=1.56\) m，\(L=3.8\times10^8\) m。课件 550 nm，书上 555 nm。</p>
+<p><strong>原型公式</strong>　\(x_{\min}=1.22L\lambda/D\)。</p>
+<p><strong>代入求解</strong>　代课件数据得 \(1.22\times3.8\times10^8\times550\times10^{-9}/1.56=163.45\) m，约 164 m。按书中 555 nm 得 164.93 m。</p>
+<p><strong>检查</strong>　两版波长不同。若求能否辨认某尺寸，将其与这个下限比较。</p>
+</details>
+
+<h4 id="U07">U07　教材 4.18　两盏车灯</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t418.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t418.png" alt="教材第210页 · 4.18"></a></figure>
+<p>*教材第210页 · 4.18　*</p>
+<details class="worked answer"><summary>完整解析 · U07</summary>
+
+<p><strong>已知条件</strong>　\(x=1.5\) m，瞳孔 \(D=3\) mm，\(\lambda=550\) nm。</p>
+<p><strong>原型公式</strong>　\(L_{\max}=xD/(1.22\lambda)\)。</p>
+<p><strong>代入求解</strong>　代入 \(1.5\times0.003/(1.22\times550\times10^{-9})\simeq6706\) m，即约 6.7 km。</p>
+<p><strong>检查</strong>　按题给圆孔模型估算。若另取实际眼分辨角 \(1'\)，距离约 5.16 km。</p>
+</details>
+
+<h4 id="U08">U08　教材 4.19　辨认环形山</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t419.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t419.png" alt="教材第210页 · 4.19"></a></figure>
+<p>*教材第210页 · 4.19　*</p>
+<details class="worked answer"><summary>完整解析 · U08</summary>
+
+<p><strong>已知条件</strong>　\(L=60\times6370\) km，\(x=500\) m，\(\lambda=550\) nm。</p>
+<p><strong>原型公式</strong>　\(D_{\min}=1.22L\lambda/x\)。</p>
+<p><strong>代入求解</strong>　\(L=3.822\times10^8\) m，得 \(D_{\min}=0.513\) m。20 cm 口径不能，160 cm 口径能。</p>
+<p><strong>检查</strong>　两镜对应约 1282 m、160 m 的极限，500 m 在两者之间。</p>
+</details>
+
+<h3 id="resolving-3">显微镜从哪个角算起</h3>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-17.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-17.png" alt="课件 4-10 第17页"></a></figure>
+<p><em>课件 4-10 第17页　从物点连到物镜边缘，光轴与边缘光线夹角是 u，整个锥角是 2u。</em></p>
+<p>从像面首暗半径 \(1.22\lambda_0 s'/D\) 出发。空气像方、物方折射率 \(n\) 时，近轴倍率大小约 \(ns'/|s|\)。把像面半径除以倍率，得 \(1.22\lambda_0 |s|/(nD)\)。小角下 \(D/(2|s|)\simeq\sin u\)，所以可看出系数 0.61 的来源。大孔径按满足正弦条件的物镜用数值孔径 \(\mathrm{NA}=n\sin u\)。</p>
+<div class="math">\[x_{\min}=0.61\lambda_0/\mathrm{NA},\qquad |M|_{\min}=\theta_e L_0/x_{\min}.\]</div>
+<p>这里的 \(\lambda_0\) 是真空波长，已用 NA 时不要再除一次 \(n\)。倍率只负责把已分开的细节送给眼睛。相干周期结构另有阿贝条件，不能随意把 0.61 换成 0.5。</p>
+<h4 id="U09">U09　电子显微镜与教材 4.20</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-19.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-19.png" alt="课件 4-10 第19页"></a></figure>
+<p>*课件 4-10 第19页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t420.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t420.png" alt="教材第210页 · 4.20"></a></figure>
+<p>*教材第210页 · 4.20　*</p>
+<details class="worked answer"><summary>完整解析 · U09</summary>
+
+<p><strong>已知条件</strong>　\(2u=8^\circ\)，电子波长 0.1 nm，按真空 \(n=1\)，眼能分开 0.067 mm。</p>
+<p><strong>原型公式</strong>　\(x_{\min}=0.61\lambda/\sin u\)，\(\lvert M\rvert=x_e/x_{\min}\)。</p>
+<p><strong>代入求解</strong>　取 \(u=4^\circ\)，得 \(0.061/\sin4^\circ=0.8745\) nm。\(0.067\) mm 为 \(67000\) nm，故需约 \(7.66\times10^4\) 倍。</p>
+<p><strong>检查</strong>　0.87 nm 是物面极限。用全孔径角会高估分辨能力。</p>
+</details>
+
+<h4 id="U10">U10　教材 4.17　倒推数值孔径和视角倍率</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t417.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t417.png" alt="教材第210页 · 4.17"></a></figure>
+<p>*教材第210页 · 4.17　*</p>
+<details class="worked answer"><summary>完整解析 · U10</summary>
+
+<p><strong>已知条件</strong>　\(x=0.000375\) mm，\(\lambda_0=550\) nm，目标视角 \(2'\)。</p>
+<p><strong>原型公式</strong>　\(\mathrm{NA}_{\min}=0.61\lambda_0/x\)，\(\lvert M\rvert=\theta'/(x/L_0)\)。</p>
+<p><strong>代入求解</strong>　\(x=375\) nm，得 \(\mathrm{NA}_{\min}=0.895\)。\(\theta'=2\pi/10800\) rad，\(\lvert M\rvert=(2\pi/10800)\times250/0.000375\simeq388\)。</p>
+<p><strong>检查</strong>　第二问用题给的两角分，与第一问的衍射极限分开算。</p>
+</details>
+
+<h3 id="resolving-4">分光仪器如何分开两条颜色很近的线</h3>
+<p>先写 \(P=\lambda/\Delta\lambda_{\min}\)。如果两条谱线的中心距离增加，峰本身也可能变宽。令中心角距 \(|D_\theta|\Delta\lambda\) 等于出射光束宽 \(b\) 所给的首暗角距 \(\lambda/b\)，得 \(P=b|D_\theta|\)。这里出射截面按矩形处理。</p>
+<p>光栅对 \(d\sin\theta=j\lambda\) 求导，得 \(|D_\theta|=|j|/(d\cos\theta)\)。照亮宽 \(Nd\) 投影到光束截面给 \(b=Nd\cos\theta\)，约掉余弦得到 \(P=|j|N\)。用更多刻线降低峰宽，用更高级次扩大角距。</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-30.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-30.png" alt="课件 4-10 第30页"></a></figure>
+<p><em>课件 4-10 第30页　最小偏向下，红色底边是有效基长，虚线 b 是垂直光束量出的宽度。</em></p>
+<h4 id="U11">U11　课件推导　棱镜顶角、角色散与分辨</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-26.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-26.png" alt="课件 4-10 第26页"></a></figure>
+<p>*课件 4-10 第26页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-27.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-27.png" alt="课件 4-10 第27页"></a></figure>
+<p>*课件 4-10 第27页　*</p>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-31.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/4-10-31.png" alt="课件 4-10 第31页"></a></figure>
+<p>*课件 4-10 第31页　*</p>
+<details class="worked answer"><summary>完整解析 · U11</summary>
+
+<p><strong>已知条件</strong>　空气中顶角 \(A\)，最小偏向 \(\theta_0\)，出射角 \(i'=(A+\theta_0)/2\)，照亮的底边长度 \(\delta\)。</p>
+<p><strong>原型公式</strong>　对称光路给 \(\sin i'=n\sin(A/2)\)，\(D_\theta=d\theta_0/d\lambda\)。</p>
+<p><strong>代入求解</strong>　固定 A 求导，\(\cos i'\,D_\theta/2=\sin(A/2)\,dn/d\lambda\)。故 \(D_\theta=2\sin(A/2)(dn/d\lambda)/\sqrt{1-n^2\sin^2(A/2)}\)。材料和波长固定、允许出射时，增大 A 使色散绝对值增大。由图 \(b=AC\cos i'\)，\(\delta=2AC\sin(A/2)\)，代入 \(P=b|D_\theta|\) 得 \(P=\delta|dn/d\lambda|\)。</p>
+<p><strong>检查</strong>　正常色散导数为负，分辨本领取正。增大同形棱镜的照亮尺寸可提高 P，角色散不随整体尺度变。</p>
+</details>
+
+<h4 id="U12">U12　教材 4.15　钠双线所需棱镜底宽</h4>
+<figure><a href="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t415.png"><img src="assets/%E5%81%8F%E6%8C%AF%E4%B8%8E%E5%88%86%E8%BE%A8/t415.png" alt="教材第210页 · 4.15"></a></figure>
+<p>*教材第210页 · 4.15　*</p>
+<details class="worked answer"><summary>完整解析 · U12</summary>
+
+<p><strong>已知条件</strong>　\(\lambda=589.3\) nm，\(\Delta\lambda=0.6\) nm，\(dn/d\lambda=-360\,\mathrm{cm^{-1}}\)。</p>
+<p><strong>原型公式</strong>　\(\delta_{\min}=(\lambda/\Delta\lambda)/|dn/d\lambda|\)。</p>
+<p><strong>代入求解</strong>　所需 \(P=589.3/0.6\simeq982.2\)，故 \(\delta_{\min}=982.2/360=2.73\) cm。</p>
+<p><strong>检查</strong>　两波长同单位即可，底边单位跟随导数。</p>
+</details>
+
+<p>第 32 页还指定了 <a href="%E7%AC%AC%E4%BA%8C%E7%AB%A003-%E5%85%89%E6%A0%85%E4%B8%8E%E6%99%B6%E4%BD%93%E8%A1%8D%E5%B0%84.html#task-4.16">教材 4.16 光栅设计，原题与完整解析</a>。先用二级角度限制周期，再用 \(P=2N\) 限制缝数，最后让三级落入单缝暗纹。严格小于 30° 与取等号时可见级数不同。</p>
+<p><a href="../%E5%85%AC%E5%BC%8F%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C/%E5%85%89%E5%AD%A6%E5%85%AC%E5%BC%8F%E4%B8%8E%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C.html#Z01">公式选法 Z01—Z06</a> · <a href="../%E9%A2%98%E5%BA%93/%E5%85%89%E5%AD%A6PPT%E4%B8%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E8%A7%A3.html#polquiz">集中练习 U01—U24</a></p>
+</section></main></div></body></html>

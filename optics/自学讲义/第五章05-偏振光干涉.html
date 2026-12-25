@@ -1,0 +1,188 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>偏振光干涉</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<style id="worked">details.worked{margin:14px 0;padding:12px 16px;border:1px solid #aacbd9;border-radius:10px}details.worked summary{cursor:pointer;font-weight:700;color:#176486}details.worked p{line-height:1.9;overflow-x:auto}details.worked img{max-width:100%;height:auto}details.worked strong{color:#176486}</style><style>.polnew figure{margin:1em 0}.polnew img{display:block;max-width:100%;max-height:610px;height:auto;margin:auto}.polnew details{border:1px solid #accad9;padding:12px;border-radius:9px;margin:12px 0}.polnew summary{color:#165885;cursor:pointer;font-weight:650}.polnew p{overflow-x:auto}.polnew h4{font-size:1.1em;color:#125b71;scroll-margin-top:2em}.polnew strong{color:#145773}</style><style>.polnew figure{margin:1em 0}.polnew img{display:block;max-width:100%;max-height:610px;height:auto;margin:auto}.polnew details{border:1px solid #accad9;padding:12px;border-radius:9px;margin:12px 0}.polnew summary{color:#165885;cursor:pointer;font-weight:650}.polnew p{overflow-x:auto}.polnew h4{font-size:1.1em;color:#125b71;scroll-margin-top:2em}.polnew strong{color:#145773}</style></head><body><div class="layout"><aside><h2>本讲目录</h2><a href="#polint-1">两次投影，最后加振幅</a><a href="#polint-2">已知厚度求明暗，已知暗纹反求波长</a><a href="#polint-3">回到第一章的双缝</a><hr><a href="光学自学讲义.html#polint">合册与其他课程</a></aside><main><section class="new-lesson polnew" id="polint"><h2>第五章 05　偏振光的干涉</h2>
+<p>5-9 第 1—20 页。做 5.15 和 5.18 都要算光程差。先弄清两偏振片是否正交，否则同一个整数级会得到相反的明暗。</p>
+<h3 id="polint-1">两次投影，最后加振幅</h3>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-4.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-4.png" alt="课件 5-9 第4页"></a></figure>
+<p><em>课件 5-9 第4页　沿光路看，第一片选出一个振动方向，晶片让两分量积累相位差，第二片把它们投到同一直线上。</em></p>
+<p>设第一偏振片后的振幅为 A、强度为 \(I_1\)。从晶片光轴 e 向 o 量有向角，第一、第二偏振片分别为 \(\theta,\alpha\)。晶片入口分量是 \(A\cos\theta,A\sin\theta\)。检偏轴再投影一次，除去 A 得 \(u=\cos\theta\cos\alpha,v=\sin\theta\sin\alpha\)。</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-8.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-8.png" alt="课件 5-9 第8页"></a></figure>
+<p><em>课件 5-9 第8页　课件用两侧的锐角。若一侧取负角，正弦已经带上负号。</em></p>
+<h4 id="U42">U42　检偏片后的一般强度</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-9.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-9.png" alt="课件 5-9 第9页"></a></figure>
+<p>*课件 5-9 第9页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-10.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-10.png" alt="课件 5-9 第10页"></a></figure>
+<p>*课件 5-9 第10页　*</p>
+<details class="worked answer"><summary>完整解析 · U42</summary>
+
+<p><strong>已知条件</strong>　波片相差 \(\Gamma=2\pi(n_o-n_e)d/\lambda\)，两分量相干。</p>
+<p><strong>原型公式</strong>　\(I/I_1=|u e^{i\Gamma}+v|^2=u^2+v^2+2uv\cos\Gamma\)。</p>
+<p><strong>代入求解</strong>　用 \(u+v=\cos(\theta-\alpha)\) 和 \(1-\cos\Gamma=2\sin^2(\Gamma/2)\)，得 \(I/I_1=\cos^2(\theta-\alpha)-\sin2\theta\sin2\alpha\sin^2(\Gamma/2)\)。</p>
+<p><strong>检查</strong>　有向角已含投影的符号。若用正振幅且投影反向，才另加 \(\pi\)。</p>
+</details>
+
+<p>代入 \(\alpha=\theta+\pi/2\) 和 \(\alpha=\theta\)，分别得到</p>
+<div class="math">\[I_\perp=I_1\sin^2(2\theta)\sin^2(\Gamma/2),\qquad I_\parallel=I_1-I_\perp.\]</div>
+<h4 id="U43">U43　两个方向加起来为什么恒定</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-11.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-11.png" alt="课件 5-9 第11页"></a></figure>
+<p>*课件 5-9 第11页　*</p>
+<details class="worked answer"><summary>完整解析 · U43</summary>
+
+<p><strong>已知条件</strong>　固定起偏片与无损波片，仅转检偏片 90°。</p>
+<p><strong>原型公式</strong>　正交基上 \(|E_a|^2+|E_b|^2=|\mathbf E|^2\)。</p>
+<p><strong>代入求解</strong>　两次测量相加恢复波片后的总强度 \(I_1\)。白光对每个波长分别成立，故两种光谱相加恢复原起偏光谱，显互补色。</p>
+<p><strong>检查</strong>　若起初是强度 \(I_0\) 的自然光，\(I_1=I_0/2\)。没有第二片时正交分量总强度与延迟无关。</p>
+</details>
+
+<h3 id="polint-2">已知厚度求明暗，已知暗纹反求波长</h3>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-13.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-13.png" alt="课件 5-9 第13页"></a></figure>
+<p><em>课件 5-9 第13页　在同一位置，波长不同使相位差不同。厚度变化则让同一波长在不同位置轮流明暗。</em></p>
+<h4 id="U44">U44　教材 5.15 · 接近整数级</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b515.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b515.png" alt="教材第五版第263页 · 5.15"></a></figure>
+<p>*教材第五版第263页 · 5.15　*</p>
+<details class="worked answer"><summary>完整解析 · U44</summary>
+
+<p><strong>已知条件</strong>　\(d=34300\) nm，\(\lambda=589.3\) nm，\(\Delta n=1.658-1.486\)。</p>
+<p><strong>原型公式</strong>　设 \(q=|\Delta n|d/\lambda\)，正交透射比为 \(\sin^22\theta\sin^2\pi q\)。</p>
+<p><strong>代入求解</strong>　\(q=5899.6/589.3=10.0112\)，正交相消、接近暗，平行相长、接近亮。正交输出至多约 \(0.00124I_1\)。</p>
+<p><strong>检查</strong>　题中没给角度，不能指定唯一绝对强度。沿轴入射只有一个分量。</p>
+</details>
+
+<h4 id="U45">U45　教材 5.18 · 逐个列出缺失谱线</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b518.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b518.png" alt="教材第五版第264页 · 5.18"></a></figure>
+<p>*教材第五版第264页 · 5.18　*</p>
+<details class="worked answer"><summary>完整解析 · U45</summary>
+
+<p><strong>已知条件</strong>　5-8 第 6 页指定。正交，45°，\(d=25000\) nm，取方解石双折射 0.172，忽略色散。</p>
+<p><strong>原型公式</strong>　消光要求 \(|\Delta n|d=m\lambda\)。</p>
+<p><strong>代入求解</strong>　光程差 4300 nm，\(4300/760\le m\le4300/400\)，即 6 至 10 级。依次缺 716.7、614.3、537.5、477.8、430.0 nm。</p>
+<p><strong>检查</strong>　两端均检查。若给折射率表，按各波长的差值重新求解。</p>
+</details>
+
+<h4 id="U46">U46　巴俾涅补偿器 · 形状、间距、平移</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-16.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-16.png" alt="课件 5-9 第16页"></a></figure>
+<p>*课件 5-9 第16页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-17.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-17.png" alt="课件 5-9 第17页"></a></figure>
+<p>*课件 5-9 第17页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-18.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-18.png" alt="课件 5-9 第18页"></a></figure>
+<p>*课件 5-9 第18页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-19.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-9-19.png" alt="课件 5-9 第19页"></a></figure>
+<p>*课件 5-9 第19页　*</p>
+<details class="worked answer"><summary>完整解析 · U46</summary>
+
+<p><strong>已知条件</strong>　两楔光轴正交，\(|\Delta n|=0.0091\)，楔角 \(2.75^\circ\)，\(\lambda=589.3\) nm，正交检偏且轴成 45°。</p>
+<p><strong>原型公式</strong>　从等厚线起横移 x，一片增厚、另一片等量减薄，厚差大小 \(2|x|\tan\alpha\)。相邻暗纹光程差相差一个波长。</p>
+<p><strong>代入求解</strong>　等厚线相差零，为中央暗纹。厚差随位置线性变，得到等距平行直纹。间距 \(p=589.3/[2(0.0091)\tan2.75^\circ]\) nm \(\approx0.674\) mm。平移 \(p/4\) 对应光程差大小最小为 \(\lambda/4=147.325\) nm。</p>
+<p><strong>检查</strong>　第 18 页约 0.675 mm。第 19 页的 145.9 nm 与题给波长不符。仅凭静态条纹位置还差整数级，方向决定正负。</p>
+</details>
+
+<h3 id="polint-3">回到第一章的双缝</h3>
+<p>在两条路径分别取强度 \(J_1,J_2\)，线偏振方向夹角 \(\psi\)。把第二束投影到第一束的振动方向，只有平行分量贡献交叉项。设两路总相差为 \(\varphi\)，则</p>
+<div class="math">\[I=J_1+J_2+2\sqrt{J_1J_2}\cos\psi\cos\varphi.\]</div>
+<h4 id="U47">U47　教材 5.16 · 转一条光路中的半波片</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b516.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b516.png" alt="教材第五版第263页 · 5.16"></a></figure>
+<p>*教材第五版第263页 · 5.16　*</p>
+<details class="worked answer"><summary>完整解析 · U47</summary>
+
+<p><strong>已知条件</strong>　两缝等强，图面取两干涉光线所在平面。</p>
+<p><strong>原型公式</strong>　可见度 \(V=|\cos\psi|\)，半波片轴与原偏振成 b 时 \(\psi=2b\)。</p>
+<p><strong>代入求解</strong>　振动垂直图面时是两束共同的横向，尼科耳主截面应垂直图面，暗纹最深。加片后 \(V=|\cos2b|\)。从 0° 到 45° 逐渐消失，再到 90° 恢复。交叉项变号使明暗相对互换。</p>
+<p><strong>检查</strong>　波片另引入的公共传播相位影响条纹绝对位置。等厚均匀片不改间距。</p>
+</details>
+
+<h4 id="U48">U48　教材 5.17 · A、B、C 三点逐个算</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b517a.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b517a.png" alt="教材第五版第263页 · 5.17"></a></figure>
+<p>*教材第五版第263页 · 5.17　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b517b.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b517b.png" alt="教材第五版第264页 · 5.17"></a></figure>
+<p>*教材第五版第264页 · 5.17　*</p>
+<details class="worked answer"><summary>完整解析 · U48</summary>
+
+<p><strong>已知条件</strong>　设加片前每缝单独照明为 J。三点相差依次 \(0,\pi/2,\pi\)。</p>
+<p><strong>原型公式</strong>　条纹间距 \(\lambda D/d\)，D 为屏距，d 为缝距。理想偏振片使每路自然光强减半。</p>
+<p><strong>代入求解</strong>　共同偏振片后 \(I=J(1+\cos\varphi)\)，三点由 \(4J,2J,0\) 变为 \(2J,J,0\)，位置、宽度不变。一缝再加 45° 半波片，两路正交，交叉项为零，三点均为 J，条纹消失。</p>
+<p><strong>检查</strong>　半波片本身无损，条纹消失后强度等于原平均值。</p>
+</details>
+
+<p><a href="../%E5%85%AC%E5%BC%8F%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C/%E5%85%89%E5%AD%A6%E5%85%AC%E5%BC%8F%E4%B8%8E%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C.html#Z07">公式选法 Z07—Z14</a> · <a href="../%E9%A2%98%E5%BA%93/%E5%85%89%E5%AD%A6PPT%E4%B8%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E8%A7%A3.html#polquiz2">集中练习 U25—U53</a></p>
+</section></main></div></body></html>

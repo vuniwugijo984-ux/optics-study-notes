@@ -1,0 +1,213 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>偏振棱镜与波片</title>
+  <style>
+    :root {
+      --ink:#172033; --muted:#627087; --paper:#fbfcff; --panel:#ffffff;
+      --line:#dce3ee; --blue:#2457d6; --blue-soft:#eaf0ff;
+      --green:#087f5b; --green-soft:#e9f8f2; --amber:#9a5b00;
+      --amber-soft:#fff5df; --red:#b42318; --red-soft:#fff0ee;
+      --shadow:0 10px 30px rgba(31,49,81,.08); --radius:16px;
+    }
+    * { box-sizing:border-box; }
+    html { scroll-behavior:smooth; }
+    body { margin:0; color:var(--ink); background:var(--paper); font-family:"Microsoft YaHei","Noto Sans SC",system-ui,sans-serif; line-height:1.78; }
+    a { color:var(--blue); text-decoration:none; }
+    a:hover { text-decoration:underline; }
+    .layout { display:grid; grid-template-columns:270px minmax(0,850px); gap:40px; max-width:1200px; margin:auto; padding:24px; }
+    aside { position:sticky; top:18px; align-self:start; max-height:calc(100vh - 36px); overflow:auto; padding:20px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    aside h2 { margin:0 0 10px; font-size:1.05rem; }
+    aside a { display:block; padding:7px 9px; margin:2px 0; border-radius:8px; color:#31405a; font-size:.92rem; }
+    aside a:hover { background:var(--blue-soft); text-decoration:none; }
+    main { min-width:0; }
+    header { padding:42px; border-radius:22px; color:white; background:linear-gradient(135deg,#173ea5,#3974ea); box-shadow:var(--shadow); }
+    header h1 { margin:0 0 8px; font-size:clamp(2rem,5vw,3.4rem); line-height:1.15; }
+    header p { margin:8px 0; max-width:720px; color:#edf3ff; }
+    .tag { display:inline-block; margin:14px 8px 0 0; padding:5px 10px; border:1px solid rgba(255,255,255,.35); border-radius:999px; font-size:.84rem; }
+    .toolbar { display:flex; flex-wrap:wrap; gap:8px; margin:20px 0; }
+    button { cursor:pointer; border:1px solid var(--line); border-radius:10px; padding:9px 13px; background:white; color:var(--ink); font:inherit; }
+    button:hover, button.active { border-color:var(--blue); background:var(--blue-soft); color:var(--blue); }
+    section { margin:28px 0; padding:32px; background:var(--panel); border:1px solid var(--line); border-radius:var(--radius); box-shadow:var(--shadow); }
+    h2 { margin-top:0; font-size:1.65rem; line-height:1.3; }
+    h3 { margin-top:1.8em; font-size:1.2rem; }
+    .lead { font-size:1.08rem; color:#34425a; }
+    .grid { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .card { padding:18px; border:1px solid var(--line); border-radius:12px; background:#fff; }
+    .card h3 { margin:0 0 7px; }
+    .callout { margin:18px 0; padding:15px 18px; border-left:5px solid var(--blue); border-radius:10px; background:var(--blue-soft); }
+    .callout.tip { border-color:var(--green); background:var(--green-soft); }
+    .callout.warn { border-color:#e99a18; background:var(--amber-soft); }
+    .callout.danger { border-color:var(--red); background:var(--red-soft); }
+    .math { display:block; margin:16px 0; padding:12px; overflow:auto; text-align:center; font-family:Cambria,"Times New Roman",serif; font-size:1.18rem; background:#f7f9fd; border-radius:10px; }
+    figure { margin:22px 0; padding:12px; border:1px solid var(--line); border-radius:12px; background:#f8faff; }
+    figure img { display:block; width:100%; height:auto; border-radius:7px; }
+    figcaption { margin-top:9px; color:var(--muted); font-size:.88rem; text-align:center; }
+    .figure-pair { display:grid; grid-template-columns:repeat(2,minmax(0,1fr)); gap:14px; }
+    .figure-pair figure { margin:0; }
+    table { width:100%; border-collapse:collapse; margin:16px 0; font-size:.95rem; }
+    th,td { padding:10px; border:1px solid var(--line); vertical-align:top; text-align:left; }
+    th { background:#f2f5fa; }
+    .path { display:flex; flex-wrap:wrap; gap:8px; align-items:center; }
+    .node { padding:8px 11px; border-radius:9px; background:var(--blue-soft); color:#173ea5; font-weight:600; }
+    .arrow { color:#8792a5; }
+    details { margin:10px 0; padding:10px 14px; border:1px solid var(--line); border-radius:10px; background:#fbfcff; }
+    summary { cursor:pointer; font-weight:700; }
+    .checklist label { display:block; margin:8px 0; }
+    textarea { width:100%; min-height:90px; padding:12px; border:1px solid var(--line); border-radius:10px; font:inherit; resize:vertical; }
+    .new-lesson img { max-width:100%; height:auto; }
+    .answer-field { margin:18px 0; }
+    .answer-field label { font-weight:700; }
+    .new-lesson table { display:block; overflow-x:auto; }
+    .small { color:var(--muted); font-size:.9rem; }
+    .exam { border-top:4px solid var(--green); }
+    .deep-badge { color:var(--amber); font-weight:700; }
+    body.sprint .deep { display:none; }
+    footer { padding:24px 6px 50px; color:var(--muted); text-align:center; font-size:.9rem; }
+    @media (max-width:900px) { .layout { display:block; padding:12px; } aside { position:static; max-height:none; margin-bottom:16px; } header,section { padding:24px; } .grid,.figure-pair { grid-template-columns:1fr; } }
+    @media (max-width:900px) { main table { display:block; max-width:100%; overflow-x:auto; } mjx-container:not([display="true"]) { display:inline-block; max-width:100%; overflow-x:auto; overflow-y:hidden; vertical-align:middle; } }
+    @media print { aside,.toolbar,.interactive { display:none!important; } body { background:white; } .layout { display:block; max-width:none; padding:0; } header,section { box-shadow:none; break-inside:avoid; } body.sprint .deep { display:block; } }
+
+    .new-lesson h5{font-size:1.05rem;margin:1.5em 0 .7em;}
+    .new-lesson img[src*="讲解图"]{display:block;width:100%;max-width:640px;height:auto;margin:20px auto;}
+  </style>
+  <script>
+    window.MathJax = {
+      tex: { inlineMath: [['\\(', '\\)']], displayMath: [['\\[', '\\]']] },
+      svg: { fontCache: 'global' },
+      options: { enableMenu: false }
+    };
+  </script>
+  <script defer src="assets/vendor/mathjax/tex-svg.js"></script>
+<style id="worked">details.worked{margin:14px 0;padding:12px 16px;border:1px solid #aacbd9;border-radius:10px}details.worked summary{cursor:pointer;font-weight:700;color:#176486}details.worked p{line-height:1.9;overflow-x:auto}details.worked img{max-width:100%;height:auto}details.worked strong{color:#176486}</style><style>.polnew figure{margin:1em 0}.polnew img{display:block;max-width:100%;max-height:610px;height:auto;margin:auto}.polnew details{border:1px solid #accad9;padding:12px;border-radius:9px;margin:12px 0}.polnew summary{color:#165885;cursor:pointer;font-weight:650}.polnew p{overflow-x:auto}.polnew h4{font-size:1.1em;color:#125b71;scroll-margin-top:2em}.polnew strong{color:#145773}</style><style>.polnew figure{margin:1em 0}.polnew img{display:block;max-width:100%;max-height:610px;height:auto;margin:auto}.polnew details{border:1px solid #accad9;padding:12px;border-radius:9px;margin:12px 0}.polnew summary{color:#165885;cursor:pointer;font-weight:650}.polnew p{overflow-x:auto}.polnew h4{font-size:1.1em;color:#125b71;scroll-margin-top:2em}.polnew strong{color:#145773}</style></head><body><div class="layout"><aside><h2>本讲目录</h2><a href="#plates-1">从晶体内看方向</a><a href="#plates-2">只留一束，还是两束都要</a><a href="#plates-3">厚度只控制相位差</a><hr><a href="光学自学讲义.html#plates">合册与其他课程</a></aside><main><section class="new-lesson polnew" id="plates"><h2>第五章 03　从选一束光到控制相位</h2>
+<p>5-6 第 1—32 页与 12 月 23 日课堂答疑。先看教材 5.8 的两问。把入射振动转到与晶片主截面成 30°，能控制两束光分到多少能量。换一块更厚的晶片，能控制两个振动谁先到达峰值。这两件事各需要一个条件。</p>
+<h3 id="plates-1">从晶体内看方向</h3>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-2.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-2.png" alt="课件 5-6 第2页"></a></figure>
+<p><em>课件 5-6 第2页　从光轴方向看，旋转椭球的投影呈圆形。沿光轴剖开，才看到两种速度在哪里相同。</em></p>
+<p>光轴是晶体中的特殊方向。等棱长方解石菱面体可用两钝顶点连线辨认。作图先沿界面匹配波前，再从入射波前与界面的交点分别向两种子波面作切线。切面的法向给波矢，子波中心到切点的方向给能量传播方向。e 光的这两个方向一般不同。光轴垂直入射面时，截面为圆，可直接用主折射率算折射角。</p>
+<h4 id="U25">U25　答疑一 · 在空气里瞄准光轴会分束吗</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-2.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-2.png" alt="课堂答疑 20261223 第2页"></a></figure>
+<p>*课堂答疑 20261223 第2页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-3.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-3.png" alt="课堂答疑 20261223 第3页"></a></figure>
+<p>*课堂答疑 20261223 第3页　*</p>
+<details class="worked answer"><summary>完整解析 · U25</summary>
+
+<p><strong>已知条件</strong>　光轴相对界面法线倾斜，空气中入射方向平行光轴。</p>
+<p><strong>原型公式</strong>　界面切向波矢连续，\(n_i\sin i=n_o\sin r_o\)。</p>
+<p><strong>代入求解</strong>　若晶体内也沿光轴，应有 \(r_o=i\)，因而 \((n_i-n_o)\sin i=0\)。图中折射率不同且斜入射，条件不成立。晶体内一般分束。</p>
+<p><strong>检查</strong>　正入射且光轴沿法线才直接沿轴。光轴平行表面时正入射也不分开，但有相位延迟。</p>
+</details>
+
+<h3 id="plates-2">只留一束，还是两束都要</h3>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-8.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-8.png" alt="课件 5-6 第8页"></a></figure>
+<p><em>课件 5-6 第8页　尼科耳棱镜内先看端面，再看胶合面。两个入射角的法线不同。</em></p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-9.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-9.png" alt="课件 5-6 第9页"></a></figure>
+<p><em>课件 5-6 第9页　e 光在斜切面上用波矢判断能否透射。</em></p>
+<p>方解石端角从 71° 磨到 68°，斜切后用加拿大树胶粘合。o 光在第一面折射角约 13.06°，所以在胶层的入射角约 76.94°，超过 \(\arcsin(1.55/1.658)\approx69.2^\circ\)。e 光在该方向的有效折射率低于胶层折射率，透过后振动平行主截面。偏离设计方向太多会漏过 o 光或挡住 e 光。课件给出的全孔径角约 28°，胶层还限制紫外和强光使用。</p>
+<h4 id="U26">U26　三个尼科耳棱镜 · 夹角怎样选</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-13.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-13.png" alt="课件 5-6 第13页"></a></figure>
+<p>*课件 5-6 第13页　*</p>
+<details class="worked answer"><summary>完整解析 · U26</summary>
+
+<p><strong>已知条件</strong>　自然光强 \(I_0\)，中间轴到第一轴为 \(\theta\)，末轴在 \(60^\circ\)。</p>
+<p><strong>原型公式</strong>　自然光过第一片减半，随后每次乘相邻轴夹角的余弦平方。</p>
+<p><strong>代入求解</strong>　\(I=I_0[\cos\theta\cos(60^\circ-\theta)]^2/2\)。括号等于 \([1/2+\cos(2\theta-60^\circ)]/2\)，范围为 \([-1/4,3/4]\)。最大绝对值对应 \(\theta=30^\circ\bmod180^\circ\)，\(I_{\max}=9I_0/32\)。</p>
+<p><strong>检查</strong>　只放首尾两片得 \(I_0/8\)，增加中间片确实可增亮。</p>
+</details>
+
+<h4 id="U27">U27　格兰棱镜 · 为什么切角有上下界</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-15.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-15.png" alt="课件 5-6 第15页"></a></figure>
+<p>*课件 5-6 第15页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-16.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-16.png" alt="课件 5-6 第16页"></a></figure>
+<p>*课件 5-6 第16页　*</p>
+<details class="worked answer"><summary>完整解析 · U27</summary>
+
+<p><strong>已知条件</strong>　两光轴平行于棱，空气隙，\(n_o=1.6428,n_e=1.4798\)。</p>
+<p><strong>原型公式</strong>　临界角满足 \(\sin i_c=n_{\rm gap}/n\)。</p>
+<p><strong>代入求解</strong>　要 o 全反射、e 透射，取 \(1/1.6428&lt;\sin\alpha&lt;1/1.4798\)，即约 \(37.5^\circ&lt;\alpha&lt;42.5^\circ\)。</p>
+<p><strong>检查</strong>　切角 \(38.5^\circ\) 可行。傅科型空气隙例的孔径角约 10°，汤普森型填充介质可扩大接受角，代价是透光波段受限。</p>
+</details>
+
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-20.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-20.png" alt="课件 5-6 第20页"></a></figure>
+<p><em>课件 5-6 第20页　渥拉斯顿棱镜的第二块光轴转了 90°。跟踪同一个振动方向，o、e 身份交换。</em></p>
+<p>若切角 \(\alpha\) 很小，从 \(n_o\) 进入 \(n_e\) 的光折射角约 \(n_o\alpha/n_e\)，相对原方向偏转 \((n_o/n_e-1)\alpha\)，出射到空气再乘 \(n_e\)。另一路交换下标，偏转反号。两束夹角约 \(2|n_o-n_e|\alpha\)，可同时利用两个偏振通道。</p>
+<h3 id="plates-3">厚度只控制相位差</h3>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-23.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-23.png" alt="课件 5-6 第23页"></a></figure>
+<p><em>课件 5-6 第23页　光轴平行表面，沿法线入射。主截面内的振动是 e，垂直它的是 o。</em></p>
+<p>取 \(x=o,y=e\)，波写成 \(\cos(\omega t-kz+\phi)\)，真空波长为 \(\lambda\)。每走厚度 \(d\)，相位减去 \(2\pi nd/\lambda\)。所以出射的 y 对 x 相位差等于入射差加上</p>
+<div class="math">\[\Gamma=\frac{2\pi}{\lambda}(n_o-n_e)d.\]</div>
+<p><strong>勘误</strong>　5-6 第 31 页末句快慢写反。由 \(v=c/n\)，正晶体 \(n_e&gt;n_o\)，平行表面光轴的 e 振动为慢轴，负晶体相反。这里说的是振动方向。算厚度用绝对值，判断旋向保留符号。</p>
+<p>把 \(|\Gamma|\) 除以 \(2\pi\) 看走了几圈。全波为正整数圈，半波为整数加半圈，四分之一波为整数加四分之一或四分之三圈，后两种余数给相反的相对延迟。入射恰沿快轴或慢轴时只有一个分量，改变厚度也不能制成圆偏振光。</p>
+<h4 id="U28">U28　教材 5.8 · 振幅投影与厚度</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b58.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b58.png" alt="教材第五版第262页 · 5.8"></a></figure>
+<p>*教材第五版第262页 · 5.8　*</p>
+<details class="worked answer"><summary>完整解析 · U28</summary>
+
+<p><strong>已知条件</strong>　与主截面成 \(30^\circ\)，\(\lambda=589\) nm，取方解石 \(n_o-n_e\simeq0.172\)，忽略反射。</p>
+<p><strong>原型公式</strong>　\(I_o=I\sin^2\theta,\ I_e=I\cos^2\theta\)，\(d_{\min}=\lambda/(4|n_o-n_e|)\)。</p>
+<p><strong>代入求解</strong>　\(I_o=I/4,\ I_e=3I/4\)，强度比 \(1:3\)。\(d_{\min}=589/(4\times0.172)\) nm \(\approx0.856\,\mu{\rm m}\)。</p>
+<p><strong>检查</strong>　相差 90° 但不等幅，得到椭圆。</p>
+</details>
+
+<h4 id="U29">U29　课件例与教材 5.9 · 钠黄光石英片</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-26.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-26.png" alt="课件 5-6 第26页"></a></figure>
+<p>*课件 5-6 第26页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-27.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-27.png" alt="课件 5-6 第27页"></a></figure>
+<p>*课件 5-6 第27页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b59.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b59.png" alt="教材第五版第263页 · 5.9"></a></figure>
+<p>*教材第五版第263页 · 5.9　*</p>
+<details class="worked answer"><summary>完整解析 · U29</summary>
+
+<p><strong>已知条件</strong>　\(\lambda=589.3\) nm，\(n_e-n_o=0.009\)。</p>
+<p><strong>原型公式</strong>　\(d=(m+1/4)\lambda/|n_o-n_e|\)，取最薄一级。</p>
+<p><strong>代入求解</strong>　\(589.3/(4\times0.009)=16369\) nm，约 \(16.4\,\mu{\rm m}\)。半波取两倍，约 \(32.7\,\mu{\rm m}\)。换方解石取差 0.172，四分之一波仅约 \(0.857\,\mu{\rm m}\)。</p>
+<p><strong>检查</strong>　双折射越强，达到同一延迟所需厚度越小。</p>
+</details>
+
+<h4 id="U30">U30　教材 5.10 · 旋转 90°</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b510.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/b510.png" alt="教材第五版第263页 · 5.10"></a></figure>
+<p>*教材第五版第263页 · 5.10　*</p>
+<details class="worked answer"><summary>完整解析 · U30</summary>
+
+<p><strong>已知条件</strong>　\(|\Gamma|=\pi,\lambda=500\) nm，折射率差 0.0091。</p>
+<p><strong>原型公式</strong>　\(d=\lambda/(2|\Delta n|)\)。半波使两正交分量中一个变号。</p>
+<p><strong>代入求解</strong>　\(d=500/0.0182\) nm \(=27.47\,\mu{\rm m}\)。入射与轴成 \(\theta\)，出射为 \(-\theta\)，故取 \(45^\circ\)。</p>
+<p><strong>检查</strong>　若只要求模 \(2\pi\) 等价，厚度还可取上述值的奇数倍。</p>
+</details>
+
+<h4 id="U31">U31　答疑二 · 能用很大的级次吗</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-7.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-7.png" alt="课堂答疑 20261223 第7页"></a></figure>
+<p>*课堂答疑 20261223 第7页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-8.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-8.png" alt="课堂答疑 20261223 第8页"></a></figure>
+<p>*课堂答疑 20261223 第8页　*</p>
+<details class="worked answer"><summary>完整解析 · U31</summary>
+
+<p><strong>已知条件</strong>　固定设计波长，增加整圈数 \(m\)。</p>
+<p><strong>原型公式</strong>　记 \(g=n_o-n_e\)，\(\Gamma=2\pi dg/\lambda\)。</p>
+<p><strong>代入求解</strong>　对波长求导得 \(\Gamma'=2\pi d(g'/\lambda-g/\lambda^2)\)。同材料同波长，厚度增大到 41 倍时，一阶灵敏度也放大 41 倍，例如从零级到 \(m=10\)。</p>
+<p><strong>检查</strong>　单色设计点可用，有限带宽下要考虑相位误差。</p>
+</details>
+
+<h4 id="U32">U32　答疑三 · 正交双片如何抵消</h4>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-6.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-6.png" alt="课堂答疑 20261223 第6页"></a></figure>
+<p>*课堂答疑 20261223 第6页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-9.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-9.png" alt="课堂答疑 20261223 第9页"></a></figure>
+<p>*课堂答疑 20261223 第9页　*</p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-10.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/qa-10.png" alt="课堂答疑 20261223 第10页"></a></figure>
+<p>*课堂答疑 20261223 第10页　*</p>
+<details class="worked answer"><summary>完整解析 · U32</summary>
+
+<p><strong>已知条件</strong>　同材料，光轴正交，厚度 \(h_1,h_2\)。</p>
+<p><strong>原型公式</strong>　固定实验室坐标，第一片的 e 在第二片成为 o。</p>
+<p><strong>代入求解</strong>　两路光程分别为 \(n_oh_1+n_eh_2\) 和 \(n_eh_1+n_oh_2\)。相减得 \(g(h_1-h_2)\)。上题导数中的 \(d\) 换为 \(h_1-h_2\)，可用两片厚片实现小有效厚度。</p>
+<p><strong>检查</strong>　比同材料高级次单片敏感度低，仍有残余色散。</p>
+</details>
+
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-29.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-29.png" alt="课件 5-6 第29页"></a></figure>
+<p><em>课件 5-6 第29页　巴俾涅两楔厚差随位置变，窄束取局部延迟，宽束可见条纹。</em></p>
+<figure><a href="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-30.png"><img src="assets/%E6%B3%A2%E7%89%87%E4%B8%8E%E6%95%A3%E5%B0%84/5-6-30.png" alt="课件 5-6 第30页"></a></figure>
+<p><em>课件 5-6 第30页　索累补偿器的两楔组合在重叠区给均匀厚度，再与正交晶片相减，可调大截面光束。</em></p>
+<p><a href="../%E5%85%AC%E5%BC%8F%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C/%E5%85%89%E5%AD%A6%E5%85%AC%E5%BC%8F%E4%B8%8E%E5%AE%9A%E7%90%86%E6%89%8B%E5%86%8C.html#Z07">公式选法 Z07—Z14</a> · <a href="../%E9%A2%98%E5%BA%93/%E5%85%89%E5%AD%A6PPT%E4%B8%8E%E4%BD%9C%E4%B8%9A%E9%A2%98%E8%A7%A3.html#polquiz2">集中练习 U25—U53</a></p>
+</section></main></div></body></html>
